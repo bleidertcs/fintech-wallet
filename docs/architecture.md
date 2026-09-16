@@ -29,6 +29,9 @@ El sistema está construido siguiendo los siguientes principios arquitectónicos
 * **Database-per-Service (Segregación Lógica y Física)**: Cada microservicio se conecta exclusivamente a su propia base de datos, previniendo el acoplamiento a nivel de datos.
 * **Garantía de Idempotencia y Consistencia Eventual**: Procesamiento no duplicado de transacciones críticas mediante candados distribuidos y conciliación asíncrona de eventos.
 
+> [!TIP]
+> Para el catálogo exhaustivo de patrones con referencias directas al código fuente, diagramas de flujo y casos de uso, consulta [**Patrones de Diseño en Microservicios**](design-patterns.md).
+
 ---
 
 ## 2. Arquitectura Hexagonal (Ports & Adapters)
