@@ -560,7 +560,6 @@
   "558": "Manual Fallback Workflow",
   "559": "@nestjs/swagger",
   "560": "@opentelemetry/api",
-  "561": "@opentelemetry/exporter-logs-otlp-http",
   "562": "@types/node",
   "563": "class-validator",
   "564": "onlyBuiltDependencies",

@@ -8887,8 +8887,8 @@
       "source_location": "L27",
       "_origin": "ast",
       "id": "backend_nestjs_notification_service_package_dependencies_nestjs_core",
-      "community": 341,
-      "community_name": "globals",
+      "community": 372,
+      "community_name": "@nestjs/core",
       "norm_label": "@nestjs/core"
     },
     {
@@ -8898,8 +8898,8 @@
       "source_location": "L27",
       "_origin": "ast",
       "id": "backend_nestjs_notification_service_package_json_nestjs_core",
-      "community": 341,
-      "community_name": "globals",
+      "community": 372,
+      "community_name": "@nestjs/core",
       "norm_label": "@nestjs/core"
     },
     {
@@ -8931,8 +8931,8 @@
       "source_location": "L29",
       "_origin": "ast",
       "id": "backend_nestjs_notification_service_package_dependencies_nestjs_platform_express",
-      "community": 372,
-      "community_name": "@nestjs/core",
+      "community": 146,
+      "community_name": "worker-service:worker-service",
       "norm_label": "@nestjs/platform-express"
     },
     {
@@ -8942,8 +8942,8 @@
       "source_location": "L29",
       "_origin": "ast",
       "id": "backend_nestjs_notification_service_package_json_nestjs_platform_express",
-      "community": 372,
-      "community_name": "@nestjs/core",
+      "community": 146,
+      "community_name": "worker-service:worker-service",
       "norm_label": "@nestjs/platform-express"
     },
     {
@@ -12583,8 +12583,8 @@
       "source_location": "L31",
       "_origin": "ast",
       "id": "backend_nestjs_transaction_service_package_dependencies_opentelemetry_api",
-      "community": 122,
-      "community_name": "auth-service:auth-service",
+      "community": 341,
+      "community_name": "globals",
       "norm_label": "@opentelemetry/api"
     },
     {
@@ -12594,8 +12594,8 @@
       "source_location": "L31",
       "_origin": "ast",
       "id": "backend_nestjs_transaction_service_package_json_opentelemetry_api",
-      "community": 122,
-      "community_name": "auth-service:auth-service",
+      "community": 341,
+      "community_name": "globals",
       "norm_label": "@opentelemetry/api"
     },
     {
@@ -12891,8 +12891,8 @@
       "source_location": "L45",
       "_origin": "ast",
       "id": "backend_nestjs_transaction_service_package_dependencies_class_transformer",
-      "community": 490,
-      "community_name": "class-transformer",
+      "community": 122,
+      "community_name": "auth-service:auth-service",
       "norm_label": "class-transformer"
     },
     {
@@ -12902,8 +12902,8 @@
       "source_location": "L45",
       "_origin": "ast",
       "id": "backend_nestjs_transaction_service_package_json_class_transformer",
-      "community": 490,
-      "community_name": "class-transformer",
+      "community": 122,
+      "community_name": "auth-service:auth-service",
       "norm_label": "class-transformer"
     },
     {
@@ -13210,8 +13210,8 @@
       "source_location": "L61",
       "_origin": "ast",
       "id": "backend_nestjs_transaction_service_package_devdependencies_swc_core",
-      "community": 50,
-      "community_name": "MoneyRequestDto",
+      "community": 448,
+      "community_name": "test-services-integration.ps1",
       "norm_label": "@swc/core"
     },
     {
@@ -13221,8 +13221,8 @@
       "source_location": "L61",
       "_origin": "ast",
       "id": "backend_nestjs_transaction_service_package_json_swc_core",
-      "community": 50,
-      "community_name": "MoneyRequestDto",
+      "community": 448,
+      "community_name": "test-services-integration.ps1",
       "norm_label": "@swc/core"
     },
     {
@@ -13430,8 +13430,8 @@
       "source_location": "L71",
       "_origin": "ast",
       "id": "backend_nestjs_transaction_service_package_devdependencies_jest",
-      "community": 448,
-      "community_name": "test-services-integration.ps1",
+      "community": 50,
+      "community_name": "MoneyRequestDto",
       "norm_label": "jest"
     },
     {
@@ -13441,8 +13441,8 @@
       "source_location": "L71",
       "_origin": "ast",
       "id": "backend_nestjs_transaction_service_package_json_jest",
-      "community": 448,
-      "community_name": "test-services-integration.ps1",
+      "community": 50,
+      "community_name": "MoneyRequestDto",
       "norm_label": "jest"
     },
     {
@@ -15135,8 +15135,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "backend_nestjs_transaction_service_src_adapters_outbound_trpc_user_trpc_client_module",
-      "community": 176,
-      "community_name": "UserServiceGrpcAdapter",
+      "community": 358,
+      "community_name": "@nestjs/schematics",
       "norm_label": "user-trpc-client.module.ts"
     },
     {
@@ -15146,8 +15146,8 @@
       "source_location": "L17",
       "_origin": "ast",
       "id": "backend_nestjs_transaction_service_src_adapters_outbound_trpc_user_trpc_client_module_usertrpcclientmodule",
-      "community": 176,
-      "community_name": "UserServiceGrpcAdapter",
+      "community": 56,
+      "community_name": "mvnw",
       "norm_label": "usertrpcclientmodule"
     },
     {
@@ -15157,8 +15157,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "backend_nestjs_transaction_service_src_adapters_outbound_trpc_user_trpc_client_module_ts_module",
-      "community": 176,
-      "community_name": "UserServiceGrpcAdapter",
+      "community": 56,
+      "community_name": "mvnw",
       "norm_label": "module"
     },
     {
@@ -20767,8 +20767,8 @@
       "source_location": "L31",
       "_origin": "ast",
       "id": "backend_nestjs_worker_service_package_dependencies_opentelemetry_exporter_logs_otlp_http",
-      "community": 561,
-      "community_name": "@opentelemetry/exporter-logs-otlp-http",
+      "community": 223,
+      "community_name": "dependencies",
       "norm_label": "@opentelemetry/exporter-logs-otlp-http"
     },
     {
@@ -20778,8 +20778,8 @@
       "source_location": "L31",
       "_origin": "ast",
       "id": "backend_nestjs_worker_service_package_json_opentelemetry_exporter_logs_otlp_http",
-      "community": 561,
-      "community_name": "@opentelemetry/exporter-logs-otlp-http",
+      "community": 223,
+      "community_name": "dependencies",
       "norm_label": "@opentelemetry/exporter-logs-otlp-http"
     },
     {
@@ -20987,8 +20987,8 @@
       "source_location": "L41",
       "_origin": "ast",
       "id": "backend_nestjs_worker_service_package_dependencies_class_transformer",
-      "community": 223,
-      "community_name": "dependencies",
+      "community": 482,
+      "community_name": "@opentelemetry/exporter-metrics-otlp-http",
       "norm_label": "class-transformer"
     },
     {
@@ -20998,8 +20998,8 @@
       "source_location": "L41",
       "_origin": "ast",
       "id": "backend_nestjs_worker_service_package_json_class_transformer",
-      "community": 223,
-      "community_name": "dependencies",
+      "community": 482,
+      "community_name": "@opentelemetry/exporter-metrics-otlp-http",
       "norm_label": "class-transformer"
     },
     {
@@ -21218,8 +21218,8 @@
       "source_location": "L53",
       "_origin": "ast",
       "id": "backend_nestjs_worker_service_package_devdependencies_eslint_js",
-      "community": 482,
-      "community_name": "@opentelemetry/exporter-metrics-otlp-http",
+      "community": 155,
+      "community_name": "Funcionalidades",
       "norm_label": "@eslint/js"
     },
     {
@@ -21229,8 +21229,8 @@
       "source_location": "L53",
       "_origin": "ast",
       "id": "backend_nestjs_worker_service_package_json_eslint_js",
-      "community": 482,
-      "community_name": "@opentelemetry/exporter-metrics-otlp-http",
+      "community": 155,
+      "community_name": "Funcionalidades",
       "norm_label": "@eslint/js"
     },
     {
@@ -21636,8 +21636,8 @@
       "source_location": "L72",
       "_origin": "ast",
       "id": "backend_nestjs_worker_service_package_devdependencies_source_map_support",
-      "community": 155,
-      "community_name": "Funcionalidades",
+      "community": 490,
+      "community_name": "class-transformer",
       "norm_label": "source-map-support"
     },
     {
@@ -21647,8 +21647,8 @@
       "source_location": "L72",
       "_origin": "ast",
       "id": "backend_nestjs_worker_service_package_json_source_map_support",
-      "community": 155,
-      "community_name": "Funcionalidades",
+      "community": 490,
+      "community_name": "class-transformer",
       "norm_label": "source-map-support"
     },
     {
@@ -26552,7 +26552,7 @@
       "label": "ENDPOINTS",
       "file_type": "code",
       "source_file": "scripts/smoke-test.sh",
-      "source_location": "L34",
+      "source_location": "L48",
       "metadata": {
         "language": "bash",
         "kind": "code"
@@ -34633,8 +34633,8 @@
       "source_location": "L580",
       "_origin": "ast",
       "id": "agents_skills_design_doc_mermaid_references_guides_diagrams_sequence_diagrams_advanced_patterns",
-      "community": 146,
-      "community_name": "worker-service:worker-service",
+      "community": 74,
+      "community_name": "TransferResponse",
       "norm_label": "advanced patterns"
     },
     {
@@ -34644,8 +34644,8 @@
       "source_location": "L582",
       "_origin": "ast",
       "id": "agents_skills_design_doc_mermaid_references_guides_diagrams_sequence_diagrams_pattern_parallel_requests",
-      "community": 146,
-      "community_name": "worker-service:worker-service",
+      "community": 74,
+      "community_name": "TransferResponse",
       "norm_label": "pattern - parallel requests"
     },
     {
@@ -34655,8 +34655,8 @@
       "source_location": "L613",
       "_origin": "ast",
       "id": "agents_skills_design_doc_mermaid_references_guides_diagrams_sequence_diagrams_pattern_request_batching",
-      "community": 146,
-      "community_name": "worker-service:worker-service",
+      "community": 74,
+      "community_name": "TransferResponse",
       "norm_label": "pattern - request batching"
     },
     {
@@ -34666,8 +34666,8 @@
       "source_location": "L648",
       "_origin": "ast",
       "id": "agents_skills_design_doc_mermaid_references_guides_diagrams_sequence_diagrams_pattern_webhook_callback",
-      "community": 146,
-      "community_name": "worker-service:worker-service",
+      "community": 74,
+      "community_name": "TransferResponse",
       "norm_label": "pattern - webhook callback"
     },
     {
@@ -97463,7 +97463,7 @@
       "relation": "defines",
       "confidence": "EXTRACTED",
       "source_file": "scripts/smoke-test.sh",
-      "source_location": "L34",
+      "source_location": "L48",
       "weight": 1.0,
       "_origin": "ast",
       "source": "scripts_smoke_test_sh_scripts_smoke_test",
@@ -125568,5 +125568,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "40d98d6fc6cc912aea0b1c7397438caf5b1ad557"
+  "built_at_commit": "b20795346d3d41840665ea079f6c5f9d78c94308"
 }

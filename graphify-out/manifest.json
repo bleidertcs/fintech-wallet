@@ -2155,8 +2155,8 @@
     "semantic_hash": ""
   },
   "scripts/smoke-test.ps1": {
-    "mtime": 1786982355.2618487,
-    "ast_hash": "16dd74eba4d9497846ef0f8edd89d353",
+    "mtime": 1788289989.231177,
+    "ast_hash": "cbe7991dab6b825974951b2e5056270d",
     "semantic_hash": ""
   },
   "Analisis.md": {
@@ -2225,8 +2225,8 @@
     "semantic_hash": ""
   },
   "k8s/helm/fintech-wallet/Chart.yaml": {
-    "mtime": 1786460790.5504684,
-    "ast_hash": "7c8b9d27d954fc877148a34ea58da7c2",
+    "mtime": 1788301679.0422723,
+    "ast_hash": "63dfede97e668c0260d1d12b8afa7f8e",
     "semantic_hash": ""
   },
   "k8s/helm/fintech-wallet/templates/auth-service.yaml": {
@@ -2265,8 +2265,8 @@
     "semantic_hash": ""
   },
   "k8s/helm/fintech-wallet/templates/observability/clickhouse.yaml": {
-    "mtime": 1788289732.4008412,
-    "ast_hash": "ce035ec99e495677411bfae498534062",
+    "mtime": 1788301893.8100686,
+    "ast_hash": "f0e5a7131c1c6e26e2b7639a49633b84",
     "semantic_hash": ""
   },
   "k8s/helm/fintech-wallet/templates/observability/otel-collector.yaml": {
@@ -2305,8 +2305,8 @@
     "semantic_hash": ""
   },
   "k8s/helm/fintech-wallet/values.yaml": {
-    "mtime": 1788289741.0697906,
-    "ast_hash": "eef1de66a5bf19f545ac1a2faf35d52c",
+    "mtime": 1788301826.1953866,
+    "ast_hash": "5fb33837fdeae86be454fc4cc5e0e9c9",
     "semantic_hash": ""
   },
   "infra/postgres/init-core.sql": {
@@ -2645,8 +2645,8 @@
     "semantic_hash": ""
   },
   "scripts/smoke-test.sh": {
-    "mtime": 1787236953.5772107,
-    "ast_hash": "9417825f1a12674fa28d1cac28b044b8",
+    "mtime": 1788290016.565157,
+    "ast_hash": "333afac6d261eede0ed21b66074cc739",
     "semantic_hash": ""
   },
   "scripts/test-services-integration.sh": {
@@ -2865,8 +2865,8 @@
     "semantic_hash": ""
   },
   "k8s/helm/fintech-wallet/templates/pgbouncer.yaml": {
-    "mtime": 1788288566.080612,
-    "ast_hash": "50b56dfe3ba4531edbbffb7ba42ddbb9",
+    "mtime": 1788301820.433504,
+    "ast_hash": "423c3971d44cba27d10f8a32608b029c",
     "semantic_hash": ""
   },
   "k8s/helm/fintech-wallet/templates/postgres.yaml": {

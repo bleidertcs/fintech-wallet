@@ -2185,8 +2185,8 @@
     "semantic_hash": ""
   },
   "docs/helm.md": {
-    "mtime": 1787064535.832201,
-    "ast_hash": "e9bbf338a0286fe021e9836d4d2d8d2c",
+    "mtime": 1788289906.7056367,
+    "ast_hash": "e7299e7570389fd28e262d9db65b8d73",
     "semantic_hash": ""
   },
   "k8s/00-namespace-config.yaml": {
@@ -2215,8 +2215,8 @@
     "semantic_hash": ""
   },
   "k8s/05-ingress.yaml": {
-    "mtime": 1788284590.6576343,
-    "ast_hash": "a897e669b3b702f1697968775a601b50",
+    "mtime": 1788288279.0651937,
+    "ast_hash": "519a12907789620b700f3ff6131e1a4a",
     "semantic_hash": ""
   },
   "k8s/06-networkpolicy.yaml": {
@@ -2230,18 +2230,18 @@
     "semantic_hash": ""
   },
   "k8s/helm/fintech-wallet/templates/auth-service.yaml": {
-    "mtime": 1787923196.8418767,
-    "ast_hash": "4cb433a85fe00edc020c99f0bc55a45d",
+    "mtime": 1788289668.4944546,
+    "ast_hash": "2ce9c848859e10c1e2330b6f024d7d2d",
     "semantic_hash": ""
   },
   "k8s/helm/fintech-wallet/templates/frontend.yaml": {
-    "mtime": 1787923228.8404284,
-    "ast_hash": "018b5ade56401e332fd783ec28f129a5",
+    "mtime": 1788289702.5786927,
+    "ast_hash": "d4e05139a863dda105c7c28e3ec7ee3d",
     "semantic_hash": ""
   },
   "k8s/helm/fintech-wallet/templates/ingress.yaml": {
-    "mtime": 1786463090.7488983,
-    "ast_hash": "c27ac356af2e7da2ca5c010ae42306fd",
+    "mtime": 1788289724.0509117,
+    "ast_hash": "988a6eb61777b24f05928bdd144cd789",
     "semantic_hash": ""
   },
   "k8s/helm/fintech-wallet/templates/kafka.yaml": {
@@ -2250,13 +2250,8 @@
     "semantic_hash": ""
   },
   "k8s/helm/fintech-wallet/templates/maildev.yaml": {
-    "mtime": 1786463073.3193324,
-    "ast_hash": "cb6cb4672498478ee8ab4eda39e0db2c",
-    "semantic_hash": ""
-  },
-  "k8s/helm/fintech-wallet/templates/mysql.yaml": {
-    "mtime": 1786460831.4536014,
-    "ast_hash": "b9e5e0e13a11a78b8b7c462adf113161",
+    "mtime": 1788289710.905639,
+    "ast_hash": "c78295565f14615e29eecab76b6da562",
     "semantic_hash": ""
   },
   "k8s/helm/fintech-wallet/templates/networkpolicy.yaml": {
@@ -2265,13 +2260,13 @@
     "semantic_hash": ""
   },
   "k8s/helm/fintech-wallet/templates/notification-service.yaml": {
-    "mtime": 1787923217.5652182,
-    "ast_hash": "8ba71f68c42c221f210b3c437d580d60",
+    "mtime": 1788289688.585433,
+    "ast_hash": "d1e992b8af42e3bd9c99cfaa10d4b3ad",
     "semantic_hash": ""
   },
   "k8s/helm/fintech-wallet/templates/observability/clickhouse.yaml": {
-    "mtime": 1786460894.4344187,
-    "ast_hash": "a4ba4d1aa2e5fc88a30d753c015353ba",
+    "mtime": 1788289732.4008412,
+    "ast_hash": "ce035ec99e495677411bfae498534062",
     "semantic_hash": ""
   },
   "k8s/helm/fintech-wallet/templates/observability/otel-collector.yaml": {
@@ -2295,23 +2290,23 @@
     "semantic_hash": ""
   },
   "k8s/helm/fintech-wallet/templates/transaction-service.yaml": {
-    "mtime": 1787923207.7500925,
-    "ast_hash": "80c6052d36a1731d5bcb3a7d80dc8366",
+    "mtime": 1788289681.8280518,
+    "ast_hash": "9798ae21e23bab65244c731d8c3a71c3",
     "semantic_hash": ""
   },
   "k8s/helm/fintech-wallet/templates/user-service.yaml": {
-    "mtime": 1787923203.0389721,
-    "ast_hash": "0d013550bf1ed7cfc033232b52b672eb",
+    "mtime": 1788289675.428338,
+    "ast_hash": "b135c4caf3ae0f66eec0f28ffbfdc423",
     "semantic_hash": ""
   },
   "k8s/helm/fintech-wallet/templates/worker-service.yaml": {
-    "mtime": 1787923223.507171,
-    "ast_hash": "10e9449807a56ae8fbf1332ddde89260",
+    "mtime": 1788289695.9986231,
+    "ast_hash": "08efd254ef063023bf4658a50001a051",
     "semantic_hash": ""
   },
   "k8s/helm/fintech-wallet/values.yaml": {
-    "mtime": 1787066037.3301027,
-    "ast_hash": "788804c44cc1edcf5aab436c9b1ef1e5",
+    "mtime": 1788289741.0697906,
+    "ast_hash": "eef1de66a5bf19f545ac1a2faf35d52c",
     "semantic_hash": ""
   },
   "infra/postgres/init-core.sql": {
@@ -2855,8 +2850,28 @@
     "semantic_hash": ""
   },
   "docs/explicacion-red-cluster-podman.md": {
-    "mtime": 1788287520.132219,
-    "ast_hash": "b2bf492c335a01350bb16efa94a0c17a",
+    "mtime": 1788288087.3557892,
+    "ast_hash": "ee22463cca4f8f349304682113c0cc4c",
+    "semantic_hash": ""
+  },
+  "deploy-helm.ps1": {
+    "mtime": 1788289890.8869207,
+    "ast_hash": "d770d0d5319ebcc2087d7857a8c75524",
+    "semantic_hash": ""
+  },
+  "deploy-helm.sh": {
+    "mtime": 1788289897.1892264,
+    "ast_hash": "e25d5a9f8ac2092ac1a40e51c61dcdef",
+    "semantic_hash": ""
+  },
+  "k8s/helm/fintech-wallet/templates/pgbouncer.yaml": {
+    "mtime": 1788288566.080612,
+    "ast_hash": "50b56dfe3ba4531edbbffb7ba42ddbb9",
+    "semantic_hash": ""
+  },
+  "k8s/helm/fintech-wallet/templates/postgres.yaml": {
+    "mtime": 1788288558.6257343,
+    "ast_hash": "cf6b2c657d14530efe3d1fe05fb40284",
     "semantic_hash": ""
   }
 }

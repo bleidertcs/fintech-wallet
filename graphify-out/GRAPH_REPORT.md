@@ -1,16 +1,16 @@
 # Graph Report - fintech-wallet  (2026-09-01)
 
 ## Corpus Check
-- 522 files · ~280,784 words
+- 522 files · ~280,976 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 5045 nodes · 6157 edges · 629 communities (352 shown, 277 thin omitted)
+- 5045 nodes · 6157 edges · 628 communities (351 shown, 277 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 16 edges (avg confidence: 0.78)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `40d98d6f`
+- Built from commit: `b2079534`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -547,7 +547,6 @@
 - Manual Fallback Workflow
 - @nestjs/swagger
 - @opentelemetry/api
-- @opentelemetry/exporter-logs-otlp-http
 - class-validator
 - onlyBuiltDependencies
 - Workflow Steps
@@ -636,7 +635,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (629 total, 277 thin omitted)
+## Communities (628 total, 277 thin omitted)
 
 ### Community 0 - "UserDto"
 Cohesion: 0.05
@@ -820,7 +819,7 @@ Nodes (9): ConditionalOnModuleEnabled, Override, OnModuleEnabledCondition, Annot
 
 ### Community 50 - "MoneyRequestDto"
 Cohesion: 0.10
-Nodes (21): devDependencies, eslint-config-prettier, eslint-plugin-prettier, prettier, supertest, @swc/core, ts-jest, ts-node (+13 more)
+Nodes (21): devDependencies, eslint-config-prettier, eslint-plugin-prettier, jest, prettier, supertest, ts-jest, ts-node (+13 more)
 
 ### Community 51 - "Accessibility (a11y)"
 Cohesion: 0.20
@@ -843,8 +842,8 @@ Cohesion: 0.29
 Nodes (5): logger, metricExporter, otelSDK, startTelemetry(), traceExporter
 
 ### Community 56 - "mvnw"
-Cohesion: 0.10
-Nodes (17): TransactionController, ApiTags, Controller, KafkaModule, Module, PrismaModule, Module, RedisModule (+9 more)
+Cohesion: 0.09
+Nodes (19): TransactionController, ApiTags, Controller, KafkaModule, Module, PrismaModule, Module, RedisModule (+11 more)
 
 ### Community 57 - "JwtUtil"
 Cohesion: 0.22
@@ -911,8 +910,8 @@ Cohesion: 0.46
 Nodes (5): HealthController, GetMapping, RequestMapping, ResponseEntity, RestController
 
 ### Community 74 - "TransferResponse"
-Cohesion: 0.12
-Nodes (17): Activation Boxes, Authentication Flows, Basic Elements, Error Handling, Message Types, Microservices Communication, Participants, Pattern - Circuit Breaker (+9 more)
+Cohesion: 0.10
+Nodes (21): Activation Boxes, Advanced Patterns, Authentication Flows, Basic Elements, Error Handling, Message Types, Microservices Communication, Participants (+13 more)
 
 ### Community 75 - "Reporte de Error en SigNoz: "Request failed with status code 500""
 Cohesion: 0.05
@@ -1004,7 +1003,7 @@ Nodes (14): 1. Visión General de la Arquitectura de Capas, 2. Los Desafíos Té
 
 ### Community 122 - "auth-service:auth-service"
 Cohesion: 0.22
-Nodes (9): dependencies, @opentelemetry/api, @opentelemetry/resources, reflect-metadata, rxjs, @opentelemetry/api, @opentelemetry/resources, reflect-metadata (+1 more)
+Nodes (9): dependencies, class-transformer, @opentelemetry/resources, reflect-metadata, rxjs, class-transformer, @opentelemetry/resources, reflect-metadata (+1 more)
 
 ### Community 124 - "notification-service:notification-service"
 Cohesion: 0.29
@@ -1062,10 +1061,6 @@ Nodes (13): check_existing_dashboards(), create_builder_query(), create_dashboar
 Cohesion: 0.50
 Nodes (4): 1. Spec-First Approach, 2. TDD with Mockito, 3. Code Review Checklist, Development Workflow
 
-### Community 146 - "worker-service:worker-service"
-Cohesion: 0.50
-Nodes (4): Advanced Patterns, Pattern - Parallel Requests, Pattern - Request Batching, Pattern - Webhook Callback
-
 ### Community 147 - "MoneyRequestEntity"
 Cohesion: 0.07
 Nodes (11): Inject, PrismaTransactionRepository, Injectable, TransactionUseCases, Injectable, MoneyRequestEntity, TransactionEntity, MoneyRequestParams (+3 more)
@@ -1096,7 +1091,7 @@ Nodes (4): Integration Tests, Test Naming, Testing Guidelines, Unit Tests
 
 ### Community 155 - "Funcionalidades"
 Cohesion: 0.10
-Nodes (21): devDependencies, eslint, eslint-config-prettier, @eslint/eslintrc, globals, @nestjs/schematics, prisma, source-map-support (+13 more)
+Nodes (21): devDependencies, eslint, eslint-config-prettier, @eslint/eslintrc, @eslint/js, globals, @nestjs/schematics, prisma (+13 more)
 
 ### Community 156 - "Helm Charts"
 Cohesion: 0.08
@@ -1163,8 +1158,8 @@ Cohesion: 0.10
 Nodes (20): ArgoCD Application, ArgoCD ApplicationSet, ArgoCD Installation, ArgoCD Project, ArgoCD vs Flux Comparison, ArgoCD with Helm, Best Practices, Flux GitRepository (+12 more)
 
 ### Community 176 - "UserServiceGrpcAdapter"
-Cohesion: 0.11
-Nodes (11): Inject, Injectable, UserGrpcService, UserServiceGrpcAdapter, Injectable, UserServiceTrpcAdapter, Module, UserTrpcClientModule (+3 more)
+Cohesion: 0.13
+Nodes (9): Inject, Injectable, UserGrpcService, UserServiceGrpcAdapter, Injectable, UserServiceTrpcAdapter, UpdateBalanceResponseDto, UserResponseDto (+1 more)
 
 ### Community 177 - "Service Mesh"
 Cohesion: 0.10
@@ -1320,7 +1315,7 @@ Nodes (5): AppController, Controller, Get, AppService, Injectable
 
 ### Community 223 - "dependencies"
 Cohesion: 0.22
-Nodes (9): dependencies, class-transformer, nest-winston, rxjs, winston, class-transformer, nest-winston, rxjs (+1 more)
+Nodes (9): dependencies, nest-winston, @opentelemetry/exporter-logs-otlp-http, rxjs, winston, nest-winston, @opentelemetry/exporter-logs-otlp-http, rxjs (+1 more)
 
 ### Community 225 - "PrismaService"
 Cohesion: 0.13
@@ -1515,7 +1510,7 @@ Cohesion: 0.09
 Nodes (8): qrcode, AuthUseCases, Inject, Injectable, AuthResult, TotpSetupResult, TotpUtil, qrcode
 
 ### Community 358 - "@nestjs/schematics"
-Cohesion: 0.22
+Cohesion: 0.21
 Nodes (7): Module, UserGrpcClientModule, EventEnvelope, TransferCompletedEventPayload, TransferCompletedEvent, TRANSACTION_REPOSITORY_PORT, USER_SERVICE_CLIENT_PORT
 
 ### Community 359 - "supertest"
@@ -1544,7 +1539,7 @@ Nodes (19): 1. Arquitectura del Pipeline de Telemetría, 1. Ejecutar Script de D
 
 ### Community 372 - "@nestjs/core"
 Cohesion: 0.22
-Nodes (9): dependencies, class-transformer, @nestjs/platform-express, @nestjs/swagger, rxjs, class-transformer, @nestjs/platform-express, @nestjs/swagger (+1 more)
+Nodes (9): dependencies, class-transformer, @nestjs/core, @nestjs/swagger, rxjs, class-transformer, @nestjs/core, @nestjs/swagger (+1 more)
 
 ### Community 373 - "@nestjs/platform-express"
 Cohesion: 0.24

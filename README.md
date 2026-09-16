@@ -397,6 +397,7 @@ Para profundizar en cada uno de los aspectos de la arquitectura, configuración,
 * 🏁 [**Guía de Inicio Rápido y Requisitos**](docs/getting-started.md): Requisitos detallados, configuración de herramientas, desarrollo local vs Kubernetes.
 * 🦭 [**Configuración de Podman y Kubernetes**](docs/podman-setup.md): Configuración de Podman Desktop, Podman Machine, modo Rootless, Kind, K3s y permisos SELinux.
 * 🏛️ [**Arquitectura General del Sistema**](docs/architecture.md): Principios DDD, arquitectura hexagonal, protocolos de comunicación síncrona (tRPC) y asíncrona (Kafka).
+* 🔌 [**Comunicación S2S con tRPC**](docs/trpc.md): Arquitectura RPC síncrona tipada de extremo a extremo, Routers, Zod, batching HTTP y clientes.
 * ⚙️ [**Ficha Técnica de Microservicios**](docs/services.md): Detalle exhaustivo de responsabilidades, capas internas, puertos, variables y dependencias de cada microservicio.
 * 🔐 [**Autenticación y Seguridad (2FA / JWT)**](docs/authentication.md): Flujos de registro, login, 2FA/TOTP, Blacklist en Redis y Rate Limiting.
 * 💸 [**Transacciones, CQRS, SAGA e Idempotencia**](docs/transactions.md): Modelo transaccional, comandos CQRS, compensaciones SAGA, candados en Redis y Transactional Outbox.
