@@ -136,7 +136,7 @@ jobs:
           cache-to: type=gha,mode=max,scope=${{ inputs.component }}
 
       - name: Generate Trivy SARIF report (CRITICAL & HIGH)
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: ${{ steps.meta.outputs.local_image }}
           format: sarif
@@ -153,7 +153,7 @@ jobs:
           category: container-${{ inputs.component }}
 
       - name: Enforce Trivy security gate (block fixable CRITICAL CVEs)
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: ${{ steps.meta.outputs.local_image }}
           format: table
