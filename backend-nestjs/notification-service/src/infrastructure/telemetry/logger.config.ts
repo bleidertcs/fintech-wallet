@@ -7,6 +7,7 @@ const podNamespace = process.env.POD_NAMESPACE || 'fintech';
 const nodeName = process.env.NODE_NAME || 'k8s-node';
 const clusterName = process.env.CLUSTER_NAME || 'fintech-k8s-cluster';
 const serviceName = process.env.OTEL_SERVICE_NAME || 'notification-service';
+const serviceVersion = process.env.OTEL_SERVICE_VERSION || process.env.APP_VERSION || process.env.npm_package_version || '1.0.0';
 const environment = process.env.NODE_ENV || 'production';
 const isProduction = environment === 'production';
 const otelEndpoint = process.env.OTEL_EXPORTER_OTLP_ENDPOINT || 'http://otel-collector.fintech.svc.cluster.local:4318';
@@ -33,6 +34,7 @@ export const otelLogFormat = winston.format((info) => {
     info.trace_flags = `0${spanContext.traceFlags.toString(16)}`;
   }
   info['service.name'] = serviceName;
+  info['service.version'] = serviceVersion;
   info['k8s.pod.name'] = podName;
   info['k8s.namespace.name'] = podNamespace;
   info['k8s.node.name'] = nodeName;
@@ -58,6 +60,7 @@ export const otelLogFormat = winston.format((info) => {
           resource: {
             attributes: [
               { key: 'service.name', value: { stringValue: serviceName } },
+              { key: 'service.version', value: { stringValue: serviceVersion } },
               { key: 'k8s.pod.name', value: { stringValue: podName } },
               { key: 'k8s.namespace.name', value: { stringValue: podNamespace } },
               { key: 'k8s.node.name', value: { stringValue: nodeName } },

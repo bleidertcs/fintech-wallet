@@ -14,4 +14,34 @@ export class HealthController {
       timestamp: new Date().toISOString(),
     };
   }
+
+  @Get('live')
+  @ApiOperation({ summary: 'Liveness probe' })
+  getLiveness() {
+    return {
+      status: 'ok',
+      service: 'worker-service',
+      timestamp: new Date().toISOString(),
+    };
+  }
+
+  @Get('ready')
+  @ApiOperation({ summary: 'Readiness probe' })
+  getReadiness() {
+    return {
+      status: 'ok',
+      service: 'worker-service',
+      timestamp: new Date().toISOString(),
+    };
+  }
+
+  @Get('startup')
+  @ApiOperation({ summary: 'Startup probe' })
+  getStartup() {
+    return {
+      status: 'ok',
+      startupComplete: true,
+      service: 'worker-service',
+    };
+  }
 }

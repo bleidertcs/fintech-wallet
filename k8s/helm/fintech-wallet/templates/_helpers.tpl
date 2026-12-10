@@ -49,3 +49,36 @@ Selector labels
 app.kubernetes.io/name: {{ include "fintech-wallet.name" . }}
 app.kubernetes.io/instance: {{ .Release.Name }}
 {{- end }}
+
+{{/*
+Render container image reference with optional immutable digest pinning.
+Usage: {{ include "fintech-wallet.image" (dict "image" .Values.authService.image "chart" .Chart) }}
+*/}}
+{{- define "fintech-wallet.image" -}}
+{{- $repo := .image.repository -}}
+{{- $tag := (.image.tag | default .chart.AppVersion) | toString -}}
+{{- if .image.digest -}}
+{{- printf "%s@%s" $repo .image.digest -}}
+{{- else -}}
+{{- printf "%s:%s" $repo $tag -}}
+{{- end -}}
+{{- end }}
+
+{{/*
+Render optional global imagePullSecrets block.
+*/}}
+{{- define "fintech-wallet.imagePullSecrets" -}}
+{{- if .Values.global.imagePullSecrets }}
+imagePullSecrets:
+{{- range .Values.global.imagePullSecrets }}
+  - name: {{ . | quote }}
+{{- end }}
+{{- end }}
+{{- end }}
+
+{{/*
+Resolve secret name (supports External Secrets Operator via global.existingSecret).
+*/}}
+{{- define "fintech-wallet.secretName" -}}
+{{- .Values.global.existingSecret | default "fintech-secrets" -}}
+{{- end }}

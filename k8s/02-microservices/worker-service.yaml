@@ -1,0 +1,118 @@
+# ==============================================================================
+# WORKER-SERVICE DEPLOYMENT & SERVICE (Puerto 8085 -> 3005)
+# ==============================================================================
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: worker-service
+  namespace: fintech
+  labels:
+    app: worker-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: worker-service
+  template:
+    metadata:
+      labels:
+        app: worker-service
+    spec:
+      containers:
+        - name: worker-service
+          image: ghcr.io/bleidertcs/fintech-wallet/worker-service:1.0.0 # x-release-please-version
+          imagePullPolicy: IfNotPresent
+          securityContext:
+            runAsNonRoot: true
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+          ports:
+            - containerPort: 3005
+              name: http
+          env:
+            - name: PORT
+              value: "3005"
+            - name: NODE_ENV
+              value: "production"
+            - name: NODE_OPTIONS
+              value: "--max-old-space-size=256"
+            - name: UV_THREADPOOL_SIZE
+              value: "8"
+            - name: POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+            - name: POD_NAMESPACE
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.namespace
+            - name: NODE_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: spec.nodeName
+            - name: CLUSTER_NAME
+              value: "fintech-k8s-cluster"
+            - name: OTEL_SERVICE_NAME
+              value: "worker-service"
+            - name: OTEL_SERVICE_VERSION
+              value: "1.0.0" # x-release-please-version
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: fintech-secrets
+                  key: WORKER_DATABASE_URL
+            - name: KAFKA_BROKERS
+              value: "kafka:29092"
+            - name: KAFKAJS_NO_PARTITIONER_WARNING
+              value: "1"
+            - name: STATEMENTS_DIR
+              value: "/tmp/statements"
+            - name: OTEL_EXPORTER_OTLP_ENDPOINT
+              value: "http://otel-collector.fintech.svc.cluster.local:4318"
+          resources:
+            requests:
+              memory: "256Mi"
+              cpu: "100m"
+          startupProbe:
+            httpGet:
+              path: /health/startup
+              port: 3005
+            initialDelaySeconds: 5
+            periodSeconds: 3
+            failureThreshold: 20
+          livenessProbe:
+            httpGet:
+              path: /health/live
+              port: 3005
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /health/ready
+              port: 3005
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: tmp
+          emptyDir:
+            sizeLimit: 128Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: worker-service
+  namespace: fintech
+spec:
+  type: ClusterIP
+  ports:
+    - port: 8085
+      targetPort: 3005
+      name: http
+  selector:
+    app: worker-service

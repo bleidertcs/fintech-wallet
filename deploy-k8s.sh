@@ -11,6 +11,8 @@ RECREATE=false
 NON_INTERACTIVE=false
 CLUSTER_NAME=""
 PUSH_IMAGES=false
+SKIP_BUILD=false
+GHCR_OWNER="${GHCR_OWNER:-bleidertcs}"
 HUB_USER="${DOCKER_HUB_USER:-bleiderc}"
 
 while [[ $# -gt 0 ]]; do
@@ -26,6 +28,14 @@ while [[ $# -gt 0 ]]; do
         --push|-p)
             PUSH_IMAGES=true
             shift
+            ;;
+        --skip-build)
+            SKIP_BUILD=true
+            shift
+            ;;
+        --ghcr-owner)
+            GHCR_OWNER="$2"
+            shift 2
             ;;
         --hub-user|-u)
             HUB_USER="$2"
@@ -114,86 +124,112 @@ if [[ "${RECREATE}" == true ]]; then
 fi
 
 # 3. Construir imágenes con Podman
-log "\n[3/5] Construyendo imágenes de contenedor con Podman..." "36"
+get_service_version() {
+    local key="$1"
+    if [[ -f ".release-please-manifest.json" ]]; then
+        local ver
+        ver=$(grep -E "\"${key}\"" .release-please-manifest.json | sed -E 's/.*: *"([^"]+)".*/\1/' | head -n1 || true)
+        if [[ -n "${ver}" ]]; then
+            echo "${ver}"
+            return
+        fi
+    fi
+    echo "1.0.0"
+}
+
+GIT_SHA="$(git rev-parse --short HEAD 2>/dev/null || echo 'local')"
+BUILD_DATE="$(date -u +'%Y-%m-%dT%H:%M:%SZ')"
+GHCR_OWNER_LOWER="$(echo "${GHCR_OWNER}" | tr '[:upper:]' '[:lower:]')"
 
 declare -A SERVICES=(
-    ["frontend"]="${HUB_USER}/fintech-wallet:frontend-1.0.0|./frontend|./frontend/Containerfile"
-    ["auth-service"]="${HUB_USER}/fintech-wallet:auth-service-1.0.0|./backend-nestjs/auth-service|./backend-nestjs/auth-service/Containerfile"
-    ["user-service"]="${HUB_USER}/fintech-wallet:user-service-1.0.0|./backend-nestjs/user-service|./backend-nestjs/user-service/Containerfile"
-    ["transaction-service"]="${HUB_USER}/fintech-wallet:transaction-service-1.0.0|./backend-nestjs/transaction-service|./backend-nestjs/transaction-service/Containerfile"
-    ["notification-service"]="${HUB_USER}/fintech-wallet:notification-service-1.0.0|./backend-nestjs/notification-service|./backend-nestjs/notification-service/Containerfile"
-    ["worker-service"]="${HUB_USER}/fintech-wallet:worker-service-1.0.0|./backend-nestjs/worker-service|./backend-nestjs/worker-service/Containerfile"
+    ["frontend"]="frontend|./frontend|./frontend/Containerfile"
+    ["auth-service"]="backend-nestjs/auth-service|./backend-nestjs/auth-service|./backend-nestjs/auth-service/Containerfile"
+    ["user-service"]="backend-nestjs/user-service|./backend-nestjs/user-service|./backend-nestjs/user-service/Containerfile"
+    ["transaction-service"]="backend-nestjs/transaction-service|./backend-nestjs/transaction-service|./backend-nestjs/transaction-service/Containerfile"
+    ["notification-service"]="backend-nestjs/notification-service|./backend-nestjs/notification-service|./backend-nestjs/notification-service/Containerfile"
+    ["worker-service"]="backend-nestjs/worker-service|./backend-nestjs/worker-service|./backend-nestjs/worker-service/Containerfile"
 )
 
-for svc in frontend auth-service user-service transaction-service notification-service worker-service; do
-    IFS="|" read -r img path cfile <<< "${SERVICES[$svc]}"
-    log "  -> [Podman Build] ${svc} (${img})..." "33"
-    podman build -f "${cfile}" -t "${img}" -t "docker.io/${img}" -t "localhost/${img}" "${path}"
-    
-    if [[ "${PUSH_IMAGES}" == true ]]; then
-        log "  -> [Docker Hub Push] Subiendo ${img} a Docker Hub..." "36"
-        podman push "${img}"
-    fi
-done
-log "Todas las imágenes fueron construidas exitosamente con Podman." "32"
-
-# Limpieza de imágenes intermedias huérfanas en Podman para preservar almacenamiento efímero
-log "\nLimpiando capas intermedias de compilación en Podman..." "33"
-podman image prune -f || true
-
-# 4. Cargar imágenes en el clúster
-log "\n[4/5] Cargando / Verificando imágenes en el clúster Kubernetes (${CLUSTER_TYPE})..." "36"
-
-for svc in frontend auth-service user-service transaction-service notification-service worker-service; do
-    IFS="|" read -r img path cfile <<< "${SERVICES[$svc]}"
-    if [[ "${CLUSTER_TYPE}" == "kind" ]]; then
-        log "  -> Cargando ${img} en Kind cluster '${CLUSTER_NAME}'..." "33"
-        export KIND_EXPERIMENTAL_PROVIDER=podman
-        kind_args=()
-        if [[ -n "${CLUSTER_NAME}" ]]; then
-            kind_args+=(--name "${CLUSTER_NAME}")
-        fi
+if [[ "${SKIP_BUILD}" == false ]]; then
+    log "\n[3/5] Construyendo imágenes de contenedor con Podman..." "36"
+    for svc in frontend auth-service user-service transaction-service notification-service worker-service; do
+        IFS="|" read -r mkey path cfile <<< "${SERVICES[$svc]}"
+        ver="$(get_service_version "${mkey}")"
+        img="ghcr.io/${GHCR_OWNER_LOWER}/fintech-wallet/${svc}:${ver}"
+        mirror="docker.io/${HUB_USER}/fintech-wallet-${svc}:${ver}"
+        log "  -> [Podman Build] ${svc} (${img})..." "33"
+        podman build --platform linux/amd64 \
+            --build-arg "APP_VERSION=${ver}" \
+            --build-arg "GIT_SHA=${GIT_SHA}" \
+            --build-arg "BUILD_DATE=${BUILD_DATE}" \
+            -f "${cfile}" -t "${img}" -t "${mirror}" "${path}"
         
-        # Intentar cargar directamente con las diferentes variantes de nombres de Podman
-        if ! kind load docker-image "${img}" "${kind_args[@]}" 2>/dev/null && \
-           ! kind load docker-image "docker.io/${img}" "${kind_args[@]}" 2>/dev/null && \
-           ! kind load docker-image "localhost/${img}" "${kind_args[@]}" 2>/dev/null; then
-            log "  -> Intentando carga alternativa vía archivo tar temporal..." "33"
+        if [[ "${PUSH_IMAGES}" == true ]]; then
+            log "  -> [GHCR Push] Subiendo ${img}..." "36"
+            podman push "${img}"
+            log "  -> [Docker Hub Mirror Push] Subiendo ${mirror}..." "36"
+            podman push "${mirror}"
+        fi
+    done
+    log "Todas las imágenes fueron construidas exitosamente con Podman." "32"
+
+    # Limpieza de imágenes intermedias huérfanas en Podman para preservar almacenamiento efímero
+    log "\nLimpiando capas intermedias de compilación en Podman..." "33"
+    podman image prune -f || true
+
+    # 4. Cargar imágenes en el clúster
+    log "\n[4/5] Cargando / Verificando imágenes en el clúster Kubernetes (${CLUSTER_TYPE})..." "36"
+
+    for svc in frontend auth-service user-service transaction-service notification-service worker-service; do
+        IFS="|" read -r mkey path cfile <<< "${SERVICES[$svc]}"
+        ver="$(get_service_version "${mkey}")"
+        img="ghcr.io/${GHCR_OWNER_LOWER}/fintech-wallet/${svc}:${ver}"
+        if [[ "${CLUSTER_TYPE}" == "kind" ]]; then
+            log "  -> Cargando ${img} en Kind cluster '${CLUSTER_NAME}'..." "33"
+            export KIND_EXPERIMENTAL_PROVIDER=podman
+            kind_args=()
+            if [[ -n "${CLUSTER_NAME}" ]]; then
+                kind_args+=(--name "${CLUSTER_NAME}")
+            fi
+            
+            if ! kind load docker-image "${img}" "${kind_args[@]}" 2>/dev/null; then
+                log "  -> Intentando carga alternativa vía archivo tar temporal..." "33"
+                temp_tar="/tmp/${svc}.tar"
+                rm -f "${temp_tar}"
+                podman save --format docker-archive -o "${temp_tar}" "${img}"
+                kind load image-archive "${temp_tar}" "${kind_args[@]}"
+                rm -f "${temp_tar}"
+            fi
+        elif [[ "${CLUSTER_TYPE}" == "minikube" ]]; then
+            log "  -> Cargando ${img} en Minikube..." "33"
+            minikube image load "${img}"
+        elif [[ "${CLUSTER_TYPE}" == "k3s" ]] || command -v k3s &>/dev/null; then
+            log "  -> Cargando ${img} en K3s (containerd)..." "33"
             temp_tar="/tmp/${svc}.tar"
             rm -f "${temp_tar}"
-            podman save --format docker-archive -o "${temp_tar}" "${img}"
-            kind load image-archive "${temp_tar}" "${kind_args[@]}"
-            rm -f "${temp_tar}"
-        fi
-    elif [[ "${CLUSTER_TYPE}" == "minikube" ]]; then
-        log "  -> Cargando ${img} en Minikube..." "33"
-        minikube image load "${img}"
-    elif [[ "${CLUSTER_TYPE}" == "k3s" ]] || command -v k3s &>/dev/null; then
-        log "  -> Cargando ${img} en K3s (containerd)..." "33"
-        temp_tar="/tmp/${svc}.tar"
-        rm -f "${temp_tar}"
-        if podman save --format docker-archive -o "${temp_tar}" "docker.io/${img}" 2>/dev/null || \
-           podman save --format docker-archive -o "${temp_tar}" "${img}" 2>/dev/null || \
-           podman save --format docker-archive -o "${temp_tar}" "localhost/${img}"; then
-            if sudo -n true 2>/dev/null; then
-                sudo k3s ctr images import "${temp_tar}"
-            elif [[ -w "/run/k3s/containerd/containerd.sock" ]]; then
-                k3s ctr images import "${temp_tar}"
-            else
-                sudo k3s ctr images import "${temp_tar}"
+            if podman save --format docker-archive -o "${temp_tar}" "${img}"; then
+                if sudo -n true 2>/dev/null; then
+                    sudo k3s ctr images import "${temp_tar}"
+                elif [[ -w "/run/k3s/containerd/containerd.sock" ]]; then
+                    k3s ctr images import "${temp_tar}"
+                else
+                    sudo k3s ctr images import "${temp_tar}"
+                fi
+                rm -f "${temp_tar}"
             fi
-            rm -f "${temp_tar}"
+        else
+            log "  -> Imagen ${img} lista para el clúster." "32"
         fi
-    else
-        log "  -> Imagen ${img} lista para el clúster." "32"
-    fi
-done
+    done
+else
+    log "\n[3/5 & 4/5] --skip-build activo: omitiendo compilación y carga local (imágenes desde GHCR)." "33"
+fi
 
 # 5. Aplicar Manifiestos de Kubernetes
 log "\n[5/5] Aplicando manifiestos de Kubernetes en namespace 'fintech'..." "36"
 kubectl apply -f k8s/00-namespace-config.yaml
 kubectl apply -f k8s/01-infrastructure.yaml
-kubectl apply -f k8s/02-microservices.yaml
+kubectl apply -f k8s/02-microservices/
 kubectl apply -f k8s/03-frontend.yaml
 kubectl delete job signoz-migrator -n fintech --ignore-not-found 2>/dev/null || true
 kubectl apply -f k8s/04-observability.yaml

@@ -4,6 +4,7 @@ import { trace, context } from '@opentelemetry/api';
 export class OtlpLogTransport extends (winston.transports.Console as any) {
   private otelEndpoint: string;
   private serviceName: string;
+  private serviceVersion: string;
   private podName: string;
   private podNamespace: string;
   private nodeName: string;
@@ -13,6 +14,7 @@ export class OtlpLogTransport extends (winston.transports.Console as any) {
     super();
     this.otelEndpoint = process.env.OTEL_EXPORTER_OTLP_ENDPOINT || 'http://otel-collector.fintech.svc.cluster.local:4318';
     this.serviceName = opts?.serviceName || process.env.OTEL_SERVICE_NAME || 'user-service';
+    this.serviceVersion = process.env.OTEL_SERVICE_VERSION || process.env.APP_VERSION || process.env.npm_package_version || '1.0.0';
     this.podName = process.env.POD_NAME || process.env.HOSTNAME || 'unknown-pod';
     this.podNamespace = process.env.POD_NAMESPACE || 'fintech';
     this.nodeName = process.env.NODE_NAME || 'k8s-node';
@@ -41,6 +43,7 @@ export class OtlpLogTransport extends (winston.transports.Console as any) {
             resource: {
               attributes: [
                 { key: 'service.name', value: { stringValue: this.serviceName } },
+                { key: 'service.version', value: { stringValue: this.serviceVersion } },
                 { key: 'k8s.pod.name', value: { stringValue: this.podName } },
                 { key: 'k8s.namespace.name', value: { stringValue: this.podNamespace } },
                 { key: 'k8s.node.name', value: { stringValue: this.nodeName } },

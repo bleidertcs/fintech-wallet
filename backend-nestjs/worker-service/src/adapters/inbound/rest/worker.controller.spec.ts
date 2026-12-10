@@ -40,7 +40,7 @@ describe('WorkerController', () => {
       const mockJob = new StatementJobEntity({ id: 1, userId: 5, status: 'PENDING' });
       service.requestStatement.mockResolvedValue(mockJob);
 
-      const result = await controller.requestStatement(5);
+      const result = await controller.requestStatement({ userId: 5 });
       expect(result).toEqual(mockJob);
       expect(service.requestStatement).toHaveBeenCalledWith(5);
     });
@@ -51,7 +51,7 @@ describe('WorkerController', () => {
       const mockJob = new StatementJobEntity({ id: 2, userId: 5, status: 'COMPLETED' });
       service.getJob.mockResolvedValue(mockJob);
 
-      const result = await controller.getStatementStatus(2);
+      const result = await controller.getStatementStatus('2');
       expect(result).toEqual(mockJob);
       expect(service.getJob).toHaveBeenCalledWith(2);
     });

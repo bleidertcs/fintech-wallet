@@ -125,7 +125,7 @@ spec:
     spec:
       containers:
         - name: pgbouncer
-          image: edoburu/pgbouncer:latest
+          image: edoburu/pgbouncer:v1.26.1-p0
           ports:
             - containerPort: 6432
               name: pgbouncer

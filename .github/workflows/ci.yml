@@ -1,0 +1,204 @@
+name: CI — Validate, Test & Pre-prod Containers
+
+on:
+  pull_request:
+    branches:
+      - main
+      - podman
+  push:
+    branches:
+      - podman
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  changes:
+    name: Detect modified components
+    runs-on: ubuntu-latest
+    outputs:
+      services_matrix: ${{ steps.matrix.outputs.services_matrix }}
+      has_services: ${{ steps.matrix.outputs.has_services }}
+      helm: ${{ steps.filter.outputs.helm }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Detect changed paths
+        uses: dorny/paths-filter@v3
+        id: filter
+        with:
+          filters: |
+            auth-service:
+              - 'backend-nestjs/auth-service/**'
+              - '.github/workflows/_container-build.yml'
+              - '.github/workflows/ci.yml'
+            user-service:
+              - 'backend-nestjs/user-service/**'
+              - '.github/workflows/_container-build.yml'
+              - '.github/workflows/ci.yml'
+            transaction-service:
+              - 'backend-nestjs/transaction-service/**'
+              - '.github/workflows/_container-build.yml'
+              - '.github/workflows/ci.yml'
+            notification-service:
+              - 'backend-nestjs/notification-service/**'
+              - '.github/workflows/_container-build.yml'
+              - '.github/workflows/ci.yml'
+            worker-service:
+              - 'backend-nestjs/worker-service/**'
+              - '.github/workflows/_container-build.yml'
+              - '.github/workflows/ci.yml'
+            frontend:
+              - 'frontend/**'
+              - '.github/workflows/_container-build.yml'
+              - '.github/workflows/ci.yml'
+            helm:
+              - 'k8s/**'
+              - 'compose.yaml'
+              - '.github/workflows/ci.yml'
+
+      - name: Build dynamic service matrix
+        id: matrix
+        env:
+          AUTH: ${{ steps.filter.outputs.auth-service }}
+          USER: ${{ steps.filter.outputs.user-service }}
+          TX: ${{ steps.filter.outputs.transaction-service }}
+          NOTIF: ${{ steps.filter.outputs.notification-service }}
+          WORKER: ${{ steps.filter.outputs.worker-service }}
+          FRONTEND: ${{ steps.filter.outputs.frontend }}
+        run: |
+          node -e '
+            const fs = require("fs");
+            const all = [
+              { component: "auth-service", context: "backend-nestjs/auth-service", kind: "backend", flag: process.env.AUTH },
+              { component: "user-service", context: "backend-nestjs/user-service", kind: "backend", flag: process.env.USER },
+              { component: "transaction-service", context: "backend-nestjs/transaction-service", kind: "backend", flag: process.env.TX },
+              { component: "notification-service", context: "backend-nestjs/notification-service", kind: "backend", flag: process.env.NOTIF },
+              { component: "worker-service", context: "backend-nestjs/worker-service", kind: "backend", flag: process.env.WORKER },
+              { component: "frontend", context: "frontend", kind: "frontend", flag: process.env.FRONTEND },
+            ];
+            const selected = all
+              .filter((s) => s.flag === "true")
+              .map(({ component, context, kind }) => ({ component, context, kind }));
+            const out = process.env.GITHUB_OUTPUT;
+            fs.appendFileSync(out, `services_matrix=${JSON.stringify(selected)}\n`);
+            fs.appendFileSync(out, `has_services=${selected.length > 0}\n`);
+          '
+
+  quality:
+    name: Quality (${{ matrix.service.component }})
+    needs: changes
+    if: needs.changes.outputs.has_services == 'true'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        service: ${{ fromJSON(needs.changes.outputs.services_matrix) }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: "10.34.9"
+
+      - name: Set up Node.js 24 & pnpm cache
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "pnpm"
+          cache-dependency-path: ${{ matrix.service.context }}/pnpm-lock.yaml
+
+      - name: Install dependencies
+        working-directory: ${{ matrix.service.context }}
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint (advisory — non-blocking)
+        working-directory: ${{ matrix.service.context }}
+        continue-on-error: true
+        run: |
+          if [[ "${{ matrix.service.kind }}" == "frontend" ]]; then
+            pnpm run lint
+          elif [ -f "node_modules/.bin/eslint" ]; then
+            pnpm exec eslint "{src,test}/**/*.ts"
+          else
+            echo "ESLint not configured for ${{ matrix.service.component }}"
+          fi
+
+      - name: Generate Prisma client (backend)
+        if: matrix.service.kind == 'backend'
+        working-directory: ${{ matrix.service.context }}
+        run: pnpm exec prisma generate
+
+      - name: Build application
+        working-directory: ${{ matrix.service.context }}
+        run: pnpm run build
+
+      - name: Run unit tests (backend)
+        if: matrix.service.kind == 'backend'
+        working-directory: ${{ matrix.service.context }}
+        run: pnpm exec jest --runInBand --passWithNoTests
+
+  helm-lint:
+    name: Helm Lint & Template Check
+    needs: changes
+    if: needs.changes.outputs.helm == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Helm
+        uses: azure/setup-helm@v4
+
+      - name: Lint Helm Chart
+        run: helm lint k8s/helm/fintech-wallet
+
+      - name: Render Helm templates (tag & digest modes)
+        run: |
+          helm template fintech k8s/helm/fintech-wallet > /dev/null
+          helm template fintech k8s/helm/fintech-wallet \
+            --set authService.image.digest="sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef" \
+            | grep -q "ghcr.io/bleidertcs/fintech-wallet/auth-service@sha256:"
+
+      - name: Verify no :latest image tags in manifests
+        run: |
+          if grep -rnE "image:.*:latest" k8s/ compose.yaml; then
+            echo "::error::Forbidden :latest tag detected in manifests"
+            exit 1
+          fi
+
+  containers:
+    name: Container (${{ matrix.service.component }})
+    needs: [changes, quality]
+    if: needs.changes.outputs.has_services == 'true'
+    permissions:
+      contents: read
+      packages: write
+      id-token: write
+      security-events: write
+    strategy:
+      fail-fast: false
+      matrix:
+        service: ${{ fromJSON(needs.changes.outputs.services_matrix) }}
+    uses: ./.github/workflows/_container-build.yml
+    with:
+      component: ${{ matrix.service.component }}
+      context: ${{ matrix.service.context }}
+      push: ${{ github.event_name == 'push' && github.ref_name == 'podman' }}
+      channel: ${{ github.event_name == 'pull_request' && 'pr' || 'preprod' }}
+    secrets:
+      DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+      DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}

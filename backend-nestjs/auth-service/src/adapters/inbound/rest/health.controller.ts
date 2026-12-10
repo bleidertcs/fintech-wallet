@@ -7,6 +7,12 @@ import { PrismaService } from '../../outbound/persistence/prisma.service';
 export class HealthController {
   constructor(private readonly prisma: PrismaService) {}
 
+  @Get()
+  @ApiOperation({ summary: 'Root health check' })
+  check() {
+    return this.getLiveness();
+  }
+
   @Get('live')
   @ApiOperation({ summary: 'Liveness probe' })
   getLiveness() {

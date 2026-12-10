@@ -236,14 +236,15 @@ fintech-wallet/
 ├── k8s/                         # Manifiestos declarativos de Kubernetes (K3s)
 │   ├── 00-namespace-config.yaml # Namespace fintech, ConfigMaps SQL iniciales y Secrets
 │   ├── 01-infrastructure.yaml   # StatefulSets: Postgres Core/Support, PgBouncer, Redis, Kafka, Maildev
-│   ├── 02-microservices.yaml    # Deployments y Services de los 5 microservicios NestJS
-│   ├── 03-frontend.yaml         # Deployment y NodePort Service para la aplicación React
+│   ├── 02-microservices/        # Deployments y Services individuales por microservicio NestJS (Release Please)
+│   ├── 03-frontend.yaml         # Deployment rootless (8080) y NodePort Service (30000) para React
 │   ├── 04-observability.yaml     # Suite SigNoz: ClickHouse, OTel Collector, Migrator y SigNoz UI
 │   ├── 05-ingress.yaml          # Middlewares Traefik y reglas de Ingress para APIs y UIs
 │   ├── 06-networkpolicy.yaml    # Políticas de aislamiento y seguridad de red de Pods
 │   ├── 07-backup-cronjob.yaml   # CronJob automatizado para copias de seguridad PostgreSQL
 │   ├── 08-restore-job-template.yaml # Plantilla de Job de recuperación de desastres (DR)
-│   └── helm/                    # Helm Chart empaquetado para despliegues parametrizados
+│   ├── argocd/                  # Manifiesto GitOps declarativo de ArgoCD (Application)
+│   └── helm/                    # Helm Chart empaquetado para despliegues parametrizados y OCI
 ├── scripts/                     # Scripts de automatización, testing y operaciones
 │   ├── smoke-test.ps1           # Prueba de humo de salud de infraestructura y APIs
 │   ├── test-services-integration.ps1 # Prueba E2E de integración de flujos principales
@@ -313,27 +314,29 @@ Si prefieres construir y desplegar manualmente sin scripts:
 export KIND_EXPERIMENTAL_PROVIDER=podman
 kind create cluster --name fintech
 
-# 2. Compilar las 6 imágenes de contenedor con Podman
-podman build -f frontend/Containerfile -t fintech/frontend:1.0.0 ./frontend
-podman build -f backend-nestjs/auth-service/Containerfile -t fintech/auth-service:1.0.0 ./backend-nestjs/auth-service
-podman build -f backend-nestjs/user-service/Containerfile -t fintech/user-service:1.0.0 ./backend-nestjs/user-service
-podman build -f backend-nestjs/transaction-service/Containerfile -t fintech/transaction-service:1.0.0 ./backend-nestjs/transaction-service
-podman build -f backend-nestjs/notification-service/Containerfile -t fintech/notification-service:1.0.0 ./backend-nestjs/notification-service
-podman build -f backend-nestjs/worker-service/Containerfile -t fintech/worker-service:1.0.0 ./backend-nestjs/worker-service
+# 2. Compilar las 6 imágenes de contenedor con Podman (esquema OCI por componente)
+podman build --platform linux/amd64 --build-arg APP_VERSION=1.0.0 -f frontend/Containerfile -t ghcr.io/bleidertcs/fintech-wallet/frontend:1.0.0 ./frontend
+podman build --platform linux/amd64 --build-arg APP_VERSION=1.0.0 -f backend-nestjs/auth-service/Containerfile -t ghcr.io/bleidertcs/fintech-wallet/auth-service:1.0.0 ./backend-nestjs/auth-service
+podman build --platform linux/amd64 --build-arg APP_VERSION=1.0.0 -f backend-nestjs/user-service/Containerfile -t ghcr.io/bleidertcs/fintech-wallet/user-service:1.0.0 ./backend-nestjs/user-service
+podman build --platform linux/amd64 --build-arg APP_VERSION=1.0.0 -f backend-nestjs/transaction-service/Containerfile -t ghcr.io/bleidertcs/fintech-wallet/transaction-service:1.0.0 ./backend-nestjs/transaction-service
+podman build --platform linux/amd64 --build-arg APP_VERSION=1.0.0 -f backend-nestjs/notification-service/Containerfile -t ghcr.io/bleidertcs/fintech-wallet/notification-service:1.0.0 ./backend-nestjs/notification-service
+podman build --platform linux/amd64 --build-arg APP_VERSION=1.0.0 -f backend-nestjs/worker-service/Containerfile -t ghcr.io/bleidertcs/fintech-wallet/worker-service:1.0.0 ./backend-nestjs/worker-service
 
-# 3. Cargar imágenes en tu clúster Kind (Método directo):
+# 3. Cargar imágenes en tu clúster Kind (o usar .\deploy-k8s.ps1 -SkipBuild para descargarlas desde GHCR):
 export KIND_EXPERIMENTAL_PROVIDER=podman
-kind load docker-image fintech/frontend:1.0.0 fintech/auth-service:1.0.0 fintech/user-service:1.0.0 fintech/transaction-service:1.0.0 fintech/notification-service:1.0.0 fintech/worker-service:1.0.0 --name fintech
-
-# (Opcional) Si la carga directa falla con Podman, usar la contingencia vía archivo .tar:
-# podman save -o /tmp/notification-service.tar fintech/notification-service:1.0.0
-# kind load image-archive /tmp/notification-service.tar --name fintech
-# rm -f /tmp/notification-service.tar
+kind load docker-image \
+  ghcr.io/bleidertcs/fintech-wallet/frontend:1.0.0 \
+  ghcr.io/bleidertcs/fintech-wallet/auth-service:1.0.0 \
+  ghcr.io/bleidertcs/fintech-wallet/user-service:1.0.0 \
+  ghcr.io/bleidertcs/fintech-wallet/transaction-service:1.0.0 \
+  ghcr.io/bleidertcs/fintech-wallet/notification-service:1.0.0 \
+  ghcr.io/bleidertcs/fintech-wallet/worker-service:1.0.0 \
+  --name fintech
 
 # 4. Aplicar manifiestos de Kubernetes en orden secuencial
 kubectl apply -f k8s/00-namespace-config.yaml
 kubectl apply -f k8s/01-infrastructure.yaml
-kubectl apply -f k8s/02-microservices.yaml
+kubectl apply -f k8s/02-microservices/
 kubectl apply -f k8s/03-frontend.yaml
 kubectl delete job signoz-migrator -n fintech --ignore-not-found
 kubectl apply -f k8s/04-observability.yaml

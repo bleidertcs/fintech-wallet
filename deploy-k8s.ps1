@@ -5,6 +5,8 @@ param(
     [switch]$Recreate,
     [switch]$NonInteractive,
     [switch]$Push,
+    [switch]$SkipBuild,
+    [string]$GhcrOwner = "bleidertcs",
     [string]$HubUser = "bleiderc",
     [string]$ClusterName = ""
 )
@@ -215,36 +217,73 @@ if ($Recreate) {
 }
 
 # 3. Construir imágenes de microservicios y frontend con Podman
-Log-Msg "`n[3/5] Construyendo imágenes de contenedor con Podman..." Cyan
-
-$services = @(
-    @{ Name = "frontend"; Path = "./frontend"; Image = "$HubUser/fintech-wallet:frontend-1.0.0"; File = "./frontend/Containerfile" },
-    @{ Name = "auth-service"; Path = "./backend-nestjs/auth-service"; Image = "$HubUser/fintech-wallet:auth-service-1.0.0"; File = "./backend-nestjs/auth-service/Containerfile" },
-    @{ Name = "user-service"; Path = "./backend-nestjs/user-service"; Image = "$HubUser/fintech-wallet:user-service-1.0.0"; File = "./backend-nestjs/user-service/Containerfile" },
-    @{ Name = "transaction-service"; Path = "./backend-nestjs/transaction-service"; Image = "$HubUser/fintech-wallet:transaction-service-1.0.0"; File = "./backend-nestjs/transaction-service/Containerfile" },
-    @{ Name = "notification-service"; Path = "./backend-nestjs/notification-service"; Image = "$HubUser/fintech-wallet:notification-service-1.0.0"; File = "./backend-nestjs/notification-service/Containerfile" },
-    @{ Name = "worker-service"; Path = "./backend-nestjs/worker-service"; Image = "$HubUser/fintech-wallet:worker-service-1.0.0"; File = "./backend-nestjs/worker-service/Containerfile" }
-)
-
-foreach ($s in $services) {
-    Log-Msg "  -> [Podman Build] $($s.Name) ($($s.Image))..." Yellow
-    & $podmanCmd build -f $s.File -t $s.Image -t "docker.io/$($s.Image)" -t "localhost/$($s.Image)" $s.Path
-    if ($LASTEXITCODE -ne 0) {
-        Log-Msg "ERROR CRÍTICO: Falló la construcción de $($s.Name)" Red
-        exit 1
-    }
-    if ($Push) {
-        Log-Msg "  -> [Docker Hub Push] Subiendo $($s.Image) a Docker Hub..." Cyan
-        & $podmanCmd push $s.Image
+$manifestVersions = @{}
+if (Test-Path ".release-please-manifest.json") {
+    $rawManifest = Get-Content ".release-please-manifest.json" -Raw | ConvertFrom-Json
+    foreach ($prop in $rawManifest.PSObject.Properties) {
+        $manifestVersions[$prop.Name] = $prop.Value
     }
 }
-Log-Msg "Todas las imágenes fueron construidas exitosamente con Podman." Green
+function Get-ServiceVersion([string]$ManifestKey) {
+    if ($manifestVersions.ContainsKey($ManifestKey) -and $manifestVersions[$ManifestKey]) {
+        return $manifestVersions[$ManifestKey]
+    }
+    return "1.0.0"
+}
+$gitSha = try { (git rev-parse --short HEAD 2>$null).Trim() } catch { "local" }
+if (-not $gitSha) { $gitSha = "local" }
+$buildDate = (Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ")
+$ghcrOwnerLower = $GhcrOwner.ToLower()
 
-# Limpieza preventiva de capas intermedias de Podman para evitar saturación de disco
-Log-Msg "`nLimpiando capas intermedias de compilación en Podman..." Cyan
-& $podmanCmd image prune -f 2>&1 | Out-Null
+$services = @(
+    @{ Name = "frontend"; Path = "./frontend"; ManifestKey = "frontend"; File = "./frontend/Containerfile" },
+    @{ Name = "auth-service"; Path = "./backend-nestjs/auth-service"; ManifestKey = "backend-nestjs/auth-service"; File = "./backend-nestjs/auth-service/Containerfile" },
+    @{ Name = "user-service"; Path = "./backend-nestjs/user-service"; ManifestKey = "backend-nestjs/user-service"; File = "./backend-nestjs/user-service/Containerfile" },
+    @{ Name = "transaction-service"; Path = "./backend-nestjs/transaction-service"; ManifestKey = "backend-nestjs/transaction-service"; File = "./backend-nestjs/transaction-service/Containerfile" },
+    @{ Name = "notification-service"; Path = "./backend-nestjs/notification-service"; ManifestKey = "backend-nestjs/notification-service"; File = "./backend-nestjs/notification-service/Containerfile" },
+    @{ Name = "worker-service"; Path = "./backend-nestjs/worker-service"; ManifestKey = "backend-nestjs/worker-service"; File = "./backend-nestjs/worker-service/Containerfile" }
+)
+foreach ($s in $services) {
+    $ver = Get-ServiceVersion $s.ManifestKey
+    $s.Version = $ver
+    $s.Image = "ghcr.io/$ghcrOwnerLower/fintech-wallet/$($s.Name):$ver"
+    $s.MirrorImage = "docker.io/$HubUser/fintech-wallet-$($s.Name):$ver"
+}
+
+if (-not $SkipBuild) {
+    Log-Msg "`n[3/5] Construyendo imágenes de contenedor con Podman..." Cyan
+    foreach ($s in $services) {
+        Log-Msg "  -> [Podman Build] $($s.Name) ($($s.Image))..." Yellow
+        & $podmanCmd build --platform linux/amd64 `
+            --build-arg "APP_VERSION=$($s.Version)" `
+            --build-arg "GIT_SHA=$gitSha" `
+            --build-arg "BUILD_DATE=$buildDate" `
+            -f $s.File `
+            -t $s.Image `
+            -t $s.MirrorImage `
+            $s.Path
+        if ($LASTEXITCODE -ne 0) {
+            Log-Msg "ERROR CRÍTICO: Falló la construcción de $($s.Name)" Red
+            exit 1
+        }
+        if ($Push) {
+            Log-Msg "  -> [GHCR Push] Subiendo $($s.Image)..." Cyan
+            & $podmanCmd push $s.Image
+            Log-Msg "  -> [Docker Hub Mirror Push] Subiendo $($s.MirrorImage)..." Cyan
+            & $podmanCmd push $s.MirrorImage
+        }
+    }
+    Log-Msg "Todas las imágenes fueron construidas exitosamente con Podman." Green
+
+    # Limpieza preventiva de capas intermedias de Podman para evitar saturación de disco
+    Log-Msg "`nLimpiando capas intermedias de compilación en Podman..." Cyan
+    & $podmanCmd image prune -f 2>&1 | Out-Null
+} else {
+    Log-Msg "`n[3/5] -SkipBuild activo: omitiendo compilación local (las imágenes se obtendrán desde GHCR)." Yellow
+}
 
 # 4. Cargar imágenes en el clúster de Kubernetes según el tipo
+if (-not $SkipBuild) {
 Log-Msg "`n[4/5] Cargando imágenes en el clúster Kubernetes ($clusterType)..." Cyan
 
 foreach ($s in $services) {
@@ -256,14 +295,9 @@ foreach ($s in $services) {
         
         & kind @kindArgs 2>$null
         if ($LASTEXITCODE -ne 0) {
-            $kindArgsDocker = @("load", "docker-image")
-            if ($ClusterName) { $kindArgsDocker += @("docker.io/$($s.Image)", "--name", $ClusterName) } else { $kindArgsDocker += "docker.io/$($s.Image)" }
-            & kind @kindArgsDocker 2>$null
-        }
-        if ($LASTEXITCODE -ne 0) {
             Log-Msg "Aviso: Falló 'kind load docker-image'. Cargando mediante archivo tar optimizado..." Yellow
             $tempTar = "$env:TEMP\$($s.Name).tar"
-            & $podmanCmd save --format docker-archive -o $tempTar "docker.io/$($s.Image)"
+            & $podmanCmd save --format docker-archive -o $tempTar $s.Image
             $loaded = $false
             if ($ClusterName) {
                 & kind load image-archive $tempTar --name $ClusterName 2>$null
@@ -287,20 +321,23 @@ foreach ($s in $services) {
     } elseif ($clusterType -eq "k3s") {
         Log-Msg "  -> Cargando $($s.Image) en K3s (containerd WSL)..." Yellow
         $tempTar = "$env:TEMP\$($s.Name).tar"
-        & $podmanCmd save --format docker-archive -o $tempTar "docker.io/$($s.Image)"
+        & $podmanCmd save --format docker-archive -o $tempTar $s.Image
         $wslPath = "/mnt/" + $tempTar[0].ToString().ToLower() + ($tempTar.Substring(2) -replace '\\', '/')
-        wsl -u root -d Ubuntu bash -c "k3s ctr images import '$wslPath' 2>/dev/null; k3s ctr images tag '$($s.Image)' 'docker.io/$($s.Image)' 2>/dev/null"
+        wsl -u root -d Ubuntu bash -c "k3s ctr images import '$wslPath' 2>/dev/null"
         Remove-Item -Force $tempTar -ErrorAction SilentlyContinue
     } else {
         Log-Msg "  -> Imagen $($s.Image) disponible en almacenamiento local de Podman." Green
     }
+}
+} else {
+    Log-Msg "`n[4/5] -SkipBuild activo: omitiendo carga local en el clúster." Yellow
 }
 
 # 5. Aplicar Manifiestos de Kubernetes
 Log-Msg "`n[5/5] Aplicando manifiestos de Kubernetes en namespace 'fintech'..." Cyan
 kubectl apply -f k8s/00-namespace-config.yaml
 kubectl apply -f k8s/01-infrastructure.yaml
-kubectl apply -f k8s/02-microservices.yaml
+kubectl apply -f k8s/02-microservices/
 kubectl apply -f k8s/03-frontend.yaml
 kubectl delete job signoz-migrator -n fintech --ignore-not-found 2>&1 | Out-Null
 kubectl apply -f k8s/04-observability.yaml

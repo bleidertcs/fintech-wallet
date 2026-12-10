@@ -1,5 +1,6 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { HealthController } from './health.controller';
+import { resolveServiceVersion } from '../../../infrastructure/telemetry/tracing';
 
 describe('HealthController', () => {
   let controller: HealthController;
@@ -21,5 +22,17 @@ describe('HealthController', () => {
     expect(res.status).toBe('OK');
     expect(res.service).toBe('worker-service');
     expect(res.timestamp).toBeDefined();
+  });
+
+  it('should expose live, ready and startup endpoints uniformly', () => {
+    expect(controller.getLiveness().service).toBe('worker-service');
+    expect(controller.getReadiness().service).toBe('worker-service');
+    expect(controller.getStartup().startupComplete).toBe(true);
+  });
+
+  it('resolves service.version dynamically from environment', () => {
+    expect(resolveServiceVersion({ OTEL_SERVICE_VERSION: '1.5.2' })).toBe('1.5.2');
+    expect(resolveServiceVersion({ APP_VERSION: '1.2.0' })).toBe('1.2.0');
+    expect(resolveServiceVersion({})).toBe('1.0.0');
   });
 });

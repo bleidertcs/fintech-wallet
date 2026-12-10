@@ -15,11 +15,16 @@ spec:
       labels:
         app: notification-service
     spec:
+      {{- with (include "fintech-wallet.imagePullSecrets" .) }}
+      {{- . | nindent 6 }}
+      {{- end }}
       containers:
         - name: notification-service
-          image: "{{ .Values.notificationService.image.repository }}:{{ .Values.notificationService.image.tag }}"
+          image: {{ include "fintech-wallet.image" (dict "image" .Values.notificationService.image "chart" .Chart) | quote }}
           imagePullPolicy: {{ .Values.notificationService.image.pullPolicy | default "IfNotPresent" }}
           securityContext:
+            runAsNonRoot: true
+            readOnlyRootFilesystem: true
             allowPrivilegeEscalation: false
             capabilities:
               drop:
@@ -51,7 +56,10 @@ spec:
             - name: CLUSTER_NAME
               value: {{ .Values.global.clusterName | quote }}
             - name: DATABASE_URL
-              value: "postgresql://{{ .Values.global.dbUsername }}:{{ .Values.global.dbPassword }}@postgres-support:5432/notificationdb?schema=public"
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "fintech-wallet.secretName" . }}
+                  key: NOTIFICATION_DATABASE_URL
             - name: KAFKA_BROKERS
               value: "kafka:29092"
             - name: REDIS_HOST
@@ -69,33 +77,42 @@ spec:
             - name: JWT_SECRET
               valueFrom:
                 secretKeyRef:
-                  name: fintech-secrets
+                  name: {{ include "fintech-wallet.secretName" . }}
                   key: JWT_SECRET
             - name: OTEL_EXPORTER_OTLP_ENDPOINT
               value: {{ tpl .Values.global.otelEndpoint . | quote }}
             - name: OTEL_SERVICE_NAME
               value: "notification-service"
+            - name: OTEL_SERVICE_VERSION
+              value: {{ (.Values.notificationService.image.tag | default .Chart.AppVersion) | quote }}
           resources:
             {{- toYaml .Values.notificationService.resources | nindent 12 }}
           startupProbe:
             httpGet:
-              path: /health
+              path: /health/startup
               port: 3004
             initialDelaySeconds: 5
             periodSeconds: 3
             failureThreshold: 20
           livenessProbe:
             httpGet:
-              path: /health
+              path: /health/live
               port: 3004
             initialDelaySeconds: 10
             periodSeconds: 10
           readinessProbe:
             httpGet:
-              path: /health
+              path: /health/ready
               port: 3004
             initialDelaySeconds: 5
             periodSeconds: 5
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: tmp
+          emptyDir:
+            sizeLimit: 64Mi
 ---
 apiVersion: v1
 kind: Service

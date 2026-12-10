@@ -11,6 +11,8 @@ global:
   otelEndpoint: "http://otel-collector.{{ .Release.Namespace }}.svc.cluster.local:4318"
   otelCollectorGrpcHost: "otel-collector"
   clusterName: "fintech-k8s-cluster"
+  existingSecret: "" # En producción con External Secrets Operator: "fintech-secrets"
+  imagePullSecrets: []
 
 postgresCore:
   image: "postgres:16-alpine"
@@ -34,7 +36,7 @@ postgresSupport:
 
 pgbouncer:
   replicaCount: 1
-  image: "edoburu/pgbouncer:latest"
+  image: "edoburu/pgbouncer:v1.26.1-p0"
   resources:
     requests:
       memory: "64Mi"
@@ -75,8 +77,10 @@ maildev:
 frontend:
   replicaCount: 1
   image:
-    repository: "bleiderc/fintech-wallet"
-    tag: "frontend-1.0.0"
+    # Espejo Docker Hub: "docker.io/bleiderc/fintech-wallet-frontend"
+    repository: "ghcr.io/bleidertcs/fintech-wallet/frontend"
+    tag: "1.0.0"
+    digest: ""
     pullPolicy: "IfNotPresent"
   resources:
     requests:
@@ -88,8 +92,10 @@ frontend:
 authService:
   replicaCount: 1
   image:
-    repository: "bleiderc/fintech-wallet"
-    tag: "auth-service-1.0.0"
+    # Espejo Docker Hub: "docker.io/bleiderc/fintech-wallet-auth-service"
+    repository: "ghcr.io/bleidertcs/fintech-wallet/auth-service"
+    tag: "1.0.0"
+    digest: ""
     pullPolicy: "IfNotPresent"
   resources:
     requests:
@@ -101,8 +107,10 @@ authService:
 userService:
   replicaCount: 1
   image:
-    repository: "bleiderc/fintech-wallet"
-    tag: "user-service-1.0.0"
+    # Espejo Docker Hub: "docker.io/bleiderc/fintech-wallet-user-service"
+    repository: "ghcr.io/bleidertcs/fintech-wallet/user-service"
+    tag: "1.0.0"
+    digest: ""
     pullPolicy: "IfNotPresent"
   resources:
     requests:
@@ -114,8 +122,10 @@ userService:
 transactionService:
   replicaCount: 1
   image:
-    repository: "bleiderc/fintech-wallet"
-    tag: "transaction-service-1.0.0"
+    # Espejo Docker Hub: "docker.io/bleiderc/fintech-wallet-transaction-service"
+    repository: "ghcr.io/bleidertcs/fintech-wallet/transaction-service"
+    tag: "1.0.0"
+    digest: ""
     pullPolicy: "IfNotPresent"
   resources:
     requests:
@@ -127,8 +137,10 @@ transactionService:
 notificationService:
   replicaCount: 1
   image:
-    repository: "bleiderc/fintech-wallet"
-    tag: "notification-service-1.0.0"
+    # Espejo Docker Hub: "docker.io/bleiderc/fintech-wallet-notification-service"
+    repository: "ghcr.io/bleidertcs/fintech-wallet/notification-service"
+    tag: "1.0.0"
+    digest: ""
     pullPolicy: "IfNotPresent"
   resources:
     requests:
@@ -140,8 +152,10 @@ notificationService:
 workerService:
   replicaCount: 1
   image:
-    repository: "bleiderc/fintech-wallet"
-    tag: "worker-service-1.0.0"
+    # Espejo Docker Hub: "docker.io/bleiderc/fintech-wallet-worker-service"
+    repository: "ghcr.io/bleidertcs/fintech-wallet/worker-service"
+    tag: "1.0.0"
+    digest: ""
     pullPolicy: "IfNotPresent"
   resources:
     requests:

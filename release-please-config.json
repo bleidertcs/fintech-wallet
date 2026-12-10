@@ -1,0 +1,113 @@
+{
+  "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
+  "bootstrap-sha": "de4597deca8f2347cf5d45e2a84c0eac343c691c",
+  "include-component-in-tag": true,
+  "tag-separator": "-v",
+  "separate-pull-requests": false,
+  "changelog-sections": [
+    { "type": "feat", "section": "Features" },
+    { "type": "fix", "section": "Bug Fixes" },
+    { "type": "perf", "section": "Performance Improvements" },
+    { "type": "refactor", "section": "Code Refactoring" },
+    { "type": "ci", "section": "CI/CD & Containers" },
+    { "type": "build", "section": "Build & Dependencies" },
+    { "type": "docs", "section": "Documentation", "hidden": false },
+    { "type": "chore", "section": "Miscellaneous", "hidden": true }
+  ],
+  "packages": {
+    "backend-nestjs/auth-service": {
+      "release-type": "node",
+      "component": "auth-service",
+      "extra-files": [
+        {
+          "type": "yaml",
+          "path": "/k8s/helm/fintech-wallet/values.yaml",
+          "jsonpath": "$.authService.image.tag"
+        },
+        {
+          "type": "generic",
+          "path": "/k8s/02-microservices/auth-service.yaml"
+        }
+      ]
+    },
+    "backend-nestjs/user-service": {
+      "release-type": "node",
+      "component": "user-service",
+      "extra-files": [
+        {
+          "type": "yaml",
+          "path": "/k8s/helm/fintech-wallet/values.yaml",
+          "jsonpath": "$.userService.image.tag"
+        },
+        {
+          "type": "generic",
+          "path": "/k8s/02-microservices/user-service.yaml"
+        }
+      ]
+    },
+    "backend-nestjs/transaction-service": {
+      "release-type": "node",
+      "component": "transaction-service",
+      "extra-files": [
+        {
+          "type": "yaml",
+          "path": "/k8s/helm/fintech-wallet/values.yaml",
+          "jsonpath": "$.transactionService.image.tag"
+        },
+        {
+          "type": "generic",
+          "path": "/k8s/02-microservices/transaction-service.yaml"
+        }
+      ]
+    },
+    "backend-nestjs/notification-service": {
+      "release-type": "node",
+      "component": "notification-service",
+      "extra-files": [
+        {
+          "type": "yaml",
+          "path": "/k8s/helm/fintech-wallet/values.yaml",
+          "jsonpath": "$.notificationService.image.tag"
+        },
+        {
+          "type": "generic",
+          "path": "/k8s/02-microservices/notification-service.yaml"
+        }
+      ]
+    },
+    "backend-nestjs/worker-service": {
+      "release-type": "node",
+      "component": "worker-service",
+      "extra-files": [
+        {
+          "type": "yaml",
+          "path": "/k8s/helm/fintech-wallet/values.yaml",
+          "jsonpath": "$.workerService.image.tag"
+        },
+        {
+          "type": "generic",
+          "path": "/k8s/02-microservices/worker-service.yaml"
+        }
+      ]
+    },
+    "frontend": {
+      "release-type": "node",
+      "component": "frontend",
+      "extra-files": [
+        {
+          "type": "yaml",
+          "path": "/k8s/helm/fintech-wallet/values.yaml",
+          "jsonpath": "$.frontend.image.tag"
+        },
+        {
+          "type": "generic",
+          "path": "/k8s/03-frontend.yaml"
+        }
+      ]
+    },
+    "k8s/helm/fintech-wallet": {
+      "release-type": "helm",
+      "component": "helm-chart"
+    }
+  }
+}

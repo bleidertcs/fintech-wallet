@@ -15,11 +15,16 @@ spec:
       labels:
         app: user-service
     spec:
+      {{- with (include "fintech-wallet.imagePullSecrets" .) }}
+      {{- . | nindent 6 }}
+      {{- end }}
       containers:
         - name: user-service
-          image: "{{ .Values.userService.image.repository }}:{{ .Values.userService.image.tag }}"
+          image: {{ include "fintech-wallet.image" (dict "image" .Values.userService.image "chart" .Chart) | quote }}
           imagePullPolicy: {{ .Values.userService.image.pullPolicy | default "IfNotPresent" }}
           securityContext:
+            runAsNonRoot: true
+            readOnlyRootFilesystem: true
             allowPrivilegeEscalation: false
             capabilities:
               drop:
@@ -51,7 +56,10 @@ spec:
             - name: CLUSTER_NAME
               value: {{ .Values.global.clusterName | quote }}
             - name: DATABASE_URL
-              value: "postgresql://{{ .Values.global.dbUsername }}:{{ .Values.global.dbPassword }}@pgbouncer-core:6432/userdb?schema=public&pgbouncer=true"
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "fintech-wallet.secretName" . }}
+                  key: USER_DATABASE_URL
             - name: REDIS_HOST
               value: "redis"
             - name: REDIS_PORT
@@ -61,33 +69,42 @@ spec:
             - name: JWT_SECRET
               valueFrom:
                 secretKeyRef:
-                  name: fintech-secrets
+                  name: {{ include "fintech-wallet.secretName" . }}
                   key: JWT_SECRET
             - name: OTEL_EXPORTER_OTLP_ENDPOINT
               value: {{ tpl .Values.global.otelEndpoint . | quote }}
             - name: OTEL_SERVICE_NAME
               value: "user-service"
+            - name: OTEL_SERVICE_VERSION
+              value: {{ (.Values.userService.image.tag | default .Chart.AppVersion) | quote }}
           resources:
             {{- toYaml .Values.userService.resources | nindent 12 }}
           startupProbe:
             httpGet:
-              path: /health
+              path: /health/startup
               port: 3002
             initialDelaySeconds: 5
             periodSeconds: 3
             failureThreshold: 20
           livenessProbe:
             httpGet:
-              path: /health
+              path: /health/live
               port: 3002
             initialDelaySeconds: 10
             periodSeconds: 10
           readinessProbe:
             httpGet:
-              path: /health
+              path: /health/ready
               port: 3002
             initialDelaySeconds: 5
             periodSeconds: 5
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: tmp
+          emptyDir:
+            sizeLimit: 64Mi
 ---
 apiVersion: v1
 kind: Service

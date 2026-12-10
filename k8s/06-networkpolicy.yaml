@@ -1,25 +1,190 @@
 # ==============================================================================
-# 06-NETWORKPOLICY.YAML - POLÍTICAS DE SEGURIDAD Y AISLAMIENTO DE RED EN K8S
-# Controla el tráfico entrante (Ingress) y saliente (Egress) entre Pods del clúster
+# 06-NETWORKPOLICY.YAML - SEGMENTACIÓN ZERO-TRUST DE RED POR CAPA (INGRESS)
 # ==============================================================================
-
-# ------------------------------------------------------------------------------
-# POLÍTICA DE RED: allow-internal-namespace-ingress
-# Permite comunicación abierta entre todos los Pods dentro del namespace 'fintech'
-# y acepta conexiones entrantes controladas desde el Ingress Controller Traefik.
-# ------------------------------------------------------------------------------
+# 1. Deniega por defecto todo tráfico entrante no autorizado en el namespace.
+# 2. Aísla bases de datos, PgBouncer, Redis y Kafka: accesibles únicamente por
+#    los microservicios autorizados (nunca desde frontend).
+# ==============================================================================
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
-  name: allow-internal-namespace-ingress # Nombre de la regla de aislamiento de red
+  name: default-deny-ingress
   namespace: fintech
 spec:
-  podSelector: {} # Aplica a TODOS los Pods dentro del namespace 'fintech' ({})
+  podSelector: {}
   policyTypes:
-    - Ingress     # Controla el tráfico entrante
+    - Ingress
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-frontend-ingress
+  namespace: fintech
+spec:
+  podSelector:
+    matchLabels:
+      app: frontend
+  policyTypes:
+    - Ingress
+  ingress:
+    - ports:
+        - protocol: TCP
+          port: 8080
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-microservices-ingress
+  namespace: fintech
+spec:
+  podSelector:
+    matchExpressions:
+      - key: app
+        operator: In
+        values:
+          - auth-service
+          - user-service
+          - transaction-service
+          - notification-service
+          - worker-service
+  policyTypes:
+    - Ingress
   ingress:
     - from:
-        - podSelector: {}       # Permite tráfico proveniente de cualquier Pod del mismo namespace
-        - namespaceSelector: {} # Permite tráfico de otros namespaces (ej. kube-system con Traefik)
-        - ipBlock:
-            cidr: 0.0.0.0/0     # Permite tráfico desde el bloque IP global del clúster
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+        - podSelector:
+            matchExpressions:
+              - key: app
+                operator: In
+                values:
+                  - frontend
+                  - auth-service
+                  - user-service
+                  - transaction-service
+                  - notification-service
+                  - worker-service
+      ports:
+        - protocol: TCP
+          port: 3001
+        - protocol: TCP
+          port: 3002
+        - protocol: TCP
+          port: 3003
+        - protocol: TCP
+          port: 3004
+        - protocol: TCP
+          port: 3005
+        - protocol: TCP
+          port: 9090
+        - protocol: TCP
+          port: 50051
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-data-tier-ingress
+  namespace: fintech
+spec:
+  podSelector:
+    matchExpressions:
+      - key: app
+        operator: In
+        values:
+          - postgres-core
+          - postgres-support
+          - pgbouncer-core
+          - redis
+          - kafka
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector:
+            matchExpressions:
+              - key: app
+                operator: In
+                values:
+                  - auth-service
+                  - user-service
+                  - transaction-service
+                  - notification-service
+                  - worker-service
+                  - pgbouncer-core
+                  - pgadmin
+                  - postgres-backup
+                  - postgres-restore
+      ports:
+        - protocol: TCP
+          port: 5432
+        - protocol: TCP
+          port: 6432
+        - protocol: TCP
+          port: 6379
+        - protocol: TCP
+          port: 29092
+        - protocol: TCP
+          port: 9092
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-maildev-ingress
+  namespace: fintech
+spec:
+  podSelector:
+    matchLabels:
+      app: maildev
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector:
+            matchExpressions:
+              - key: app
+                operator: In
+                values:
+                  - auth-service
+                  - notification-service
+      ports:
+        - protocol: TCP
+          port: 1025
+    - ports:
+        - protocol: TCP
+          port: 1080
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-observability-ingress
+  namespace: fintech
+spec:
+  podSelector:
+    matchExpressions:
+      - key: app
+        operator: In
+        values:
+          - otel-collector
+          - clickhouse
+          - signoz
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector: {}
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+      ports:
+        - protocol: TCP
+          port: 4317
+        - protocol: TCP
+          port: 4318
+        - protocol: TCP
+          port: 9000
+        - protocol: TCP
+          port: 8123
+    - ports:
+        - protocol: TCP
+          port: 8080

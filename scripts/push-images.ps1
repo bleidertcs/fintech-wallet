@@ -1,23 +1,26 @@
 # ==============================================================================
-# SCRIPT DE COMPILACION Y PUBLICACION EN DOCKER HUB (POWERSHELL)
-# Compila los 6 microservicios/frontend y los sube a Docker Hub: bleiderc/fintech-wallet:<servicio>-1.0.0
-# Guarda registro completo en vivo en: push-images.log
+# SCRIPT DE COMPILACION Y PUBLICACION OCI (GHCR + ESPEJO DOCKER HUB - POWERSHELL)
+# Lee las versiones desde .release-please-manifest.json y publica con la
+# nomenclatura OCI por componente:
+#   - Primario: ghcr.io/<GhcrOwner>/fintech-wallet/<servicio>:<version>
+#   - Espejo  : docker.io/<HubUser>/fintech-wallet-<servicio>:<version>
 #
 # Uso:
-#   .\scripts\push-images.ps1 -HubUser "bleiderc"
+#   .\scripts\push-images.ps1
+#   .\scripts\push-images.ps1 -GhcrOwner "bleidertcs" -HubUser "bleiderc" -PushMirror
 # ==============================================================================
 
 param(
+    [string]$GhcrOwner = "bleidertcs",
     [string]$HubUser = "bleiderc",
+    [switch]$PushMirror,
     [string]$LogFile = "push-images.log"
 )
 
-$repoName = "$HubUser/fintech-wallet"
+$ghcrOwnerLower = $GhcrOwner.ToLower()
+$hubUserLower = $HubUser.ToLower()
 
-# Iniciar transcripcion de logs en archivo y consola simultaneamente
-try {
-    Start-Transcript -Path $LogFile -Append -ErrorAction SilentlyContinue
-} catch {}
+try { Start-Transcript -Path $LogFile -Append -ErrorAction SilentlyContinue } catch {}
 
 function Log-Step {
     param([string]$Message, [ConsoleColor]$Color = [ConsoleColor]::White)
@@ -25,81 +28,84 @@ function Log-Step {
     Write-Host "[$ts] $Message" -ForegroundColor $Color
 }
 
+$manifestVersions = @{}
+if (Test-Path ".release-please-manifest.json") {
+    $raw = Get-Content ".release-please-manifest.json" -Raw | ConvertFrom-Json
+    foreach ($p in $raw.PSObject.Properties) { $manifestVersions[$p.Name] = $p.Value }
+}
+function Get-Version([string]$Key) {
+    if ($manifestVersions.ContainsKey($Key) -and $manifestVersions[$Key]) { return $manifestVersions[$Key] }
+    return "1.0.0"
+}
+
+$gitSha = try { (git rev-parse --short HEAD 2>$null).Trim() } catch { "local" }
+if (-not $gitSha) { $gitSha = "local" }
+$buildDate = (Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ")
+
 Log-Step "============================================================" Cyan
-Log-Step " FINTECH WALLET - BUILD & PUSH A DOCKER HUB (POWERSHELL)" Cyan
-Log-Step " Usuario Docker Hub : $HubUser" Cyan
-Log-Step " Repositorio Destino: $($repoName):<tag>" Cyan
-Log-Step " Archivo de Registro: $LogFile" Cyan
+Log-Step " FINTECH WALLET - BUILD & PUSH OCI (POWERSHELL)" Cyan
+Log-Step " GHCR Primario: ghcr.io/$ghcrOwnerLower/fintech-wallet/<svc>:<ver>" Cyan
+Log-Step " Docker Hub   : docker.io/$hubUserLower/fintech-wallet-<svc>:<ver> (Mirror=$PushMirror)" Cyan
 Log-Step "============================================================" Cyan
+
 $podmanCmd = if (Get-Command podman -ErrorAction SilentlyContinue) { "podman" } elseif (Get-Command podman.exe -ErrorAction SilentlyContinue) { "podman.exe" } elseif (Get-Command docker -ErrorAction SilentlyContinue) { "docker" } else { "podman" }
 
-# Verificar conexion con el demonio/maquina de Podman
-Log-Step "Verificando disponibilidad del motor de contenedores ($podmanCmd)..." Yellow
 $check = & $podmanCmd info 2>&1
 if ($LASTEXITCODE -ne 0) {
-    Log-Step "Aviso: Podman Machine desconectado. Intentando reactivar 'podman machine start'..." Yellow
-    & $podmanCmd machine start 2>&1 | Out-Null
-    Start-Sleep -Seconds 3
-    $check = & $podmanCmd info 2>&1
-    if ($LASTEXITCODE -ne 0) {
-        Log-Step "ERROR CRITICO: No se pudo conectar a Podman. Por favor ejecuta 'podman machine stop' y 'podman machine start' en tu terminal." Red
-        try { Stop-Transcript -ErrorAction SilentlyContinue } catch {}
-        exit 1
-    }
+    Log-Step "ERROR CRITICO: No se pudo conectar a $podmanCmd." Red
+    try { Stop-Transcript -ErrorAction SilentlyContinue } catch {}
+    exit 1
 }
-Log-Step "Conexion con el motor de contenedores exitosa." Green
-Write-Host ""
 
 $services = @(
-    @{ Name = "frontend"; Path = "./frontend"; Image = "$($repoName):frontend-1.0.0"; File = "./frontend/Containerfile" },
-    @{ Name = "auth-service"; Path = "./backend-nestjs/auth-service"; Image = "$($repoName):auth-service-1.0.0"; File = "./backend-nestjs/auth-service/Containerfile" },
-    @{ Name = "user-service"; Path = "./backend-nestjs/user-service"; Image = "$($repoName):user-service-1.0.0"; File = "./backend-nestjs/user-service/Containerfile" },
-    @{ Name = "transaction-service"; Path = "./backend-nestjs/transaction-service"; Image = "$($repoName):transaction-service-1.0.0"; File = "./backend-nestjs/transaction-service/Containerfile" },
-    @{ Name = "notification-service"; Path = "./backend-nestjs/notification-service"; Image = "$($repoName):notification-service-1.0.0"; File = "./backend-nestjs/notification-service/Containerfile" },
-    @{ Name = "worker-service"; Path = "./backend-nestjs/worker-service"; Image = "$($repoName):worker-service-1.0.0"; File = "./backend-nestjs/worker-service/Containerfile" }
+    @{ Name = "frontend"; Path = "./frontend"; Key = "frontend"; File = "./frontend/Containerfile" },
+    @{ Name = "auth-service"; Path = "./backend-nestjs/auth-service"; Key = "backend-nestjs/auth-service"; File = "./backend-nestjs/auth-service/Containerfile" },
+    @{ Name = "user-service"; Path = "./backend-nestjs/user-service"; Key = "backend-nestjs/user-service"; File = "./backend-nestjs/user-service/Containerfile" },
+    @{ Name = "transaction-service"; Path = "./backend-nestjs/transaction-service"; Key = "backend-nestjs/transaction-service"; File = "./backend-nestjs/transaction-service/Containerfile" },
+    @{ Name = "notification-service"; Path = "./backend-nestjs/notification-service"; Key = "backend-nestjs/notification-service"; File = "./backend-nestjs/notification-service/Containerfile" },
+    @{ Name = "worker-service"; Path = "./backend-nestjs/worker-service"; Key = "backend-nestjs/worker-service"; File = "./backend-nestjs/worker-service/Containerfile" }
 )
 
 $sw = [System.Diagnostics.Stopwatch]::StartNew()
-$totalCount = $services.Count
-$currentIdx = 0
-
+$i = 0
 foreach ($s in $services) {
-    $currentIdx++
-    Log-Step "------------------------------------------------------------" Yellow
-    Log-Step "[$currentIdx/$totalCount] [BUILD] Compilando $($s.Name) -> $($s.Image)..." Yellow
-    Log-Step "------------------------------------------------------------" Yellow
-    
-    & $podmanCmd build -f $s.File -t $s.Image -t "docker.io/$($s.Image)" $s.Path
+    $i++
+    $ver = Get-Version $s.Key
+    $ghcrImg = "ghcr.io/$ghcrOwnerLower/fintech-wallet/$($s.Name):$ver"
+    $mirrorImg = "docker.io/$hubUserLower/fintech-wallet-$($s.Name):$ver"
+
+    Log-Step "[$i/$($services.Count)] [BUILD] $($s.Name) v$ver -> $ghcrImg" Yellow
+    & $podmanCmd build --platform linux/amd64 `
+        --build-arg "APP_VERSION=$ver" `
+        --build-arg "GIT_SHA=$gitSha" `
+        --build-arg "BUILD_DATE=$buildDate" `
+        -f $s.File -t $ghcrImg -t $mirrorImg $s.Path
     if ($LASTEXITCODE -ne 0) {
-        Log-Step "ERROR CRITICO: Fallo la construccion de $($s.Name)" Red
+        Log-Step "ERROR CRITICO: Fallo build de $($s.Name)" Red
         try { Stop-Transcript -ErrorAction SilentlyContinue } catch {}
         exit 1
     }
 
-    Write-Host ""
-    Log-Step "[$currentIdx/$totalCount] [PUSH] Subiendo imagen a Docker Hub: $($s.Image)..." Cyan
-    & $podmanCmd push $s.Image
+    Log-Step "[$i/$($services.Count)] [PUSH GHCR] $ghcrImg" Cyan
+    & $podmanCmd push $ghcrImg
     if ($LASTEXITCODE -ne 0) {
-        Log-Step "ERROR CRITICO: Fallo la subida de $($s.Image) a Docker Hub" Red
+        Log-Step "ERROR CRITICO: Fallo push GHCR de $ghcrImg" Red
         try { Stop-Transcript -ErrorAction SilentlyContinue } catch {}
         exit 1
     }
-    Log-Step "[OK] $($s.Image) publicado exitosamente en Docker Hub." Green
-    Write-Host ""
+
+    if ($PushMirror) {
+        Log-Step "[$i/$($services.Count)] [PUSH MIRROR] $mirrorImg" Cyan
+        & $podmanCmd push $mirrorImg
+        if ($LASTEXITCODE -ne 0) {
+            Log-Step "ERROR CRITICO: Fallo push Docker Hub de $mirrorImg" Red
+            try { Stop-Transcript -ErrorAction SilentlyContinue } catch {}
+            exit 1
+        }
+    }
 }
 
-# Limpieza preventiva de capas intermedias
-Log-Step "Limpiando capas intermedias de compilacion en Podman..." Yellow
 & $podmanCmd image prune -f 2>&1 | Out-Null
-
 $sw.Stop()
-$elapsedSeconds = [math]::Round($sw.Elapsed.TotalSeconds, 2)
-
-Log-Step "============================================================" Green
-Log-Step " ¡TODAS LAS IMAGENES FUERON PUBLICADAS EXITOSAMENTE!" Green
-Log-Step " Tiempo total transcurrido: $elapsedSeconds segundos" Green
-Log-Step " Registro guardado en     : $LogFile" Green
-Log-Step " Repositorio en Docker Hub: https://hub.docker.com/r/$HubUser/fintech-wallet/tags" Green
-Log-Step "============================================================" Green
-
+Log-Step "Publicacion completada en $([math]::Round($sw.Elapsed.TotalSeconds, 2))s." Green
 try { Stop-Transcript -ErrorAction SilentlyContinue } catch {}

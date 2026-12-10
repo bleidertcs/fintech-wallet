@@ -15,11 +15,16 @@ spec:
       labels:
         app: auth-service
     spec:
+      {{- with (include "fintech-wallet.imagePullSecrets" .) }}
+      {{- . | nindent 6 }}
+      {{- end }}
       containers:
         - name: auth-service
-          image: "{{ .Values.authService.image.repository }}:{{ .Values.authService.image.tag }}"
+          image: {{ include "fintech-wallet.image" (dict "image" .Values.authService.image "chart" .Chart) | quote }}
           imagePullPolicy: {{ .Values.authService.image.pullPolicy | default "IfNotPresent" }}
           securityContext:
+            runAsNonRoot: true
+            readOnlyRootFilesystem: true
             allowPrivilegeEscalation: false
             capabilities:
               drop:
@@ -51,7 +56,10 @@ spec:
             - name: CLUSTER_NAME
               value: {{ .Values.global.clusterName | quote }}
             - name: DATABASE_URL
-              value: "postgresql://{{ .Values.global.dbUsername }}:{{ .Values.global.dbPassword }}@pgbouncer-core:6432/authdb?schema=public&pgbouncer=true"
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "fintech-wallet.secretName" . }}
+                  key: AUTH_DATABASE_URL
             - name: REDIS_HOST
               value: "redis"
             - name: REDIS_PORT
@@ -65,7 +73,7 @@ spec:
             - name: JWT_SECRET
               valueFrom:
                 secretKeyRef:
-                  name: fintech-secrets
+                  name: {{ include "fintech-wallet.secretName" . }}
                   key: JWT_SECRET
             - name: USER_SERVICE_URL
               value: "http://user-service:8082"
@@ -75,27 +83,36 @@ spec:
               value: {{ tpl .Values.global.otelEndpoint . | quote }}
             - name: OTEL_SERVICE_NAME
               value: "auth-service"
+            - name: OTEL_SERVICE_VERSION
+              value: {{ (.Values.authService.image.tag | default .Chart.AppVersion) | quote }}
           resources:
             {{- toYaml .Values.authService.resources | nindent 12 }}
           startupProbe:
             httpGet:
-              path: /health
+              path: /health/startup
               port: 3001
             initialDelaySeconds: 5
             periodSeconds: 3
             failureThreshold: 20
           livenessProbe:
             httpGet:
-              path: /health
+              path: /health/live
               port: 3001
             initialDelaySeconds: 10
             periodSeconds: 10
           readinessProbe:
             httpGet:
-              path: /health
+              path: /health/ready
               port: 3001
             initialDelaySeconds: 5
             periodSeconds: 5
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: tmp
+          emptyDir:
+            sizeLimit: 64Mi
 ---
 apiVersion: v1
 kind: Service

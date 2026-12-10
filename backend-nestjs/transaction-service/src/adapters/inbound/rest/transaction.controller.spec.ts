@@ -1,10 +1,14 @@
 import { Test, TestingModule } from '@nestjs/testing';
+import { CommandBus, QueryBus } from '@nestjs/cqrs';
 import { TransactionController } from './transaction.controller';
 import { TRANSACTION_SERVICE_PORT } from '../../../domain/ports/inbound/transaction-service.port';
+import { TransferMoneyCommand } from '../../../application/commands/transfer-money.command';
 
 describe('TransactionController', () => {
   let controller: TransactionController;
   let mockService: any;
+  let mockCommandBus: { execute: jest.Mock };
+  let mockQueryBus: { execute: jest.Mock };
 
   beforeEach(async () => {
     mockService = {
@@ -16,14 +20,15 @@ describe('TransactionController', () => {
       acceptMoneyRequest: jest.fn(),
       rejectMoneyRequest: jest.fn(),
     };
+    mockCommandBus = { execute: jest.fn() };
+    mockQueryBus = { execute: jest.fn() };
 
     const module: TestingModule = await Test.createTestingModule({
       controllers: [TransactionController],
       providers: [
-        {
-          provide: TRANSACTION_SERVICE_PORT,
-          useValue: mockService,
-        },
+        { provide: CommandBus, useValue: mockCommandBus },
+        { provide: QueryBus, useValue: mockQueryBus },
+        { provide: TRANSACTION_SERVICE_PORT, useValue: mockService },
       ],
     }).compile();
 
@@ -34,8 +39,8 @@ describe('TransactionController', () => {
     expect(controller).toBeDefined();
   });
 
-  it('debe delegar la transferencia al servicio y retornar la respuesta formateada', async () => {
-    mockService.transfer.mockResolvedValue({
+  it('debe delegar la transferencia al CommandBus CQRS y retornar la respuesta formateada', async () => {
+    mockCommandBus.execute.mockResolvedValue({
       id: 1,
       fromUserId: 10,
       toUserId: 20,
@@ -50,11 +55,6 @@ describe('TransactionController', () => {
     );
 
     expect(response.id).toBe(1);
-    expect(mockService.transfer).toHaveBeenCalledWith({
-      fromUserId: 10,
-      toUserId: 20,
-      amount: 250,
-      idempotencyKey: 'idem-key-1',
-    });
+    expect(mockCommandBus.execute).toHaveBeenCalledWith(expect.any(TransferMoneyCommand));
   });
 });

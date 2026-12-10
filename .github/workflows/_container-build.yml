@@ -1,0 +1,214 @@
+name: Reusable Container Build, Scan & Sign
+
+on:
+  workflow_call:
+    inputs:
+      component:
+        description: "Service name (e.g. auth-service, frontend)"
+        required: true
+        type: string
+      context:
+        description: "Build context directory relative to repo root"
+        required: true
+        type: string
+      push:
+        description: "Push image to GHCR (and Docker Hub if configured) and sign with Cosign"
+        required: false
+        type: boolean
+        default: false
+      channel:
+        description: "Build channel: pr | preprod | release"
+        required: true
+        type: string
+      version:
+        description: "SemVer version (required when channel == release)"
+        required: false
+        type: string
+        default: ""
+    secrets:
+      DOCKERHUB_USERNAME:
+        required: false
+      DOCKERHUB_TOKEN:
+        required: false
+
+jobs:
+  build-scan-publish:
+    name: Build & Secure (${{ inputs.component }})
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+      id-token: write
+      security-events: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Compute OCI metadata and tags
+        id: meta
+        env:
+          COMPONENT: ${{ inputs.component }}
+          CHANNEL: ${{ inputs.channel }}
+          RELEASE_VERSION: ${{ inputs.version }}
+          REPO_OWNER: ${{ github.repository_owner }}
+          DOCKERHUB_USER: ${{ secrets.DOCKERHUB_USERNAME }}
+          DOCKERHUB_PASS: ${{ secrets.DOCKERHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          OWNER_LOWER="$(echo "${REPO_OWNER}" | tr '[:upper:]' '[:lower:]')"
+          SHORT_SHA="${GITHUB_SHA:0:7}"
+          BUILD_DATE="$(date -u +'%Y-%m-%dT%H:%M:%SZ')"
+          GHCR_REPO="ghcr.io/${OWNER_LOWER}/fintech-wallet/${COMPONENT}"
+          LOCAL_IMAGE="${GHCR_REPO}:scan-${SHORT_SHA}"
+
+          if [[ "${CHANNEL}" == "release" && -n "${RELEASE_VERSION}" ]]; then
+            APP_VERSION="${RELEASE_VERSION}"
+            MINOR_VERSION="$(echo "${RELEASE_VERSION}" | awk -F. '{print $1"."$2}')"
+          elif [[ "${CHANNEL}" == "preprod" ]]; then
+            APP_VERSION="podman-${SHORT_SHA}"
+          else
+            APP_VERSION="pr-${PR_NUMBER:-local}-${SHORT_SHA}"
+          fi
+
+          DOCKERHUB_ENABLED="false"
+          DOCKERHUB_REPO=""
+          if [[ -n "${DOCKERHUB_USER}" && -n "${DOCKERHUB_PASS}" ]]; then
+            DOCKERHUB_USER_LOWER="$(echo "${DOCKERHUB_USER}" | tr '[:upper:]' '[:lower:]')"
+            DOCKERHUB_ENABLED="true"
+            DOCKERHUB_REPO="docker.io/${DOCKERHUB_USER_LOWER}/fintech-wallet-${COMPONENT}"
+          else
+            echo "::warning::DOCKERHUB_USERNAME/DOCKERHUB_TOKEN not configured; publishing only to GHCR (${GHCR_REPO})."
+          fi
+
+          TAGS=()
+          if [[ "${CHANNEL}" == "release" ]]; then
+            TAGS+=("${GHCR_REPO}:${RELEASE_VERSION}")
+            TAGS+=("${GHCR_REPO}:${MINOR_VERSION}")
+            TAGS+=("${GHCR_REPO}:sha-${SHORT_SHA}")
+            TAGS+=("${GHCR_REPO}:latest")
+            if [[ "${DOCKERHUB_ENABLED}" == "true" ]]; then
+              TAGS+=("${DOCKERHUB_REPO}:${RELEASE_VERSION}")
+              TAGS+=("${DOCKERHUB_REPO}:${MINOR_VERSION}")
+              TAGS+=("${DOCKERHUB_REPO}:sha-${SHORT_SHA}")
+              TAGS+=("${DOCKERHUB_REPO}:latest")
+            fi
+          elif [[ "${CHANNEL}" == "preprod" ]]; then
+            TAGS+=("${GHCR_REPO}:podman")
+            TAGS+=("${GHCR_REPO}:sha-${SHORT_SHA}")
+            if [[ "${DOCKERHUB_ENABLED}" == "true" ]]; then
+              TAGS+=("${DOCKERHUB_REPO}:podman")
+              TAGS+=("${DOCKERHUB_REPO}:sha-${SHORT_SHA}")
+            fi
+          else
+            TAGS+=("${LOCAL_IMAGE}")
+          fi
+
+          {
+            echo "ghcr_repo=${GHCR_REPO}"
+            echo "local_image=${LOCAL_IMAGE}"
+            echo "app_version=${APP_VERSION}"
+            echo "short_sha=${SHORT_SHA}"
+            echo "build_date=${BUILD_DATE}"
+            echo "dockerhub_enabled=${DOCKERHUB_ENABLED}"
+            echo "push_tags<<EOF"
+            printf '%s\n' "${TAGS[@]}"
+            echo "EOF"
+          } >> "${GITHUB_OUTPUT}"
+
+      - name: Build local image for Trivy security gate (linux/amd64)
+        uses: docker/build-push-action@v6
+        with:
+          context: ${{ inputs.context }}
+          file: ${{ inputs.context }}/Containerfile
+          platforms: linux/amd64
+          load: true
+          push: false
+          tags: ${{ steps.meta.outputs.local_image }}
+          build-args: |
+            APP_VERSION=${{ steps.meta.outputs.app_version }}
+            GIT_SHA=${{ steps.meta.outputs.short_sha }}
+            BUILD_DATE=${{ steps.meta.outputs.build_date }}
+          cache-from: type=gha,scope=${{ inputs.component }}
+          cache-to: type=gha,mode=max,scope=${{ inputs.component }}
+
+      - name: Generate Trivy SARIF report (CRITICAL & HIGH)
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: ${{ steps.meta.outputs.local_image }}
+          format: sarif
+          output: trivy-results.sarif
+          vuln-type: os,library
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+
+      - name: Upload Trivy SARIF to GitHub Security (optional)
+        uses: github/codeql-action/upload-sarif@v3
+        continue-on-error: true
+        with:
+          sarif_file: trivy-results.sarif
+          category: container-${{ inputs.component }}
+
+      - name: Enforce Trivy security gate (block fixable CRITICAL CVEs)
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: ${{ steps.meta.outputs.local_image }}
+          format: table
+          vuln-type: os,library
+          severity: CRITICAL
+          ignore-unfixed: true
+          exit-code: "1"
+
+      - name: Log in to GitHub Container Registry (GHCR)
+        if: inputs.push
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Log in to Docker Hub (mirror)
+        if: inputs.push && steps.meta.outputs.dockerhub_enabled == 'true'
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Push OCI image with SBOM & SLSA Provenance
+        if: inputs.push
+        id: build-push
+        uses: docker/build-push-action@v6
+        with:
+          context: ${{ inputs.context }}
+          file: ${{ inputs.context }}/Containerfile
+          platforms: linux/amd64
+          push: true
+          provenance: mode=max
+          sbom: true
+          tags: ${{ steps.meta.outputs.push_tags }}
+          build-args: |
+            APP_VERSION=${{ steps.meta.outputs.app_version }}
+            GIT_SHA=${{ steps.meta.outputs.short_sha }}
+            BUILD_DATE=${{ steps.meta.outputs.build_date }}
+          labels: |
+            org.opencontainers.image.version=${{ steps.meta.outputs.app_version }}
+            org.opencontainers.image.revision=${{ github.sha }}
+            org.opencontainers.image.created=${{ steps.meta.outputs.build_date }}
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+          cache-from: type=gha,scope=${{ inputs.component }}
+
+      - name: Install Sigstore Cosign
+        if: inputs.push
+        uses: sigstore/cosign-installer@v3
+
+      - name: Sign GHCR image digest with Cosign Keyless OIDC
+        if: inputs.push
+        env:
+          GHCR_REPO: ${{ steps.meta.outputs.ghcr_repo }}
+          IMAGE_DIGEST: ${{ steps.build-push.outputs.digest }}
+        run: |
+          cosign sign --yes "${GHCR_REPO}@${IMAGE_DIGEST}"
+          echo "Signed ${GHCR_REPO}@${IMAGE_DIGEST}" >> "${GITHUB_STEP_SUMMARY}"

@@ -1,16 +1,16 @@
-# Graph Report - fintech-wallet  (2026-09-01)
+# Graph Report - fintech-wallet  (2026-12-10)
 
 ## Corpus Check
-- 522 files · ~280,976 words
+- 524 files · ~292,520 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 5045 nodes · 6157 edges · 628 communities (351 shown, 277 thin omitted)
-- Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 16 edges (avg confidence: 0.78)
+- 5162 nodes · 6277 edges · 633 communities (356 shown, 277 thin omitted)
+- Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 15 edges (avg confidence: 0.78)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `b2079534`
+- Built from commit: `de4597de`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -547,6 +547,7 @@
 - Manual Fallback Workflow
 - @nestjs/swagger
 - @opentelemetry/api
+- globals
 - class-validator
 - onlyBuiltDependencies
 - Workflow Steps
@@ -564,11 +565,14 @@
 - Diagram Types
 - Generated Diagrams
 - @opentelemetry/instrumentation-express
+- @types/jest
 - Generated Diagrams
+- axios
 - Diagram Types
 - Generated Diagrams
 - baseline-test.js
 - k6-concurrency-test.js
+- react-dom
 - File Naming Convention
 - Quick Reference Card
 - 2. Background & Context
@@ -622,20 +626,20 @@
 
 ## Surprising Connections (you probably didn't know these)
 - `bootstrap()` --indirect_call--> `AppModule`  [INFERRED]
+  backend-nestjs/worker-service/src/main.ts → backend-nestjs/worker-service/src/app.module.ts
+- `bootstrap()` --indirect_call--> `AppModule`  [INFERRED]
   backend-nestjs/auth-service/src/main.ts → backend-nestjs/auth-service/src/app.module.ts
 - `AuthUseCases` --implements--> `AuthServicePort`  [EXTRACTED]
   backend-nestjs/auth-service/src/application/use-cases/auth.use-cases.ts → backend-nestjs/auth-service/src/domain/ports/inbound/auth.service.port.ts
 - `AuthResult` --references--> `User`  [EXTRACTED]
   backend-nestjs/auth-service/src/domain/ports/inbound/auth.service.port.ts → backend-nestjs/auth-service/src/domain/entities/user.entity.ts
-- `bootstrap()` --indirect_call--> `AppModule`  [INFERRED]
-  backend-nestjs/notification-service/src/main.ts → backend-nestjs/notification-service/src/app.module.ts
-- `NotificationUseCases` --implements--> `NotificationServicePort`  [EXTRACTED]
-  backend-nestjs/notification-service/src/application/use-cases/notification.use-cases.ts → backend-nestjs/notification-service/src/domain/ports/inbound/notification-service.port.ts
+- `JwtUtil` --implements--> `TokenServicePort`  [EXTRACTED]
+  backend-nestjs/auth-service/src/infrastructure/security/jwt.util.ts → backend-nestjs/auth-service/src/domain/ports/outbound/token.service.port.ts
 
 ## Import Cycles
 - None detected.
 
-## Communities (628 total, 277 thin omitted)
+## Communities (633 total, 277 thin omitted)
 
 ### Community 0 - "UserDto"
 Cohesion: 0.05
@@ -663,7 +667,7 @@ Nodes (10): BusinessException, GlobalExceptionHandler, ResponseEntity, Slf4j, Re
 
 ### Community 6 - "dependencies"
 Cohesion: 0.10
-Nodes (21): file-saver, dependencies, axios, file-saver, html5-qrcode, jspdf, jspdf-autotable, @opentelemetry/exporter-trace-otlp-http (+13 more)
+Nodes (21): file-saver, dependencies, file-saver, html5-qrcode, jspdf, jspdf-autotable, @opentelemetry/api, @opentelemetry/exporter-trace-otlp-http (+13 more)
 
 ### Community 7 - "Writing ClickHouse Queries for SigNoz Dashboards"
 Cohesion: 0.15
@@ -690,8 +694,8 @@ Cohesion: 0.14
 Nodes (14): Advanced — Top 10 largest logs for payload auditing, ClickHouse Logs Query Reference for SigNoz, Contents, Dashboard Panel Query Examples, distributed_logs_v2 (Primary Logs Table), distributed_logs_v2_resource (Resource Lookup Table), Query Examples, Query Optimization Checklist (+6 more)
 
 ### Community 13 - "auth.module.ts"
-Cohesion: 0.16
-Nodes (7): RedisModule, Module, RedisTokenBlacklistAdapter, Inject, Injectable, CACHE_SERVICE_PORT, CacheServicePort
+Cohesion: 0.06
+Nodes (34): component, extra-files, release-type, component, extra-files, release-type, component, extra-files (+26 more)
 
 ### Community 14 - "Agent Instructions for This Project"
 Cohesion: 0.18
@@ -731,11 +735,11 @@ Nodes (20): Behavioral Traits, Capabilities, Cloud-Native Development, Database 
 
 ### Community 23 - "TransactionService"
 Cohesion: 0.14
-Nodes (15): UpdateBalanceRequest, UserRequest, AppRouter, t, Inject, Injectable, UserTrpcRouter, AppModule (+7 more)
+Nodes (14): UpdateBalanceRequest, UserRequest, ApiPropertyOptional, IsNumber, IsOptional, UpdateBalanceDto, AppRouter, t (+6 more)
 
 ### Community 24 - "dashboard-config.js"
-Cohesion: 0.26
-Nodes (5): AppController, Controller, Get, AppService, Injectable
+Cohesion: 0.07
+Nodes (26): 10. Testing y Mocking en NestJS, 11. Troubleshooting y Comandos de Verificación, 1. ¿Por qué tRPC en Microservicios?, 1. Query `getUserById` (HTTP GET con batching):, 2. Mutation `updateBalance` (HTTP POST):, 2. Topología y Arquitectura en FinTech Wallet, 3. Implementación del Servidor tRPC (Inbound Adapter), 4. Montaje del Router tRPC en NestJS (Express Adapter) (+18 more)
 
 ### Community 25 - "User"
 Cohesion: 0.83
@@ -794,8 +798,8 @@ Cohesion: 0.17
 Nodes (12): AI IDE Integration, Development, Documentation, Endpoints, Features, Java Spring Boot Skills, License, Module Selection (+4 more)
 
 ### Community 43 - "JwtAuthFilter.java"
-Cohesion: 0.17
-Nodes (12): Business & Domain (💰 🛒 📋), Compute & Processing (⚙️ ⚡ 🔄), Data & Storage (💾 📦 📊), Development & Code (💻 🔧 🐛), Infrastructure & Cloud (☁️ 🌐 🔌), Messaging & Events (📨 📬 🐰), Monitoring & Operations (📝 📊 🚨), Security & Authentication (🔐 🔑 🛡️) (+4 more)
+Cohesion: 0.26
+Nodes (5): AppController, Controller, Get, AppService, Injectable
 
 ### Community 44 - "TransferCompletedEvent"
 Cohesion: 0.12
@@ -819,7 +823,7 @@ Nodes (9): ConditionalOnModuleEnabled, Override, OnModuleEnabledCondition, Annot
 
 ### Community 50 - "MoneyRequestDto"
 Cohesion: 0.10
-Nodes (21): devDependencies, eslint-config-prettier, eslint-plugin-prettier, jest, prettier, supertest, ts-jest, ts-node (+13 more)
+Nodes (21): devDependencies, eslint, eslint-config-prettier, eslint-plugin-prettier, prettier, supertest, ts-jest, ts-node (+13 more)
 
 ### Community 51 - "Accessibility (a11y)"
 Cohesion: 0.20
@@ -838,12 +842,12 @@ Cohesion: 0.04
 Nodes (45): Class Diagrams, Cross-Cutting Issues (All Diagrams), Debugging Tips, Diagram-Specific Guides, ER Diagrams, ❌ Error 10: Nested Subgraph Linking Error, ❌ Error 11: Missing Colon Before Message Text, ❌ Error 12: Missing Space in Participant Declaration (+37 more)
 
 ### Community 55 - "GatewayConfig"
-Cohesion: 0.29
-Nodes (5): logger, metricExporter, otelSDK, startTelemetry(), traceExporter
+Cohesion: 0.12
+Nodes (14): Inject, Injectable, UserTrpcRouter, AppModule, Module, createWinstonLogger(), otelLogFormat, logger (+6 more)
 
 ### Community 56 - "mvnw"
-Cohesion: 0.09
-Nodes (19): TransactionController, ApiTags, Controller, KafkaModule, Module, PrismaModule, Module, RedisModule (+11 more)
+Cohesion: 0.12
+Nodes (14): KafkaModule, Module, PrismaModule, Module, RedisModule, Module, Module, UserTrpcClientModule (+6 more)
 
 ### Community 57 - "JwtUtil"
 Cohesion: 0.22
@@ -858,8 +862,8 @@ Cohesion: 0.05
 Nodes (43): 1. Layered Architecture (MVC), 1. **Start High-Level, Then Zoom In**, 2. Microservices, 2. **Use Framework Examples as Templates**, 3. Event-Driven, 3. **Include Technology Stack**, 4. CQRS (Command Query Responsibility Segregation), 4. **Validate Diagram Syntax** (+35 more)
 
 ### Community 60 - "mvnw"
-Cohesion: 0.14
-Nodes (9): JwtAuthGuard, Inject, Injectable, TOKEN_SERVICE_PORT, TokenPayload, TokenServicePort, JwtUtil, Inject (+1 more)
+Cohesion: 0.32
+Nodes (4): TokenPayload, JwtUtil, Inject, Injectable
 
 ### Community 61 - "mvnw"
 Cohesion: 0.05
@@ -910,12 +914,12 @@ Cohesion: 0.46
 Nodes (5): HealthController, GetMapping, RequestMapping, ResponseEntity, RestController
 
 ### Community 74 - "TransferResponse"
-Cohesion: 0.10
-Nodes (21): Activation Boxes, Advanced Patterns, Authentication Flows, Basic Elements, Error Handling, Message Types, Microservices Communication, Participants (+13 more)
+Cohesion: 0.05
+Nodes (38): 1. **One Scenario Per Diagram**, 2. **Use Clear, Specific Labels**, 3. **Include HTTP Status Codes**, 4. **Show Timing Information**, 5. **Use Alt/Opt/Loop Fragments Sparingly**, 6. **Indicate Async vs. Sync**, 7. **Group Related Participants**, 8. **Use Unicode Symbols Consistently** (+30 more)
 
 ### Community 75 - "Reporte de Error en SigNoz: "Request failed with status code 500""
-Cohesion: 0.05
-Nodes (37): 1.1. Propósito, 1.2. Responsabilidades, 1.3. Arquitectura Interna, 1.4. Canales de Entrada y Salida, 1.5. Variables de Configuración, 1.6. Puertos, Rutas y Health Checks, 1. Auth Service (`auth-service`), 2.1. Propósito (+29 more)
+Cohesion: 0.09
+Nodes (23): 1.1. Propósito, 1.2. Responsabilidades, 1.3. Arquitectura Interna, 1.4. Canales de Entrada y Salida, 1.5. Variables de Configuración, 1.6. Puertos, Rutas y Health Checks, 1. Auth Service (`auth-service`), 2.1. Propósito (+15 more)
 
 ### Community 77 - "Microservices Patterns"
 Cohesion: 0.29
@@ -950,8 +954,8 @@ Cohesion: 0.53
 Nodes (4): Application, ConfigurationPropertiesScan, EnableAsync, SpringBootApplication
 
 ### Community 92 - "AuthServiceApplicationTests.java"
-Cohesion: 0.22
-Nodes (5): DatabaseModule, Module, NOTIFICATION_REPOSITORY_PORT, PrismaService, Injectable
+Cohesion: 0.27
+Nodes (3): NOTIFICATION_REPOSITORY_PORT, PrismaService, Injectable
 
 ### Community 93 - "NotificationServiceApplicationTests.java"
 Cohesion: 0.06
@@ -986,16 +990,16 @@ Cohesion: 0.50
 Nodes (4): Full Stack, Quick Start, With Docker, Without Docker
 
 ### Community 104 - "NotificationServiceApplication"
-Cohesion: 0.07
-Nodes (21): GlobalExceptionFilter, AppModule, Module, AuthModule, Module, Environment, EnvironmentVariables, IsNumber (+13 more)
+Cohesion: 0.08
+Nodes (24): PrismaModule, Module, AppModule, Module, AuthModule, Module, Environment, EnvironmentVariables (+16 more)
 
 ### Community 107 - "React + Vite"
 Cohesion: 0.33
 Nodes (5): 🧪 Comandos de Desarrollo, 📦 Construcción y Despliegue en Kubernetes con Podman, 📁 Estructura del Proyecto, Frontend (React + Vite + TailwindCSS), ⚙️ Integración con Microservicios NestJS & Traefik Ingress
 
 ### Community 120 - "fix_kafka_dashboard.py"
-Cohesion: 0.50
-Nodes (4): Common Deployment Patterns, Microservices Deployment (Kubernetes), Serverless Architecture, Three-Tier Architecture
+Cohesion: 0.08
+Nodes (25): 1.1 Arquitectura Hexagonal (Ports & Adapters), 1.2 Database-per-Service (Segregación de Datos), 1.3 Domain-Driven Design (DDD), 1. Arquitectura y Descomposición, 2.1 Transactional Outbox Pattern, 2.2 CQRS (Command Query Responsibility Segregation), 2.3 Saga Pattern (Compensating Transactions), 2.4 Idempotency Key & Distributed Locking con Redis (+17 more)
 
 ### Community 121 - "api-gateway:api-gateway"
 Cohesion: 0.13
@@ -1003,7 +1007,7 @@ Nodes (14): 1. Visión General de la Arquitectura de Capas, 2. Los Desafíos Té
 
 ### Community 122 - "auth-service:auth-service"
 Cohesion: 0.22
-Nodes (9): dependencies, class-transformer, @opentelemetry/resources, reflect-metadata, rxjs, class-transformer, @opentelemetry/resources, reflect-metadata (+1 more)
+Nodes (9): dependencies, ioredis, @opentelemetry/resources, reflect-metadata, rxjs, ioredis, @opentelemetry/resources, reflect-metadata (+1 more)
 
 ### Community 124 - "notification-service:notification-service"
 Cohesion: 0.29
@@ -1014,24 +1018,24 @@ Cohesion: 0.50
 Nodes (4): Activity Diagram from Filter Chain, Filter Chain Configuration, Mapping to Activity Diagram, web.xml Filter Ordering
 
 ### Community 128 - "WorkerController"
-Cohesion: 0.13
-Nodes (7): NodemailerEmailAdapter, Injectable, UserProps, EMAIL_SERVICE_PORT, EmailServicePort, USER_PROFILE_CLIENT_PORT, USER_REPOSITORY_PORT
+Cohesion: 0.07
+Nodes (13): GlobalExceptionFilter, JwtAuthGuard, Inject, Injectable, RedisModule, Module, RedisTokenBlacklistAdapter, Inject (+5 more)
 
 ### Community 129 - "5. Body Text Search — Engaging Skip Indexes"
 Cohesion: 0.17
 Nodes (12): 1. Resource Filter CTE, 2. Timestamp Bucketing, 3. Use Indexed (Selected) Columns Over Map Access, 4. Use GLOBAL IN for Resource Fingerprint Subquery, 5. Body Text Search — Engaging Skip Indexes, Anti-patterns to rewrite, Hyphens and punctuation split tokens, Mandatory Optimization Patterns (+4 more)
 
 ### Community 130 - "WorkerKafkaConsumer.java"
-Cohesion: 0.22
-Nodes (9): 1. **One Scenario Per Diagram**, 2. **Use Clear, Specific Labels**, 3. **Include HTTP Status Codes**, 4. **Show Timing Information**, 5. **Use Alt/Opt/Loop Fragments Sparingly**, 6. **Indicate Async vs. Sync**, 7. **Group Related Participants**, 8. **Use Unicode Symbols Consistently** (+1 more)
+Cohesion: 0.08
+Nodes (23): 1. Intención y Motivación (El Porqué), 2. Objetivos, No-Objetivos y Anti-Objetivos, 3. Restricciones Técnicas Detectadas y Decisiones de Resolución, 4. Enfoques Evaluados y Selección, 5.1. Esquema de Nombres, Tags y Registros OCI, 5.2. Configuración de Release Please (Monorepo Independiente), 5.3. Hardening de `Containerfile`s y `.dockerignore`, 5.4. Observabilidad de Versiones (OpenTelemetry) (+15 more)
 
 ### Community 131 - "Writing ClickHouse Queries for SigNoz Dashboards"
 Cohesion: 0.18
 Nodes (11): Key Variables by Signal, Logs, Query Attribution, Quick Reference, Reference Routing, Signal Detection, Top Anti-Patterns, Traces (+3 more)
 
 ### Community 134 - "TransactionController"
-Cohesion: 0.08
-Nodes (25): ApiHeader, MoneyRequestDto, ApiProperty, IsNumber, IsOptional, IsPositive, IsString, TransferRequestDto (+17 more)
+Cohesion: 0.11
+Nodes (22): ApiHeader, MoneyRequestDto, ApiProperty, IsNumber, IsOptional, IsPositive, IsString, TransferResponseDto (+14 more)
 
 ### Community 137 - "Attribute Access Syntax"
 Cohesion: 0.33
@@ -1061,17 +1065,21 @@ Nodes (13): check_existing_dashboards(), create_builder_query(), create_dashboar
 Cohesion: 0.50
 Nodes (4): 1. Spec-First Approach, 2. TDD with Mockito, 3. Code Review Checklist, Development Workflow
 
+### Community 146 - "worker-service:worker-service"
+Cohesion: 0.29
+Nodes (7): 3.1. Propósito, 3.2. Responsabilidades, 3.3. Arquitectura Interna, 3.4. Canales de Entrada y Salida, 3.5. Variables de Configuración, 3.6. Puertos, Rutas y Health Checks, 3. Transaction Service (`transaction-service`)
+
 ### Community 147 - "MoneyRequestEntity"
-Cohesion: 0.07
-Nodes (11): Inject, PrismaTransactionRepository, Injectable, TransactionUseCases, Injectable, MoneyRequestEntity, TransactionEntity, MoneyRequestParams (+3 more)
+Cohesion: 0.08
+Nodes (10): PrismaTransactionRepository, Injectable, TransactionUseCases, Inject, Injectable, MoneyRequestEntity, TransactionEntity, MoneyRequestParams (+2 more)
 
 ### Community 148 - "📖 Guía Completa de Comandos Kubernetes (Cheat Sheet)"
 Cohesion: 0.50
 Nodes (4): API Conventions, Error Response Format, Response Format, REST Endpoints
 
 ### Community 149 - "Docker Swarm Skill"
-Cohesion: 0.12
-Nodes (4): PrismaUserRepository, Injectable, User, UserRepositoryPort
+Cohesion: 0.10
+Nodes (5): PrismaUserRepository, Injectable, User, USER_REPOSITORY_PORT, UserRepositoryPort
 
 ### Community 150 - "Docker Swarm Guide"
 Cohesion: 0.06
@@ -1079,7 +1087,7 @@ Nodes (35): Activity Flow with States, Available Guides and Resources, Best Prac
 
 ### Community 152 - "swarm-init.sh"
 Cohesion: 0.09
-Nodes (23): devDependencies, eslint-plugin-prettier, globals, jest, @nestjs/cli, prettier, source-map-support, @swc/cli (+15 more)
+Nodes (23): devDependencies, eslint, eslint-plugin-prettier, globals, jest, @nestjs/cli, prettier, source-map-support (+15 more)
 
 ### Community 153 - "Microservicios"
 Cohesion: 0.50
@@ -1090,19 +1098,19 @@ Cohesion: 0.50
 Nodes (4): Integration Tests, Test Naming, Testing Guidelines, Unit Tests
 
 ### Community 155 - "Funcionalidades"
-Cohesion: 0.10
-Nodes (21): devDependencies, eslint, eslint-config-prettier, @eslint/eslintrc, @eslint/js, globals, @nestjs/schematics, prisma (+13 more)
+Cohesion: 0.22
+Nodes (9): devDependencies, @eslint/js, globals, @nestjs/schematics, typescript-eslint, @eslint/js, globals, @nestjs/schematics (+1 more)
 
 ### Community 156 - "Helm Charts"
 Cohesion: 0.08
 Nodes (25): Best Practices, Chart Repository, Chart Structure, Chart Testing, Chart Testing Tool (ct), Chart.yaml, Complex Upgrade/Rollback, Create Repository (+17 more)
 
 ### Community 157 - "RetryProxyConfig.java"
-Cohesion: 0.50
-Nodes (4): Async Messaging Patterns, Pattern - Dead Letter Queue Handling, Pattern - Event-Driven with Message Queue, Pattern - Saga with Compensating Transactions
+Cohesion: 0.18
+Nodes (9): TransferRequestDto, ApiProperty, ApiPropertyOptional, IsNumber, IsOptional, IsPositive, IsString, TransferMoneyCommand (+1 more)
 
 ### Community 159 - "Tecnologias Detalladas"
-Cohesion: 0.67
+Cohesion: 0.50
 Nodes (3): log(), SERVICES, deploy-k8s.sh script
 
 ### Community 161 - "dependencies"
@@ -1134,16 +1142,16 @@ Cohesion: 0.08
 Nodes (24): 1. Topología de Persistencia y Segregación, 2. Connection Pooling con PgBouncer Core, 3. Catálogo de Bases de Datos y Esquemas, 4. Diagrama Entidad-Relación (ERD) Consolidado, 5. Gestión de Esquemas con Prisma ORM, 6. Estrategia de Copias de Seguridad y Recuperación, Base de Datos `authdb` (`auth-service`), Base de Datos `notificationdb` (`notification-service`) (+16 more)
 
 ### Community 169 - "AuthController"
-Cohesion: 0.15
-Nodes (12): AppModule, Module, NotificationApplicationModule, Module, createWinstonLogger(), otelLogFormat, logger, metricExporter (+4 more)
+Cohesion: 0.17
+Nodes (9): createWinstonLogger(), otelLogFormat, logger, metricExporter, otelSDK, serviceVersion, startTelemetry(), traceExporter (+1 more)
 
 ### Community 171 - "Transaction Service (NestJS) 💸"
 Cohesion: 0.10
 Nodes (19): 1. Instalación de Dependencias, 1. Realizar Transferencia de Dinero (con Idempotencia), 2. Consultar Transacciones de un Usuario (CQRS Query), 2. Generación del Cliente Prisma y Migraciones, 3. Consultar Historial Global de Transacciones, 3. Ejecución en Desarrollo Local, 4. Health Check / Probes K8s, 4. Pruebas Unitarias con Jest (+11 more)
 
 ### Community 172 - "UserProfileEntity"
-Cohesion: 0.16
-Nodes (7): PrismaModule, Module, Inject, Injectable, UserUseCases, IUserRepositoryPort, USER_REPOSITORY_PORT
+Cohesion: 0.18
+Nodes (5): Inject, Injectable, UserUseCases, IUserRepositoryPort, USER_REPOSITORY_PORT
 
 ### Community 173 - "Kubernetes Configuration Management"
 Cohesion: 0.10
@@ -1158,7 +1166,7 @@ Cohesion: 0.10
 Nodes (20): ArgoCD Application, ArgoCD ApplicationSet, ArgoCD Installation, ArgoCD Project, ArgoCD vs Flux Comparison, ArgoCD with Helm, Best Practices, Flux GitRepository (+12 more)
 
 ### Community 176 - "UserServiceGrpcAdapter"
-Cohesion: 0.13
+Cohesion: 0.12
 Nodes (9): Inject, Injectable, UserGrpcService, UserServiceGrpcAdapter, Injectable, UserServiceTrpcAdapter, UpdateBalanceResponseDto, UserResponseDto (+1 more)
 
 ### Community 177 - "Service Mesh"
@@ -1182,8 +1190,8 @@ Cohesion: 0.11
 Nodes (18): compilerOptions, allowSyntheticDefaultImports, baseUrl, declaration, emitDecoratorMetadata, experimentalDecorators, forceConsistentCasingInFileNames, incremental (+10 more)
 
 ### Community 183 - "app.module.ts"
-Cohesion: 0.33
-Nodes (5): ApiPropertyOptional, IsNumber, IsOptional, UpdateBalanceDto, Type
+Cohesion: 0.22
+Nodes (8): DatabaseModule, Module, EmailModule, Module, Module, UserTrpcClientModule, NotificationApplicationModule, Module
 
 ### Community 184 - "compilerOptions"
 Cohesion: 0.11
@@ -1206,23 +1214,23 @@ Cohesion: 0.18
 Nodes (10): 1. Desarrollo Local (Standalone), 📁 Arquitectura de Carpetas (Hexagonal / Ports & Adapters), 🚀 Arquitectura y Caracteristicas, 🗄️ Base de Datos y Prisma ORM, 🦭 Despliegue en Kubernetes con Podman, 🏃 Modos de Ejecucion, 🧪 Pruebas Unitarias y E2E, 🛠️ Requisitos Previos (+2 more)
 
 ### Community 189 - "PrismaUserRepository"
-Cohesion: 0.13
-Nodes (6): IdempotencyService, Injectable, TransferMoneyCommandHandler, Inject, UserId, CommandHandler
+Cohesion: 0.11
+Nodes (7): IdempotencyService, Injectable, TransferMoneyCommandHandler, Inject, TransferParams, UserId, CommandHandler
 
 ### Community 191 - "Quick Reference"
 Cohesion: 0.12
 Nodes (16): 10. DevOps & Deployment (LOW-MEDIUM), 1. Architecture (CRITICAL), 2. Dependency Injection (CRITICAL), 3. Error Handling (HIGH), 4. Security (HIGH), 5. Performance (HIGH), 6. Testing (MEDIUM-HIGH), 7. Database & ORM (MEDIUM-HIGH) (+8 more)
 
 ### Community 192 - "app.module.ts"
-Cohesion: 0.50
-Nodes (4): Pattern - List with Pagination, Pattern - Simple CRUD Operation, Pattern - Update with Optimistic Locking, REST API Patterns
+Cohesion: 0.29
+Nodes (7): 5.1. Propósito, 5.2. Responsabilidades, 5.3. Arquitectura Interna, 5.4. Canales de Entrada y Salida, 5.5. Variables de Configuración, 5.6. Puertos, Rutas y Health Checks, 5. Worker Service (`worker-service`)
 
 ### Community 193 - "app.module.ts"
-Cohesion: 0.27
-Nodes (5): AppController, Controller, Get, AppService, Injectable
+Cohesion: 0.25
+Nodes (8): 1. **Choose the Right Abstraction Level**, 2. **Use Consistent Symbols**, 3. **Label Communication Protocols**, 4. **Show Boundaries Clearly**, 5. **Indicate Technology Choices**, 6. **Document Key Decisions**, 7. **High-Contrast Styling**, Best Practices
 
 ### Community 194 - "UserController"
-Cohesion: 0.16
+Cohesion: 0.17
 Nodes (11): ApiOperation, ApiTags, Body, Controller, Get, Inject, Param, Post (+3 more)
 
 ### Community 195 - "app.module.ts"
@@ -1282,12 +1290,12 @@ Cohesion: 0.17
 Nodes (11): 10. DevOps & Deployment (devops), 1. Architecture (arch), 2. Dependency Injection (di), 3. Error Handling (error), 4. Security (security), 5. Performance (perf), 6. Testing (test), 7. Database & ORM (db) (+3 more)
 
 ### Community 212 - "AppController"
-Cohesion: 0.16
-Nodes (9): Inject, Inject, Injectable, UserProfileHttpClient, Inject, Injectable, UserProfileTrpcClient, UserProfileClientPort (+1 more)
+Cohesion: 0.09
+Nodes (16): NodemailerEmailAdapter, Inject, Injectable, Inject, Injectable, UserProfileHttpClient, Inject, Injectable (+8 more)
 
 ### Community 213 - "TransactionUseCases"
-Cohesion: 0.13
-Nodes (7): KafkaProducerService, Injectable, Inject, OutboxPublisherService, Injectable, OutboxService, Injectable
+Cohesion: 0.16
+Nodes (4): KafkaProducerService, Injectable, OutboxPublisherService, Injectable
 
 ### Community 214 - "Custom Operators"
 Cohesion: 0.18
@@ -1313,13 +1321,9 @@ Nodes (5): AppController, Controller, Get, AppService, Injectable
 Cohesion: 0.24
 Nodes (5): AppController, Controller, Get, AppService, Injectable
 
-### Community 223 - "dependencies"
-Cohesion: 0.22
-Nodes (9): dependencies, nest-winston, @opentelemetry/exporter-logs-otlp-http, rxjs, winston, nest-winston, @opentelemetry/exporter-logs-otlp-http, rxjs (+1 more)
-
 ### Community 225 - "PrismaService"
-Cohesion: 0.13
-Nodes (10): HealthController, ApiOperation, ApiTags, Controller, Get, PrismaModule, Module, PrismaService (+2 more)
+Cohesion: 0.17
+Nodes (7): HealthController, ApiOperation, ApiTags, Controller, Get, PrismaService, Injectable
 
 ### Community 226 - "README.md"
 Cohesion: 0.25
@@ -1340,6 +1344,14 @@ Nodes (8): Best Practices, CronJob Pattern, DaemonSet Pattern, Deployment Patter
 ### Community 230 - "Domain Coverage"
 Cohesion: 0.22
 Nodes (9): Authentication & Authorization (Passport.js), Configuration & Environment Management, Controllers & Request Handling, Database Integration (TypeORM & Mongoose), Domain Coverage, Error Handling & Logging, Middleware, Guards, Interceptors & Pipes, Module Architecture & Dependency Injection (+1 more)
+
+### Community 231 - "WithSpan"
+Cohesion: 0.33
+Nodes (6): 1. Keep Flows Focused, 2. Use Clear Naming, 3. Consistent Decision Logic, 4. Handle Error Paths, 5. Use Subgraphs for Organization, Best Practices
+
+### Community 233 - "exclude"
+Cohesion: 0.33
+Nodes (6): 1. Consistent Symbol Usage, 2. Don't Overuse Symbols, 3. Combine with Text, 4. Consider Rendering Context, 5. Symbol Accessibility, Best Practices
 
 ### Community 235 - "EnvironmentVariables"
 Cohesion: 0.23
@@ -1422,15 +1434,15 @@ Cohesion: 0.40
 Nodes (5): Common Patterns & Solutions, Custom Decorator Pattern, Exception Filter Pattern, Module Organization, Testing Pattern
 
 ### Community 259 - "tracing.ts"
-Cohesion: 0.17
-Nodes (10): AppModule, Module, createWinstonLogger(), otelLogFormat, logger, metricExporter, otelSDK, startTelemetry() (+2 more)
+Cohesion: 0.14
+Nodes (11): AppModule, Module, createWinstonLogger(), otelLogFormat, logger, metricExporter, otelSDK, serviceVersion (+3 more)
 
 ### Community 260 - "UpdateBalanceDto"
 Cohesion: 0.17
-Nodes (10): AppModule, Module, createWinstonLogger(), otelLogFormat, logger, metricExporter, otelSDK, startTelemetry() (+2 more)
+Nodes (10): createWinstonLogger(), otelLogFormat, logger, metricExporter, otelSDK, resolveServiceVersion(), serviceVersion, startTelemetry() (+2 more)
 
 ### Community 261 - "TransferRequest"
-Cohesion: 0.18
+Cohesion: 0.17
 Nodes (5): PrismaWorkerRepository, Injectable, AuditLogEntity, StatementJobEntity, WorkerRepositoryPort
 
 ### Community 262 - "Performance Optimization"
@@ -1446,8 +1458,8 @@ Cohesion: 0.67
 Nodes (3): Adaptation Strategies, Detection Phase, Environmental Adaptation
 
 ### Community 308 - "@eslint/js"
-Cohesion: 0.26
-Nodes (3): WORKER_REPOSITORY_PORT, PrismaService, Injectable
+Cohesion: 0.18
+Nodes (7): PdfKitAdapter, Injectable, PDF_GENERATOR_PORT, PdfGeneratorPort, WORKER_REPOSITORY_PORT, PrismaService, Injectable
 
 ### Community 312 - "@swc/cli"
 Cohesion: 0.09
@@ -1462,56 +1474,64 @@ Cohesion: 0.17
 Nodes (7): HealthController, ApiOperation, ApiTags, Controller, Get, PrismaService, Injectable
 
 ### Community 323 - "@nestjs/common"
-Cohesion: 0.25
-Nodes (7): Injectable, UserServiceTrpcAdapter, Module, UserTrpcClientModule, USER_SERVICE_CLIENT_PORT, UserProfileResponse, UserServiceClientPort
+Cohesion: 0.31
+Nodes (5): Injectable, UserServiceTrpcAdapter, USER_SERVICE_CLIENT_PORT, UserProfileResponse, UserServiceClientPort
 
 ### Community 329 - "@opentelemetry/exporter-logs-otlp-http"
-Cohesion: 0.07
-Nodes (28): 1. Keep Flows Focused, 2. Use Clear Naming, 3. Consistent Decision Logic, 4. Handle Error Paths, 5. Use Subgraphs for Organization, Activity Diagram Guide, Activity Diagram Templates, Anti-Patterns to Avoid (+20 more)
+Cohesion: 0.09
+Nodes (22): Activity Diagram Guide, Activity Diagram Templates, Anti-Patterns to Avoid, Authentication Flow, Basic Syntax, Common Patterns, Common Unicode Symbols for Activities, Data Processing Pipeline (+14 more)
 
 ### Community 331 - "@opentelemetry/resources"
-Cohesion: 0.39
-Nodes (5): ApiOperation, ApiParam, Get, Param, Patch
+Cohesion: 0.24
+Nodes (9): NotificationController, ApiOperation, ApiParam, ApiTags, Controller, Get, Inject, Param (+1 more)
 
 ### Community 332 - "@opentelemetry/sdk-logs"
-Cohesion: 0.42
-Nodes (4): PdfKitAdapter, Injectable, PDF_GENERATOR_PORT, PdfGeneratorPort
+Cohesion: 0.40
+Nodes (5): Java/Spring, JavaScript/Node, Language-Specific Symbol Conventions, Python, React
 
 ### Community 333 - "@opentelemetry/sdk-metrics"
-Cohesion: 0.17
-Nodes (7): NotificationController, ApiTags, Controller, Inject, TransferCompletedEvent, NOTIFICATION_SERVICE_PORT, NotificationServicePort
+Cohesion: 0.26
+Nodes (3): TransferCompletedEvent, NOTIFICATION_SERVICE_PORT, NotificationServicePort
 
 ### Community 336 - "@prisma/adapter-mariadb"
 Cohesion: 0.22
 Nodes (3): Inject, Injectable, WorkerUseCases
 
+### Community 338 - "winston"
+Cohesion: 0.10
+Nodes (21): dependencies, class-transformer, class-validator, kafkajs, @nestjs/config, @nestjs/microservices, @nestjs/terminus, @opentelemetry/resources (+13 more)
+
 ### Community 339 - "@eslint/eslintrc"
-Cohesion: 0.24
-Nodes (6): EmailModule, Module, NodemailerAdapter, Injectable, EMAIL_ADAPTER_PORT, EmailAdapterPort
+Cohesion: 0.31
+Nodes (4): NodemailerAdapter, Injectable, EMAIL_ADAPTER_PORT, EmailAdapterPort
 
 ### Community 345 - "@swc/core"
 Cohesion: 0.17
 Nodes (12): Fase 0 — Baseline, Fase 10 — Kubernetes, Fase 1 — Arquitectura del monorepo, Fase 2 — tRPC, Fase 3 — DDD, Fase 4 — Seguridad, Fase 5 — Consistencia financiera, Fase 6 — Kafka (+4 more)
 
 ### Community 346 - "ts-jest"
-Cohesion: 0.07
-Nodes (30): 1. **Choose the Right Abstraction Level**, 2. **Use Consistent Symbols**, 3. **Label Communication Protocols**, 4. **Show Boundaries Clearly**, 5. **Indicate Technology Choices**, 6. **Document Key Decisions**, 7. **High-Contrast Styling**, Architecture Diagrams Guide (+22 more)
+Cohesion: 0.09
+Nodes (22): Architecture Diagrams Guide, C4 Model Diagrams, Common Patterns, Component Diagrams, Event-Driven Architecture, Layered Architecture, Level 1: Context Diagram, Level 2: Container Diagram (+14 more)
 
 ### Community 349 - "@types/bcrypt"
 Cohesion: 0.07
 Nodes (27): devDependencies, eslint, @eslint/eslintrc, @eslint/js, eslint-plugin-prettier, @nestjs/schematics, @nestjs/testing, supertest (+19 more)
+
+### Community 351 - "@types/jest"
+Cohesion: 0.50
+Nodes (4): Common Deployment Patterns, Microservices Deployment (Kubernetes), Serverless Architecture, Three-Tier Architecture
 
 ### Community 354 - "NotificationUseCases"
 Cohesion: 0.29
 Nodes (3): NotificationUseCases, Inject, Injectable
 
 ### Community 357 - "eslint-plugin-prettier"
-Cohesion: 0.09
-Nodes (8): qrcode, AuthUseCases, Inject, Injectable, AuthResult, TotpSetupResult, TotpUtil, qrcode
+Cohesion: 0.10
+Nodes (7): qrcode, AuthUseCases, Injectable, AuthResult, TotpSetupResult, TotpUtil, qrcode
 
 ### Community 358 - "@nestjs/schematics"
-Cohesion: 0.21
-Nodes (7): Module, UserGrpcClientModule, EventEnvelope, TransferCompletedEventPayload, TransferCompletedEvent, TRANSACTION_REPOSITORY_PORT, USER_SERVICE_CLIENT_PORT
+Cohesion: 0.20
+Nodes (9): Module, UserGrpcClientModule, EventEnvelope, TransferCompletedEventPayload, TransferCompletedEvent, TRANSACTION_REPOSITORY_PORT, USER_SERVICE_CLIENT_PORT, OutboxService (+1 more)
 
 ### Community 359 - "supertest"
 Cohesion: 0.09
@@ -1526,8 +1546,8 @@ Cohesion: 0.11
 Nodes (19): 1. Show Resource Specifications, 2. Indicate Network Boundaries, 3. Show Scaling Configuration, 4. Document Ports and Protocols, 5. Indicate High Availability, Basic Syntax, Best Practices, Deployment Diagram Guide (+11 more)
 
 ### Community 367 - "typescript"
-Cohesion: 0.12
-Nodes (17): 1. Consistent Symbol Usage, 2. Don't Overuse Symbols, 3. Combine with Text, 4. Consider Rendering Context, 5. Symbol Accessibility, Advanced: Creating Symbol Legends, Best Practices, Common Patterns (+9 more)
+Cohesion: 0.11
+Nodes (18): Advanced: Creating Symbol Legends, Business & Domain (💰 🛒 📋), Common Patterns, Complete Symbol Reference Table, Compute & Processing (⚙️ ⚡ 🔄), Data & Storage (💾 📦 📊), Development & Code (💻 🔧 🐛), Infrastructure & Cloud (☁️ 🌐 🔌) (+10 more)
 
 ### Community 368 - "@grpc/proto-loader"
 Cohesion: 0.29
@@ -1539,11 +1559,11 @@ Nodes (19): 1. Arquitectura del Pipeline de Telemetría, 1. Ejecutar Script de D
 
 ### Community 372 - "@nestjs/core"
 Cohesion: 0.22
-Nodes (9): dependencies, class-transformer, @nestjs/core, @nestjs/swagger, rxjs, class-transformer, @nestjs/core, @nestjs/swagger (+1 more)
+Nodes (9): dependencies, class-transformer, @nestjs/platform-express, @nestjs/swagger, rxjs, class-transformer, @nestjs/platform-express, @nestjs/swagger (+1 more)
 
 ### Community 373 - "@nestjs/platform-express"
-Cohesion: 0.24
-Nodes (3): TransferCompletedEventDto, WORKER_SERVICE_PORT, WorkerServicePort
+Cohesion: 0.15
+Nodes (11): DatabaseModule, Module, PdfModule, Module, AppModule, Module, Module, WorkerApplicationModule (+3 more)
 
 ### Community 377 - "@opentelemetry/instrumentation-express"
 Cohesion: 0.12
@@ -1558,7 +1578,7 @@ Cohesion: 0.22
 Nodes (4): Controller, Inject, UserGrpcController, GrpcMethod
 
 ### Community 385 - "reflect-metadata"
-Cohesion: 0.16
+Cohesion: 0.15
 Nodes (7): HealthController, ApiOperation, ApiTags, Controller, Get, PrismaService, Injectable
 
 ### Community 388 - "@types/node"
@@ -1566,8 +1586,8 @@ Cohesion: 0.24
 Nodes (9): main(), MermaidRenderer, Path, Render Mermaid code string to an image.          Args:             mermaid_co, Batch render all .mmd files in a directory.          Args:             input_, Check if mermaid-cli (mmdc) is installed., Render Mermaid diagrams to images using mermaid-cli., Initialize Mermaid renderer.          Args:             theme: Mermaid theme (+1 more)
 
 ### Community 390 - "@grpc/proto-loader"
-Cohesion: 0.17
-Nodes (11): HealthController, ApiOperation, ApiTags, Controller, Get, DatabaseModule, Module, PdfModule (+3 more)
+Cohesion: 0.31
+Nodes (5): HealthController, ApiOperation, ApiTags, Controller, Get
 
 ### Community 393 - "@nestjs/core"
 Cohesion: 0.29
@@ -1898,24 +1918,24 @@ Cohesion: 0.67
 Nodes (3): 9.1 Horizontal Scaling, 9.2 Database Scaling, 9. Scaling Strategy
 
 ## Knowledge Gaps
-- **2565 isolated node(s):** `com.company:spring-boot-app`, `start-local.sh script`, `$schema`, `collection`, `sourceRoot` (+2560 more)
+- **2649 isolated node(s):** `com.company:spring-boot-app`, `start-local.sh script`, `$schema`, `collection`, `sourceRoot` (+2644 more)
   These have ≤1 connection - possible missing edges or undocumented components.
 - **277 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `User` connect `Docker Swarm Skill` to `WorkerController`, `PrismaService`, `App.jsx`, `eslint-plugin-prettier`, `.findByEmail`, `user.entity.ts`, `AuthController`?**
+- **Why does `User` connect `Docker Swarm Skill` to `PrismaService`, `App.jsx`, `eslint-plugin-prettier`, `.findByEmail`, `AppController`, `user.entity.ts`, `AuthController`?**
   _High betweenness centrality (0.009) - this node is a cross-community bridge._
+- **Why does `dependencies` connect `dependencies` to `@opentelemetry/sdk-metrics`, `rxjs`, `package.json`, `@opentelemetry/instrumentation-express`, `@nestjs/core`, `qrcode.react`, `axios`, `@opentelemetry/sdk-trace-web`, `react-dom`, `recharts`, `class-transformer`, `@opentelemetry/instrumentation-express`, `@opentelemetry/instrumentation-nestjs-core`?**
+  _High betweenness centrality (0.005) - this node is a cross-community bridge._
 - **Why does `History()` connect `App.jsx` to `@opentelemetry/sdk-metrics`, `dependencies`?**
   _High betweenness centrality (0.005) - this node is a cross-community bridge._
 - **What connects `com.company:spring-boot-app`, `start-local.sh script`, `$schema` to the rest of the system?**
-  _2565 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _2649 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `UserDto` be split into smaller, more focused modules?**
   _Cohesion score 0.05446727185857621 - nodes in this community are weakly interconnected._
 - **Should `App.jsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.09837092731829573 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.1012987012987013 - nodes in this community are weakly interconnected._
 - **Should `Cloud or Self-Hosted HTTP` be split into smaller, more focused modules?**
   _Cohesion score 0.044444444444444446 - nodes in this community are weakly interconnected._
-- **Should `dependencies` be split into smaller, more focused modules?**
-  _Cohesion score 0.09523809523809523 - nodes in this community are weakly interconnected._

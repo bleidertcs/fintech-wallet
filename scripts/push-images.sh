@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# SCRIPT DE COMPILACIÓN Y PUBLICACIÓN EN DOCKER HUB (FINTECH WALLET)
-# Compila los 6 microservicios/frontend y los sube a Docker Hub: bleiderc/fintech-wallet:<servicio>-1.0.0
+# SCRIPT DE COMPILACIÓN Y PUBLICACIÓN OCI (GHCR + ESPEJO DOCKER HUB - BASH)
+# Lee las versiones desde .release-please-manifest.json y publica con la
+# nomenclatura OCI por componente:
+#   - Primario: ghcr.io/<GHCR_OWNER>/fintech-wallet/<servicio>:<version>
+#   - Espejo  : docker.io/<HUB_USER>/fintech-wallet-<servicio>:<version>
 #
 # Uso:
-#   ./scripts/push-images.sh [DOCKER_HUB_USER]
-# Ejemplo:
-#   ./scripts/push-images.sh bleiderc
+#   ./scripts/push-images.sh [--mirror]
 # ==============================================================================
 
 set -euo pipefail
@@ -14,65 +15,71 @@ set -euo pipefail
 LOG_FILE="push-images.log"
 exec > >(tee -a "${LOG_FILE}") 2>&1
 
-CYAN='\033[0;36m'
-GREEN='\033[0;32m'
-YELLOW='\033[1;33m'
-RED='\033[0;31m'
-NC='\033[0m'
+GHCR_OWNER="$(echo "${GHCR_OWNER:-bleidertcs}" | tr '[:upper:]' '[:lower:]')"
+HUB_USER="$(echo "${DOCKER_HUB_USER:-bleiderc}" | tr '[:upper:]' '[:lower:]')"
+PUSH_MIRROR=false
 
-HUB_USER="${1:-${DOCKER_HUB_USER:-bleiderc}}"
-REPO_NAME="${HUB_USER}/fintech-wallet"
+for arg in "$@"; do
+    case "${arg}" in
+        --mirror|-m) PUSH_MIRROR=true ;;
+    esac
+done
 
-echo -e "${CYAN}============================================================${NC}"
-echo -e "${CYAN} FINTECH WALLET - BUILD & PUSH A DOCKER HUB${NC}"
-echo -e "${CYAN} Usuario Docker Hub : ${HUB_USER}${NC}"
-echo -e "${CYAN} Repositorio Destino: ${REPO_NAME}:<tag>${NC}"
-echo -e "${CYAN}============================================================${NC}\n"
-
-# Determinar herramienta de contenedores
 if command -v podman &>/dev/null; then
     CONTAINER_ENGINE="podman"
 elif command -v docker &>/dev/null; then
     CONTAINER_ENGINE="docker"
 else
-    echo -e "${RED}ERROR CRÍTICO: No se encontró Podman ni Docker en el sistema.${NC}"
+    echo "ERROR CRÍTICO: No se encontró Podman ni Docker."
     exit 1
 fi
-echo -e "${GREEN}[INFO] Motor de contenedores detectado: ${CONTAINER_ENGINE}${NC}\n"
+
+get_version() {
+    local key="$1"
+    if [[ -f ".release-please-manifest.json" ]]; then
+        local ver
+        ver=$(grep -E "\"${key}\"" .release-please-manifest.json | sed -E 's/.*: *"([^"]+)".*/\1/' | head -n1 || true)
+        if [[ -n "${ver}" ]]; then
+            echo "${ver}"
+            return
+        fi
+    fi
+    echo "1.0.0"
+}
+
+GIT_SHA="$(git rev-parse --short HEAD 2>/dev/null || echo 'local')"
+BUILD_DATE="$(date -u +'%Y-%m-%dT%H:%M:%SZ')"
 
 SERVICES=(
-    "frontend|./frontend|./frontend/Containerfile"
-    "auth-service|./backend-nestjs/auth-service|./backend-nestjs/auth-service/Containerfile"
-    "user-service|./backend-nestjs/user-service|./backend-nestjs/user-service/Containerfile"
-    "transaction-service|./backend-nestjs/transaction-service|./backend-nestjs/transaction-service/Containerfile"
-    "notification-service|./backend-nestjs/notification-service|./backend-nestjs/notification-service/Containerfile"
-    "worker-service|./backend-nestjs/worker-service|./backend-nestjs/worker-service/Containerfile"
+    "frontend|frontend|./frontend|./frontend/Containerfile"
+    "auth-service|backend-nestjs/auth-service|./backend-nestjs/auth-service|./backend-nestjs/auth-service/Containerfile"
+    "user-service|backend-nestjs/user-service|./backend-nestjs/user-service|./backend-nestjs/user-service/Containerfile"
+    "transaction-service|backend-nestjs/transaction-service|./backend-nestjs/transaction-service|./backend-nestjs/transaction-service/Containerfile"
+    "notification-service|backend-nestjs/notification-service|./backend-nestjs/notification-service|./backend-nestjs/notification-service/Containerfile"
+    "worker-service|backend-nestjs/worker-service|./backend-nestjs/worker-service|./backend-nestjs/worker-service/Containerfile"
 )
 
-START_TIME=$(date +%s)
-
 for item in "${SERVICES[@]}"; do
-    IFS="|" read -r name path cfile <<< "${item}"
-    tag="${REPO_NAME}:${name}-1.0.0"
-    
-    echo -e "${YELLOW}------------------------------------------------------------${NC}"
-    echo -e "${YELLOW}==> [1/2] Compilando imagen: ${tag}...${NC}"
-    echo -e "${YELLOW}------------------------------------------------------------${NC}"
-    ${CONTAINER_ENGINE} build -f "${cfile}" -t "${tag}" -t "docker.io/${tag}" "${path}"
-    
-    echo -e "\n${CYAN}==> [2/2] Subiendo imagen a Docker Hub: ${tag}...${NC}"
-    ${CONTAINER_ENGINE} push "${tag}"
-    echo -e "${GREEN}✓ ${tag} publicado exitosamente.${NC}\n"
+    IFS="|" read -r name mkey path cfile <<< "${item}"
+    ver="$(get_version "${mkey}")"
+    ghcr_img="ghcr.io/${GHCR_OWNER}/fintech-wallet/${name}:${ver}"
+    mirror_img="docker.io/${HUB_USER}/fintech-wallet-${name}:${ver}"
+
+    echo "==> [BUILD] ${name} v${ver} -> ${ghcr_img}"
+    ${CONTAINER_ENGINE} build --platform linux/amd64 \
+        --build-arg "APP_VERSION=${ver}" \
+        --build-arg "GIT_SHA=${GIT_SHA}" \
+        --build-arg "BUILD_DATE=${BUILD_DATE}" \
+        -f "${cfile}" -t "${ghcr_img}" -t "${mirror_img}" "${path}"
+
+    echo "==> [PUSH GHCR] ${ghcr_img}"
+    ${CONTAINER_ENGINE} push "${ghcr_img}"
+
+    if [[ "${PUSH_MIRROR}" == true ]]; then
+        echo "==> [PUSH MIRROR] ${mirror_img}"
+        ${CONTAINER_ENGINE} push "${mirror_img}"
+    fi
 done
 
-# Limpieza preventiva de capas intermedias
 ${CONTAINER_ENGINE} image prune -f || true
-
-END_TIME=$(date +%s)
-DURATION=$((END_TIME - START_TIME))
-
-echo -e "${GREEN}============================================================${NC}"
-echo -e "${GREEN} ¡TODAS LAS IMÁGENES FUERON PUBLICADAS EXITOSAMENTE!${NC}"
-echo -e "${GREEN} Tiempo total: ${DURATION} segundos${NC}"
-echo -e "${GREEN} Repositorio: https://hub.docker.com/r/${HUB_USER}/fintech-wallet/tags${NC}"
-echo -e "${GREEN}============================================================${NC}"
+echo "Publicación OCI completada."

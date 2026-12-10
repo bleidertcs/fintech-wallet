@@ -1,3 +1,20 @@
+name: fintech-wallet
+
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+x-app-security: &app-security
+  security_opt:
+    - no-new-privileges:true
+  cap_drop:
+    - ALL
+  read_only: true
+  tmpfs:
+    - /tmp:rw,noexec,nosuid,size=64m
+
 services:
 
   # ==============================================================================
@@ -5,9 +22,14 @@ services:
   # ==============================================================================
 
   # 1. postgres-core: Camino Crítico de Dinero (authdb, userdb, transactiondb)
+  # Nota: container_name se conserva por compatibilidad con scripts/backup-databases.* y restore-database.*
   postgres-core:
     image: postgres:16-alpine
     container_name: fintech-postgres-core
+    restart: unless-stopped
+    logging: *default-logging
+    networks:
+      - backend-net
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: ${DB_PASSWORD:-12345}
@@ -22,6 +44,14 @@ services:
       postgres -c max_connections=150
                -c shared_buffers=128MB
                -c work_mem=8MB
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 512M
+        reservations:
+          cpus: "0.1"
+          memory: 256M
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres -d authdb"]
       interval: 10s
@@ -29,9 +59,14 @@ services:
       retries: 5
 
   # 2. postgres-support: Servicios de Soporte (notificationdb, workerdb)
+  # Nota: container_name se conserva por compatibilidad con scripts/backup-databases.* y restore-database.*
   postgres-support:
     image: postgres:16-alpine
     container_name: fintech-postgres-support
+    restart: unless-stopped
+    logging: *default-logging
+    networks:
+      - backend-net
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: ${DB_PASSWORD:-12345}
@@ -45,6 +80,14 @@ services:
     command: >
       postgres -c max_connections=100
                -c shared_buffers=64MB
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 512M
+        reservations:
+          cpus: "0.1"
+          memory: 256M
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres -d notificationdb"]
       interval: 10s
@@ -53,8 +96,11 @@ services:
 
   # 3. pgbouncer-core: Connection Pooler en modo Transaction para Camino Crítico
   pgbouncer-core:
-    image: edoburu/pgbouncer:latest
-    container_name: fintech-pgbouncer-core
+    image: edoburu/pgbouncer:v1.26.1-p0
+    restart: unless-stopped
+    logging: *default-logging
+    networks:
+      - backend-net
     ports:
       - "6432:6432"
     environment:
@@ -70,6 +116,20 @@ services:
       ADMIN_USERS: postgres
       AUTH_TYPE: scram-sha-256
       IGNORE_STARTUP_PARAMETERS: extra_float_digits,options
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 128M
+        reservations:
+          cpus: "0.05"
+          memory: 64M
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -p 6432 -U postgres || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
     depends_on:
       postgres-core:
         condition: service_healthy
@@ -77,8 +137,10 @@ services:
   # 4. Herramienta DevOps de Respaldo Automatizado (Backup & DR)
   postgres-backup:
     image: prodrigestivill/postgres-backup-local:16
-    container_name: fintech-postgres-backup
     restart: unless-stopped
+    logging: *default-logging
+    networks:
+      - backend-net
     depends_on:
       postgres-core:
         condition: service_healthy
@@ -95,6 +157,11 @@ services:
       SCHEDULE: "@daily"
       BACKUP_KEEP_DAYS: 7
       BACKUP_SUFFIX: ".sql.gz"
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 256M
 
   # ==============================================================================
   # MENSAJERÍA, CACHÉ Y HERRAMIENTAS
@@ -102,7 +169,10 @@ services:
 
   kafka:
     image: apache/kafka:3.7.0
-    container_name: fintech-kafka
+    restart: unless-stopped
+    logging: *default-logging
+    networks:
+      - backend-net
     ports:
       - "9092:9092"
     environment:
@@ -116,27 +186,57 @@ services:
       KAFKA_INTER_BROKER_LISTENER_NAME: 'PLAINTEXT'
       KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
       KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 768M
+        reservations:
+          cpus: "0.15"
+          memory: 384M
     healthcheck:
-      test: ["CMD", "kafka-topics", "--bootstrap-server", "localhost:9092", "--list"]
+      test: ["CMD", "/opt/kafka/bin/kafka-topics.sh", "--bootstrap-server", "localhost:9092", "--list"]
       interval: 10s
       timeout: 10s
       retries: 10
       start_period: 30s
 
   maildev:
-    image: maildev/maildev:3.0.0-rc.1
-    container_name: fintech-maildev
+    image: maildev/maildev:2.1.0
+    restart: unless-stopped
+    logging: *default-logging
+    networks:
+      - backend-net
     ports:
       - "1080:1080"
       - "1025:1025"
+    deploy:
+      resources:
+        limits:
+          cpus: "0.25"
+          memory: 128M
+        reservations:
+          cpus: "0.05"
+          memory: 64M
 
   redis:
     image: redis:7-alpine
-    container_name: fintech-redis
+    restart: unless-stopped
+    logging: *default-logging
+    networks:
+      - backend-net
     ports:
       - "6380:6379"
     volumes:
       - redis-data:/data
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 256M
+        reservations:
+          cpus: "0.05"
+          memory: 64M
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 10s
@@ -144,14 +244,23 @@ services:
       retries: 5
 
   # ==============================================================================
-  # MICROSERVICIOS NESTJS
+  # MICROSERVICIOS NESTJS (ROOTLESS + READ-ONLY + CAP-DROP ALL)
   # ==============================================================================
 
   auth-service:
+    <<: *app-security
+    image: ghcr.io/bleidertcs/fintech-wallet/auth-service:${AUTH_SERVICE_VERSION:-1.0.0}
     build:
       context: ./backend-nestjs/auth-service
       dockerfile: Containerfile
-    container_name: fintech-auth
+      args:
+        APP_VERSION: ${AUTH_SERVICE_VERSION:-1.0.0}
+    restart: unless-stopped
+    logging: *default-logging
+    networks:
+      - frontend-net
+      - backend-net
+      - observability-net
     ports:
       - "3001:3001"
       - "8081:3001"
@@ -159,13 +268,14 @@ services:
       postgres-core:
         condition: service_healthy
       pgbouncer-core:
-        condition: service_started
+        condition: service_healthy
       redis:
         condition: service_healthy
       maildev:
         condition: service_started
     environment:
       PORT: "3001"
+      NODE_ENV: production
       DATABASE_URL: postgresql://postgres:${DB_PASSWORD:-12345}@pgbouncer-core:6432/authdb?schema=public&pgbouncer=true
       REDIS_HOST: redis
       REDIS_PORT: 6379
@@ -176,12 +286,36 @@ services:
       USER_SERVICE_URL: http://user-service:3002
       OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-http://otel-collector:4318}
       OTEL_SERVICE_NAME: auth-service
+      OTEL_SERVICE_VERSION: ${AUTH_SERVICE_VERSION:-1.0.0}
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 512M
+        reservations:
+          cpus: "0.1"
+          memory: 256M
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3001/health/live').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 25s
 
   user-service:
+    <<: *app-security
+    image: ghcr.io/bleidertcs/fintech-wallet/user-service:${USER_SERVICE_VERSION:-1.0.0}
     build:
       context: ./backend-nestjs/user-service
       dockerfile: Containerfile
-    container_name: fintech-user
+      args:
+        APP_VERSION: ${USER_SERVICE_VERSION:-1.0.0}
+    restart: unless-stopped
+    logging: *default-logging
+    networks:
+      - frontend-net
+      - backend-net
+      - observability-net
     ports:
       - "3002:3002"
       - "8082:3002"
@@ -190,20 +324,45 @@ services:
       postgres-core:
         condition: service_healthy
       pgbouncer-core:
-        condition: service_started
+        condition: service_healthy
       redis:
         condition: service_healthy
     environment:
       PORT: "3002"
+      NODE_ENV: production
       DATABASE_URL: postgresql://postgres:${DB_PASSWORD:-12345}@pgbouncer-core:6432/userdb?schema=public&pgbouncer=true
       OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-http://otel-collector:4318}
       OTEL_SERVICE_NAME: user-service
+      OTEL_SERVICE_VERSION: ${USER_SERVICE_VERSION:-1.0.0}
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 512M
+        reservations:
+          cpus: "0.1"
+          memory: 256M
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3002/health/live').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 25s
 
   transaction-service:
+    <<: *app-security
+    image: ghcr.io/bleidertcs/fintech-wallet/transaction-service:${TRANSACTION_SERVICE_VERSION:-1.0.0}
     build:
       context: ./backend-nestjs/transaction-service
       dockerfile: Containerfile
-    container_name: fintech-transaction
+      args:
+        APP_VERSION: ${TRANSACTION_SERVICE_VERSION:-1.0.0}
+    restart: unless-stopped
+    logging: *default-logging
+    networks:
+      - frontend-net
+      - backend-net
+      - observability-net
     ports:
       - "3003:3003"
       - "8083:3003"
@@ -211,13 +370,14 @@ services:
       postgres-core:
         condition: service_healthy
       pgbouncer-core:
-        condition: service_started
+        condition: service_healthy
       kafka:
         condition: service_healthy
       redis:
         condition: service_healthy
     environment:
       PORT: "3003"
+      NODE_ENV: production
       DATABASE_URL: postgresql://postgres:${DB_PASSWORD:-12345}@pgbouncer-core:6432/transactiondb?schema=public&pgbouncer=true
       REDIS_HOST: redis
       REDIS_PORT: 6379
@@ -225,12 +385,36 @@ services:
       KAFKA_BROKERS: kafka:29092
       OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-http://otel-collector:4318}
       OTEL_SERVICE_NAME: transaction-service
+      OTEL_SERVICE_VERSION: ${TRANSACTION_SERVICE_VERSION:-1.0.0}
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 512M
+        reservations:
+          cpus: "0.1"
+          memory: 256M
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3003/health/live').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 25s
 
   notification-service:
+    <<: *app-security
+    image: ghcr.io/bleidertcs/fintech-wallet/notification-service:${NOTIFICATION_SERVICE_VERSION:-1.0.0}
     build:
       context: ./backend-nestjs/notification-service
       dockerfile: Containerfile
-    container_name: fintech-notification
+      args:
+        APP_VERSION: ${NOTIFICATION_SERVICE_VERSION:-1.0.0}
+    restart: unless-stopped
+    logging: *default-logging
+    networks:
+      - frontend-net
+      - backend-net
+      - observability-net
     ports:
       - "3004:3004"
       - "8084:3004"
@@ -243,6 +427,7 @@ services:
         condition: service_started
     environment:
       PORT: "3004"
+      NODE_ENV: production
       DATABASE_URL: postgresql://postgres:${DB_PASSWORD:-12345}@postgres-support:5432/notificationdb?schema=public
       KAFKA_BROKERS: kafka:29092
       MAIL_HOST: maildev
@@ -251,12 +436,38 @@ services:
       USER_SERVICE_URL: http://user-service:3002
       OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-http://otel-collector:4318}
       OTEL_SERVICE_NAME: notification-service
+      OTEL_SERVICE_VERSION: ${NOTIFICATION_SERVICE_VERSION:-1.0.0}
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 512M
+        reservations:
+          cpus: "0.1"
+          memory: 256M
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3004/health/live').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 25s
 
   worker-service:
+    <<: *app-security
+    image: ghcr.io/bleidertcs/fintech-wallet/worker-service:${WORKER_SERVICE_VERSION:-1.0.0}
     build:
       context: ./backend-nestjs/worker-service
       dockerfile: Containerfile
-    container_name: fintech-worker
+      args:
+        APP_VERSION: ${WORKER_SERVICE_VERSION:-1.0.0}
+    restart: unless-stopped
+    logging: *default-logging
+    networks:
+      - frontend-net
+      - backend-net
+      - observability-net
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=128m
     ports:
       - "3005:3005"
       - "8085:3005"
@@ -269,28 +480,73 @@ services:
         condition: service_healthy
     environment:
       PORT: "3005"
+      NODE_ENV: production
       DATABASE_URL: postgresql://postgres:${DB_PASSWORD:-12345}@postgres-support:5432/workerdb?schema=public
       KAFKA_BROKERS: kafka:29092
       STATEMENTS_DIR: /tmp/statements
       OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-http://otel-collector:4318}
       OTEL_SERVICE_NAME: worker-service
+      OTEL_SERVICE_VERSION: ${WORKER_SERVICE_VERSION:-1.0.0}
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 512M
+        reservations:
+          cpus: "0.1"
+          memory: 256M
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3005/health/live').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 25s
 
   # ==============================================================================
-  # FRONTEND
+  # FRONTEND (ROOTLESS NGINX 8080 + READ-ONLY + CAP-DROP ALL)
   # ==============================================================================
 
   frontend:
+    <<: *app-security
+    image: ghcr.io/bleidertcs/fintech-wallet/frontend:${FRONTEND_VERSION:-1.0.0}
     build:
       context: ./frontend
       dockerfile: Containerfile
-    container_name: fintech-frontend
+      args:
+        APP_VERSION: ${FRONTEND_VERSION:-1.0.0}
+    restart: unless-stopped
+    logging: *default-logging
+    networks:
+      - frontend-net
+      - observability-net
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=32m
+      - /var/cache/nginx:rw,noexec,nosuid,size=32m
     ports:
-      - "3000:80"
+      - "3000:8080"
     depends_on:
-      - auth-service
-      - user-service
-      - transaction-service
-      - otel-collector
+      auth-service:
+        condition: service_healthy
+      user-service:
+        condition: service_healthy
+      transaction-service:
+        condition: service_healthy
+      otel-collector:
+        condition: service_started
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 128M
+        reservations:
+          cpus: "0.05"
+          memory: 64M
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/healthz >/dev/null || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
 
   # ==============================================================================
   # SIGNOZ OBSERVABILITY
@@ -298,11 +554,22 @@ services:
 
   clickhouse:
     image: clickhouse/clickhouse-server:25.12.5
-    container_name: fintech-clickhouse
+    restart: unless-stopped
+    logging: *default-logging
+    networks:
+      - observability-net
     volumes:
       - clickhouse-data:/var/lib/clickhouse
       - ./infra/clickhouse/cluster.xml:/etc/clickhouse-server/config.d/cluster.xml:ro,z
       - ./infra/clickhouse/users.xml:/etc/clickhouse-server/users.d/experimental.xml:ro,z
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 2G
+        reservations:
+          cpus: "0.2"
+          memory: 512M
     healthcheck:
       test: ["CMD", "clickhouse-client", "--query", "SELECT 1"]
       interval: 10s
@@ -311,7 +578,10 @@ services:
 
   signoz-telemetrystore-migrator:
     image: signoz/signoz-otel-collector:v0.144.7
-    container_name: fintech-signoz-telemetrystore-migrator
+    restart: "no"
+    logging: *default-logging
+    networks:
+      - observability-net
     entrypoint:
       - /bin/sh
     command:
@@ -330,7 +600,10 @@ services:
 
   signoz:
     image: signoz/signoz:v0.136.1
-    container_name: fintech-signoz
+    restart: unless-stopped
+    logging: *default-logging
+    networks:
+      - observability-net
     ports:
       - "3301:8080"
     environment:
@@ -339,6 +612,14 @@ services:
       - SIGNOZ_SQLSTORE_SQLITE_PATH=/var/lib/signoz/signoz.db
     volumes:
       - signoz-sqlite:/var/lib/signoz
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 512M
+        reservations:
+          cpus: "0.05"
+          memory: 128M
     depends_on:
       clickhouse:
         condition: service_healthy
@@ -347,13 +628,24 @@ services:
 
   otel-collector:
     image: signoz/signoz-otel-collector:v0.144.7
-    container_name: fintech-otel-collector
+    restart: unless-stopped
+    logging: *default-logging
+    networks:
+      - observability-net
     command: ["--config=/etc/otel-collector-config.yaml"]
     volumes:
       - ./infra/otel/otel-collector-config.yaml:/etc/otel-collector-config.yaml:ro,z
     ports:
       - "4317:4317" # OTLP gRPC
       - "4318:4318" # OTLP HTTP
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 512M
+        reservations:
+          cpus: "0.05"
+          memory: 128M
     depends_on:
       clickhouse:
         condition: service_healthy
@@ -362,7 +654,10 @@ services:
 
   signoz-mcp-server:
     image: signoz/signoz-mcp-server:v0.11.0
-    container_name: fintech-signoz-mcp-server
+    restart: unless-stopped
+    logging: *default-logging
+    networks:
+      - observability-net
     ports:
       - "8000:8000"
     environment:
@@ -370,8 +665,21 @@ services:
       - MCP_SERVER_PORT=8000
       - SIGNOZ_URL=http://signoz:8080
       - SIGNOZ_API_KEY=${SIGNOZ_API_KEY}
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 256M
     depends_on:
       - signoz
+
+networks:
+  frontend-net:
+    driver: bridge
+  backend-net:
+    driver: bridge
+  observability-net:
+    driver: bridge
 
 volumes:
   postgres-core-data:

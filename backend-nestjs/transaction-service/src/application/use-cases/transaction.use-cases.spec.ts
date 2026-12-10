@@ -4,6 +4,7 @@ import { TRANSACTION_REPOSITORY_PORT } from '../../domain/ports/outbound/transac
 import { USER_SERVICE_CLIENT_PORT } from '../../domain/ports/outbound/user-service-client.port';
 import { IdempotencyService } from '../../adapters/outbound/redis/idempotency.service';
 import { KafkaProducerService } from '../../adapters/outbound/kafka/kafka-producer.service';
+import { OutboxService } from '../../infrastructure/outbox/outbox.service';
 import { BadRequestException } from '@nestjs/common';
 
 describe('TransactionUseCases', () => {
@@ -57,6 +58,13 @@ describe('TransactionUseCases', () => {
         {
           provide: KafkaProducerService,
           useValue: mockKafka,
+        },
+        {
+          provide: OutboxService,
+          useValue: {
+            saveEvent: jest.fn().mockResolvedValue(undefined),
+            markAsPublished: jest.fn().mockResolvedValue(undefined),
+          },
         },
       ],
     }).compile();
@@ -123,7 +131,7 @@ describe('TransactionUseCases', () => {
         toUser: 2,
         amount: 100,
       });
-      expect(mockIdempotency.registerKey).toHaveBeenCalledWith('test-key-123', 24);
+      expect(mockIdempotency.registerKey).toHaveBeenCalledWith('test-key-123', BigInt(1), 24);
     });
   });
 });

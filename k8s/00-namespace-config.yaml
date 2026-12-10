@@ -190,4 +190,9 @@ stringData:
   POSTGRES_USER: "postgres"
   POSTGRES_PASSWORD: "12345"
   JWT_SECRET: "dGhpc2lzYXNlY3JldGtleWZvcmp3dHRva2VudmFsaWRhdGlvbmZpbnRlYch3YWxsZXQ="
+  AUTH_DATABASE_URL: "postgresql://postgres:12345@pgbouncer-core:6432/authdb?schema=public&pgbouncer=true"
+  USER_DATABASE_URL: "postgresql://postgres:12345@pgbouncer-core:6432/userdb?schema=public&pgbouncer=true"
+  TRANSACTION_DATABASE_URL: "postgresql://postgres:12345@pgbouncer-core:6432/transactiondb?schema=public&pgbouncer=true"
+  NOTIFICATION_DATABASE_URL: "postgresql://postgres:12345@postgres-support:5432/notificationdb?schema=public"
+  WORKER_DATABASE_URL: "postgresql://postgres:12345@postgres-support:5432/workerdb?schema=public"
 

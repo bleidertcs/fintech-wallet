@@ -17,6 +17,13 @@ const nodeName = process.env.NODE_NAME || 'k8s-node';
 const clusterName = process.env.CLUSTER_NAME || 'fintech-k8s-cluster';
 const environment = process.env.NODE_ENV || 'production';
 
+export const resolveServiceVersion = (
+  env: Record<string, string | undefined> = process.env,
+): string =>
+  env.OTEL_SERVICE_VERSION || env.APP_VERSION || env.npm_package_version || '1.0.0';
+
+const serviceVersion = resolveServiceVersion();
+
 const createResource = (attrs: Record<string, any>) => {
   if (typeof (resources as any).resourceFromAttributes === 'function') {
     return (resources as any).resourceFromAttributes(attrs);
@@ -35,7 +42,7 @@ const metricExporter = new OTLPMetricExporter({
 export const otelSDK = new NodeSDK({
   resource: createResource({
     [ATTR_SERVICE_NAME]: serviceName,
-    'service.version': '1.0.0',
+    'service.version': serviceVersion,
     'deployment.environment': environment,
     'k8s.pod.name': podName,
     'k8s.namespace.name': podNamespace,

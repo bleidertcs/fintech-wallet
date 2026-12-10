@@ -76,19 +76,22 @@ postgresCore:
 
 pgbouncer:
   replicaCount: 1
-  image: "edoburu/pgbouncer:v1.22.1"
+  image: "edoburu/pgbouncer:v1.26.1-p0"
 
 authService:
   replicaCount: 1
   image:
-    repository: "bleiderc/fintech-wallet"
-    tag: "auth-service-1.0.0"
+    # Espejo Docker Hub: "docker.io/bleiderc/fintech-wallet-auth-service"
+    repository: "ghcr.io/bleidertcs/fintech-wallet/auth-service"
+    tag: "1.0.0"
+    digest: "" # Opcional: fijar "sha256:..." para despliegue estrictamente inmutable
 
 transactionService:
   replicaCount: 1
   image:
-    repository: "bleiderc/fintech-wallet"
-    tag: "transaction-service-1.0.0"
+    repository: "ghcr.io/bleidertcs/fintech-wallet/transaction-service"
+    tag: "1.0.0"
+    digest: ""
 
 observability:
   clickhouse:
