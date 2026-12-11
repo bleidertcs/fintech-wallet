@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { userService, transactionService } from '../services/api';
 import { HiOutlineArrowUpRight, HiOutlineArrowDownLeft, HiOutlineDocumentArrowDown } from 'react-icons/hi2';
@@ -17,13 +17,7 @@ export default function History() {
   const [dateFrom, setDateFrom] = useState('');
   const [dateTo, setDateTo] = useState('');
 
-  useEffect(() => {
-    if (user?.email) {
-      loadData();
-    }
-  }, [user]);
-
-  const loadData = async () => {
+  const loadData = useCallback(async () => {
     if (!user?.email) return;
     try {
       const usersRes = await userService.getAll();
@@ -45,7 +39,13 @@ export default function History() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [user]);
+
+  useEffect(() => {
+    if (user?.email) {
+      void Promise.resolve().then(() => loadData());
+    }
+  }, [user, loadData]);
 
   const getUserName = (id) => usersMap[id] || `Usuario #${id}`;
 

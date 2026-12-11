@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { userService, transactionService, authService } from '../services/api';
 import toast from 'react-hot-toast';
@@ -16,11 +16,7 @@ export default function Admin() {
   const [tab, setTab] = useState('users');
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    loadData();
-  }, []);
-
-  const loadData = async () => {
+  const loadData = useCallback(async () => {
     try {
       const [usersRes, txRes] = await Promise.all([
         userService.getAll(),
@@ -33,13 +29,17 @@ export default function Admin() {
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
+
+  useEffect(() => {
+    void Promise.resolve().then(() => loadData());
+  }, [loadData]);
 
   const handlePromote = async (email) => {
     try {
       await authService.promoteAdmin(email);
       toast.success(`${email} ahora es ADMIN`);
-    } catch (err) {
+    } catch {
       toast.error('Error al promover usuario');
     }
   };

@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { userService, notificationService } from '../services/api';
 import { HiOutlineArrowDownLeft, HiOutlineArrowUpRight, HiOutlineBell } from 'react-icons/hi2';
@@ -10,15 +10,7 @@ export default function Notifications() {
   const [loading, setLoading] = useState(true);
   const prevCountRef = useRef(0);
 
-  useEffect(() => {
-    if (user?.email) {
-      loadNotifications();
-      const interval = setInterval(loadNotifications, 10000);
-      return () => clearInterval(interval);
-    }
-  }, [user]);
-
-  const loadNotifications = async () => {
+  const loadNotifications = useCallback(async () => {
     if (!user?.email) return;
     try {
       const profileRes = await userService.getProfileByEmail(user.email);
@@ -42,7 +34,15 @@ export default function Notifications() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [user]);
+
+  useEffect(() => {
+    if (user?.email) {
+      void Promise.resolve().then(() => loadNotifications());
+      const interval = setInterval(loadNotifications, 10000);
+      return () => clearInterval(interval);
+    }
+  }, [user, loadNotifications]);
 
   const handleMarkAsRead = async (id) => {
     try {

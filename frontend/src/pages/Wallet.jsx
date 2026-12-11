@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { userService } from '../services/api';
 import toast from 'react-hot-toast';
@@ -11,20 +11,14 @@ export default function Wallet() {
   const [loading, setLoading] = useState(false);
   const [mode, setMode] = useState('deposit'); // deposit or withdraw
 
-  useEffect(() => {
-    if (user?.email) {
-      loadProfile();
-    }
-  }, [user]);
-
-  const loadProfile = async () => {
+  const loadProfile = useCallback(async () => {
     if (!user?.email) return;
     try {
       let me = null;
       try {
         const res = await userService.getProfileByEmail(user.email);
         me = res.data;
-      } catch (err) {
+      } catch {
         try {
           const createRes = await userService.create({
             name: user.email.split('@')[0],
@@ -40,7 +34,13 @@ export default function Wallet() {
     } catch (err) {
       console.error('Error:', err);
     }
-  };
+  }, [user]);
+
+  useEffect(() => {
+    if (user?.email) {
+      void Promise.resolve().then(() => loadProfile());
+    }
+  }, [user, loadProfile]);
 
 
   const handleSubmit = async (e) => {

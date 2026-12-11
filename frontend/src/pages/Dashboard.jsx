@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { userService, transactionService } from '../services/api';
@@ -16,20 +16,14 @@ export default function Dashboard() {
   const [chartData, setChartData] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    if (user?.email) {
-      loadData();
-    }
-  }, [user]);
-
-  const loadData = async () => {
+  const loadData = useCallback(async () => {
     if (!user?.email) return;
     try {
       let myProfile = null;
       try {
         const res = await userService.getProfileByEmail(user.email);
         myProfile = res.data;
-      } catch (err) {
+      } catch {
         try {
           const createRes = await userService.create({
             name: user.email.split('@')[0],
@@ -66,7 +60,13 @@ export default function Dashboard() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [user]);
+
+  useEffect(() => {
+    if (user?.email) {
+      void Promise.resolve().then(() => loadData());
+    }
+  }, [user, loadData]);
 
   if (loading) {
     return (

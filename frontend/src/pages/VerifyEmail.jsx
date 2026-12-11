@@ -6,27 +6,25 @@ import { HiOutlineCheckBadge, HiOutlineXCircle } from 'react-icons/hi2';
 
 export default function VerifyEmail() {
   const [params] = useSearchParams();
-  const [status, setStatus] = useState('loading');
+  const token = params.get('token');
+  const [status, setStatus] = useState(() => (token ? 'loading' : 'error'));
   const { user, setUser } = useAuth();
 
   useEffect(() => {
-    const token = params.get('token');
-    if (token) {
-      authService.verifyEmail(token)
-        .then(() => {
-          setStatus('success');
-          // Update user state so profile shows green immediately
-          if (user) {
-            const updated = { ...user, verified: true };
-            localStorage.setItem('user', JSON.stringify(updated));
-            setUser(updated);
-          }
-        })
-        .catch(() => setStatus('error'));
-    } else {
-      setStatus('error');
-    }
-  }, []);
+    if (!token) return;
+    authService.verifyEmail(token)
+      .then(() => {
+        setStatus('success');
+        // Update user state so profile shows green immediately
+        if (user) {
+          const updated = { ...user, verified: true };
+          localStorage.setItem('user', JSON.stringify(updated));
+          setUser(updated);
+        }
+      })
+      .catch(() => setStatus('error'));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [token]);
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-950 flex items-center justify-center p-4">

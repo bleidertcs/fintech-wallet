@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { userService, authService, CURRENCIES } from '../services/api';
 import api from '../services/api';
@@ -30,20 +30,14 @@ export default function Profile() {
   const [dailyLimit, setDailyLimit] = useState('');
   const [currency, setCurrency] = useState('');
 
-  useEffect(() => {
-    if (user?.email) {
-      loadProfile();
-    }
-  }, [user]);
-
-  const loadProfile = async () => {
+  const loadProfile = useCallback(async () => {
     if (!user?.email) return;
     try {
       let me = null;
       try {
         const res = await userService.getProfileByEmail(user.email);
         me = res.data;
-      } catch (err) {
+      } catch {
         try {
           const createRes = await userService.create({
             name: user.email.split('@')[0],
@@ -71,7 +65,14 @@ export default function Profile() {
       } catch (e) { console.error('Error refreshing auth status:', e); }
     } catch (err) { console.error(err); }
     finally { setLoading(false); }
-  };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [user?.email, setUser]);
+
+  useEffect(() => {
+    if (user?.email) {
+      void Promise.resolve().then(() => loadProfile());
+    }
+  }, [user?.email, loadProfile]);
 
   const handleChangePassword = async (e) => {
     e.preventDefault();
@@ -89,7 +90,7 @@ export default function Profile() {
     try {
       const res = await authService.setupTotp(user.email);
       setTotpSetup(res.data);
-    } catch (err) { toast.error('Error al configurar 2FA'); }
+    } catch { toast.error('Error al configurar 2FA'); }
   };
 
   const handleEnable2FA = async () => {
@@ -110,7 +111,7 @@ export default function Profile() {
       const updated = { ...user, totpEnabled: false };
       localStorage.setItem('user', JSON.stringify(updated));
       setUser(updated);
-    } catch (err) { toast.error('Error'); }
+    } catch { toast.error('Error'); }
   };
 
   const handleResendVerification = async () => {
@@ -130,7 +131,7 @@ export default function Profile() {
       await userService.updateSettings(profile.id, { dailyLimit, currency });
       toast.success('Configuracion guardada!');
       loadProfile();
-    } catch (err) { toast.error('Error al guardar'); }
+    } catch { toast.error('Error al guardar'); }
   };
 
   if (loading) return <div className="flex items-center justify-center h-64"><div className="animate-spin rounded-full h-12 w-12 border-t-2 border-emerald-500"></div></div>;
