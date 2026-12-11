@@ -20,7 +20,7 @@ spec:
     spec:
       containers:
         - name: transaction-service
-          image: ghcr.io/bleidertcs/fintech-wallet/transaction-service:1.0.0 # x-release-please-version
+          image: ghcr.io/bleidertcs/fintech-wallet/transaction-service:1.1.0 # x-release-please-version
           imagePullPolicy: IfNotPresent
           securityContext:
             runAsNonRoot: true
@@ -58,7 +58,7 @@ spec:
             - name: OTEL_SERVICE_NAME
               value: "transaction-service"
             - name: OTEL_SERVICE_VERSION
-              value: "1.0.0" # x-release-please-version
+              value: "1.1.0" # x-release-please-version
             - name: DATABASE_URL
               valueFrom:
                 secretKeyRef:
