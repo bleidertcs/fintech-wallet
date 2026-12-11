@@ -24,10 +24,17 @@ describe('HealthController', () => {
     expect(res.timestamp).toBeDefined();
   });
 
-  it('should expose live, ready and startup endpoints uniformly', () => {
-    expect(controller.getLiveness().service).toBe('worker-service');
-    expect(controller.getReadiness().service).toBe('worker-service');
-    expect(controller.getStartup().startupComplete).toBe(true);
+  it('should expose live, ready and startup endpoints uniformly with version', () => {
+    process.env.OTEL_SERVICE_VERSION = '2.1.0';
+    const live = controller.getLiveness();
+    const ready = controller.getReadiness();
+    const startup = controller.getStartup();
+    delete process.env.OTEL_SERVICE_VERSION;
+    expect(live.service).toBe('worker-service');
+    expect(live.version).toBe('2.1.0');
+    expect(ready.version).toBe('2.1.0');
+    expect(startup.startupComplete).toBe(true);
+    expect(startup.version).toBe('2.1.0');
   });
 
   it('resolves service.version dynamically from environment', () => {

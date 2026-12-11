@@ -1,5 +1,6 @@
 import { Controller, Get } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiResponse } from '@nestjs/swagger';
+import { resolveServiceVersion } from '../../../infrastructure/telemetry/tracing';
 
 @ApiTags('Health')
 @Controller('health')
@@ -11,6 +12,7 @@ export class HealthController {
     return {
       status: 'OK',
       service: 'worker-service',
+      version: resolveServiceVersion(),
       timestamp: new Date().toISOString(),
     };
   }
@@ -21,6 +23,7 @@ export class HealthController {
     return {
       status: 'ok',
       service: 'worker-service',
+      version: resolveServiceVersion(),
       timestamp: new Date().toISOString(),
     };
   }
@@ -31,6 +34,7 @@ export class HealthController {
     return {
       status: 'ok',
       service: 'worker-service',
+      version: resolveServiceVersion(),
       timestamp: new Date().toISOString(),
     };
   }
@@ -42,6 +46,7 @@ export class HealthController {
       status: 'ok',
       startupComplete: true,
       service: 'worker-service',
+      version: resolveServiceVersion(),
     };
   }
 }

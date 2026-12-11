@@ -20,10 +20,13 @@ describe('HealthController & Telemetry Version (auth-service)', () => {
     controller = module.get<HealthController>(HealthController);
   });
 
-  it('exposes root GET /health delegating to liveness check', () => {
+  it('exposes root GET /health delegating to liveness check with service version', () => {
+    process.env.OTEL_SERVICE_VERSION = '2.1.0';
     const res = controller.check();
+    delete process.env.OTEL_SERVICE_VERSION;
     expect(res.status).toBe('ok');
     expect(res.service).toBe('auth-service');
+    expect(res.version).toBe('2.1.0');
   });
 
   it('resolves service.version dynamically from OTEL_SERVICE_VERSION, APP_VERSION, or default 1.0.0', () => {

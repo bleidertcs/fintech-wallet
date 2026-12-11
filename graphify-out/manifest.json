@@ -165,8 +165,8 @@
     "semantic_hash": ""
   },
   "frontend/package.json": {
-    "mtime": 1796917995.2493105,
-    "ast_hash": "6289c25b1833d057a103ca5e5a1e6500",
+    "mtime": 1796953347.3617446,
+    "ast_hash": "c5fb81a4fa2d4b8a084baeaabfc17f2f",
     "semantic_hash": ""
   },
   "frontend/src/App.jsx": {
@@ -660,8 +660,8 @@
     "semantic_hash": ""
   },
   "backend-nestjs/auth-service/package.json": {
-    "mtime": 1796917995.0822668,
-    "ast_hash": "db052756930260d99e13f7b8e4989031",
+    "mtime": 1796953303.7702928,
+    "ast_hash": "199fdb4b4de09a91fa5cf7e4c6970f78",
     "semantic_hash": ""
   },
   "backend-nestjs/auth-service/skills-lock.json": {
@@ -1010,8 +1010,8 @@
     "semantic_hash": ""
   },
   "backend-nestjs/notification-service/package.json": {
-    "mtime": 1787857396.961746,
-    "ast_hash": "56e87f04d01c128e8af3c1562dd2f3d8",
+    "mtime": 1796953351.1991892,
+    "ast_hash": "0618b9034e59cf1416ccb7c35ce349d0",
     "semantic_hash": ""
   },
   "backend-nestjs/notification-service/src/main.ts": {
@@ -1050,8 +1050,8 @@
     "semantic_hash": ""
   },
   "backend-nestjs/transaction-service/package.json": {
-    "mtime": 1787858985.5541136,
-    "ast_hash": "236354faa5071741ec3e32df574765c2",
+    "mtime": 1796953349.9876952,
+    "ast_hash": "7c1f2ab2768abc5a6c351e7d69fd49a6",
     "semantic_hash": ""
   },
   "backend-nestjs/transaction-service/src/adapters/inbound/rest/dto/money-request.dto.ts": {
@@ -1070,8 +1070,8 @@
     "semantic_hash": ""
   },
   "backend-nestjs/transaction-service/src/adapters/inbound/rest/health.controller.ts": {
-    "mtime": 1786559355.158623,
-    "ast_hash": "6e565a289600ead9c21d55eb4abf7d40",
+    "mtime": 1797000042.1180756,
+    "ast_hash": "bade60856143e6135909bdb611bad77f",
     "semantic_hash": ""
   },
   "backend-nestjs/transaction-service/src/adapters/inbound/rest/transaction.controller.spec.ts": {
@@ -1235,8 +1235,8 @@
     "semantic_hash": ""
   },
   "backend-nestjs/user-service/package.json": {
-    "mtime": 1787857380.202408,
-    "ast_hash": "63e66398df9c1093987fa4e9a78a5f30",
+    "mtime": 1796953348.5940716,
+    "ast_hash": "fa5b07aa964babfe30c9db4e785a0161",
     "semantic_hash": ""
   },
   "backend-nestjs/user-service/src/adapters/inbound/grpc/user.grpc.controller.ts": {
@@ -1375,8 +1375,8 @@
     "semantic_hash": ""
   },
   "backend-nestjs/worker-service/package.json": {
-    "mtime": 1796917995.1457355,
-    "ast_hash": "97476a1915157b5767ec57d2ff75b0c9",
+    "mtime": 1796953352.8915355,
+    "ast_hash": "608843d4fda5054e6d9386cf2fd0389e",
     "semantic_hash": ""
   },
   "backend-nestjs/worker-service/src/app.controller.spec.ts": {
@@ -1785,8 +1785,8 @@
     "semantic_hash": ""
   },
   "backend-nestjs/notification-service/src/adapters/inbound/rest/health.controller.ts": {
-    "mtime": 1786559410.0241795,
-    "ast_hash": "72d135c8a41fd2e7523297d96a62b3e0",
+    "mtime": 1797000042.4541712,
+    "ast_hash": "5d87da59433271946d487fbdfe7e15f5",
     "semantic_hash": ""
   },
   "backend-nestjs/notification-service/src/adapters/inbound/rest/notification.controller.ts": {
@@ -1870,8 +1870,8 @@
     "semantic_hash": ""
   },
   "backend-nestjs/notification-service/src/adapters/inbound/rest/health.controller.spec.ts": {
-    "mtime": 1786112432.6713262,
-    "ast_hash": "5d77b163dec8b5af180872dbeb62a374",
+    "mtime": 1796999894.5611207,
+    "ast_hash": "953ea529b4e068195cbd448f170833ff",
     "semantic_hash": ""
   },
   "backend-nestjs/notification-service/src/adapters/inbound/rest/notification.controller.spec.ts": {
@@ -1890,13 +1890,13 @@
     "semantic_hash": ""
   },
   "backend-nestjs/worker-service/src/adapters/inbound/rest/health.controller.spec.ts": {
-    "mtime": 1796917624.3558114,
-    "ast_hash": "4e908f9569b4c9bf610e9865aaf47da4",
+    "mtime": 1796999894.8669946,
+    "ast_hash": "dbb1a8b3d641392bfe22ec2e98ce8e63",
     "semantic_hash": ""
   },
   "backend-nestjs/worker-service/src/adapters/inbound/rest/health.controller.ts": {
-    "mtime": 1796917995.4102952,
-    "ast_hash": "b59eca34d6caf5ed0107a85f4b46c1d5",
+    "mtime": 1797000042.586137,
+    "ast_hash": "0c9f6543ede2a8d93f22ac4d2a6a2359",
     "semantic_hash": ""
   },
   "backend-nestjs/worker-service/src/adapters/inbound/rest/worker.controller.spec.ts": {
@@ -1990,8 +1990,8 @@
     "semantic_hash": ""
   },
   "backend-nestjs/auth-service/src/adapters/inbound/rest/health.controller.ts": {
-    "mtime": 1796917995.3442338,
-    "ast_hash": "aed9be1794cade27db6d725a9a891179",
+    "mtime": 1797000041.7645023,
+    "ast_hash": "81d8596e55ed6fbd04c8baf67cb60ca6",
     "semantic_hash": ""
   },
   "backend-nestjs/auth-service/src/adapters/outbound/trpc/user-profile-trpc.client.ts": {
@@ -2080,8 +2080,8 @@
     "semantic_hash": ""
   },
   "backend-nestjs/user-service/src/adapters/inbound/rest/health.controller.ts": {
-    "mtime": 1787150254.3249524,
-    "ast_hash": "0430054fe2656afe39ac330f4453ddb6",
+    "mtime": 1797000041.8954918,
+    "ast_hash": "9b2a7170550ce9934d71fe2fa9ba5c7d",
     "semantic_hash": ""
   },
   "backend-nestjs/user-service/src/adapters/inbound/trpc/user-trpc.router.ts": {
@@ -2110,8 +2110,8 @@
     "semantic_hash": ""
   },
   "scripts/e2e-test-suite/package.json": {
-    "mtime": 1786130563.325723,
-    "ast_hash": "a3ac994148e34a59f0cdbabe7468b6a0",
+    "mtime": 1796953434.7511475,
+    "ast_hash": "426f42c8444c6d2c02b43d4e4adf6d32",
     "semantic_hash": ""
   },
   "scripts/e2e-test-suite/run-e2e.ps1": {
@@ -2205,7 +2205,7 @@
     "semantic_hash": ""
   },
   "k8s/helm/fintech-wallet/templates/auth-service.yaml": {
-    "mtime": 1796930848.7797356,
+    "mtime": 1796931188.8975587,
     "ast_hash": "e1caece33096b20c58b71a04ac2e1d91",
     "semantic_hash": ""
   },
@@ -2275,7 +2275,7 @@
     "semantic_hash": ""
   },
   "k8s/helm/fintech-wallet/templates/worker-service.yaml": {
-    "mtime": 1796930849.6328156,
+    "mtime": 1796931189.9780242,
     "ast_hash": "db46b59c067b5140f4ee8965253c6903",
     "semantic_hash": ""
   },
@@ -2855,8 +2855,8 @@
     "semantic_hash": ""
   },
   "backend-nestjs/auth-service/src/adapters/inbound/rest/health.controller.spec.ts": {
-    "mtime": 1796917624.2942824,
-    "ast_hash": "4124512e81028580eac5cfe148816a18",
+    "mtime": 1796999893.617247,
+    "ast_hash": "6b47a25c0505cc4b0f35ff8fca6f9721",
     "semantic_hash": ""
   },
   "release-please-config.json": {
@@ -2865,18 +2865,18 @@
     "semantic_hash": ""
   },
   ".github/workflows/_container-build.yml": {
-    "mtime": 1796930892.4631758,
-    "ast_hash": "ab047262be1a0a2b16cc09da8d14ce3f",
+    "mtime": 1796998497.1954374,
+    "ast_hash": "9652afbe1306e1d029613db868a422eb",
     "semantic_hash": ""
   },
   ".github/workflows/ci.yml": {
-    "mtime": 1796930908.6762547,
-    "ast_hash": "0e9100a6193435e1a8e97a10dbf2f57a",
+    "mtime": 1796998497.3737378,
+    "ast_hash": "db4e8a13e044ac96438ea1fc1bb7fbce",
     "semantic_hash": ""
   },
   ".github/workflows/release-please.yml": {
-    "mtime": 1796929631.6633658,
-    "ast_hash": "77d5670c8bef55b6b6266217d8f59ccb",
+    "mtime": 1796998851.5719738,
+    "ast_hash": "96078c774d3fb6d50d96e715a54e9cbf",
     "semantic_hash": ""
   },
   "docs/design-patterns.md": {
@@ -2930,8 +2930,28 @@
     "semantic_hash": ""
   },
   "k8s/security/kyverno-verify-images.yaml": {
-    "mtime": 1796930798.4532096,
-    "ast_hash": "76939c7127d5265ed02e41f37835a05c",
+    "mtime": 1796998497.8204837,
+    "ast_hash": "31b87aeb5ed5d6e9b082bd260a7e2714",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/notification-service/src/app.module.ts": {
+    "mtime": 1796932016.326426,
+    "ast_hash": "8798930e0357f7c121f6d1962a62cfe5",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/transaction-service/src/adapters/inbound/rest/health.controller.spec.ts": {
+    "mtime": 1796999894.1998878,
+    "ast_hash": "fb668219511e74866e23ec32333b279d",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/user-service/src/adapters/inbound/rest/health.controller.spec.ts": {
+    "mtime": 1796999893.8177948,
+    "ast_hash": "85675c615bb29799cd996ea346f61844",
+    "semantic_hash": ""
+  },
+  "docs/superpowers/plans/2026-12-11-fintech-features-roadmap.md": {
+    "mtime": 1797000726.946001,
+    "ast_hash": "6492111edf8174fb089a6884e628dc97",
     "semantic_hash": ""
   }
 }
