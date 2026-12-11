@@ -95,6 +95,7 @@ jobs:
       contents: read
       packages: write
       id-token: write
+      attestations: write
       security-events: write
     strategy:
       fail-fast: false
@@ -120,6 +121,7 @@ jobs:
       contents: read
       packages: write
       id-token: write
+      attestations: write
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -127,17 +129,8 @@ jobs:
       - name: Set up Helm
         uses: azure/setup-helm@v5
 
-      - name: Install Sigstore Cosign
-        uses: sigstore/cosign-installer@v4.1.4
-
-      - name: Log in to GitHub Container Registry (for Cosign)
-        uses: docker/login-action@v4
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Lint, Package, Push & Sign Helm Chart OCI
+      - name: Lint, Package & Push Helm Chart OCI
+        id: helm_push
         env:
           HELM_VERSION: ${{ needs.release-please.outputs.helm_version }}
           REPO_OWNER: ${{ github.repository_owner }}
@@ -154,5 +147,12 @@ jobs:
             echo "::error::Failed to extract Helm OCI chart digest"
             exit 1
           fi
-          cosign sign --yes "ghcr.io/${OWNER_LOWER}/charts/fintech-wallet@${CHART_DIGEST}"
-          echo "Published & signed oci://ghcr.io/${OWNER_LOWER}/charts/fintech-wallet:${HELM_VERSION} (${CHART_DIGEST})" >> "${GITHUB_STEP_SUMMARY}"
+          echo "chart_repo=ghcr.io/${OWNER_LOWER}/charts/fintech-wallet" >> "${GITHUB_OUTPUT}"
+          echo "chart_digest=${CHART_DIGEST}" >> "${GITHUB_OUTPUT}"
+
+      - name: Attest Helm OCI Chart provenance
+        uses: actions/attest-build-provenance@v4
+        with:
+          subject-name: ${{ steps.helm_push.outputs.chart_repo }}
+          subject-digest: ${{ steps.helm_push.outputs.chart_digest }}
+          push-to-registry: true

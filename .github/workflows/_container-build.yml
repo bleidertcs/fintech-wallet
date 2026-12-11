@@ -39,6 +39,7 @@ jobs:
       contents: read
       packages: write
       id-token: write
+      attestations: write
       security-events: write
 
     steps:
@@ -200,15 +201,10 @@ jobs:
             org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
           cache-from: type=gha,scope=${{ inputs.component }}
 
-      - name: Install Sigstore Cosign
+      - name: Attest build provenance (SLSA + OCI Registry)
         if: inputs.push
-        uses: sigstore/cosign-installer@v4.1.4
-
-      - name: Sign GHCR image digest with Cosign Keyless OIDC
-        if: inputs.push
-        env:
-          GHCR_REPO: ${{ steps.meta.outputs.ghcr_repo }}
-          IMAGE_DIGEST: ${{ steps.build-push.outputs.digest }}
-        run: |
-          cosign sign --yes "${GHCR_REPO}@${IMAGE_DIGEST}"
-          echo "Signed ${GHCR_REPO}@${IMAGE_DIGEST}" >> "${GITHUB_STEP_SUMMARY}"
+        uses: actions/attest-build-provenance@v4
+        with:
+          subject-name: ${{ steps.meta.outputs.ghcr_repo }}
+          subject-digest: ${{ steps.build-push.outputs.digest }}
+          push-to-registry: true

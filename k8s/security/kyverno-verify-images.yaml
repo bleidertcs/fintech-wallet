@@ -14,9 +14,10 @@ metadata:
     policies.kyverno.io/category: Supply Chain Security
     policies.kyverno.io/severity: high
     policies.kyverno.io/description: >-
-      Verifica que todas las imágenes de FinTech Wallet publicadas en GHCR estén
-      firmadas con Sigstore Cosign Keyless OIDC desde GitHub Actions del
-      repositorio bleidertcs/fintech-wallet.
+      Verifica que todas las imágenes de FinTech Wallet publicadas en GHCR cuenten
+      con atestación SLSA Build Provenance (actions/attest-build-provenance) desde
+      GitHub Actions del repositorio bleidertcs/fintech-wallet.
+      Verificación CLI: gh attestation verify oci://ghcr.io/bleidertcs/fintech-wallet/<svc>:<tag> --owner bleidertcs
 spec:
   validationFailureAction: Audit
   background: false
