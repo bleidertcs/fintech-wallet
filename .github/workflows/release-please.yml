@@ -128,7 +128,7 @@ jobs:
         uses: azure/setup-helm@v5
 
       - name: Install Sigstore Cosign
-        uses: sigstore/cosign-installer@v4
+        uses: sigstore/cosign-installer@v4.1.4
 
       - name: Log in to GitHub Container Registry (for Cosign)
         uses: docker/login-action@v4

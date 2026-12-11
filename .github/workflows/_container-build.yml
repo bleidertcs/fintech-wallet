@@ -202,7 +202,7 @@ jobs:
 
       - name: Install Sigstore Cosign
         if: inputs.push
-        uses: sigstore/cosign-installer@v4
+        uses: sigstore/cosign-installer@v4.1.4
 
       - name: Sign GHCR image digest with Cosign Keyless OIDC
         if: inputs.push
