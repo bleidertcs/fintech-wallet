@@ -1,6 +1,6 @@
 {
   "name": "worker-service",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "FinTech Wallet Worker Service (NestJS 11)",
   "author": "FinTech DevOps Team",
   "private": true,

@@ -20,7 +20,7 @@ spec:
     spec:
       containers:
         - name: auth-service
-          image: ghcr.io/bleidertcs/fintech-wallet/auth-service:1.0.0 # x-release-please-version
+          image: ghcr.io/bleidertcs/fintech-wallet/auth-service:1.1.0 # x-release-please-version
           imagePullPolicy: IfNotPresent
           securityContext:
             runAsNonRoot: true
@@ -84,7 +84,7 @@ spec:
             - name: OTEL_SERVICE_NAME
               value: "auth-service"
             - name: OTEL_SERVICE_VERSION
-              value: "1.0.0" # x-release-please-version
+              value: "1.1.0" # x-release-please-version
           resources:
             requests:
               memory: "256Mi"
