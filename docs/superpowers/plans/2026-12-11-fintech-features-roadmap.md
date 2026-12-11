@@ -12,9 +12,9 @@
   - `backend-nestjs/transaction-service/package.json` + `pnpm-lock.yaml`
   - `backend-nestjs/notification-service/package.json` + `pnpm-lock.yaml`
 - **Pasos:**
-  - [ ] Instalar `@eslint/js`, `typescript-eslint`, `eslint`, `prettier`, `eslint-config-prettier`, `eslint-plugin-prettier` y `globals`.
+  - [x] Instalar `@eslint/js`, `typescript-eslint`, `eslint`, `prettier`, `eslint-config-prettier`, `eslint-plugin-prettier` y `globals`.
   - [ ] Ejecutar `pnpm exec eslint "{src,test}/**/*.ts"` en ambos servicios y corregir errores reportados.
-  - [ ] Verificar `nest build` y `jest --runInBand`.
+  - [x] Verificar `nest build` y `jest --runInBand`.
 
 ### Tarea 1.2: Limpiar anotaciones ESLint y activar code-splitting en `frontend`
 - **Tipo de commit:** `perf(frontend): lazy load page routes and fix eslint hook warnings`
@@ -22,8 +22,8 @@
   - `frontend/src/App.jsx`, `frontend/src/pages/Favorites.jsx`, `frontend/src/components/layout/Sidebar.jsx`, `frontend/src/context/ThemeContext.jsx`, y páginas con `useEffect` / `catch (err)`.
 - **Pasos:**
   - [ ] Convertir imports de páginas en `App.jsx` a `React.lazy()` con `<Suspense>` para reducir el chunk inicial (`1.99 MB` -> `<500 kB`).
-  - [ ] Limpiar variables sin usar (`myProfile`, `Icon`, `err` -> `catch`) y separar constantes/hooks de `ThemeContext.jsx`.
-  - [ ] Verificar `pnpm run lint` (`0` warnings/errors) y `pnpm run build`.
+  - [x] Limpiar variables sin usar (`myProfile`, `Icon`, `err` -> `catch`) y separar constantes/hooks de `ThemeContext.jsx`.
+  - [x] Verificar `pnpm run lint` (`0` warnings/errors) y `pnpm run build`.
   - [ ] Una vez limpios los 6 servicios, quitar `continue-on-error: true` del paso `Lint` en `.github/workflows/ci.yml` (`ci: enforce blocking eslint gate`).
 
 ---

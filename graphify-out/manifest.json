@@ -180,18 +180,18 @@
     "semantic_hash": ""
   },
   "frontend/src/components/layout/Sidebar.jsx": {
-    "mtime": 1784124280.5377488,
-    "ast_hash": "14073f6dee8a91fdd2c7b04badb82c63",
+    "mtime": 1797001458.2194538,
+    "ast_hash": "19e85ed985235cfd5fed62cd84ebc42d",
     "semantic_hash": ""
   },
   "frontend/src/context/AuthContext.jsx": {
-    "mtime": 1786545395.1253414,
-    "ast_hash": "27746dd798a02c1a4ddc392b0ce0afcc",
+    "mtime": 1797001458.336328,
+    "ast_hash": "a4b48aa449861462adbbc25a14cffb74",
     "semantic_hash": ""
   },
   "frontend/src/context/ThemeContext.jsx": {
-    "mtime": 1784124280.5401156,
-    "ast_hash": "af15796777e858da83ede6a9cd9b1107",
+    "mtime": 1797001458.4482286,
+    "ast_hash": "1a954c2a1d82a621a4d37c05de114e95",
     "semantic_hash": ""
   },
   "frontend/src/main.jsx": {
@@ -200,23 +200,23 @@
     "semantic_hash": ""
   },
   "frontend/src/pages/Admin.jsx": {
-    "mtime": 1787672094.2765954,
-    "ast_hash": "7f9866c1c882598cdd476e7a63d90bf9",
+    "mtime": 1797001536.576845,
+    "ast_hash": "402896d39368f49f8d142dc69564c687",
     "semantic_hash": ""
   },
   "frontend/src/pages/Dashboard.jsx": {
-    "mtime": 1787672109.2466395,
-    "ast_hash": "68cdeaf6d02492f6eb4005026bf777d2",
+    "mtime": 1797001536.7556937,
+    "ast_hash": "f0f6c580f419b49945f62fed5331837f",
     "semantic_hash": ""
   },
   "frontend/src/pages/Favorites.jsx": {
-    "mtime": 1784733164.944881,
-    "ast_hash": "6116f16db18e653257060118d107dc49",
+    "mtime": 1797001536.864047,
+    "ast_hash": "773c9662784baff1b71e2df3717f018f",
     "semantic_hash": ""
   },
   "frontend/src/pages/History.jsx": {
-    "mtime": 1787672142.4468803,
-    "ast_hash": "9f335ad9d7627ce559346316228e58e4",
+    "mtime": 1797001537.0621219,
+    "ast_hash": "30c4ec6aea7e66710554deca0a312b0b",
     "semantic_hash": ""
   },
   "frontend/src/pages/Login.jsx": {
@@ -225,18 +225,18 @@
     "semantic_hash": ""
   },
   "frontend/src/pages/Notifications.jsx": {
-    "mtime": 1787672156.616365,
-    "ast_hash": "d0ffe1551bbeb6a127af11c67fd54ea8",
+    "mtime": 1797001537.297183,
+    "ast_hash": "f5e7e74618306987c49fdca9f5da7057",
     "semantic_hash": ""
   },
   "frontend/src/pages/Profile.jsx": {
-    "mtime": 1787672089.7222078,
-    "ast_hash": "faf591c4428dbf70e5d9ec87c6aefa7f",
+    "mtime": 1797001537.6873722,
+    "ast_hash": "2830f7526820b3aac52c48b324ce9205",
     "semantic_hash": ""
   },
   "frontend/src/pages/QRPage.jsx": {
-    "mtime": 1786545435.467521,
-    "ast_hash": "ba46f6ec290e2e9e3c0998b02e75e99d",
+    "mtime": 1797001537.7898214,
+    "ast_hash": "04f1e6179fb89d47b268c3f071866677",
     "semantic_hash": ""
   },
   "frontend/src/pages/Register.jsx": {
@@ -245,23 +245,23 @@
     "semantic_hash": ""
   },
   "frontend/src/pages/RequestMoney.jsx": {
-    "mtime": 1787672151.6023045,
-    "ast_hash": "dfb4dbda2ed26a0da61f2326179d02f6",
+    "mtime": 1797001537.8751957,
+    "ast_hash": "ad6a86fd4a36e8a9646a375728866a33",
     "semantic_hash": ""
   },
   "frontend/src/pages/Transfer.jsx": {
-    "mtime": 1787672117.763879,
-    "ast_hash": "82f09e77989f4ebbad9c456570351ab8",
+    "mtime": 1797001537.9954915,
+    "ast_hash": "3355a67e4ff9af783639a31aa563a767",
     "semantic_hash": ""
   },
   "frontend/src/pages/VerifyEmail.jsx": {
-    "mtime": 1784124280.5499978,
-    "ast_hash": "b27cdabdde7eb9d5b7dcb3990cd04001",
+    "mtime": 1797001502.3366375,
+    "ast_hash": "6f989890fe31f78026539f4e027ca76c",
     "semantic_hash": ""
   },
   "frontend/src/pages/Wallet.jsx": {
-    "mtime": 1787672127.036932,
-    "ast_hash": "7d1f2efe37826571793bd65d97e8e72a",
+    "mtime": 1797001621.0528715,
+    "ast_hash": "2f47e3e1a47360ec46c93ecede78524c",
     "semantic_hash": ""
   },
   "frontend/src/services/api.js": {
@@ -1010,8 +1010,8 @@
     "semantic_hash": ""
   },
   "backend-nestjs/notification-service/package.json": {
-    "mtime": 1796953351.1991892,
-    "ast_hash": "0618b9034e59cf1416ccb7c35ce349d0",
+    "mtime": 1797001398.724306,
+    "ast_hash": "c0a4f4775fbe5d814768b838a4bc069f",
     "semantic_hash": ""
   },
   "backend-nestjs/notification-service/src/main.ts": {
@@ -1050,8 +1050,8 @@
     "semantic_hash": ""
   },
   "backend-nestjs/transaction-service/package.json": {
-    "mtime": 1796953349.9876952,
-    "ast_hash": "7c1f2ab2768abc5a6c351e7d69fd49a6",
+    "mtime": 1797001340.704798,
+    "ast_hash": "a3fcab2acd327489bb94b6c54ef806d6",
     "semantic_hash": ""
   },
   "backend-nestjs/transaction-service/src/adapters/inbound/rest/dto/money-request.dto.ts": {
@@ -2950,8 +2950,8 @@
     "semantic_hash": ""
   },
   "docs/superpowers/plans/2026-12-11-fintech-features-roadmap.md": {
-    "mtime": 1797000726.946001,
-    "ast_hash": "6492111edf8174fb089a6884e628dc97",
+    "mtime": 1797001723.6841214,
+    "ast_hash": "19ff6c3f4a1ba22273a5bcd28ad30aa2",
     "semantic_hash": ""
   }
 }
