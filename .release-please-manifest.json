@@ -1,0 +1,9 @@
+{
+  "backend-nestjs/auth-service": "1.0.0",
+  "backend-nestjs/user-service": "1.0.0",
+  "backend-nestjs/transaction-service": "1.0.0",
+  "backend-nestjs/notification-service": "1.0.0",
+  "backend-nestjs/worker-service": "1.0.0",
+  "frontend": "1.0.0",
+  "k8s/helm/fintech-wallet": "1.0.0"
+}

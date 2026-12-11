@@ -9,6 +9,7 @@ import { Resource } from '@opentelemetry/resources';
 const provider = new WebTracerProvider({
   resource: new Resource({
     'service.name': 'frontend-wallet',
+    'service.version': import.meta.env.VITE_APP_VERSION || '1.0.0',
   }),
 });
 

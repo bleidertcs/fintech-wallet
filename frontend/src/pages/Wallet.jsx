@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { userService } from '../services/api';
 import toast from 'react-hot-toast';
@@ -11,19 +11,14 @@ export default function Wallet() {
   const [loading, setLoading] = useState(false);
   const [mode, setMode] = useState('deposit'); // deposit or withdraw
 
-  useEffect(() => {
-    if (user?.email) {
-      loadProfile();
-    }
-  }, [user]);
-
-  const loadProfile = async () => {
+  const loadProfile = useCallback(async () => {
     if (!user?.email) return;
     try {
-      const res = await userService.getAll();
-      const allUsers = res.data || [];
-      let me = allUsers.find((u) => u.email?.trim().toLowerCase() === user.email?.trim().toLowerCase());
-      if (!me) {
+      let me = null;
+      try {
+        const res = await userService.getProfileByEmail(user.email);
+        me = res.data;
+      } catch {
         try {
           const createRes = await userService.create({
             name: user.email.split('@')[0],
@@ -39,7 +34,13 @@ export default function Wallet() {
     } catch (err) {
       console.error('Error:', err);
     }
-  };
+  }, [user]);
+
+  useEffect(() => {
+    if (user?.email) {
+      void Promise.resolve().then(() => loadProfile());
+    }
+  }, [user, loadProfile]);
 
 
   const handleSubmit = async (e) => {
@@ -86,7 +87,7 @@ export default function Wallet() {
         <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-6">
           <p className="text-sm text-gray-500 dark:text-gray-400">Tu balance actual</p>
           <p className="text-2xl font-bold text-emerald-600 dark:text-emerald-400 mt-1">
-            ${profile.balance?.toLocaleString('es-AR', { minimumFractionDigits: 2 })}
+            Bs. {profile.balance?.toLocaleString('es-VE', { minimumFractionDigits: 2 })}
           </p>
         </div>
       )}

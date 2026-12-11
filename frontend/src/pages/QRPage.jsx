@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useNavigate } from 'react-router-dom';
 import { userService } from '../services/api';
@@ -14,9 +14,52 @@ export default function QRPage() {
   const [scannedUser, setScannedUser] = useState(null);
   const scannerRef = useRef(null);
 
-  useEffect(() => {
-    loadProfile();
+  const loadProfile = useCallback(async () => {
+    if (!user?.email) return;
+    try {
+      let me = null;
+      try {
+        const res = await userService.getProfileByEmail(user.email);
+        me = res.data;
+      } catch {
+        try {
+          const createRes = await userService.create({
+            name: user.email.split('@')[0],
+            email: user.email,
+            balance: 10000,
+          });
+          me = createRes.data;
+        } catch (createErr) {
+          console.error('Error auto-creating profile:', createErr);
+        }
+      }
+      setProfile(me);
+    } catch (err) {
+      console.error(err);
+    }
+  }, [user]);
+
+  const onScanSuccess = useCallback(async (text) => {
+    try {
+      const data = JSON.parse(text);
+      if (data.type === 'fintech-pay' && data.userId) {
+        const userRes = await userService.getById(data.userId);
+        setScannedUser(userRes.data);
+        if (scannerRef.current) {
+          scannerRef.current.clear().catch(() => {});
+          scannerRef.current = null;
+        }
+      }
+    } catch (e) {
+      console.error('Invalid QR:', e);
+    }
   }, []);
+
+  const onScanError = useCallback(() => {}, []);
+
+  useEffect(() => {
+    void Promise.resolve().then(() => loadProfile());
+  }, [loadProfile]);
 
   useEffect(() => {
     if (mode === 'scan' && !scannerRef.current) {
@@ -34,49 +77,7 @@ export default function QRPage() {
         scannerRef.current = null;
       }
     };
-  }, [mode]);
-
-  const loadProfile = async () => {
-    if (!user?.email) return;
-    try {
-      const res = await userService.getAll();
-      const allUsers = res.data || [];
-      let me = allUsers.find((u) => u.email?.trim().toLowerCase() === user.email?.trim().toLowerCase());
-      if (!me) {
-        try {
-          const createRes = await userService.create({
-            name: user.email.split('@')[0],
-            email: user.email,
-            balance: 10000,
-          });
-          me = createRes.data;
-        } catch (createErr) {
-          console.error('Error auto-creating profile:', createErr);
-        }
-      }
-      setProfile(me);
-    } catch (err) {
-      console.error(err);
-    }
-  };
-
-  const onScanSuccess = async (text) => {
-    try {
-      const data = JSON.parse(text);
-      if (data.type === 'fintech-pay' && data.userId) {
-        const userRes = await userService.getById(data.userId);
-        setScannedUser(userRes.data);
-        if (scannerRef.current) {
-          scannerRef.current.clear().catch(() => {});
-          scannerRef.current = null;
-        }
-      }
-    } catch (e) {
-      console.error('Invalid QR:', e);
-    }
-  };
-
-  const onScanError = () => {};
+  }, [mode, onScanSuccess, onScanError]);
 
   const qrData = profile
     ? JSON.stringify({ type: 'fintech-pay', userId: profile.id, name: profile.name, email: profile.email })

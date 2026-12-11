@@ -1,21 +1,16 @@
-import { createContext, useContext, useState, useEffect } from 'react';
+import { createContext, useContext, useState } from 'react';
 import { authService, userService } from '../services/api';
 
 const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
-  const [user, setUser] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [pendingTotp, setPendingTotp] = useState(null); // email waiting for 2FA
-
-  useEffect(() => {
+  const [user, setUser] = useState(() => {
     const token = localStorage.getItem('token');
     const savedUser = localStorage.getItem('user');
-    if (token && savedUser) {
-      setUser(JSON.parse(savedUser));
-    }
-    setLoading(false);
-  }, []);
+    return token && savedUser ? JSON.parse(savedUser) : null;
+  });
+  const [loading] = useState(false);
+  const [pendingTotp, setPendingTotp] = useState(null); // email waiting for 2FA
 
   const login = async (email, password) => {
     const res = await authService.login(email, password);
@@ -27,6 +22,17 @@ export function AuthProvider({ children }) {
     }
 
     localStorage.setItem('token', data.token);
+    try {
+      const profileRes = await userService.getProfileByEmail(email);
+      const profile = profileRes.data;
+      if (profile) {
+        data.id = profile.id;
+        data.name = profile.name;
+        data.balance = profile.balance;
+      }
+    } catch (e) {
+      console.warn("No se pudo obtener el perfil de usuario en login:", e);
+    }
     localStorage.setItem('user', JSON.stringify(data));
     setUser(data);
     return data;
@@ -36,6 +42,17 @@ export function AuthProvider({ children }) {
     const res = await authService.verifyTotp(email, code);
     const data = res.data;
     localStorage.setItem('token', data.token);
+    try {
+      const profileRes = await userService.getProfileByEmail(email);
+      const profile = profileRes.data;
+      if (profile) {
+        data.id = profile.id;
+        data.name = profile.name;
+        data.balance = profile.balance;
+      }
+    } catch (e) {
+      console.warn("No se pudo obtener el perfil de usuario en verifyTotp:", e);
+    }
     localStorage.setItem('user', JSON.stringify(data));
     setUser(data);
     setPendingTotp(null);
@@ -43,10 +60,11 @@ export function AuthProvider({ children }) {
   };
 
   const register = async (name, email, password) => {
-    const res = await authService.register(email, password);
+    const res = await authService.register(email, password, name);
     const data = res.data;
-    localStorage.setItem('token', data.token);
-    await userService.create({ name, email, balance: 10000 });
+    if (data.token) {
+      localStorage.setItem('token', data.token);
+    }
     localStorage.setItem('user', JSON.stringify(data));
     setUser(data);
     return data;
@@ -71,4 +89,5 @@ export function AuthProvider({ children }) {
   );
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const useAuth = () => useContext(AuthContext);

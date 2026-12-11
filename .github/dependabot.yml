@@ -1,0 +1,48 @@
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    commit-message:
+      prefix: "ci"
+    labels:
+      - "dependencies"
+      - "ci"
+
+  - package-ecosystem: "docker"
+    directories:
+      - "/"
+      - "/frontend"
+      - "/backend-nestjs/auth-service"
+      - "/backend-nestjs/user-service"
+      - "/backend-nestjs/transaction-service"
+      - "/backend-nestjs/notification-service"
+      - "/backend-nestjs/worker-service"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    commit-message:
+      prefix: "build"
+    labels:
+      - "dependencies"
+      - "containers"
+
+  - package-ecosystem: "npm"
+    directories:
+      - "/frontend"
+      - "/backend-nestjs/auth-service"
+      - "/backend-nestjs/user-service"
+      - "/backend-nestjs/transaction-service"
+      - "/backend-nestjs/notification-service"
+      - "/backend-nestjs/worker-service"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 10
+    commit-message:
+      prefix: "fix"
+    labels:
+      - "dependencies"
+      - "security"

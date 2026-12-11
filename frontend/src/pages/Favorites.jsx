@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { userService } from '../services/api';
@@ -15,7 +15,6 @@ export default function Favorites() {
   const { user } = useAuth();
   const navigate = useNavigate();
   const [users, setUsers] = useState([]);
-  const [myProfile, setMyProfile] = useState(null);
   const [favorites, setFavorites] = useState(() => {
     const saved = localStorage.getItem('favorites');
     return saved ? JSON.parse(saved) : [];
@@ -23,29 +22,28 @@ export default function Favorites() {
   const [showAdd, setShowAdd] = useState(false);
   const [search, setSearch] = useState('');
 
-  useEffect(() => {
-    if (user?.email) {
-      loadUsers();
-    }
-  }, [user]);
-
-  useEffect(() => {
-    localStorage.setItem('favorites', JSON.stringify(favorites));
-  }, [favorites]);
-
-  const loadUsers = async () => {
+  const loadUsers = useCallback(async () => {
     if (!user?.email) return;
     try {
       const res = await userService.getAll();
       const allUsers = res.data || [];
       const me = allUsers.find((u) => u.email?.trim().toLowerCase() === user.email?.trim().toLowerCase());
-      setMyProfile(me);
       setUsers(allUsers.filter((u) => u.id !== me?.id));
 
     } catch (err) {
       console.error('Error:', err);
     }
-  };
+  }, [user]);
+
+  useEffect(() => {
+    if (user?.email) {
+      void Promise.resolve().then(() => loadUsers());
+    }
+  }, [user, loadUsers]);
+
+  useEffect(() => {
+    localStorage.setItem('favorites', JSON.stringify(favorites));
+  }, [favorites]);
 
   const addFavorite = (u) => {
     if (!favorites.find((f) => f.id === u.id)) {

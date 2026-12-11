@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useLocation } from 'react-router-dom';
 import { userService, transactionService } from '../services/api';
@@ -10,25 +10,12 @@ export default function Transfer() {
   const location = useLocation();
   const [users, setUsers] = useState([]);
   const [myProfile, setMyProfile] = useState(null);
-  const [toUserId, setToUserId] = useState('');
+  const [toUserId, setToUserId] = useState(() => location.state?.selectedUser?.id?.toString() || '');
   const [amount, setAmount] = useState('');
   const [search, setSearch] = useState('');
   const [loading, setLoading] = useState(false);
 
-  useEffect(() => {
-    if (user?.email) {
-      loadUsers();
-    }
-  }, [user]);
-
-  // Pre-select user from QR scan or other navigation
-  useEffect(() => {
-    if (location.state?.selectedUser) {
-      setToUserId(location.state.selectedUser.id.toString());
-    }
-  }, [location.state]);
-
-  const loadUsers = async () => {
+  const loadUsers = useCallback(async () => {
     if (!user?.email) return;
     try {
       const res = await userService.getAll();
@@ -54,7 +41,13 @@ export default function Transfer() {
     } catch (err) {
       console.error('Error loading users:', err);
     }
-  };
+  }, [user]);
+
+  useEffect(() => {
+    if (user?.email) {
+      void Promise.resolve().then(() => loadUsers());
+    }
+  }, [user, loadUsers]);
 
 
   const filteredUsers = users.filter((u) => {
@@ -109,7 +102,7 @@ export default function Transfer() {
         <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-6">
           <p className="text-sm text-gray-500 dark:text-gray-400">Tu balance actual</p>
           <p className="text-2xl font-bold text-emerald-600 dark:text-emerald-400 mt-1">
-            ${myProfile.balance?.toLocaleString('es-AR', { minimumFractionDigits: 2 })}
+            Bs. {myProfile.balance?.toLocaleString('es-VE', { minimumFractionDigits: 2 })}
           </p>
         </div>
       )}

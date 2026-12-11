@@ -1,0 +1,50 @@
+# ==============================================================================
+# ARGOCD GITOPS APPLICATION - FINTECH WALLET
+# ==============================================================================
+# Fuente activa por defecto: ruta Git del Helm Chart en 'main' para desplegar
+# automáticamente cualquier actualización de tag en values.yaml creada por
+# Release Please (SemVer independiente por microservicio).
+#
+# Alternativa Helm OCI Registry (si prefieres fijar despliegues por versión
+# inmutable del Chart publicada en GHCR):
+#   source:
+#     repoURL: ghcr.io/bleidertcs/charts
+#     chart: fintech-wallet
+#     targetRevision: 1.0.0
+#     helm:
+#       releaseName: fintech
+# ==============================================================================
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: fintech-wallet
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/bleidertcs/fintech-wallet.git
+    targetRevision: main
+    path: k8s/helm/fintech-wallet
+    helm:
+      releaseName: fintech
+      valueFiles:
+        - values.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: fintech
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+      - PrunePropagationPolicy=foreground
+      - PruneLast=true
+    retry:
+      limit: 3
+      backoff:
+        duration: 10s
+        factor: 2
+        maxDuration: 3m

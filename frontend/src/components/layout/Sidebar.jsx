@@ -60,10 +60,12 @@ export default function Sidebar({ open, onClose }) {
         </div>
 
         <nav className="flex-1 p-4 space-y-1 overflow-y-auto">
-          {allLinks.map(({ to, label, icon: Icon }) => (
+          {allLinks.map((item) => {
+            const Icon = item.icon;
+            return (
             <NavLink
-              key={to}
-              to={to}
+              key={item.to}
+              to={item.to}
               onClick={onClose}
               className={({ isActive }) =>
                 `flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-colors ${
@@ -74,9 +76,10 @@ export default function Sidebar({ open, onClose }) {
               }
             >
               <Icon className="w-5 h-5" />
-              {label}
+              {item.label}
             </NavLink>
-          ))}
+            );
+          })}
         </nav>
 
         <div className="p-4 border-t border-gray-200 dark:border-gray-700 space-y-1">

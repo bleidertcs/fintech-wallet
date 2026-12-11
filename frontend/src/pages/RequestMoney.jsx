@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { userService, transactionService } from '../services/api';
 import toast from 'react-hot-toast';
@@ -22,13 +22,7 @@ export default function RequestMoney() {
   const [loading, setLoading] = useState(false);
   const [tab, setTab] = useState('send'); // send or received
 
-  useEffect(() => {
-    if (user?.email) {
-      loadData();
-    }
-  }, [user]);
-
-  const loadData = async () => {
+  const loadData = useCallback(async () => {
     if (!user?.email) return;
     try {
       const usersRes = await userService.getAll();
@@ -56,7 +50,13 @@ export default function RequestMoney() {
     } catch (err) {
       console.error(err);
     }
-  };
+  }, [user]);
+
+  useEffect(() => {
+    if (user?.email) {
+      void Promise.resolve().then(() => loadData());
+    }
+  }, [user, loadData]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -104,7 +104,7 @@ export default function RequestMoney() {
       await transactionService.rejectRequest(id);
       toast.success('Solicitud rechazada');
       loadData();
-    } catch (err) {
+    } catch {
       toast.error('Error al rechazar');
     }
   };
@@ -196,7 +196,7 @@ export default function RequestMoney() {
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="text-sm font-medium text-gray-900 dark:text-white">Usuario #{r.requesterId} te pide</p>
-                      <p className="text-lg font-bold text-emerald-600 dark:text-emerald-400">${r.amount?.toLocaleString('es-AR', { minimumFractionDigits: 2 })}</p>
+                      <p className="text-lg font-bold text-emerald-600 dark:text-emerald-400">Bs. {r.amount?.toLocaleString('es-VE', { minimumFractionDigits: 2 })}</p>
                       {r.message && <p className="text-xs text-gray-500 mt-1">"{r.message}"</p>}
                     </div>
                   </div>
@@ -225,7 +225,7 @@ export default function RequestMoney() {
                 <div key={r.id} className="px-4 py-3 flex items-center justify-between">
                   <div>
                     <p className="text-sm text-gray-900 dark:text-white">Pediste a usuario #{r.targetId}</p>
-                    <p className="text-sm font-bold text-emerald-600 dark:text-emerald-400">${r.amount?.toLocaleString('es-AR', { minimumFractionDigits: 2 })}</p>
+                    <p className="text-sm font-bold text-emerald-600 dark:text-emerald-400">Bs. {r.amount?.toLocaleString('es-VE', { minimumFractionDigits: 2 })}</p>
                   </div>
                   <span className={`px-2 py-1 rounded text-xs font-medium ${
                     r.status === 'PENDING' ? 'bg-yellow-100 dark:bg-yellow-500/10 text-yellow-700 dark:text-yellow-400' :

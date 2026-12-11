@@ -1,0 +1,158 @@
+name: Release Please & Publish OCI Artifacts
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      publish_baseline:
+        description: "Publish & sign baseline versions from .release-please-manifest.json (all 6 images + Helm OCI chart)"
+        required: false
+        type: boolean
+        default: false
+
+concurrency:
+  group: release-main
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  release-please:
+    name: Manage Releases & Compute Publish Matrix
+    runs-on: ubuntu-latest
+    outputs:
+      services_matrix: ${{ steps.matrix.outputs.services_matrix }}
+      has_services: ${{ steps.matrix.outputs.has_services }}
+      publish_helm: ${{ steps.matrix.outputs.publish_helm }}
+      helm_version: ${{ steps.matrix.outputs.helm_version }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Run Release Please
+        if: github.event_name == 'push'
+        id: release
+        uses: googleapis/release-please-action@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+
+      - name: Compute components to publish
+        id: matrix
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PUBLISH_BASELINE: ${{ inputs.publish_baseline }}
+          RELEASE_OUTPUTS: ${{ toJSON(steps.release.outputs) }}
+        run: |
+          node -e '
+            const fs = require("fs");
+            const manifest = JSON.parse(fs.readFileSync(".release-please-manifest.json", "utf8"));
+            const outputs = process.env.RELEASE_OUTPUTS ? JSON.parse(process.env.RELEASE_OUTPUTS) : {};
+            const isBaseline = process.env.EVENT_NAME === "workflow_dispatch" && process.env.PUBLISH_BASELINE === "true";
+
+            const servicesDef = [
+              { component: "auth-service", context: "backend-nestjs/auth-service" },
+              { component: "user-service", context: "backend-nestjs/user-service" },
+              { component: "transaction-service", context: "backend-nestjs/transaction-service" },
+              { component: "notification-service", context: "backend-nestjs/notification-service" },
+              { component: "worker-service", context: "backend-nestjs/worker-service" },
+              { component: "frontend", context: "frontend" },
+            ];
+
+            const services = [];
+            for (const svc of servicesDef) {
+              if (isBaseline) {
+                services.push({ ...svc, version: manifest[svc.context] || "1.0.0" });
+              } else if (outputs[`${svc.context}--release_created`] === "true") {
+                const version = outputs[`${svc.context}--version`] || manifest[svc.context];
+                services.push({ ...svc, version });
+              }
+            }
+
+            const helmPath = "k8s/helm/fintech-wallet";
+            const publishHelm = isBaseline || outputs[`${helmPath}--release_created`] === "true";
+            const helmVersion = isBaseline
+              ? (manifest[helmPath] || "1.0.0")
+              : (outputs[`${helmPath}--version`] || manifest[helmPath] || "1.0.0");
+
+            const out = process.env.GITHUB_OUTPUT;
+            fs.appendFileSync(out, `services_matrix=${JSON.stringify(services)}\n`);
+            fs.appendFileSync(out, `has_services=${services.length > 0}\n`);
+            fs.appendFileSync(out, `publish_helm=${publishHelm}\n`);
+            fs.appendFileSync(out, `helm_version=${helmVersion}\n`);
+          '
+
+  publish-containers:
+    name: Release Container (${{ matrix.service.component }} v${{ matrix.service.version }})
+    needs: release-please
+    if: needs.release-please.outputs.has_services == 'true'
+    permissions:
+      contents: read
+      packages: write
+      id-token: write
+      attestations: write
+      security-events: write
+    strategy:
+      fail-fast: false
+      matrix:
+        service: ${{ fromJSON(needs.release-please.outputs.services_matrix) }}
+    uses: ./.github/workflows/_container-build.yml
+    with:
+      component: ${{ matrix.service.component }}
+      context: ${{ matrix.service.context }}
+      push: true
+      channel: release
+      version: ${{ matrix.service.version }}
+    secrets:
+      DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+      DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+
+  publish-helm-chart:
+    name: Package, Push & Sign Helm OCI Chart (v${{ needs.release-please.outputs.helm_version }})
+    needs: release-please
+    if: needs.release-please.outputs.publish_helm == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+      id-token: write
+      attestations: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Helm
+        uses: azure/setup-helm@v5
+
+      - name: Lint, Package & Push Helm Chart OCI
+        id: helm_push
+        env:
+          HELM_VERSION: ${{ needs.release-please.outputs.helm_version }}
+          REPO_OWNER: ${{ github.repository_owner }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          OWNER_LOWER="$(echo "${REPO_OWNER}" | tr '[:upper:]' '[:lower:]')"
+          helm lint k8s/helm/fintech-wallet
+          helm package k8s/helm/fintech-wallet --version "${HELM_VERSION}"
+          echo "${GITHUB_TOKEN}" | helm registry login ghcr.io -u "${GITHUB_ACTOR}" --password-stdin
+          PUSH_OUT="$(helm push "fintech-wallet-${HELM_VERSION}.tgz" "oci://ghcr.io/${OWNER_LOWER}/charts" 2>&1)"
+          echo "${PUSH_OUT}"
+          CHART_DIGEST="$(echo "${PUSH_OUT}" | awk '/Digest:/ {print $2}')"
+          if [[ -z "${CHART_DIGEST}" ]]; then
+            echo "::error::Failed to extract Helm OCI chart digest"
+            exit 1
+          fi
+          echo "chart_repo=ghcr.io/${OWNER_LOWER}/charts/fintech-wallet" >> "${GITHUB_OUTPUT}"
+          echo "chart_digest=${CHART_DIGEST}" >> "${GITHUB_OUTPUT}"
+
+      - name: Attest Helm OCI Chart provenance
+        uses: actions/attest-build-provenance@v4
+        with:
+          subject-name: ${{ steps.helm_push.outputs.chart_repo }}
+          subject-digest: ${{ steps.helm_push.outputs.chart_digest }}
+          push-to-registry: true

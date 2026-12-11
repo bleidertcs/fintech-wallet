@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { userService, notificationService } from '../services/api';
 import { HiOutlineArrowDownLeft, HiOutlineArrowUpRight, HiOutlineBell } from 'react-icons/hi2';
@@ -10,20 +10,11 @@ export default function Notifications() {
   const [loading, setLoading] = useState(true);
   const prevCountRef = useRef(0);
 
-  useEffect(() => {
-    if (user?.email) {
-      loadNotifications();
-      const interval = setInterval(loadNotifications, 10000);
-      return () => clearInterval(interval);
-    }
-  }, [user]);
-
-  const loadNotifications = async () => {
+  const loadNotifications = useCallback(async () => {
     if (!user?.email) return;
     try {
-      const usersRes = await userService.getAll();
-      const allUsers = usersRes.data || [];
-      const me = allUsers.find((u) => u.email?.trim().toLowerCase() === user.email?.trim().toLowerCase());
+      const profileRes = await userService.getProfileByEmail(user.email);
+      const me = profileRes.data;
 
       if (me) {
         const res = await notificationService.getByUser(me.id);
@@ -43,7 +34,15 @@ export default function Notifications() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [user]);
+
+  useEffect(() => {
+    if (user?.email) {
+      void Promise.resolve().then(() => loadNotifications());
+      const interval = setInterval(loadNotifications, 10000);
+      return () => clearInterval(interval);
+    }
+  }, [user, loadNotifications]);
 
   const handleMarkAsRead = async (id) => {
     try {
@@ -111,7 +110,7 @@ export default function Notifications() {
                         {n.message}
                       </p>
                       <p className="text-xs text-gray-400 dark:text-gray-500 mt-1">
-                        {n.createdAt ? new Date(n.createdAt).toLocaleString('es-AR') : 'Reciente'}
+                        {n.createdAt ? new Date(n.createdAt).toLocaleString('es-VE') : 'Reciente'}
                       </p>
                     </div>
                   </div>

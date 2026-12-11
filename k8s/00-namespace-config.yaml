@@ -1,0 +1,198 @@
+# ==============================================================================
+# 00-NAMESPACE-CONFIG.YAML - CONFIGURACIÓN INICIAL DE KUBERNETES
+# Define el espacio de nombres (Namespace), StorageClass, scripts de inicialización SQL (ConfigMap)
+# y credenciales sensibles codificadas (Secrets).
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 0. STORAGECLASS: local-path (Compatibilidad cruzada K3s / Kind)
+# ------------------------------------------------------------------------------
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: local-path
+provisioner: rancher.io/local-path
+reclaimPolicy: Delete
+volumeBindingMode: WaitForFirstConsumer
+---
+# ------------------------------------------------------------------------------
+# 1. NAMESPACE: fintech
+# Aislamiento lógico de recursos dentro del clúster de Kubernetes para todo el sistema
+# ------------------------------------------------------------------------------
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: fintech # Nombre del espacio de nombres donde residirán los Pods y Servicios
+---
+# ------------------------------------------------------------------------------
+# 2. CONFIGMAPS: postgres-core-init-sql & postgres-support-init-sql
+# Inyectan los scripts de inicialización SQL al arrancar postgres-core y postgres-support
+# ------------------------------------------------------------------------------
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: postgres-core-init-sql
+  namespace: fintech
+data:
+  init-core.sql: |
+    SELECT 'CREATE DATABASE authdb' WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname = 'authdb')\gexec
+    SELECT 'CREATE DATABASE userdb' WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname = 'userdb')\gexec
+    SELECT 'CREATE DATABASE transactiondb' WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname = 'transactiondb')\gexec
+    GRANT ALL PRIVILEGES ON DATABASE authdb TO postgres;
+    GRANT ALL PRIVILEGES ON DATABASE userdb TO postgres;
+    GRANT ALL PRIVILEGES ON DATABASE transactiondb TO postgres;
+
+    \c authdb;
+    CREATE TABLE IF NOT EXISTS "users" (
+        "id" BIGSERIAL PRIMARY KEY,
+        "email" VARCHAR(255) UNIQUE NOT NULL,
+        "password" VARCHAR(255) NOT NULL,
+        "role" VARCHAR(50) DEFAULT 'USER' NOT NULL,
+        "verified" BOOLEAN DEFAULT false NOT NULL,
+        "verification_token" VARCHAR(255),
+        "totp_secret" VARCHAR(255),
+        "totp_enabled" BOOLEAN DEFAULT false NOT NULL
+    );
+    CREATE TABLE IF NOT EXISTS "outbox_events" (
+        "id" VARCHAR(36) PRIMARY KEY,
+        "aggregate_type" VARCHAR(100) NOT NULL,
+        "aggregate_id" VARCHAR(100) NOT NULL,
+        "event_type" VARCHAR(100) NOT NULL,
+        "payload" JSONB NOT NULL,
+        "status" VARCHAR(50) DEFAULT 'PENDING' NOT NULL,
+        "created_at" TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP NOT NULL,
+        "processed_at" TIMESTAMP WITH TIME ZONE
+    );
+    CREATE INDEX IF NOT EXISTS "idx_outbox_events_status_created" ON "outbox_events" ("status", "created_at");
+
+    \c userdb;
+    CREATE TABLE IF NOT EXISTS "user_profiles" (
+        "id" BIGSERIAL PRIMARY KEY,
+        "name" VARCHAR(255) NOT NULL,
+        "email" VARCHAR(255) UNIQUE NOT NULL,
+        "balance" DECIMAL(15, 2) DEFAULT 0.00 NOT NULL,
+        "daily_limit" DECIMAL(15, 2) DEFAULT 50000.00 NOT NULL,
+        "currency" VARCHAR(3) DEFAULT 'VES' NOT NULL,
+        CONSTRAINT "check_positive_balance" CHECK ("balance" >= 0)
+    );
+    CREATE TABLE IF NOT EXISTS "outbox_events" (
+        "id" VARCHAR(36) PRIMARY KEY,
+        "aggregate_type" VARCHAR(100) NOT NULL,
+        "aggregate_id" VARCHAR(100) NOT NULL,
+        "event_type" VARCHAR(100) NOT NULL,
+        "payload" JSONB NOT NULL,
+        "status" VARCHAR(50) DEFAULT 'PENDING' NOT NULL,
+        "created_at" TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP NOT NULL,
+        "processed_at" TIMESTAMP WITH TIME ZONE
+    );
+    CREATE INDEX IF NOT EXISTS "idx_user_outbox_status_created" ON "outbox_events" ("status", "created_at");
+
+    \c transactiondb;
+    CREATE TABLE IF NOT EXISTS "transactions" (
+        "id" BIGSERIAL PRIMARY KEY,
+        "from_user_id" BIGINT NOT NULL,
+        "to_user_id" BIGINT NOT NULL,
+        "amount" DECIMAL(15, 2) NOT NULL,
+        "status" VARCHAR(50) DEFAULT 'SUCCESS' NOT NULL,
+        "created_at" TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP NOT NULL
+    );
+    CREATE TABLE IF NOT EXISTS "money_requests" (
+        "id" BIGSERIAL PRIMARY KEY,
+        "requester_id" BIGINT NOT NULL,
+        "target_id" BIGINT NOT NULL,
+        "amount" DECIMAL(15, 2) NOT NULL,
+        "message" VARCHAR(255),
+        "status" VARCHAR(50) DEFAULT 'PENDING' NOT NULL,
+        "created_at" TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP NOT NULL
+    );
+    CREATE TABLE IF NOT EXISTS "outbox_events" (
+        "id" VARCHAR(36) PRIMARY KEY,
+        "aggregate_type" VARCHAR(100) NOT NULL,
+        "aggregate_id" VARCHAR(100) NOT NULL,
+        "event_type" VARCHAR(100) NOT NULL,
+        "payload" JSONB NOT NULL,
+        "status" VARCHAR(50) DEFAULT 'PENDING' NOT NULL,
+        "created_at" TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP NOT NULL,
+        "processed_at" TIMESTAMP WITH TIME ZONE
+    );
+    CREATE TABLE IF NOT EXISTS "idempotency_records" (
+        "id" VARCHAR(36) PRIMARY KEY,
+        "user_id" BIGINT NOT NULL,
+        "key" VARCHAR(255) NOT NULL,
+        "request_hash" VARCHAR(255),
+        "response" JSONB,
+        "status" VARCHAR(50) DEFAULT 'COMPLETED' NOT NULL,
+        "created_at" TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP NOT NULL,
+        CONSTRAINT "user_key_unique" UNIQUE ("user_id", "key")
+    );
+    CREATE INDEX IF NOT EXISTS "idx_tx_outbox_status_created" ON "outbox_events" ("status", "created_at");
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: postgres-support-init-sql
+  namespace: fintech
+data:
+  init-support.sql: |
+    SELECT 'CREATE DATABASE notificationdb' WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname = 'notificationdb')\gexec
+    SELECT 'CREATE DATABASE workerdb' WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname = 'workerdb')\gexec
+    GRANT ALL PRIVILEGES ON DATABASE notificationdb TO postgres;
+    GRANT ALL PRIVILEGES ON DATABASE workerdb TO postgres;
+
+    \c notificationdb;
+    CREATE TABLE IF NOT EXISTS "notifications" (
+        "id" BIGSERIAL PRIMARY KEY,
+        "user_id" BIGINT NOT NULL,
+        "type" VARCHAR(50) NOT NULL,
+        "message" TEXT NOT NULL,
+        "amount" DECIMAL(15, 2) NOT NULL,
+        "from_user_id" BIGINT,
+        "is_read" BOOLEAN DEFAULT false NOT NULL,
+        "created_at" TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS "idx_notifications_user_id" ON "notifications" ("user_id");
+
+    \c workerdb;
+    CREATE TABLE IF NOT EXISTS "statement_jobs" (
+        "id" BIGSERIAL PRIMARY KEY,
+        "user_id" BIGINT NOT NULL,
+        "status" VARCHAR(50) DEFAULT 'PENDING' NOT NULL,
+        "pdf_path" VARCHAR(255),
+        "error_message" TEXT,
+        "created_at" TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP NOT NULL,
+        "completed_at" TIMESTAMP WITH TIME ZONE
+    );
+    CREATE TABLE IF NOT EXISTS "audit_logs" (
+        "id" BIGSERIAL PRIMARY KEY,
+        "from_user_id" BIGINT,
+        "to_user_id" BIGINT,
+        "amount" DECIMAL(15, 2) DEFAULT 0.00 NOT NULL,
+        "event_type" VARCHAR(100) NOT NULL,
+        "details" TEXT,
+        "timestamp" TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS "idx_statement_jobs_user_status" ON "statement_jobs" ("user_id", "status");
+    CREATE INDEX IF NOT EXISTS "idx_audit_logs_timestamp" ON "audit_logs" ("timestamp");
+---
+# ------------------------------------------------------------------------------
+# 3. SECRET: fintech-secrets
+# Almacenamiento seguro en Kubernetes para secretos y claves privadas del sistema
+# ------------------------------------------------------------------------------
+apiVersion: v1
+kind: Secret
+metadata:
+  name: fintech-secrets
+  namespace: fintech
+type: Opaque
+stringData:
+  DB_USERNAME: "postgres"
+  DB_PASSWORD: "12345"
+  POSTGRES_USER: "postgres"
+  POSTGRES_PASSWORD: "12345"
+  JWT_SECRET: "dGhpc2lzYXNlY3JldGtleWZvcmp3dHRva2VudmFsaWRhdGlvbmZpbnRlYch3YWxsZXQ="
+  AUTH_DATABASE_URL: "postgresql://postgres:12345@pgbouncer-core:6432/authdb?schema=public&pgbouncer=true"
+  USER_DATABASE_URL: "postgresql://postgres:12345@pgbouncer-core:6432/userdb?schema=public&pgbouncer=true"
+  TRANSACTION_DATABASE_URL: "postgresql://postgres:12345@pgbouncer-core:6432/transactiondb?schema=public&pgbouncer=true"
+  NOTIFICATION_DATABASE_URL: "postgresql://postgres:12345@postgres-support:5432/notificationdb?schema=public"
+  WORKER_DATABASE_URL: "postgresql://postgres:12345@postgres-support:5432/workerdb?schema=public"
+

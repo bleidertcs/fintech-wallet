@@ -1,359 +1,433 @@
-# FinTech Wallet
+# FinTech Wallet 💳
 
-Sistema de billetera virtual desarrollado con arquitectura de microservicios. Permite realizar transferencias, solicitar dinero, gestionar contactos favoritos, pagos por QR, generación de extractos en PDF y más.
+Plataforma empresarial de billetera digital distribuida, diseñada bajo **Arquitectura Hexagonal (Ports & Adapters)**, patrones de **Domain-Driven Design (DDD)** y desplegada sobre **Kubernetes (Kind / K3s / Podman Desktop)** con orquestación mediante manifiestos nativos y **Helm**, utilizando **Podman** como motor de contenedores OCI estándar y seguro.
 
-## Arquitectura
+El backend está compuesto por **5 microservicios independientes en NestJS y TypeScript**, persistencia segregada en **PostgreSQL 16** con connection pooling vía **PgBouncer**, caché y bloqueos distribuidos en **Redis 7**, mensajería asíncrona de eventos con **Apache Kafka (KRaft)**, enrutamiento inteligente mediante **Traefik Ingress Controller** y observabilidad integral con **OpenTelemetry, ClickHouse y SigNoz APM**.
+
+---
+
+## 📑 Tabla de Contenidos
+
+1. [Características Principales](#-características-principales)
+2. [Stack Tecnológico](#-stack-tecnológico)
+3. [Arquitectura del Sistema](#-arquitectura-del-sistema)
+   - [Diagrama de Arquitectura General](#diagrama-de-arquitectura-general)
+   - [Diagrama de Comunicación entre Microservicios](#diagrama-de-comunicación-entre-microservicios)
+   - [Diagrama de Flujo Transaccional de una Transferencia](#diagrama-de-flujo-transaccional-de-una-transferencia)
+4. [Estructura del Repositorio](#-estructura-del-repositorio)
+5. [Guía de Inicio Rápido (Quick Start)](#-guía-de-inicio-rápido-quick-start)
+6. [Puertos y Endpoints del Ecosistema](#-puertos-y-endpoints-del-ecosistema)
+7. [Documentación Técnica Especializada](#-documentación-técnica-especializada)
+8. [Matriz de Dependencias por Servicio](#-matriz-de-dependencias-por-servicio)
+
+---
+
+## ✨ Características Principales
+
+* 🔐 **Autenticación y Seguridad**: Registro de usuarios, login con JSON Web Tokens (JWT HMAC SHA-256), verificación de cuentas por correo electrónico, segundo factor de autenticación (2FA / TOTP) con generación de códigos QR y revocación de sesiones mediante lista negra en Redis.
+* 👤 **Gestión de Perfiles y Cuentas**: Administración de cuentas multi-moneda (ARS, USD, EUR), control de límites diarios de operación y consultas de perfil de alta velocidad vía comunicación síncrona tipada con tRPC.
+* 💸 **Transferencias y Transacciones**: Ejecución de transferencias entre cuentas con garantía de idempotencia distribuida (encabezado `X-Idempotency-Key` y bloqueos en Redis), arquitectura CQRS (Command & Query Responsibility Segregation) y manejo de transacciones distribuidas con compensación atómica de saldos.
+* 📨 **Solicitudes de Dinero (Money Requests)**: Creación de solicitudes de cobro entre usuarios con estados de aprobación y rechazo, ejecutando transferencias automáticas tras la aceptación.
+* 📬 **Notificaciones Asíncronas**: Consumo de eventos Kafka en segundo plano, persistencia del historial de alertas para los usuarios y despacho de correos transaccionales mediante SMTP (Maildev).
+* 📄 **Generación Asíncrona de Documentos**: Solicitud y procesamiento en background de extractos bancarios en PDF con PDFKit, almacenamiento local y descarga mediante streaming HTTP.
+* 🛡️ **Tolerancia a Fallos y DLQ**: Manejo automático de errores con reintentos exponenciales en consumidores Kafka y enrutamiento a Dead Letter Queue (`transfer-events-dlq`) con registro en bitácora de auditoría.
+* 📊 **Observabilidad Integral (APM)**: Auto-instrumentación con OpenTelemetry SDK, exportación OTLP HTTP hacia OpenTelemetry Collector, almacenamiento columnar en ClickHouse y visualización unificada de trazas distribuidas, métricas de infraestructura y logs correlacionados en SigNoz.
+
+---
+
+## 🛠️ Stack Tecnológico
+
+| Componente / Tecnología | Versión | Propósito en el Ecosistema |
+| :--- | :--- | :--- |
+| **Node.js** | `20.x` / `22.x` | Runtime base de ejecución para microservicios y herramientas de build |
+| **NestJS** | `11.0.11` | Framework backend modular para los 5 microservicios |
+| **TypeScript** | `5.7.3` | Lenguaje tipado estricto para todo el código de backend |
+| **Prisma ORM** | `6.4.1` | Mapeo objeto-relacional, migraciones y cliente tipado de bases de datos |
+| **PostgreSQL** | `16-alpine` | Persistencia relacional ACID (`postgres-core` y `postgres-support`) |
+| **PgBouncer** | `1.22+` (`latest`) | Connection pooler en modo `transaction` para alta concurrencia |
+| **Redis** | `7-alpine` | Caché en memoria, tokens revocados y candados de idempotencia |
+| **Apache Kafka** | `3.7.0` | Broker de mensajería distribuida operando en modo KRaft (sin ZooKeeper) |
+| **Traefik** | `2.x` / `3.x` | Ingress Controller, enrutamiento API Gateway y control de tasa (RateLimit) |
+| **React** | `19.0.0` | Biblioteca de interfaz de usuario para la Single Page Application (SPA) |
+| **Vite** | `6.1.0` | Herramienta de empaquetado y servidor de desarrollo frontend |
+| **OpenTelemetry SDK** | `0.57.x` / `1.30.x` | Instrumentación de trazas distribuidas, métricas y logs estructurados |
+| **SigNoz OTel Collector**| `v0.144.7` | Agente receptor, procesador y exportador de pipelines de telemetría |
+| **ClickHouse** | `25.12.5` | Motor de base de datos columnar analítico para almacenamiento APM |
+| **SigNoz APM UI** | `v0.136.1` | Panel de visualización de trazas, dashboards y métricas de rendimiento |
+| **Maildev** | `2.1.0` | Servidor SMTP y visor web de correos electrónicos transaccionales |
+| **Podman / Compose** | `4.x` / `5.x` | Motor de contenedores OCI daemonless y seguro (Rootless) |
+| **Kubernetes (K3s/Kind)** | `v1.28+` | Orquestador de contenedores para despliegue local y en producción |
+| **Helm** | `3.x` | Gestor de paquetes para despliegue parametrizado en Kubernetes |
+
+
+---
+
+## 🏛️ Arquitectura del Sistema
+
+### Diagrama de Arquitectura General
 
 ```mermaid
 graph TD
-    subgraph Client ["Capa Cliente"]
-        Frontend["Frontend (React + Vite)<br>Puerto: 3000"]
+    subgraph ClientLayer ["Capa de Presentación y Clientes"]
+        Browser["Navegador Web / Cliente"]
+        Frontend["Frontend SPA (React 19 + Vite)<br>NodePort: 30000"]
     end
 
-    subgraph Gateway ["Capa de Ruteo & Cache"]
-        ApiGateway["API Gateway (Spring Cloud Gateway)<br>Puerto: 8080<br>(Validación JWT & Rate Limiting)"]
+    subgraph GatewayLayer ["Capa de Entrada y Enrutamiento (API Gateway)"]
+        Traefik["Traefik Ingress Controller<br>Puertos: 80 / 443<br>(Middlewares: StripPrefix / RateLimit)"]
     end
 
-    subgraph Microservices ["Capa de Negocio"]
-        AuthService["Auth Service<br>Puerto: 8081<br>(Login, Registro, TOTP/2FA, Blacklist JWT)"]
-        UserService["User Service<br>Puerto: 8082<br>gRPC: 9090<br>(Caché L2 Redis)"]
-        TransactionService["Transaction Service<br>Puerto: 8083<br>(Idempotencia Redis)"]
-        NotificationService["Notification Service<br>Puerto: 8084"]
-        WorkerService["Worker Service<br>Puerto: 8085<br>(Generación PDF & Reintentos DLQ)"]
+    subgraph MicroservicesLayer ["Capa de Dominio y Microservicios (NestJS 11)"]
+        AuthSvc["auth-service<br>Puerto: 3001<br>(Auth, JWT, 2FA/TOTP)"]
+        UserSvc["user-service<br>ClusterIP: 8082 -> 3002<br>(Perfiles, Saldos, tRPC Router)"]
+        TxSvc["transaction-service<br>ClusterIP: 8083 -> 3003<br>(CQRS, Idempotencia, Outbox)"]
+        NotifSvc["notification-service<br>ClusterIP: 8084 -> 3004<br>(Kafka Consumer, Maildev SMTP)"]
+        WorkerSvc["worker-service<br>ClusterIP: 8085 -> 3005<br>(PDFKit Statements, DLQ, Auditoría)"]
     end
 
-    subgraph CacheLayer ["Capa de Memoria Caching"]
-        Redis["Redis 7 (Alpine)<br>Puerto: 6380 (Host) / 6379 (Internal)<br>(Caché L2, Idempotencia, Blacklist, Rate Limit)"]
+    subgraph CacheAndState ["Capa de Memoria y Estado Distribuido"]
+        RedisNode[("Redis 7 (Alpine)<br>Puerto: 6379<br>• Idempotencia (TTL 24h)<br>• Token Blacklist<br>• User Cache")]
     end
 
-    subgraph Messaging ["Mensajería Asíncrona (Sin ZooKeeper)"]
-        Kafka["Apache Kafka (Modo KRaft)<br>Topics: transfer_completed, transfer-events-retry, transfer-events-dlq"]
+    subgraph EventStreaming ["Capa de Mensajería Asíncrona"]
+        KafkaBroker["Apache Kafka 3.7.0 (KRaft)<br>Puerto: 29092 (interno) / 9092 (externo)<br>• transfer_completed<br>• transfer-events-dlq"]
     end
 
-
-
-    subgraph Database ["Capa de Persistencia"]
-        MySQL[("MySQL 8.0<br>Puerto: 3307")]
-        AuthDB[("authdb")]
-        UserDB[("userdb")]
-        TransactionDB[("transactiondb")]
-        NotificationDB[("notificationdb")]
-        WorkerDB[("workerdb")]
+    subgraph PersistenceLayer ["Capa de Persistencia Relacional"]
+        PgBouncerNode["PgBouncer Core<br>Puerto: 6432 (Pool Mode: Transaction)"]
+        PostgresCore[("PostgreSQL Core<br>Puerto: 5432<br>• authdb<br>• userdb<br>• transactiondb")]
+        PostgresSupport[("PostgreSQL Support<br>Puerto: 5432<br>• notificationdb<br>• workerdb")]
+        BackupJob["DevOps Backup CronJob<br>02:00 AM UTC (Retención 7d / SHA-256)"]
     end
 
-    subgraph Observability ["Suite de Observabilidad"]
-        OTelCollector["OpenTelemetry Collector<br>Puertos: 4317 (gRPC) / 4318 (HTTP)"]
-        ClickHouse[("ClickHouse DB<br>Puerto: 9000")]
-        SigNoz["SigNoz UI<br>Puerto: 3301"]
+    subgraph ObservabilityLayer ["Suite de Observabilidad (APM)"]
+        OTelCol["OpenTelemetry Collector<br>Puertos: 4317 (gRPC) / 4318 (HTTP)"]
+        ClickHouseDB[("ClickHouse DB 25.12<br>Puerto: 9000 (TCP) / 8123 (HTTP)")]
+        SigNozUI["SigNoz APM Dashboard<br>NodePort: 30301"]
     end
 
-    %% Client and Gateway routing
-    Frontend -->|HTTP Requests| ApiGateway
-    ApiGateway -->|Rate Limiting| Redis
-    ApiGateway -->|/auth/**| AuthService
-    ApiGateway -->|/users/**| UserService
-    ApiGateway -->|/transactions/**| TransactionService
-    ApiGateway -->|/notifications/**| NotificationService
-    ApiGateway -->|/worker/**| WorkerService
-    %% Redis Cache Layer
-    UserService -.->|Caché L2 userProfiles| Redis
-    TransactionService -.->|Idempotencia X-Idempotency-Key| Redis
-    AuthService -.->|Token Blacklist & TOTP Throttle| Redis
+    Browser --> Frontend
+    Browser --> Traefik
+    Frontend --> Traefik
 
-    %% Databases
-    AuthService -->|Persistencia| AuthDB
-    UserService -->|Persistencia| UserDB
-    TransactionService -->|Persistencia| TransactionDB
-    NotificationService -->|Persistencia| NotificationDB
-    WorkerService -->|Persistencia| WorkerDB
-    AuthDB & UserDB & TransactionDB & NotificationDB & WorkerDB --> MySQL
+    Traefik -->|/auth, /api/auth| AuthSvc
+    Traefik -->|/users, /api/users| UserSvc
+    Traefik -->|/transactions, /api/transactions| TxSvc
+    Traefik -->|/notifications, /api/notifications| NotifSvc
+    Traefik -->|/worker, /api/worker| WorkerSvc
 
-    %% Inter-service communication (gRPC)
-    TransactionService -.->|gRPC: GetUser / UpdateBalance| UserService
-    NotificationService -.->|gRPC: GetUser| UserService
+    AuthSvc --> PgBouncerNode
+    AuthSvc --> RedisNode
+    UserSvc --> PgBouncerNode
+    UserSvc --> RedisNode
+    TxSvc --> PgBouncerNode
+    TxSvc --> RedisNode
+    PgBouncerNode --> PostgresCore
 
-    %% Async messaging KRaft
-    TransactionService -->|Produce transfer_completed| Kafka
-    Kafka -->|Consume transfer_completed| NotificationService
-    Kafka -->|Consume & Retry DLQ| WorkerService
+    TxSvc -->|tRPC / HTTP| UserSvc
+    TxSvc -->|Produce Events| KafkaBroker
+    KafkaBroker -->|Consume Events| NotifSvc
+    KafkaBroker -->|Consume Events| WorkerSvc
+    WorkerSvc -->|Produce DLQ| KafkaBroker
 
+    NotifSvc --> PostgresSupport
+    WorkerSvc --> PostgresSupport
+    BackupJob -.->|Hot Backups| PostgresCore
+    BackupJob -.->|Hot Backups| PostgresSupport
 
-    %% Email Delivery
-    NotificationService -->|SMTP Desarrollo| Mailpit["Mailpit (Mock SMTP)<br>Puerto: 8025 / 1025"]
-
-    %% Telemetry Collection (OTel)
-    Frontend -.->|Browser Telemetry| ApiGateway
-    ApiGateway -.->|OTel Traces| OTelCollector
-    AuthService & UserService & TransactionService & NotificationService & WorkerService -.->|OTel Traces, Metrics & Logs| OTelCollector
-    OTelCollector -.->|Ingesta de Datos| ClickHouse
-    ClickHouse -.->|Lectura de Métricas/Trazas/Logs| SigNoz
+    AuthSvc -.->|OTLP HTTP| OTelCol
+    UserSvc -.->|OTLP HTTP| OTelCol
+    TxSvc -.->|OTLP HTTP| OTelCol
+    NotifSvc -.->|OTLP HTTP| OTelCol
+    WorkerSvc -.->|OTLP HTTP| OTelCol
+    OTelCol --> ClickHouseDB
+    ClickHouseDB --> SigNozUI
 ```
 
+---
 
-## Stack Tecnologico
+### Diagrama de Comunicación entre Microservicios
 
-| Capa | Tecnologias |
-|------|-------------|
-| **Frontend** | React 19, Vite 8, Tailwind CSS v4, React Router v6, Axios, Recharts, OpenPDF/jsPDF, xlsx, qrcode.react, html5-qrcode |
-| **Backend** | Spring Boot 3, Spring Data JPA, Spring Cloud Gateway, Spring Kafka, Spring Data Redis, Spring Mail, JJWT, Lombok |
-| **Base de Datos** | MySQL 8.0 (`authdb`, `userdb`, `transactiondb`, `notificationdb`, `workerdb`) |
-| **Caché y Rendimiento** | Redis 7 (Caché L2, Idempotencia, Blacklist JWT, Rate Limiting) |
-| **Mensajería** | Apache Kafka en **modo KRaft** (Reintentos automáticos + Dead Letter Queue - DLQ) |
-| **Email** | Gmail SMTP (producción) / Mailpit (desarrollo) |
-| **Observabilidad** | OpenTelemetry Collector, SigNoz APM, ClickHouse, Docker Stats, Kafka Metrics |
-| **Contenedores** | Docker + Docker Compose |
+```mermaid
+graph LR
+    subgraph Synchronous ["Comunicación Síncrona"]
+        TxSvc["transaction-service"] -- "tRPC / HTTP S2S (Port 8082)<br>Consulta y actualización atómica de saldo" --> UserSvc["user-service"]
+        AuthSvc["auth-service"] -- "HTTP S2S (Port 8082)<br>Creación inicial de perfil" --> UserSvc
+    end
 
-## Funcionalidades
+    subgraph Asynchronous ["Comunicación Asíncrona Basada en Eventos"]
+        TxSvc -- "Publicación Transactional Outbox<br>Topic: transfer_completed" --> Kafka["Apache Kafka Broker"]
+        Kafka -- "Consumer Group: notification-group" --> NotifSvc["notification-service"]
+        Kafka -- "Consumer Group: worker-group" --> WorkerSvc["worker-service"]
+        WorkerSvc -- "Manejo de Errores Críticos<br>Topic: transfer-events-dlq" --> Kafka
+    end
+```
 
-### Fáciles
-- Depositar y retirar dinero con saldo inicial de bienvenida
-- Buscar usuarios por nombre o email
-- Modo oscuro / claro
-- Diseño responsive (mobile + desktop)
+---
 
-### Intermedias
-- Filtros por fecha en historial de transacciones
-- Exportar historial a PDF y Excel (Servicio dedicado OpenPDF en `worker-service`)
-- Gráficos de transacciones en el Dashboard (Recharts)
-- Notificaciones en tiempo real (polling + persistencia)
-- Cambio de contraseña
-- Contactos favoritos (localStorage)
+### Diagrama de Flujo Transaccional de una Transferencia
 
-### Avanzadas
-- Transferencias por código QR (generar y escanear)
-- Solicitar dinero a otros usuarios (crear/aceptar/rechazar)
-- Límite diario de transferencias configurable
-- Panel de administración (rol ADMIN)
-- Verificación de email (Gmail SMTP real / Mailpit local)
-- Autenticación de dos factores (2FA/TOTP con Google Authenticator)
-- Múltiples monedas (ARS, USD, EUR) con tasas de cambio
-- **Idempotencia de Transferencias** (`X-Idempotency-Key` en Redis)
-- **Reintentos y Cola Muerta (DLQ)** con Apache Kafka KRaft
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Cliente as "Cliente / Frontend"
+    participant Gateway as "Traefik Ingress"
+    participant TxSvc as "transaction-service"
+    participant Redis as "Redis 7"
+    participant UserSvc as "user-service"
+    participant CoreDB as "PostgreSQL"
+    participant Kafka as "Kafka KRaft"
+    participant NotifSvc as "notification-service"
+    participant WorkerSvc as "worker-service"
 
-## Microservicios
+    Cliente->>Gateway: POST /api/transactions/transfer
+    Gateway->>TxSvc: Reenvia peticion
+    TxSvc->>Redis: Adquirir candado idemp:lock:key
+    alt Solicitud duplicada en proceso
+        Redis-->>TxSvc: Candado no adquirido
+        TxSvc-->>Cliente: HTTP 400 Solicitud duplicada
+    else Candado adquirido
+        TxSvc->>UserSvc: getUserById(fromUserId)
+        UserSvc-->>TxSvc: Datos de saldo emisor
+        TxSvc->>UserSvc: getUserById(toUserId)
+        UserSvc-->>TxSvc: Datos de perfil receptor
+        
+        Note over TxSvc: Valida saldo suficiente
+        
+        TxSvc->>UserSvc: updateBalance debito origen
+        UserSvc-->>TxSvc: Debito exitoso
+        
+        TxSvc->>UserSvc: updateBalance credito destino
+        alt Falla acreditacion destino
+            TxSvc->>UserSvc: Revertir debito origen (SAGA)
+            TxSvc->>Redis: Liberar candado
+            TxSvc-->>Cliente: HTTP 400 Transferencia revertida
+        else Credito exitoso
+            TxSvc->>CoreDB: Guardar transaccion y outbox_events
+            CoreDB-->>TxSvc: Transaccion guardada
+            TxSvc->>Redis: Registrar clave completada (TTL 24h)
+            TxSvc->>Kafka: Publicar evento transfer_completed
+            TxSvc-->>Cliente: HTTP 200 SUCCESS
+            
+            par Notificacion Asincrona
+                Kafka->>NotifSvc: Consumir transfer_completed
+                NotifSvc->>NotifSvc: Guardar en DB y enviar email
+            and Auditoria y Extracto
+                Kafka->>WorkerSvc: Consumir transfer_completed
+                WorkerSvc->>WorkerSvc: Registrar audit_log
+            end
+        end
+    end
+```
 
-### Auth Service (Puerto 8081)
-Maneja autenticación, registro, JWT, verificación de email, 2FA y lista negra de tokens revocados en Redis.
+---
 
-| Método | Endpoint | Descripción |
-|--------|----------|-------------|
-| POST | `/auth/register` | Registrar usuario |
-| POST | `/auth/login` | Iniciar sesión |
-| POST | `/auth/verify-totp` | Verificar código 2FA |
-| GET | `/auth/verify-email` | Verificar email por token |
-| GET | `/auth/me` | Estado actual del usuario |
-| POST | `/auth/resend-verification` | Reenviar email de verificación |
-| POST | `/auth/setup-totp` | Configurar 2FA |
-| POST | `/auth/enable-totp` | Activar 2FA |
-| POST | `/auth/disable-totp` | Desactivar 2FA |
-| PUT | `/auth/change-password` | Cambiar contraseña |
-| PUT | `/auth/promote-admin` | Promover a administrador |
+## 📂 Estructura del Repositorio
 
-### User Service (Puerto 8082)
-Gestiona perfiles de usuario, balances y configuraciones con almacenamiento en caché L2 de Redis (`userProfiles`).
+```text
+fintech-wallet/
+├── backend-nestjs/               # Código fuente de los 5 microservicios NestJS
+│   ├── auth-service/            # Autenticación, JWT, 2FA/TOTP y Blacklist
+│   ├── user-service/            # Perfiles de usuario, saldos y enrutador tRPC
+│   ├── transaction-service/     # Transferencias CQRS, Idempotencia y Outbox
+│   ├── notification-service/    # Consumidor Kafka, notificaciones y correos SMTP
+│   └── worker-service/          # Auditoría, DLQ y generación de extractos PDF
+├── frontend/                    # Single Page Application en React 19 + Vite + Nginx
+├── k8s/                         # Manifiestos declarativos de Kubernetes (K3s)
+│   ├── 00-namespace-config.yaml # Namespace fintech, ConfigMaps SQL iniciales y Secrets
+│   ├── 01-infrastructure.yaml   # StatefulSets: Postgres Core/Support, PgBouncer, Redis, Kafka, Maildev
+│   ├── 02-microservices/        # Deployments y Services individuales por microservicio NestJS (Release Please)
+│   ├── 03-frontend.yaml         # Deployment rootless (8080) y NodePort Service (30000) para React
+│   ├── 04-observability.yaml     # Suite SigNoz: ClickHouse, OTel Collector, Migrator y SigNoz UI
+│   ├── 05-ingress.yaml          # Middlewares Traefik y reglas de Ingress para APIs y UIs
+│   ├── 06-networkpolicy.yaml    # Políticas de aislamiento y seguridad de red de Pods
+│   ├── 07-backup-cronjob.yaml   # CronJob automatizado para copias de seguridad PostgreSQL
+│   ├── 08-restore-job-template.yaml # Plantilla de Job de recuperación de desastres (DR)
+│   ├── argocd/                  # Manifiesto GitOps declarativo de ArgoCD (Application)
+│   └── helm/                    # Helm Chart empaquetado para despliegues parametrizados y OCI
+├── scripts/                     # Scripts de automatización, testing y operaciones
+│   ├── smoke-test.ps1           # Prueba de humo de salud de infraestructura y APIs
+│   ├── test-services-integration.ps1 # Prueba E2E de integración de flujos principales
+│   ├── concurrency-test.ps1     # Pruebas de estrés de concurrencia e idempotencia
+│   ├── run-k6.ps1               # Ejecución de pruebas de carga con K6 (vía Podman)
+│   ├── performance-test.ps1     # Medición de latencias P95 y P99
+│   ├── backup-databases.ps1     # Script manual para respaldo de bases de datos
+│   └── restore-database.ps1    # Script manual para restauración de bases de datos
+├── docs/                        # Documentación técnica exhaustiva y guías de operación
+├── deploy-k8s.ps1               # Script principal de despliegue automatizado en Windows (Podman + K8s)
+├── deploy-k8s.sh                # Script principal de despliegue automatizado en Linux/macOS (Podman + K8s)
+├── compose.yaml                 # Configuración Compose para Podman (desarrollo local y rootless)
+└── .env.example                 # Plantilla de variables de entorno del sistema
+```
 
-| Método | Endpoint | Descripción |
-|--------|----------|-------------|
-| POST | `/users` | Crear usuario |
-| GET | `/users` | Listar todos los usuarios |
-| GET | `/users/{id}` | Obtener usuario por ID (Cacheable) |
-| PUT | `/users/{id}/balance` | Actualizar saldo (Evicts cache) |
-| PUT | `/users/{id}/settings` | Cambiar moneda y límite diario |
+---
 
-### Transaction Service (Puerto 8083)
-Procesa transferencias, solicitudes de dinero, valida límites diarios y garantiza idempotencia con Redis.
+## 🚀 Guía de Inicio Rápido (Quick Start)
 
-| Método | Endpoint | Descripción |
-|--------|----------|-------------|
-| POST | `/transactions/transfer` | Realizar transferencia (Idempotente) |
-| GET | `/transactions/user/{userId}` | Historial por usuario |
-| GET | `/transactions/all` | Todas las transacciones (admin) |
-| POST | `/transactions/request` | Crear solicitud de dinero |
-| GET | `/transactions/requests/{userId}` | Solicitudes por usuario |
-| PUT | `/transactions/requests/{id}/accept` | Aceptar solicitud |
-| PUT | `/transactions/requests/{id}/reject` | Rechazar solicitud |
+### 1. Requisitos Previos
 
-### Notification Service (Puerto 8084)
-Consume eventos de Kafka cuando se completa una transferencia y gestiona notificaciones por email.
+* **Podman** / **Podman Desktop** con soporte para contenedores OCI y máquina de Podman activa.
+* Clúster **Kubernetes** activo (**Kind** para local, **K3s** para servidores Linux, o Podman Desktop K8s).
+* **kubectl** configurado en el contexto activo del clúster.
+* **Node.js** 20.x o superior y **pnpm** 10.x (para desarrollo local opcional).
+* **PowerShell 7+** (en Windows) o **Bash** (en Linux/macOS).
 
-### Worker Service (Puerto 8085)
-Microservicio para la generación de extractos bancarios en PDF (OpenPDF) y el procesamiento desacoplado de reintentos y mensajes en la cola muerta (DLQ) de Kafka.
-
-| Método | Endpoint | Descripción |
-|--------|----------|-------------|
-| POST | `/worker/statements/generate` | Generar extracto en PDF |
-| GET | `/worker/statements/job/{jobId}` | Estado del trabajo de extracto |
-| GET | `/worker/audit/logs` | Logs de auditoría |
-
-### API Gateway (Puerto 8080)
-Punto de entrada único. Valida JWT, aplica Rate Limiting distribuido con Redis y rutea las peticiones.
-
-## Requisitos Previos
-
-- [Docker Desktop](https://www.docker.com/products/docker-desktop/) instalado y corriendo
-- Puertos disponibles: 3000, 3307, 6380, 8080-8085, 9092, 8025, 1025
-
-## Instalación y Ejecución
-
-### 1. Clonar el repositorio
+### 2. Clonar el Repositorio y Seleccionar la Rama
 
 ```bash
-git clone https://github.com/jara96/fintech-wallet.git
+git clone https://github.com/bleidertcs/fintech-wallet.git
 cd fintech-wallet
+git checkout k8s-nestjs
 ```
 
-### 2. Configurar el archivo de entorno (.env)
-
-Crea una copia del archivo de ejemplo `.env.example` y nómbralo `.env`:
+### 3. Configurar Variables de Entorno
 
 ```bash
+# En Windows (PowerShell)
+Copy-Item .env.example .env
+
+# En Linux / macOS (Bash)
 cp .env.example .env
 ```
 
-Abre el archivo `.env` y rellena las siguientes variables:
+### 4. Desplegar Todo el Sistema en Kubernetes
 
-*   **Configuración de Base de Datos**: Configura el usuario y contraseña para MySQL (por defecto `root` y `12345`).
-*   **Gmail (opcional)**: Para enviar correos de verificación y notificaciones reales. Si no se configura, los correos serán capturados por Mailpit en desarrollo.
-*   **SigNoz API Key**: Necesaria si deseas interactuar con la API de SigNoz para automatizar la creación de dashboards y alertas.
+#### Opción A: Despliegue Automatizado (Recomendado)
 
-### 3. Levantar la aplicación y la infraestructura
+El script de despliegue compila las imágenes de contenedor mediante `podman build`, las carga automáticamente en tu clúster de Kubernetes activo (Kind o K3s) y aplica todos los manifiestos en orden:
 
-Inicia todos los servicios (Base de datos, Redis, Kafka KRaft, Microservicios Java, Frontend React y la suite de Observabilidad de SigNoz):
+```powershell
+# En Windows (PowerShell)
+.\deploy-k8s.ps1
+
+# En Linux / macOS (Bash)
+chmod +x ./deploy-k8s.sh
+./deploy-k8s.sh
+```
+
+#### Opción B: Despliegue Manual Paso a Paso
+
+Si prefieres construir y desplegar manualmente sin scripts:
 
 ```bash
-docker compose up -d
+# 1. Crear el clúster Kind con proveedor Podman
+export KIND_EXPERIMENTAL_PROVIDER=podman
+kind create cluster --name fintech
+
+# 2. Compilar las 6 imágenes de contenedor con Podman (esquema OCI por componente)
+podman build --platform linux/amd64 --build-arg APP_VERSION=1.0.0 -f frontend/Containerfile -t ghcr.io/bleidertcs/fintech-wallet/frontend:1.0.0 ./frontend
+podman build --platform linux/amd64 --build-arg APP_VERSION=1.0.0 -f backend-nestjs/auth-service/Containerfile -t ghcr.io/bleidertcs/fintech-wallet/auth-service:1.0.0 ./backend-nestjs/auth-service
+podman build --platform linux/amd64 --build-arg APP_VERSION=1.0.0 -f backend-nestjs/user-service/Containerfile -t ghcr.io/bleidertcs/fintech-wallet/user-service:1.0.0 ./backend-nestjs/user-service
+podman build --platform linux/amd64 --build-arg APP_VERSION=1.0.0 -f backend-nestjs/transaction-service/Containerfile -t ghcr.io/bleidertcs/fintech-wallet/transaction-service:1.0.0 ./backend-nestjs/transaction-service
+podman build --platform linux/amd64 --build-arg APP_VERSION=1.0.0 -f backend-nestjs/notification-service/Containerfile -t ghcr.io/bleidertcs/fintech-wallet/notification-service:1.0.0 ./backend-nestjs/notification-service
+podman build --platform linux/amd64 --build-arg APP_VERSION=1.0.0 -f backend-nestjs/worker-service/Containerfile -t ghcr.io/bleidertcs/fintech-wallet/worker-service:1.0.0 ./backend-nestjs/worker-service
+
+# 3. Cargar imágenes en tu clúster Kind (o usar .\deploy-k8s.ps1 -SkipBuild para descargarlas desde GHCR):
+export KIND_EXPERIMENTAL_PROVIDER=podman
+kind load docker-image \
+  ghcr.io/bleidertcs/fintech-wallet/frontend:1.0.0 \
+  ghcr.io/bleidertcs/fintech-wallet/auth-service:1.0.0 \
+  ghcr.io/bleidertcs/fintech-wallet/user-service:1.0.0 \
+  ghcr.io/bleidertcs/fintech-wallet/transaction-service:1.0.0 \
+  ghcr.io/bleidertcs/fintech-wallet/notification-service:1.0.0 \
+  ghcr.io/bleidertcs/fintech-wallet/worker-service:1.0.0 \
+  --name fintech
+
+# 4. Aplicar manifiestos de Kubernetes en orden secuencial
+kubectl apply -f k8s/00-namespace-config.yaml
+kubectl apply -f k8s/01-infrastructure.yaml
+kubectl apply -f k8s/02-microservices/
+kubectl apply -f k8s/03-frontend.yaml
+kubectl delete job signoz-migrator -n fintech --ignore-not-found
+kubectl apply -f k8s/04-observability.yaml
+kubectl apply -f k8s/05-ingress.yaml
+kubectl apply -f k8s/06-networkpolicy.yaml
+kubectl apply -f k8s/07-backup-cronjob.yaml
 ```
 
-Espera unos minutos a que todos los servicios arranquen y compilen. Puedes verificar el estado con:
+#### Opción C: Levantar con Podman Compose (Desarrollo Local sin K8s)
 
 ```bash
-docker compose ps
+podman compose up -d
 ```
 
-### 4. Acceder a los servicios
-
-Una vez que todo esté corriendo, puedes acceder a las siguientes interfaces:
-
-| Servicio | URL |
-|----------|-----|
-| **Aplicación Web (Frontend)** | [http://localhost:3000](http://localhost:3000) |
-| **SigNoz (Consola de Observabilidad)** | [http://localhost:3301](http://localhost:3301) |
-| **Mailpit (Correos de prueba locales)** | [http://localhost:8025](http://localhost:8025) |
-| **API Gateway** | [http://localhost:8080](http://localhost:8080) |
-
-### 5. Crear tu primer usuario
-
-1. Ve a [http://localhost:3000/register](http://localhost:3000/register).
-2. Regístrate con nombre, email y contraseña.
-3. Si no configuraste credenciales de Gmail reales, ve a Mailpit ([http://localhost:8025](http://localhost:8025)) para abrir el correo de verificación recibido y activar tu cuenta haciendo clic en el enlace.
-4. ¡Listo! Ya puedes iniciar sesión y usar la billetera virtual.
-
-## Base de Datos
-
-El sistema usa 5 bases de datos MySQL independientes:
-
-| Base | Servicio | Tablas |
-|------|----------|--------|
-| `authdb` | Auth Service | `users` (credenciales, 2FA, verificación) |
-| `userdb` | User Service | `user_profiles` (nombre, balance, moneda, límite) |
-| `transactiondb` | Transaction Service | `transactions`, `money_requests` |
-| `notificationdb` | Notification Service | `notifications` (historial de notificaciones) |
-| `workerdb` | Worker Service | `statement_jobs`, `audit_logs` |
-
-Conexión a MySQL:
-```
-Host: localhost
-Puerto: 3307
-Usuario: ${DB_USERNAME} (por defecto: root)
-Contraseña: ${DB_PASSWORD} (por defecto: 12345)
-```
-
-## Estructura del Proyecto
-
-```
-fintech-wallet/
-├── backend/                  # Microservicios Spring Boot
-│   ├── api-gateway/          # Gateway + Filtro JWT + Rate Limiting
-│   ├── auth-service/         # Autenticación, 2FA, email, JWT Blacklist
-│   ├── user-service/         # Perfiles y balances (gRPC + Caché Redis)
-│   ├── transaction-service/  # Transferencias y solicitudes (gRPC + Idempotencia Redis)
-│   ├── notification-service/ # Consumidor Kafka + notificaciones email (gRPC Client)
-│   └── worker-service/       # Extractos PDF OpenPDF + Reintentos y DLQ Kafka
-├── frontend/                 # Aplicación React + Vite
-├── infra/                    # Archivos de infraestructura
-│   ├── mysql/                # Script de inicialización de MySQL
-│   ├── clickhouse/           # Configuración ClickHouse para SigNoz
-│   └── otel/                 # Configuraciones del colector y migrador de OTel
-├── observability/            # Suite de observabilidad
-│   ├── dashboards/           # Plantillas de dashboards para SigNoz
-│   └── scripts/              # Scripts auxiliares para dashboards y métricas
-├── docs/                     # Reportes y planes de migración
-├── docker-compose.yml        # Stack completo de contenedores
-├── .env.example              # Ejemplo de variables de entorno
-├── ARQUITECTURA.md           # Documentación de arquitectura
-└── README.md
-```
-
-## Puertos
-
-| Puerto | Servicio |
-|--------|----------|
-| 3000 | Frontend (React) |
-| 8080 | API Gateway |
-| 8081 | Auth Service |
-| 8082 | User Service |
-| 8083 | Transaction Service |
-| 8084 | Notification Service |
-| 8085 | Worker Service |
-| 3307 | MySQL |
-| 6380 | Redis |
-| 9092 | Apache Kafka (Modo KRaft) |
-| 8025 | Mailpit (Web UI) |
-| 1025 | Mailpit (SMTP) |
-
-
-## Comandos Utiles
+### 5. Verificar el Estado del Despliegue
 
 ```bash
-# Levantar todo
-docker compose up -d
+# Inspeccionar todos los pods del namespace fintech
+kubectl get pods -n fintech -o wide
 
-# Ver logs de un servicio
-docker compose logs -f auth-service
+# Inspeccionar los servicios expuestos
+kubectl get svc -n fintech
 
-# Detener todo
-docker compose down
-
-# Reconstruir un servicio especifico
-docker compose up -d --build auth-service
-
-# Ver estado de los contenedores
-docker compose ps
+# Inspeccionar las rutas Ingress activas
+kubectl get ingress -n fintech
 ```
 
-## Tecnologias Detalladas
+### 6. Ejecutar la Suite de Pruebas de Humo
 
-### Frontend
-- **React 19** - UI library
-- **Vite 8** - Build tool
-- **Tailwind CSS v4** - Estilos con dark mode
-- **React Router v6** - Navegacion SPA
-- **Axios** - HTTP client con interceptors JWT
-- **Recharts** - Graficos del dashboard
-- **jsPDF + jspdf-autotable** - Exportar a PDF
-- **xlsx + file-saver** - Exportar a Excel
-- **qrcode.react** - Generar codigos QR
-- **html5-qrcode** - Escanear QR con camara
-- **react-hot-toast** - Notificaciones toast
+```powershell
+# Ejecutar verificación de salud de pods, base de datos, Redis y Swaggers
+.\scripts\smoke-test.ps1
+```
 
-### Backend
-- **Spring Boot 3** - Framework principal
-- **Spring Data JPA** - ORM con Hibernate
-- **Spring Cloud Gateway** - API Gateway
-- **Spring Kafka** - Mensajeria asincrona
-- **Spring Mail** - Envio de emails
-- **JJWT** - JSON Web Tokens
-- **Lombok** - Reduccion de boilerplate
-- **Commons Codec** - Base32 para TOTP/2FA
-- **BCrypt** - Hash de contrasenas
-- **MySQL Connector** - Driver de base de datos
+---
+
+## 🌐 Puertos y Endpoints del Ecosistema
+
+| Componente | Servicio K8s | Puerto Interno | Puerto / URL de Acceso Local | Descripción |
+| :--- | :--- | :--- | :--- | :--- |
+| **Frontend Web** | `frontend` | `80` | `http://localhost/` o `http://localhost:30000` | Interfaz gráfica SPA de usuario |
+| **Auth Service** | `auth-service` | `3001` | `http://localhost/auth/docs/` | Swagger API de autenticación y 2FA |
+| **User Service** | `user-service` | `3002` (Svc: `8082`) | `http://localhost/users/docs/` | Swagger API de perfiles y saldos |
+| **Transaction Service** | `transaction-service` | `3003` (Svc: `8083`) | `http://localhost/transactions/docs/` | Swagger API de transferencias CQRS |
+| **Notification Service** | `notification-service`| `3004` (Svc: `8084`) | `http://localhost/notifications/docs/` | Swagger API de notificaciones |
+| **Worker Service** | `worker-service` | `3005` (Svc: `8085`) | `http://localhost/worker/docs/` | Swagger API de extractos y auditoría |
+| **Maildev Web** | `maildev` | `1080` (NodePort: `30080`)| `http://localhost/maildev/` | Servidor SMTP y visor de correos |
+| **SigNoz APM UI** | `signoz` | `8080` (NodePort: `30301`)| `http://localhost:30301/` | Consola de observabilidad y trazas |
+| **Traefik Dashboard** | `traefik` | `9000` | `http://traefik.localhost/dashboard/` | Métricas y routers del Ingress Controller |
+| **PgBouncer Core** | `pgbouncer-core` | `6432` | `pgbouncer-core.fintech.svc:6432` | Pool de conexiones para `postgres-core` |
+| **Kafka Broker** | `kafka` | `29092` / `9092` | `kafka.fintech.svc:29092` | Broker de eventos KRaft |
+| **Redis** | `redis` | `6379` | `redis.fintech.svc:6379` | Memoria caché e idempotencia |
+| **OTel Collector** | `otel-collector` | `4317` / `4318` | `http://localhost/otlp` (HTTP OTLP) | Ingesta de telemetría OpenTelemetry |
+
+---
+
+## 📚 Documentación Técnica Especializada
+
+Para profundizar en cada uno de los aspectos de la arquitectura, configuración, operaciones y pruebas, consulta las guías dedicadas en la carpeta `docs/`:
+
+* 🏁 [**Guía de Inicio Rápido y Requisitos**](docs/getting-started.md): Requisitos detallados, configuración de herramientas, desarrollo local vs Kubernetes.
+* 🦭 [**Configuración de Podman y Kubernetes**](docs/podman-setup.md): Configuración de Podman Desktop, Podman Machine, modo Rootless, Kind, K3s y permisos SELinux.
+* 🏛️ [**Arquitectura General del Sistema**](docs/architecture.md): Principios DDD, arquitectura hexagonal, protocolos de comunicación síncrona (tRPC) y asíncrona (Kafka).
+* 🧩 [**Patrones de Diseño en Microservicios**](docs/design-patterns.md): Catálogo exhaustivo de patrones (Hexagonal, Outbox, CQRS, SAGA, DLQ, Idempotencia, EDA, tRPC, OTel) con referencias exactas al código.
+* 🔌 [**Comunicación S2S con tRPC**](docs/trpc.md): Arquitectura RPC síncrona tipada de extremo a extremo, Routers, Zod, batching HTTP y clientes.
+* ⚙️ [**Ficha Técnica de Microservicios**](docs/services.md): Detalle exhaustivo de responsabilidades, capas internas, puertos, variables y dependencias de cada microservicio.
+* 🔐 [**Autenticación y Seguridad (2FA / JWT)**](docs/authentication.md): Flujos de registro, login, 2FA/TOTP, Blacklist en Redis y Rate Limiting.
+* 💸 [**Transacciones, CQRS, SAGA e Idempotencia**](docs/transactions.md): Modelo transaccional, comandos CQRS, compensaciones SAGA, candados en Redis y Transactional Outbox.
+* 🗄️ [**Bases de Datos Relacionales y PgBouncer**](docs/database.md): Modelo de datos PostgreSQL 16, esquemas de tablas, índices, pooler PgBouncer y diagramas ER.
+* ⚡ [**Redis: Caché, Idempotencia y Sesiones**](docs/redis.md): Patrones de clave, políticas de expiración (TTL) y casos de uso en el sistema.
+* 📩 [**Apache Kafka: Mensajería Asíncrona y Eventos**](docs/kafka.md): Modo KRaft, catálogo de tópicos, productores, consumidores, reintentos y Dead Letter Queue (DLQ).
+* 🚦 [**API Gateway e Ingress Traefik**](docs/api-gateway.md): Configuración de Ingress, Middlewares (StripPrefix, RateLimiting), rutas de servicios y Dashboard.
+* ☸️ [**Kubernetes: Manifiestos y Clúster**](docs/kubernetes.md): Arquitectura de recursos, orden de despliegue, StatefulSets, NetworkPolicies y cheat sheet `kubectl`.
+* ⚓ [**Helm: Charts y Parametrización**](docs/helm.md): Despliegue con Helm, parametrización con `values.yaml`, upgrades y rollbacks.
+* 📊 [**Observabilidad: OpenTelemetry y SigNoz**](docs/observability.md): Instrumentación de trazas, correlación de logs Winston con TraceID, métricas RED y ClickHouse.
+* 📈 [**Guía Maestra de Observabilidad y Monitoreo SRE**](observability/GUIA_INTERPRETACION_OBSERVABILIDAD.md): Interpretación de los 6 dashboards de SigNoz, Cheat-Sheet SRE, correlación Traza-Log-Métrica y Playbooks de Incidentes.
+* 🧪 [**Guía de Testing y Benchmarking**](docs/testing.md): Ejecución de smoke tests, tests de integración, pruebas de concurrencia e idempotencia y pruebas de carga con K6.
+* 🛠️ [**Guía de Operaciones Day-2 y Backups**](docs/operations.md): Despliegues continuos, escalado horizontal, rotación de logs, CronJob de backups y recuperación de desastres (DR).
+* 🩺 [**Guía de Troubleshooting y Resolución de Fallos**](docs/troubleshooting.md): Diagnóstico paso a paso de problemas en Pods, Postgres, Redis, Kafka, Traefik y SigNoz.
+* 💻 [**Guía de Desarrollo Local**](docs/development.md): Flujo de trabajo para desarrolladores, ejecución individual de servicios, Prisma CLI y depuración.
+* 🚀 [**Guía: Cómo Crear un Nuevo Microservicio**](docs/creating-a-microservice.md): Manual paso a paso para extender la plataforma con un nuevo microservicio.
+* 📋 [**Auditoría de Gaps y Mejoras Recomendadas**](docs/documentation-gaps.md): Hallazgos técnicos y oportunidades de evolución priorizadas (Crítico, Importante, Recomendado).
+
+---
+
+## 🧩 Matriz de Dependencias por Servicio
+
+| Microservicio | PostgreSQL DB | PgBouncer | Redis 7 | Kafka (KRaft) | S2S (tRPC / HTTP) | OpenTelemetry | Maildev SMTP |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **auth-service** | `authdb` | Sí (`6432`) | Sí (Blacklist) | No | `user-service` (HTTP) | Sí (OTLP) | Sí (Email Verif.) |
+| **user-service** | `userdb` | Sí (`6432`) | Sí (User Cache) | No | Expone tRPC (`8082`) | Sí (OTLP) | No |
+| **transaction-service** | `transactiondb` | Sí (`6432`) | Sí (Lock / Key)| Sí (Producer) | `user-service` (tRPC) | Sí (OTLP) | No |
+| **notification-service**| `notificationdb`| No (Directo) | No | Sí (Consumer) | No | Sí (OTLP) | Sí (Email Alertas)|
+| **worker-service** | `workerdb` | No (Directo) | No | Sí (Consumer/DLQ)| No | Sí (OTLP) | No |

@@ -1,0 +1,127 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: worker-service
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app: worker-service
+spec:
+  replicas: {{ .Values.workerService.replicaCount }}
+  selector:
+    matchLabels:
+      app: worker-service
+  template:
+    metadata:
+      labels:
+        app: worker-service
+    spec:
+      {{- with (include "fintech-wallet.imagePullSecrets" .) }}
+      {{- . | nindent 6 }}
+      {{- end }}
+      containers:
+        - name: worker-service
+          image: {{ include "fintech-wallet.image" (dict "image" .Values.workerService.image "chart" .Chart) | quote }}
+          imagePullPolicy: {{ .Values.workerService.image.pullPolicy | default "IfNotPresent" }}
+          securityContext:
+            runAsNonRoot: true
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+          ports:
+            - containerPort: 3005
+              name: http
+          env:
+            - name: PORT
+              value: "3005"
+            - name: NODE_ENV
+              value: {{ .Values.global.environment | quote }}
+            - name: NODE_OPTIONS
+              value: "--max-old-space-size=256"
+            - name: UV_THREADPOOL_SIZE
+              value: "8"
+            - name: POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+            - name: POD_NAMESPACE
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.namespace
+            - name: NODE_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: spec.nodeName
+            - name: CLUSTER_NAME
+              value: {{ .Values.global.clusterName | quote }}
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "fintech-wallet.secretName" . }}
+                  key: WORKER_DATABASE_URL
+            - name: KAFKA_BROKERS
+              value: "kafka:29092"
+            - name: REDIS_HOST
+              value: "redis"
+            - name: REDIS_PORT
+              value: "6379"
+            - name: USER_SERVICE_URL
+              value: "http://user-service:8082"
+            - name: TRANSACTION_SERVICE_URL
+              value: "http://transaction-service:8083"
+            - name: JWT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "fintech-wallet.secretName" . }}
+                  key: JWT_SECRET
+            - name: STATEMENTS_DIR
+              value: "/tmp/statements"
+            - name: OTEL_EXPORTER_OTLP_ENDPOINT
+              value: {{ tpl .Values.global.otelEndpoint . | quote }}
+            - name: OTEL_SERVICE_NAME
+              value: "worker-service"
+            - name: OTEL_SERVICE_VERSION
+              value: {{ (.Values.workerService.image.tag | default .Chart.AppVersion) | quote }}
+          resources:
+            {{- toYaml .Values.workerService.resources | nindent 12 }}
+          startupProbe:
+            httpGet:
+              path: /health/startup
+              port: 3005
+            initialDelaySeconds: 5
+            periodSeconds: 3
+            failureThreshold: 20
+          livenessProbe:
+            httpGet:
+              path: /health/live
+              port: 3005
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /health/ready
+              port: 3005
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: tmp
+          emptyDir:
+            sizeLimit: 128Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: worker-service
+  namespace: {{ .Release.Namespace }}
+spec:
+  type: ClusterIP
+  ports:
+    - port: 8085
+      targetPort: 3005
+      name: http
+  selector:
+    app: worker-service

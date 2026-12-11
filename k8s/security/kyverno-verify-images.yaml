@@ -1,0 +1,48 @@
+# ==============================================================================
+# KYVERNO ADMISSION CONTROL: VERIFICACIÓN DE FIRMAS COSIGN KEYLESS OIDC
+# ==============================================================================
+# Requiere Kyverno instalado en el clúster (https://kyverno.io).
+# Por defecto opera en modo `Audit` para no bloquear imágenes compiladas
+# localmente en Kind; cambia `validationFailureAction` a `Enforce` en producción.
+# ==============================================================================
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: verify-fintech-wallet-images
+  annotations:
+    policies.kyverno.io/title: Verify FinTech Wallet OCI Image Signatures
+    policies.kyverno.io/category: Supply Chain Security
+    policies.kyverno.io/severity: high
+    policies.kyverno.io/description: >-
+      Verifica que todas las imágenes de FinTech Wallet publicadas en GHCR cuenten
+      con atestación SLSA Build Provenance (actions/attest-build-provenance) desde
+      GitHub Actions del repositorio bleidertcs/fintech-wallet.
+      Verificación CLI: gh attestation verify oci://ghcr.io/bleidertcs/fintech-wallet/<svc>:<tag> --owner bleidertcs
+spec:
+  validationFailureAction: Audit
+  background: false
+  webhookTimeoutSeconds: 30
+  failurePolicy: Fail
+  rules:
+    - name: verify-ghcr-cosign-signature
+      match:
+        any:
+          - resources:
+              kinds:
+                - Pod
+              namespaces:
+                - fintech
+      verifyImages:
+        - imageReferences:
+            - "ghcr.io/bleidertcs/fintech-wallet/*"
+          mutateDigest: true
+          verifyDigest: true
+          required: true
+          attestors:
+            - count: 1
+              entries:
+                - keyless:
+                    subjectRegExp: "^https://github\\.com/bleidertcs/fintech-wallet/\\.github/workflows/.*"
+                    issuer: "https://token.actions.githubusercontent.com"
+                    rekor:
+                      url: "https://rekor.sigstore.dev"
