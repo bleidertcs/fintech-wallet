@@ -1,0 +1,52 @@
+{
+  "features": [
+    {
+      "id": "feat-001",
+      "name": "Obsolete Plans Cleanup",
+      "description": "Delete obsolete PLAN_POR_FASES.md and docs/superpowers/plans/2026-12-11-fintech-features-roadmap.md after user confirmation (and decide whether to keep 2026-12-09-container-versioning-cicd-design.md as historical spec).",
+      "dependencies": [],
+      "status": "not-started",
+      "evidence": ""
+    },
+    {
+      "id": "feat-002",
+      "name": "Backend ESLint Gate, gRPC Text Cleanup & Frontend Lazy Loading",
+      "description": "Fix remaining ESLint/Prettier and unsafe any errors across all 5 NestJS services, remove continue-on-error: true in .github/workflows/ci.yml, remove stale gRPC mention in backend-nestjs/user-service/package.json, and add React.lazy() route code-splitting in frontend/src/App.jsx.",
+      "dependencies": ["feat-001"],
+      "status": "not-started",
+      "evidence": ""
+    },
+    {
+      "id": "feat-003",
+      "name": "Application Security (Refresh Rotation, RBAC, Throttler & Sessions)",
+      "description": "Implement JWT Refresh Token rotation & reuse detection, @Roles() + RolesGuard, @nestjs/throttler + Redis brute-force lockout (5 attempts/15m -> 429 + Kafka auth_security_alert), GET/DELETE /auth/sessions with Profile.jsx UI, and Helmet/CORS hardening.",
+      "dependencies": ["feat-002"],
+      "status": "not-started",
+      "evidence": ""
+    },
+    {
+      "id": "feat-004",
+      "name": "Transactional Resilience, Dynamic QR & Individual PDF Receipts",
+      "description": "Harden OutboxService multi-replica locking with SELECT ... FOR UPDATE SKIP LOCKED, persist durable IdempotencyRecord in PostgreSQL, add single-use dynamic QR payment intents (POST /transactions/qr-intent + QRPage.jsx), and add GET /worker/receipts/:transactionId/pdf + History.jsx download.",
+      "dependencies": ["feat-003"],
+      "status": "not-started",
+      "evidence": ""
+    },
+    {
+      "id": "feat-005",
+      "name": "Multi-Currency Transfers & 80% Daily Limit Alerts",
+      "description": "Support cross-currency transfers (VES, USD, EUR, ARS) with recorded conversion rate/amount and emit 80% daily_limit threshold notifications from transaction-service to notification-service.",
+      "dependencies": ["feat-004"],
+      "status": "not-started",
+      "evidence": ""
+    },
+    {
+      "id": "feat-006",
+      "name": "Advanced Observability, E2E Coverage >80% & Legacy Retirement",
+      "description": "Add X-Correlation-Id propagation middleware, OpenTelemetry business metrics (fintech_transfers_total, etc.), SigNoz alert rules, Supertest E2E/contract tests (>80% coverage), and retire legacy Spring backend/ upon confirmation.",
+      "dependencies": ["feat-005"],
+      "status": "not-started",
+      "evidence": ""
+    }
+  ]
+}
