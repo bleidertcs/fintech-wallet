@@ -1,127 +1,134 @@
 {
-  "version": 1,
   "skills": {
     "183-java-observability-tracing-opentelemetry": {
-      "source": "jabrena/cursor-rules-java",
-      "sourceType": "github",
+      "computedHash": "282ace793b8c32cf0e2dc98ad9ca8173b7cf37514a65de7b6bf0cc7844fa4499",
       "skillPath": "skills/183-java-observability-tracing-opentelemetry/SKILL.md",
-      "computedHash": "d457bf8099b20fac3fbd9c4ca3f34f61f51c702d8d48bc1a6e648e7467354bc9"
+      "source": "jabrena/cursor-rules-java",
+      "sourceType": "github"
     },
     "accessibility": {
+      "computedHash": "",
       "source": "addyosmani/web-quality-skills",
-      "sourceType": "autoskills-registry",
-      "computedHash": "bffe3d08cfe92ebad63699f74ce29e35c19850ebfbf474c1463183cfe34d6a09"
+      "sourceType": "autoskills-registry"
     },
     "design-doc-mermaid": {
-      "source": "spillwavesolutions/design-doc-mermaid",
-      "sourceType": "github",
+      "computedHash": "c449dcba51aef729ec854514b330afa9974a65eb5cac0cfdac0b1cde8f632d1f",
       "skillPath": "SKILL.md",
-      "computedHash": "36e44f50fdbfd9e0868c1237ba879395646f42f7db780fe59f1bf4c35947869b"
+      "source": "spillwavesolutions/design-doc-mermaid",
+      "sourceType": "github"
     },
     "docker-best-practices": {
-      "source": "josiahsiegel/claude-plugin-marketplace",
-      "sourceType": "github",
+      "computedHash": "d7e922281f34eb6ee4b9aa286b5adb1458a7e905b7da5f83b8550feb5b9c6e7c",
       "skillPath": "plugins/docker-master/skills/docker-best-practices/SKILL.md",
-      "computedHash": "cba601e13f539041216007fbd2bd929b5b335b57ea0cdd8ab8ab54406febfc3d"
+      "source": "josiahsiegel/claude-plugin-marketplace",
+      "sourceType": "github"
     },
     "documentation-writer": {
-      "source": "github/awesome-copilot",
-      "sourceType": "github",
+      "computedHash": "b2de0a266264b7a994d9bf1b771d3b35ab3780d16ccd658ffceb2936d3df1db6",
       "skillPath": "skills/documentation-writer/SKILL.md",
-      "computedHash": "ee53d65b163cd7eb953a930c95841cfe398cc2c0bd24c06508bbaa07c432be35"
+      "source": "github/awesome-copilot",
+      "sourceType": "github"
     },
     "frontend-design": {
+      "computedHash": "",
       "source": "anthropics/skills",
-      "sourceType": "autoskills-registry",
-      "computedHash": "82fb11a63fb1e35ee2469516ed02d54695f783115b1540c0e783197af4240a3a"
+      "sourceType": "autoskills-registry"
+    },
+    "harness-creator": {
+      "commit": "fe2c4ebd2010aa877b504e141437729296c934e8",
+      "computedHash": "d8a360dd66f7f1c345d093606839036e72325a3feef57a3e0f3260313ec864c3",
+      "skillPath": "skills/harness-creator/SKILL.md",
+      "source": "walkinglabs/learn-harness-engineering",
+      "sourceType": "github"
     },
     "java-pro": {
+      "computedHash": "a2b699f361c967068d9191b0d226bbc6fe48cef5c18ddb83459abe4d6fe33ec5",
       "source": "smithery.ai",
-      "sourceType": "well-known",
-      "computedHash": "fb45d2d618fc01b622c6c8d06abc9fcb538f52085789ee26baacec5fde35ebd6"
+      "sourceType": "well-known"
     },
     "kubernetes-specialist": {
-      "source": "jeffallan/claude-skills",
-      "sourceType": "github",
+      "computedHash": "ff23163cae33ce1f6136d3fccf084d0073ba6cf7e149d04c0b3475e8dccc292d",
       "skillPath": "skills/kubernetes-specialist/SKILL.md",
-      "computedHash": "7a8183bfb9230dc6800b911470d0ac8b8aefe77518f74f75b268e6f49afa58da"
+      "source": "jeffallan/claude-skills",
+      "sourceType": "github"
     },
     "microservices-patterns": {
-      "source": "sickn33/antigravity-awesome-skills",
-      "sourceType": "github",
+      "computedHash": "dd53595974b96d51132bac14c2480620cca71081f92129dd16dbf9fa0e183402",
       "skillPath": "skills/microservices-patterns/SKILL.md",
-      "computedHash": "b8c2cdd4d30182fab6b1d3c1c6ae147692f1ec75b815d5408298d1e9f6ef622d"
+      "source": "sickn33/antigravity-awesome-skills",
+      "sourceType": "github"
     },
     "nestjs-best-practices": {
-      "source": "kadajett/agent-nestjs-skills",
-      "sourceType": "github",
+      "computedHash": "15dfabf74412bab8e6232cbe111b56048aac496d2f151a08995f305475d82fad",
       "skillPath": "skills/nestjs-best-practices/SKILL.md",
-      "computedHash": "29c326e77d1462ed9526996acae5da0cf4003146982abc8c67378f5dbad6b181"
+      "source": "kadajett/agent-nestjs-skills",
+      "sourceType": "github"
     },
     "nestjs-expert": {
-      "source": "davila7/claude-code-templates",
-      "sourceType": "github",
+      "computedHash": "c12792c925ee58f6d482cdf2e047df8d73e98812847324dc63f110a386dfde37",
       "skillPath": "cli-tool/components/skills/development/nestjs-expert/SKILL.md",
-      "computedHash": "77f3e03f10c5147a4c57c208ebd41f7cac6dbe39ca31c2e8f5af374af8e39229"
+      "source": "davila7/claude-code-templates",
+      "sourceType": "github"
     },
     "nestjs-patterns": {
-      "source": "affaan-m/everything-claude-code",
-      "sourceType": "github",
+      "computedHash": "ce4a6604260667a31eec65d89966017a5ab570a5348d97491dcc3434e99a1c5f",
       "skillPath": "skills/nestjs-patterns/SKILL.md",
-      "computedHash": "b0ba81185468f7c6e950b4de91fae8004a5d56501a31ea63caa5f7cc3854e6a7"
+      "source": "affaan-m/everything-claude-code",
+      "sourceType": "github"
     },
     "seo": {
+      "computedHash": "",
       "source": "addyosmani/web-quality-skills",
-      "sourceType": "autoskills-registry",
-      "computedHash": "c184da724d1c61ad077f27418ea8e7e88fd54bcdf98165e18be7e4681cbd5e20"
+      "sourceType": "autoskills-registry"
     },
     "signoz-creating-alerts": {
-      "source": "signoz/agent-skills",
-      "sourceType": "github",
+      "computedHash": "f5d749a1460075ee232d21a752d7068e75adfb23ec8dc23d0e5e8dbe4221c55b",
       "skillPath": "plugins/signoz/skills/signoz-creating-alerts/SKILL.md",
-      "computedHash": "89fe187720403d08f023207ae69e3763ae5fd0ee9d641339fac184e20ff8e3e2"
+      "source": "signoz/agent-skills",
+      "sourceType": "github"
     },
     "signoz-creating-dashboards": {
-      "source": "signoz/agent-skills",
-      "sourceType": "github",
+      "computedHash": "25ecea25b7407ec228c3cb355f933983c98833ec06b8fd542681cdd6f0708320",
       "skillPath": "plugins/signoz/skills/signoz-creating-dashboards/SKILL.md",
-      "computedHash": "f377055247363e5c800867ed2ac28bcb16e4ba99abadfc877eb5bc867921a0dd"
+      "source": "signoz/agent-skills",
+      "sourceType": "github"
     },
     "signoz-generating-queries": {
-      "source": "signoz/agent-skills",
-      "sourceType": "github",
+      "computedHash": "69540856738311aa52f74fb093cb8d175c08a7ce1dfeaf5ed511216ee214bf85",
       "skillPath": "plugins/signoz/skills/signoz-generating-queries/SKILL.md",
-      "computedHash": "f2058b02e16d0d45fe54124ce22a43f8643a9dd7aa3938d457edc54d6a2c81e1"
+      "source": "signoz/agent-skills",
+      "sourceType": "github"
     },
     "signoz-mcp-setup": {
-      "source": "signoz/agent-skills",
-      "sourceType": "github",
+      "computedHash": "7342f5c975d330511975ae715f57b8cc328d14ec5f83ef4432eea27b0de1bc22",
       "skillPath": "plugins/signoz/skills/signoz-mcp-setup/SKILL.md",
-      "computedHash": "ade384840e7e3c5dd36c2a84291f284ae06e62120db5034b37b2d5acf1836b2c"
+      "source": "signoz/agent-skills",
+      "sourceType": "github"
     },
     "signoz-searching-docs": {
-      "source": "signoz/agent-skills",
-      "sourceType": "github",
+      "computedHash": "747ba7186434d7d7e5e69fde3a5826682dc6f25eb6f2415a79cdff0ec389a9bc",
       "skillPath": "plugins/signoz/skills/signoz-searching-docs/SKILL.md",
-      "computedHash": "47d25b9cd58c7575baf525ffd2cba12b011ed3c2d41506a46c1e60a698aa6b16"
+      "source": "signoz/agent-skills",
+      "sourceType": "github"
     },
     "signoz-setting-up-observability": {
-      "source": "signoz/agent-skills",
-      "sourceType": "github",
+      "computedHash": "fef9ec4f15739036387e7d8447f26ab8c82047c6fee88e6902fe7a9b22fe54ec",
       "skillPath": "plugins/signoz/skills/signoz-setting-up-observability/SKILL.md",
-      "computedHash": "7ae50b1aa32e8e66f45be669278460fdeb1a378f0fbebd48ea8d9fa62b42cb0b"
+      "source": "signoz/agent-skills",
+      "sourceType": "github"
     },
     "signoz-writing-clickhouse-queries": {
-      "source": "signoz/agent-skills",
-      "sourceType": "github",
+      "computedHash": "2a7948a9594058be1c36aef57be8f76d5167ab7ce5cdd0703a4a6f9389662ab0",
       "skillPath": "plugins/signoz/skills/signoz-writing-clickhouse-queries/SKILL.md",
-      "computedHash": "52623f5bb3fbae652ec2061976cdc81d39fe2a28cbd409f87015a07df8bd5102"
+      "source": "signoz/agent-skills",
+      "sourceType": "github"
     },
     "spring-boot-full-stack": {
-      "source": "mduongvandinh/skills-java-spring",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "java-spring-skills/SKILL.md",
-      "computedHash": "e27c3d198b9296b26659a833b0bdbd7dd16a4cbc6ecd04a0e76ef45ba36bf0f0"
+      "source": "mduongvandinh/skills-java-spring",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }
