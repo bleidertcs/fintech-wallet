@@ -123,6 +123,11 @@ jobs:
         working-directory: ${{ matrix.service.context }}
         run: pnpm install --frozen-lockfile
 
+      - name: Generate Prisma client (backend)
+        if: matrix.service.kind == 'backend'
+        working-directory: ${{ matrix.service.context }}
+        run: pnpm exec prisma generate
+
       - name: Lint
         working-directory: ${{ matrix.service.context }}
         run: |
@@ -131,11 +136,6 @@ jobs:
           else
             pnpm exec eslint "{src,test}/**/*.ts"
           fi
-
-      - name: Generate Prisma client (backend)
-        if: matrix.service.kind == 'backend'
-        working-directory: ${{ matrix.service.context }}
-        run: pnpm exec prisma generate
 
       - name: Build application
         working-directory: ${{ matrix.service.context }}
