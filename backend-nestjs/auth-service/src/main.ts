@@ -9,6 +9,7 @@ startTelemetry();
 import { NestFactory } from '@nestjs/core';
 import { ValidationPipe, Logger } from '@nestjs/common';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
+import helmet from 'helmet';
 import { AppModule } from './app.module';
 
 async function bootstrap() {
@@ -18,7 +19,21 @@ async function bootstrap() {
 
   const logger = new Logger('Bootstrap');
 
-  app.enableCors();
+  const allowedOrigins = (
+    process.env.CORS_ORIGINS ||
+    'http://localhost,http://localhost:5173,http://localhost:8080'
+  )
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean);
+
+  app.use(helmet());
+  app.enableCors({
+    origin: allowedOrigins,
+    credentials: true,
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization', 'X-Correlation-Id'],
+  });
   app.useGlobalPipes(
     new ValidationPipe({
       whitelist: true,

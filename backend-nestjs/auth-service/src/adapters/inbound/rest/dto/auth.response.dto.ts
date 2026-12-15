@@ -4,6 +4,12 @@ export class AuthResponseDto {
   @ApiProperty({ nullable: true })
   token?: string | null;
 
+  @ApiProperty({ nullable: true, required: false })
+  refreshToken?: string | null;
+
+  @ApiProperty({ nullable: true, required: false })
+  sessionId?: string | null;
+
   @ApiProperty()
   email: string;
 
