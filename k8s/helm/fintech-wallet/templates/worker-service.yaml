@@ -24,6 +24,8 @@ spec:
           imagePullPolicy: {{ .Values.workerService.image.pullPolicy | default "IfNotPresent" }}
           securityContext:
             runAsNonRoot: true
+            runAsUser: 1000
+            runAsGroup: 1000
             readOnlyRootFilesystem: true
             allowPrivilegeEscalation: false
             capabilities:
