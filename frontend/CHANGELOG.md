@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.1.0](https://github.com/bleidertcs/fintech-wallet/compare/frontend-vv1.0.1...frontend-vv1.1.0) (2026-12-15)
+
+
+### Features
+
+* **frontend:** add refresh token interceptor and active sessions management in Profile ([444b512](https://github.com/bleidertcs/fintech-wallet/commit/444b512aca2b52affb63143e5b8ab0d9d4fae87d))
+
+
+### Performance Improvements
+
+* **frontend:** lazy-load route pages with React.lazy and Suspense ([6d2e135](https://github.com/bleidertcs/fintech-wallet/commit/6d2e135e5ea363a343ef97233bfeee0b3fc98437))
+
 ## [1.0.1](https://github.com/bleidertcs/fintech-wallet/compare/frontend-vv1.0.0...frontend-vv1.0.1) (2026-12-11)
 
 

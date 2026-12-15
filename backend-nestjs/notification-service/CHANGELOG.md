@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.1.1](https://github.com/bleidertcs/fintech-wallet/compare/notification-service-vv1.1.0...notification-service-vv1.1.1) (2026-12-15)
+
+
+### Bug Fixes
+
+* **backend:** resolve ESLint errors and configure user-service lint ([76c752d](https://github.com/bleidertcs/fintech-wallet/commit/76c752d4abcc3014021c72868fc13932948c08e7))
+* **security:** harden runtime containers and patch high-severity backend deps ([a8430f1](https://github.com/bleidertcs/fintech-wallet/commit/a8430f1e54972a6e0c51d959525c814faff21bb2))
+
 ## [1.1.0](https://github.com/bleidertcs/fintech-wallet/compare/notification-service-vv1.0.0...notification-service-vv1.1.0) (2026-12-11)
 
 
