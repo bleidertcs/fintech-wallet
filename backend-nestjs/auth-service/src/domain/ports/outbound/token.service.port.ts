@@ -6,7 +6,15 @@ export interface TokenPayload {
   role: string;
 }
 
+export interface RefreshTokenPayload extends TokenPayload {
+  jti: string;
+  familyId: string;
+  sessionId: string;
+}
+
 export interface TokenServicePort {
   generateToken(payload: TokenPayload): string;
   verifyToken(token: string): TokenPayload | null;
+  generateRefreshToken(payload: RefreshTokenPayload): string;
+  verifyRefreshToken(token: string): RefreshTokenPayload | null;
 }

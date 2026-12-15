@@ -3,29 +3,45 @@ import {
   Post,
   Get,
   Put,
+  Delete,
   Body,
   Query,
+  Param,
   Req,
   Res,
   Inject,
   HttpCode,
   HttpStatus,
+  UseGuards,
 } from '@nestjs/common';
-import { ApiTags, ApiOperation, ApiResponse } from '@nestjs/swagger';
+import {
+  ApiTags,
+  ApiOperation,
+  ApiResponse,
+  ApiBearerAuth,
+} from '@nestjs/swagger';
+import { Throttle } from '@nestjs/throttler';
 import { Request, Response } from 'express';
 import {
   AUTH_SERVICE_PORT,
   AuthServicePort,
+  SessionMetadata,
 } from '../../../domain/ports/inbound/auth.service.port';
-import { TokenServicePort } from '../../../domain/ports/outbound/token.service.port';
+import { TokenPayload } from '../../../domain/ports/outbound/token.service.port';
 import {
   RegisterRequestDto,
   LoginRequestDto,
   TotpVerifyRequestDto,
   ChangePasswordRequestDto,
+  RefreshTokenRequestDto,
   AuthResponseDto,
   TotpSetupResponseDto,
 } from './dto';
+import { JwtAuthGuard } from './guards/jwt-auth.guard';
+import { RolesGuard } from './guards/roles.guard';
+import { Roles } from './decorators/roles.decorator';
+
+type AuthenticatedRequest = Request & { user?: TokenPayload };
 
 @ApiTags('Auth')
 @Controller('auth')
@@ -34,6 +50,19 @@ export class AuthController {
     @Inject(AUTH_SERVICE_PORT)
     private readonly authService: AuthServicePort,
   ) {}
+
+  private extractMeta(req: Request): SessionMetadata {
+    const forwardedFor = req.headers['x-forwarded-for'];
+    const ip =
+      typeof forwardedFor === 'string'
+        ? forwardedFor.split(',')[0].trim()
+        : req.ip || 'Unknown';
+    const ua = req.headers['user-agent'];
+    return {
+      ip,
+      userAgent: typeof ua === 'string' ? ua : 'Unknown',
+    };
+  }
 
   @Get('health')
   @ApiOperation({ summary: 'Healthcheck para Ingress' })
@@ -46,8 +75,8 @@ export class AuthController {
   }
 
   @Post('register')
-  @ApiOperation({ summary: 'Registro de usuario' })
-  @ApiResponse({ status: 200, type: AuthResponseDto })
+  @ApiOperation({ summary: 'Registro de nuevo usuario' })
+  @ApiResponse({ status: 201, type: AuthResponseDto })
   async register(
     @Body() request: RegisterRequestDto,
   ): Promise<AuthResponseDto> {
@@ -58,6 +87,8 @@ export class AuthController {
     );
     return {
       token: null,
+      refreshToken: null,
+      sessionId: null,
       email: user.email,
       role: user.role,
       verified: user.verified,
@@ -68,15 +99,24 @@ export class AuthController {
 
   @Post('login')
   @HttpCode(HttpStatus.OK)
-  @ApiOperation({ summary: 'Inicio de sesión' })
+  @Throttle({ default: { limit: 10, ttl: 60000 } })
+  @ApiOperation({
+    summary: 'Inicio de sesión con bloqueo anti-brute-force y 2FA opcional',
+  })
   @ApiResponse({ status: 200, type: AuthResponseDto })
-  async login(@Body() request: LoginRequestDto): Promise<AuthResponseDto> {
+  async login(
+    @Body() request: LoginRequestDto,
+    @Req() req: Request,
+  ): Promise<AuthResponseDto> {
     const result = await this.authService.login(
       request.email,
       request.password,
+      this.extractMeta(req),
     );
     return {
       token: result.token || null,
+      refreshToken: result.refreshToken || null,
+      sessionId: result.sessionId || null,
       email: result.user.email,
       role: result.user.role,
       verified: result.user.verified,
@@ -87,33 +127,94 @@ export class AuthController {
 
   @Post('verify-totp')
   @HttpCode(HttpStatus.OK)
+  @Throttle({ default: { limit: 10, ttl: 60000 } })
   @ApiOperation({ summary: 'Verificación 2FA TOTP para login' })
   @ApiResponse({ status: 200, type: AuthResponseDto })
   async verifyTotp(
     @Body() request: TotpVerifyRequestDto,
+    @Req() req: Request,
   ): Promise<AuthResponseDto> {
-    const user = await this.authService.getUserByEmail(request.email);
-    await this.authService.verifyTotp(user.id!, request.code);
-
-    const { tokenService } = this.authService as unknown as {
-      tokenService?: TokenServicePort;
-    };
-    const token = tokenService
-      ? tokenService.generateToken({
-          userId: user.id!,
-          email: user.email,
-          role: user.role,
-        })
-      : null;
+    const result = await this.authService.completeTotpLogin(
+      request.email,
+      request.code,
+      this.extractMeta(req),
+    );
 
     return {
-      token,
-      email: user.email,
-      role: user.role,
-      verified: user.verified,
+      token: result.token || null,
+      refreshToken: result.refreshToken || null,
+      sessionId: result.sessionId || null,
+      email: result.user.email,
+      role: result.user.role,
+      verified: result.user.verified,
       totpEnabled: true,
       totpRequired: false,
     };
+  }
+
+  @Post('refresh')
+  @HttpCode(HttpStatus.OK)
+  @Throttle({ default: { limit: 15, ttl: 60000 } })
+  @ApiOperation({ summary: 'Rotación de Refresh Token JWT' })
+  @ApiResponse({ status: 200, type: AuthResponseDto })
+  async refresh(
+    @Body() request: RefreshTokenRequestDto,
+    @Req() req: Request,
+  ): Promise<AuthResponseDto> {
+    const result = await this.authService.refreshSession(
+      request.refreshToken,
+      this.extractMeta(req),
+    );
+    return {
+      token: result.token || null,
+      refreshToken: result.refreshToken || null,
+      sessionId: result.sessionId || null,
+      email: result.user.email,
+      role: result.user.role,
+      verified: result.user.verified,
+      totpEnabled: result.user.totpEnabled,
+      totpRequired: false,
+    };
+  }
+
+  @Post('logout')
+  @HttpCode(HttpStatus.OK)
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
+  @ApiOperation({ summary: 'Cerrar sesión y revocar token/sesión' })
+  async logout(
+    @Req() req: AuthenticatedRequest,
+    @Body() body?: { sessionId?: string },
+  ) {
+    const authHeader = req.headers['authorization'];
+    const token =
+      typeof authHeader === 'string' && authHeader.startsWith('Bearer ')
+        ? authHeader.substring(7)
+        : '';
+    await this.authService.logout(token, req.user?.userId, body?.sessionId);
+    return { message: 'Logged out successfully' };
+  }
+
+  @Get('sessions')
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
+  @ApiOperation({ summary: 'Listar sesiones activas del usuario autenticado' })
+  async getSessions(@Req() req: AuthenticatedRequest) {
+    const userId = req.user?.userId ?? BigInt(0);
+    return this.authService.listSessions(userId);
+  }
+
+  @Delete('sessions/:sessionId')
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
+  @ApiOperation({ summary: 'Revocar una sesión activa específica' })
+  async revokeSession(
+    @Req() req: AuthenticatedRequest,
+    @Param('sessionId') sessionId: string,
+  ) {
+    const userId = req.user?.userId ?? BigInt(0);
+    const revoked = await this.authService.revokeSession(userId, sessionId);
+    return { revoked, sessionId };
   }
 
   @Get('verify-email')
@@ -218,7 +319,10 @@ export class AuthController {
   }
 
   @Put('promote-admin')
-  @ApiOperation({ summary: 'Promover usuario a Administrador' })
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles('ADMIN')
+  @ApiBearerAuth()
+  @ApiOperation({ summary: 'Promover usuario a Administrador (Solo ADMIN)' })
   async promoteAdmin(@Body() body: { email: string }) {
     await this.authService.promoteToAdmin(body.email);
     return { message: 'User promoted to admin' };

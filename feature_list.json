@@ -21,8 +21,8 @@
       "name": "Application Security (Refresh Rotation, RBAC, Throttler & Sessions)",
       "description": "Implement JWT Refresh Token rotation & reuse detection, @Roles() + RolesGuard, @nestjs/throttler + Redis brute-force lockout (5 attempts/15m -> 429 + Kafka auth_security_alert), GET/DELETE /auth/sessions with Profile.jsx UI, and Helmet/CORS hardening.",
       "dependencies": ["feat-002"],
-      "status": "not-started",
-      "evidence": ""
+      "status": "done",
+      "evidence": "auth-service passed eslint --max-warnings=0, nest build, jest (5 suites, 18 tests including auth.security.spec.ts), and pnpm audit --audit-level=high (0 HIGH/CRITICAL). Frontend passed eslint and vite build with refresh interceptor and active sessions UI in Profile.jsx."
     },
     {
       "id": "feat-004",

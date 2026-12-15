@@ -13,14 +13,52 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
+let refreshPromise = null;
+
 api.interceptors.response.use(
   (response) => response,
-  (error) => {
-    const isAuthRoute = error.config?.url?.includes('/auth/');
+  async (error) => {
+    const originalRequest = error.config;
+    const isAuthRoute = originalRequest?.url?.includes('/auth/');
     const isRegisterPage = typeof window !== 'undefined' && window.location?.pathname === '/register';
     const isLoginPage = typeof window !== 'undefined' && window.location?.pathname === '/login';
-    if (error.response?.status === 401 && !isAuthRoute && !isRegisterPage && !isLoginPage && !error.config?.skipAuthRedirect) {
+
+    if (
+      error.response?.status === 401 &&
+      !originalRequest?._retry &&
+      !isAuthRoute &&
+      !isRegisterPage &&
+      !isLoginPage &&
+      !originalRequest?.skipAuthRedirect
+    ) {
+      const storedRefreshToken = localStorage.getItem('refreshToken');
+      if (storedRefreshToken) {
+        originalRequest._retry = true;
+        try {
+          if (!refreshPromise) {
+            refreshPromise = axios
+              .post(`${api.defaults.baseURL}/auth/refresh`, { refreshToken: storedRefreshToken })
+              .finally(() => {
+                refreshPromise = null;
+              });
+          }
+          const refreshRes = await refreshPromise;
+          const { token, refreshToken, sessionId } = refreshRes.data || {};
+          if (token) {
+            localStorage.setItem('token', token);
+            if (refreshToken) localStorage.setItem('refreshToken', refreshToken);
+            if (sessionId) localStorage.setItem('sessionId', sessionId);
+            originalRequest.headers.Authorization = `Bearer ${token}`;
+            return api(originalRequest);
+          }
+        } catch {
+          // Refresh failed; fall through to logout cleanup
+        }
+      }
+
       localStorage.removeItem('token');
+      localStorage.removeItem('refreshToken');
+      localStorage.removeItem('sessionId');
       localStorage.removeItem('user');
       window.location.href = '/login';
     }
@@ -32,6 +70,10 @@ export const authService = {
   register: (email, password, name) => api.post('/auth/register', { email, password, name }),
   login: (email, password) => api.post('/auth/login', { email, password }),
   verifyTotp: (email, code) => api.post('/auth/verify-totp', { email, code }),
+  refreshToken: (refreshToken) => api.post('/auth/refresh', { refreshToken }),
+  logout: (sessionId) => api.post('/auth/logout', { sessionId }),
+  getSessions: () => api.get('/auth/sessions'),
+  revokeSession: (sessionId) => api.delete(`/auth/sessions/${sessionId}`),
   verifyEmail: (token) => api.get(`/auth/verify-email?token=${token}`),
   setupTotp: (email) => api.post('/auth/setup-totp', { email }),
   enableTotp: (email, code) => api.post('/auth/enable-totp', { email, code }),

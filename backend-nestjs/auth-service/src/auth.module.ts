@@ -11,6 +11,7 @@ import {
 } from './adapters/outbound/redis';
 import { UserProfileHttpClient } from './adapters/outbound/http';
 import { NodemailerEmailAdapter } from './adapters/outbound/email';
+import { KafkaSecurityAlertAdapter } from './adapters/outbound/kafka/kafka-security-alert.adapter';
 import { JwtUtil } from './infrastructure/security';
 import { AUTH_SERVICE_PORT } from './domain/ports/inbound';
 import {
@@ -19,6 +20,7 @@ import {
   EMAIL_SERVICE_PORT,
   USER_PROFILE_CLIENT_PORT,
   CACHE_SERVICE_PORT,
+  SECURITY_ALERT_PORT,
 } from './domain/ports/outbound';
 
 @Module({
@@ -49,13 +51,23 @@ import {
       provide: CACHE_SERVICE_PORT,
       useClass: RedisTokenBlacklistAdapter,
     },
+    {
+      provide: SECURITY_ALERT_PORT,
+      useClass: KafkaSecurityAlertAdapter,
+    },
     AuthUseCases,
     PrismaUserRepository,
     JwtUtil,
     NodemailerEmailAdapter,
     UserProfileHttpClient,
     RedisTokenBlacklistAdapter,
+    KafkaSecurityAlertAdapter,
   ],
-  exports: [AUTH_SERVICE_PORT, TOKEN_SERVICE_PORT, CACHE_SERVICE_PORT],
+  exports: [
+    AUTH_SERVICE_PORT,
+    TOKEN_SERVICE_PORT,
+    CACHE_SERVICE_PORT,
+    SECURITY_ALERT_PORT,
+  ],
 })
 export class AuthModule {}

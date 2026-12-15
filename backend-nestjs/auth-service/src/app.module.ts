@@ -1,6 +1,7 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
-import { APP_FILTER } from '@nestjs/core';
+import { APP_FILTER, APP_GUARD } from '@nestjs/core';
+import { ThrottlerModule, ThrottlerGuard } from '@nestjs/throttler';
 import { appConfig, validateEnv } from './infrastructure/config';
 import { PrismaModule } from './adapters/outbound/persistence';
 import { RedisModule } from './adapters/outbound/redis';
@@ -18,6 +19,12 @@ import { AppService } from './app.service';
       validate: validateEnv,
       envFilePath: ['.env.local', '.env'],
     }),
+    ThrottlerModule.forRoot([
+      {
+        ttl: 60000,
+        limit: 60,
+      },
+    ]),
     PrismaModule,
     RedisModule,
     AuthModule,
@@ -28,6 +35,10 @@ import { AppService } from './app.service';
     {
       provide: APP_FILTER,
       useClass: GlobalExceptionFilter,
+    },
+    {
+      provide: APP_GUARD,
+      useClass: ThrottlerGuard,
     },
   ],
 })

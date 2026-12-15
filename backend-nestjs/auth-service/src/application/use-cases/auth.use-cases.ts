@@ -1,8 +1,12 @@
 import {
   Injectable,
   Inject,
+  Optional,
   BadRequestException,
   NotFoundException,
+  UnauthorizedException,
+  HttpException,
+  HttpStatus,
 } from '@nestjs/common';
 import * as bcrypt from 'bcrypt';
 import { randomUUID } from 'crypto';
@@ -11,6 +15,7 @@ import {
   AuthServicePort,
   AuthResult,
   TotpSetupResult,
+  SessionMetadata,
 } from '../../domain/ports/inbound/auth.service.port';
 import {
   USER_REPOSITORY_PORT,
@@ -28,7 +33,20 @@ import {
   USER_PROFILE_CLIENT_PORT,
   UserProfileClientPort,
 } from '../../domain/ports/outbound/user-profile.client.port';
+import {
+  CACHE_SERVICE_PORT,
+  CacheServicePort,
+  ActiveSessionRecord,
+} from '../../domain/ports/outbound/cache.service.port';
+import {
+  SECURITY_ALERT_PORT,
+  SecurityAlertPort,
+} from '../../domain/ports/outbound/security-alert.port';
 import { TotpUtil } from '../../infrastructure/security/totp.util';
+
+const MAX_FAILED_LOGIN_ATTEMPTS = 5;
+const LOCKOUT_WINDOW_SECONDS = 15 * 60;
+const REFRESH_TTL_SECONDS = 7 * 24 * 60 * 60;
 
 @Injectable()
 export class AuthUseCases implements AuthServicePort {
@@ -41,7 +59,110 @@ export class AuthUseCases implements AuthServicePort {
     private readonly emailService: EmailServicePort,
     @Inject(USER_PROFILE_CLIENT_PORT)
     private readonly userProfileClient: UserProfileClientPort,
+    @Optional()
+    @Inject(CACHE_SERVICE_PORT)
+    private readonly cacheService?: CacheServicePort,
+    @Optional()
+    @Inject(SECURITY_ALERT_PORT)
+    private readonly securityAlert?: SecurityAlertPort,
   ) {}
+
+  private async issueSessionTokens(
+    user: User,
+    meta?: SessionMetadata,
+    existingSessionId?: string,
+    existingFamilyId?: string,
+  ): Promise<{ token: string; refreshToken: string; sessionId: string }> {
+    const userId = user.id ?? BigInt(0);
+    const sessionId = existingSessionId || randomUUID();
+    const familyId = existingFamilyId || randomUUID();
+    const jti = randomUUID();
+    const nowIso = new Date().toISOString();
+
+    const token = this.tokenService.generateToken({
+      userId,
+      email: user.email,
+      role: user.role,
+    });
+
+    const refreshToken = this.tokenService.generateRefreshToken({
+      userId,
+      email: user.email,
+      role: user.role,
+      jti,
+      familyId,
+      sessionId,
+    });
+
+    await this.cacheService?.storeRefreshToken(
+      jti,
+      {
+        userId: userId.toString(),
+        email: user.email,
+        role: user.role,
+        familyId,
+        sessionId,
+        used: false,
+      },
+      REFRESH_TTL_SECONDS,
+    );
+
+    const existingSessions = existingSessionId
+      ? await this.cacheService?.getUserSessions(userId.toString())
+      : undefined;
+    const previousSession = existingSessions?.find(
+      (s) => s.sessionId === sessionId,
+    );
+
+    await this.cacheService?.saveSession(
+      userId.toString(),
+      {
+        sessionId,
+        familyId,
+        userAgent: meta?.userAgent || previousSession?.userAgent || 'Unknown',
+        ip: meta?.ip || previousSession?.ip || 'Unknown',
+        createdAt: previousSession?.createdAt || nowIso,
+        lastActiveAt: nowIso,
+      },
+      REFRESH_TTL_SECONDS,
+    );
+
+    return { token, refreshToken, sessionId };
+  }
+
+  private async handleFailedLogin(
+    normalizedEmail: string,
+    user: User | null,
+    meta?: SessionMetadata,
+  ): Promise<never> {
+    const attempts =
+      (await this.cacheService?.incrementLoginAttempts(
+        normalizedEmail,
+        LOCKOUT_WINDOW_SECONDS,
+      )) ?? 0;
+
+    if (attempts >= MAX_FAILED_LOGIN_ATTEMPTS) {
+      await this.cacheService?.lockAccount(
+        normalizedEmail,
+        LOCKOUT_WINDOW_SECONDS,
+      );
+      await this.securityAlert?.publishSecurityAlert({
+        type: 'ACCOUNT_LOCKED_BRUTE_FORCE',
+        email: normalizedEmail,
+        userId: user?.id?.toString(),
+        ip: meta?.ip,
+        userAgent: meta?.userAgent,
+        occurredAt: new Date().toISOString(),
+        details: `Account temporarily locked after ${attempts} failed login attempts`,
+      });
+      throw new HttpException(
+        'Too many failed login attempts. Account locked for 15 minutes.',
+        HttpStatus.TOO_MANY_REQUESTS,
+      );
+    }
+
+    throw new BadRequestException('Invalid credentials');
+  }
 
   async register(
     email: string,
@@ -68,13 +189,11 @@ export class AuthUseCases implements AuthServicePort {
 
     const savedUser = await this.userRepository.save(user);
 
-    // Enviar email de verificación (best-effort)
     await this.emailService.sendVerificationEmail(
       savedUser.email,
       verificationToken,
     );
 
-    // Crear perfil en user-service (best-effort)
     if (savedUser.id) {
       await this.userProfileClient.createUserProfile(
         savedUser.id,
@@ -86,17 +205,33 @@ export class AuthUseCases implements AuthServicePort {
     return savedUser;
   }
 
-  async login(email: string, password: string): Promise<AuthResult> {
+  async login(
+    email: string,
+    password: string,
+    meta?: SessionMetadata,
+  ): Promise<AuthResult> {
     const normalizedEmail = email ? email.toLowerCase().trim() : '';
+
+    const lockTtl =
+      (await this.cacheService?.getAccountLockTtl(normalizedEmail)) ?? 0;
+    if (lockTtl > 0) {
+      throw new HttpException(
+        'Too many failed login attempts. Account locked for 15 minutes.',
+        HttpStatus.TOO_MANY_REQUESTS,
+      );
+    }
+
     const user = await this.userRepository.findByEmail(normalizedEmail);
     if (!user) {
-      throw new BadRequestException('Invalid credentials');
+      return this.handleFailedLogin(normalizedEmail, null, meta);
     }
 
     const passwordMatch = await bcrypt.compare(password, user.password);
     if (!passwordMatch) {
-      throw new BadRequestException('Invalid credentials');
+      return this.handleFailedLogin(normalizedEmail, user, meta);
     }
+
+    await this.cacheService?.resetLoginAttempts(normalizedEmail);
 
     if (user.totpEnabled) {
       return {
@@ -105,17 +240,133 @@ export class AuthUseCases implements AuthServicePort {
       };
     }
 
-    const token = this.tokenService.generateToken({
-      userId: user.id!,
-      email: user.email,
-      role: user.role,
-    });
+    const { token, refreshToken, sessionId } = await this.issueSessionTokens(
+      user,
+      meta,
+    );
 
     return {
       token,
+      refreshToken,
+      sessionId,
       user,
       requiresTotp: false,
     };
+  }
+
+  async completeTotpLogin(
+    email: string,
+    code: string,
+    meta?: SessionMetadata,
+  ): Promise<AuthResult> {
+    const user = await this.getUserByEmail(email);
+    await this.verifyTotp(user.id!, code);
+    const { token, refreshToken, sessionId } = await this.issueSessionTokens(
+      user,
+      meta,
+    );
+
+    return {
+      token,
+      refreshToken,
+      sessionId,
+      user,
+      requiresTotp: false,
+    };
+  }
+
+  async refreshSession(
+    refreshToken: string,
+    meta?: SessionMetadata,
+  ): Promise<AuthResult> {
+    const payload = this.tokenService.verifyRefreshToken(refreshToken);
+    if (!payload) {
+      throw new UnauthorizedException('Invalid or expired refresh token');
+    }
+
+    const familyRevoked = await this.cacheService?.isRefreshFamilyRevoked(
+      payload.familyId,
+    );
+    if (familyRevoked) {
+      throw new UnauthorizedException('Refresh token family has been revoked');
+    }
+
+    const storedRecord = await this.cacheService?.getRefreshToken(payload.jti);
+    if (!storedRecord || storedRecord.used) {
+      await this.cacheService?.revokeRefreshFamily(
+        payload.familyId,
+        REFRESH_TTL_SECONDS,
+      );
+      await this.cacheService?.revokeSession(
+        payload.userId.toString(),
+        payload.sessionId,
+      );
+      await this.securityAlert?.publishSecurityAlert({
+        type: 'REFRESH_TOKEN_REUSE_DETECTED',
+        email: payload.email,
+        userId: payload.userId.toString(),
+        ip: meta?.ip,
+        userAgent: meta?.userAgent,
+        occurredAt: new Date().toISOString(),
+        details: `Refresh token reuse detected for session ${payload.sessionId}`,
+      });
+      throw new UnauthorizedException(
+        'Refresh token reuse detected; session revoked',
+      );
+    }
+
+    await this.cacheService?.markRefreshTokenUsed(
+      payload.jti,
+      REFRESH_TTL_SECONDS,
+    );
+
+    const user = await this.getMe(payload.userId);
+    const rotated = await this.issueSessionTokens(
+      user,
+      meta,
+      payload.sessionId,
+      payload.familyId,
+    );
+
+    return {
+      token: rotated.token,
+      refreshToken: rotated.refreshToken,
+      sessionId: rotated.sessionId,
+      user,
+      requiresTotp: false,
+    };
+  }
+
+  async listSessions(userId: bigint): Promise<ActiveSessionRecord[]> {
+    return (await this.cacheService?.getUserSessions(userId.toString())) ?? [];
+  }
+
+  async revokeSession(userId: bigint, sessionId: string): Promise<boolean> {
+    const familyId = await this.cacheService?.revokeSession(
+      userId.toString(),
+      sessionId,
+    );
+    if (familyId) {
+      await this.cacheService?.revokeRefreshFamily(
+        familyId,
+        REFRESH_TTL_SECONDS,
+      );
+      return true;
+    }
+    return false;
+  }
+
+  async logout(
+    accessToken: string,
+    userId?: bigint,
+    sessionId?: string,
+  ): Promise<void> {
+    if (accessToken) {
+      await this.cacheService?.addToBlacklist(accessToken, 3600);
+    }
+    if (userId && sessionId) {
+      await this.revokeSession(userId, sessionId);
+    }
   }
 
   async verifyEmail(token: string): Promise<boolean> {
