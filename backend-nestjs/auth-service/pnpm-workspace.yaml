@@ -16,3 +16,5 @@ onlyBuiltDependencies:
   - 'bcrypt'
   - 'prisma'
   - 'protobufjs'
+overrides:
+  effect: '>=3.22.1'
