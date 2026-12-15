@@ -1,8 +1,17 @@
 import { Injectable, Inject } from '@nestjs/common';
 import { ConfigType } from '@nestjs/config';
 import * as jwt from 'jsonwebtoken';
+import type { SignOptions } from 'jsonwebtoken';
 import { appConfig } from '../config/app.config';
-import { TokenServicePort, TokenPayload } from '../../domain/ports/outbound/token.service.port';
+import {
+  TokenServicePort,
+  TokenPayload,
+} from '../../domain/ports/outbound/token.service.port';
+
+interface DecodedJwtClaims extends jwt.JwtPayload {
+  userId?: string;
+  role?: string;
+}
 
 @Injectable()
 export class JwtUtil implements TokenServicePort {
@@ -32,7 +41,7 @@ export class JwtUtil implements TokenServicePort {
       this.secretKey,
       {
         algorithm: 'HS256',
-        expiresIn: this.expiration as any,
+        expiresIn: this.expiration as SignOptions['expiresIn'],
       },
     );
   }
@@ -41,11 +50,15 @@ export class JwtUtil implements TokenServicePort {
     try {
       const decoded = jwt.verify(token, this.secretKey, {
         algorithms: ['HS256'],
-      }) as any;
+      });
+      if (typeof decoded === 'string') {
+        return null;
+      }
+      const claims = decoded as DecodedJwtClaims;
       return {
-        userId: BigInt(decoded.userId || '0'),
-        email: decoded.sub,
-        role: decoded.role,
+        userId: BigInt(claims.userId || '0'),
+        email: claims.sub || '',
+        role: claims.role || 'USER',
       };
     } catch {
       return null;

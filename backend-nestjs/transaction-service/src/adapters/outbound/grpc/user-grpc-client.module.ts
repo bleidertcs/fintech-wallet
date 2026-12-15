@@ -17,7 +17,10 @@ import { UserServiceGrpcAdapter } from './user-service.grpc-adapter';
           options: {
             package: 'user',
             protoPath: join(__dirname, 'proto/user.proto'),
-            url: configService.get<string>('USER_SERVICE_GRPC_URL', 'localhost:50051'),
+            url: configService.get<string>(
+              'USER_SERVICE_GRPC_URL',
+              'localhost:50051',
+            ),
           },
         }),
       },

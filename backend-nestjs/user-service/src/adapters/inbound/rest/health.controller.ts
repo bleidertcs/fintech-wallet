@@ -9,7 +9,10 @@ export class HealthController {
   constructor(private readonly prisma: PrismaService) {}
 
   @Get('live')
-  @ApiOperation({ summary: 'Liveness probe (Verifica que el proceso esté activo sin depender de DB)' })
+  @ApiOperation({
+    summary:
+      'Liveness probe (Verifica que el proceso esté activo sin depender de DB)',
+  })
   getLiveness() {
     return {
       status: 'ok',
@@ -20,7 +23,9 @@ export class HealthController {
   }
 
   @Get('ready')
-  @ApiOperation({ summary: 'Readiness probe (Verifica conectividad con PostgreSQL Prisma)' })
+  @ApiOperation({
+    summary: 'Readiness probe (Verifica conectividad con PostgreSQL Prisma)',
+  })
   async getReadiness() {
     try {
       await this.prisma.$queryRaw`SELECT 1`;
@@ -30,10 +35,10 @@ export class HealthController {
         service: 'user-service',
         version: resolveServiceVersion(),
       };
-    } catch (err: any) {
+    } catch (err: unknown) {
       return {
         status: 'error',
-        database: err.message,
+        database: err instanceof Error ? err.message : 'Unknown database error',
         service: 'user-service',
         version: resolveServiceVersion(),
       };

@@ -123,22 +123,19 @@ jobs:
         working-directory: ${{ matrix.service.context }}
         run: pnpm install --frozen-lockfile
 
-      - name: Lint (advisory — non-blocking)
-        working-directory: ${{ matrix.service.context }}
-        continue-on-error: true
-        run: |
-          if [[ "${{ matrix.service.kind }}" == "frontend" ]]; then
-            pnpm run lint
-          elif [ -f "node_modules/.bin/eslint" ]; then
-            pnpm exec eslint "{src,test}/**/*.ts"
-          else
-            echo "ESLint not configured for ${{ matrix.service.component }}"
-          fi
-
       - name: Generate Prisma client (backend)
         if: matrix.service.kind == 'backend'
         working-directory: ${{ matrix.service.context }}
         run: pnpm exec prisma generate
+
+      - name: Lint
+        working-directory: ${{ matrix.service.context }}
+        run: |
+          if [[ "${{ matrix.service.kind }}" == "frontend" ]]; then
+            pnpm run lint
+          else
+            pnpm exec eslint "{src,test}/**/*.ts"
+          fi
 
       - name: Build application
         working-directory: ${{ matrix.service.context }}

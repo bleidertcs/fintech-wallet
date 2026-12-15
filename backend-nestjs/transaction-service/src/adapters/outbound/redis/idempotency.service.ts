@@ -1,4 +1,9 @@
-import { Injectable, Logger, OnModuleInit, OnModuleDestroy } from '@nestjs/common';
+import {
+  Injectable,
+  Logger,
+  OnModuleInit,
+  OnModuleDestroy,
+} from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { PrismaService } from '../../../adapters/outbound/persistence/prisma.service';
 import Redis from 'ioredis';
@@ -37,7 +42,11 @@ export class IdempotencyService implements OnModuleInit, OnModuleDestroy {
     this.redisClient?.disconnect();
   }
 
-  async acquireLock(idempotencyKey?: string, userId?: bigint, lockTtlSeconds: number = 60): Promise<boolean> {
+  async acquireLock(
+    idempotencyKey?: string,
+    userId?: bigint,
+    lockTtlSeconds: number = 60,
+  ): Promise<boolean> {
     if (!idempotencyKey || idempotencyKey.trim() === '') {
       return true;
     }
@@ -56,7 +65,7 @@ export class IdempotencyService implements OnModuleInit, OnModuleDestroy {
         if (record) {
           return false;
         }
-      } catch (err: any) {
+      } catch {
         // Fallback to Redis
       }
     }
@@ -72,24 +81,31 @@ export class IdempotencyService implements OnModuleInit, OnModuleDestroy {
       );
 
       return result === 'OK';
-    } catch (err: any) {
-      this.logger.warn(`Redis lock fallback: ${err.message}`);
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : 'Unknown error';
+      this.logger.warn(`Redis lock fallback: ${message}`);
       return true;
     }
   }
 
-  async isDuplicateKey(idempotencyKey?: string, userId?: bigint): Promise<boolean> {
+  async isDuplicateKey(
+    idempotencyKey?: string,
+    userId?: bigint,
+  ): Promise<boolean> {
     if (!idempotencyKey || idempotencyKey.trim() === '') {
       return false;
     }
     // 1. Fast check Redis
     try {
-      const existsInRedis = await this.redisClient.exists(this.IDEMPOTENCY_PREFIX + idempotencyKey);
+      const existsInRedis = await this.redisClient.exists(
+        this.IDEMPOTENCY_PREFIX + idempotencyKey,
+      );
       if (existsInRedis === 1) {
         return true;
       }
-    } catch (err: any) {
-      this.logger.warn(`Redis fallback para idempotencia: ${err.message}`);
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : 'Unknown error';
+      this.logger.warn(`Redis fallback para idempotencia: ${message}`);
     }
 
     // 2. Durable check PostgreSQL if userId is provided
@@ -110,7 +126,11 @@ export class IdempotencyService implements OnModuleInit, OnModuleDestroy {
     return false;
   }
 
-  async registerKey(idempotencyKey?: string, userId?: bigint, ttlHours: number = 24): Promise<void> {
+  async registerKey(
+    idempotencyKey?: string,
+    userId?: bigint,
+    ttlHours: number = 24,
+  ): Promise<void> {
     if (!idempotencyKey || idempotencyKey.trim() === '') {
       return;
     }
@@ -124,8 +144,9 @@ export class IdempotencyService implements OnModuleInit, OnModuleDestroy {
         'EX',
         ttlSeconds,
       );
-    } catch (err: any) {
-      this.logger.error(`Error registrando idempotencia en Redis: ${err.message}`);
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : 'Unknown error';
+      this.logger.error(`Error registrando idempotencia en Redis: ${message}`);
     }
 
     // 2. Persist in PostgreSQL
@@ -147,8 +168,11 @@ export class IdempotencyService implements OnModuleInit, OnModuleDestroy {
             status: 'COMPLETED',
           },
         });
-      } catch (err: any) {
-        this.logger.error(`Error guardando idempotencia durable en PostgreSQL: ${err.message}`);
+      } catch (err: unknown) {
+        const message = err instanceof Error ? err.message : 'Unknown error';
+        this.logger.error(
+          `Error guardando idempotencia durable en PostgreSQL: ${message}`,
+        );
       }
     }
   }
@@ -157,7 +181,7 @@ export class IdempotencyService implements OnModuleInit, OnModuleDestroy {
     if (idempotencyKey && idempotencyKey.trim() !== '') {
       try {
         await this.redisClient.del(this.IDEMPOTENCY_PREFIX + idempotencyKey);
-      } catch (err: any) {
+      } catch {
         // ignore
       }
       if (userId) {
@@ -168,7 +192,7 @@ export class IdempotencyService implements OnModuleInit, OnModuleDestroy {
               key: idempotencyKey,
             },
           });
-        } catch (err: any) {
+        } catch {
           // ignore
         }
       }

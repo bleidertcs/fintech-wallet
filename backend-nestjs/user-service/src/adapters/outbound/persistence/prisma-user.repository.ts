@@ -5,7 +5,10 @@ import { PrismaService } from './prisma.service';
 
 @Injectable()
 export class PrismaUserRepository implements IUserRepositoryPort {
-  private readonly cache = new Map<number, { entity: UserProfileEntity; expiresAt: number }>();
+  private readonly cache = new Map<
+    number,
+    { entity: UserProfileEntity; expiresAt: number }
+  >();
   private readonly emailToId = new Map<string, number>();
   private readonly TTL_MS = 15_000; // 15 segundos de caché de lectura ultrarrápida
 
@@ -13,7 +16,7 @@ export class PrismaUserRepository implements IUserRepositoryPort {
 
   private setCache(entity: UserProfileEntity) {
     if (this.cache.size > 5000) {
-      const first = this.cache.keys().next().value;
+      const [first] = this.cache.keys();
       if (first !== undefined) this.invalidateCache(first);
     }
     this.cache.set(entity.id, { entity, expiresAt: Date.now() + this.TTL_MS });
@@ -72,8 +75,10 @@ export class PrismaUserRepository implements IUserRepositoryPort {
       update: {
         name: profile.name,
         balance: profile.balance !== undefined ? profile.balance : undefined,
-        dailyLimit: profile.dailyLimit !== undefined ? profile.dailyLimit : undefined,
-        currency: profile.currency !== undefined ? String(profile.currency) : undefined,
+        dailyLimit:
+          profile.dailyLimit !== undefined ? profile.dailyLimit : undefined,
+        currency:
+          profile.currency !== undefined ? String(profile.currency) : undefined,
       },
       create: {
         name: profile.name || '',
@@ -115,10 +120,14 @@ export class PrismaUserRepository implements IUserRepositoryPort {
     }
   }
 
-  async updateSettings(id: number, dailyLimit?: number, currency?: string): Promise<UserProfileEntity | null> {
+  async updateSettings(
+    id: number,
+    dailyLimit?: number,
+    currency?: string,
+  ): Promise<UserProfileEntity | null> {
     try {
       this.invalidateCache(id);
-      const data: any = {};
+      const data: { dailyLimit?: number; currency?: string } = {};
       if (dailyLimit !== undefined) data.dailyLimit = dailyLimit;
       if (currency !== undefined) data.currency = currency;
 
@@ -134,7 +143,14 @@ export class PrismaUserRepository implements IUserRepositoryPort {
     }
   }
 
-  private mapToEntity(record: any): UserProfileEntity {
+  private mapToEntity(record: {
+    id: bigint | number;
+    name: string;
+    email: string;
+    balance: unknown;
+    dailyLimit: unknown;
+    currency: string;
+  }): UserProfileEntity {
     return new UserProfileEntity(
       Number(record.id),
       record.name,

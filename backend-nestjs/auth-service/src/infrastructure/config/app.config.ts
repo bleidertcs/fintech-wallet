@@ -9,7 +9,9 @@ export const appConfig = registerAs('app', () => ({
     port: parseInt(process.env.REDIS_PORT || '6379', 10),
   },
   jwt: {
-    secret: process.env.JWT_SECRET || 'dGhpc2lzYXNlY3JldGtleWZvcmp3dHRva2VudmFsaWRhdGlvbmZpbnRlY2h3YWxsZXQ=',
+    secret:
+      process.env.JWT_SECRET ||
+      'dGhpc2lzYXNlY3JldGtleWZvcmp3dHRva2VudmFsaWRhdGlvbmZpbnRlY2h3YWxsZXQ=',
     expiration: process.env.JWT_EXPIRATION || '24h',
   },
   mail: {

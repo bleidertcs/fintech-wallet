@@ -80,9 +80,14 @@ export class PdfKitAdapter implements PdfGeneratorPort {
         doc
           .fontSize(9)
           .fillColor('#888888')
-          .text('Este documento es un comprobante digital generado automáticamente por FinTech Wallet System.', 50, 700, {
-            align: 'center',
-          });
+          .text(
+            'Este documento es un comprobante digital generado automáticamente por FinTech Wallet System.',
+            50,
+            700,
+            {
+              align: 'center',
+            },
+          );
 
         doc.end();
 
@@ -92,12 +97,22 @@ export class PdfKitAdapter implements PdfGeneratorPort {
         });
 
         writeStream.on('error', (err) => {
-          this.logger.error(`Error en WriteStream de PDF: ${err.message}`, err.stack);
+          this.logger.error(
+            `Error en WriteStream de PDF: ${err.message}`,
+            err.stack,
+          );
           reject(err);
         });
-      } catch (error) {
-        this.logger.error(`Error al construir documento PDFKit: ${error.message}`, error.stack);
-        reject(error);
+      } catch (error: unknown) {
+        const err =
+          error instanceof Error
+            ? error
+            : new Error('Error al construir documento PDFKit');
+        this.logger.error(
+          `Error al construir documento PDFKit: ${err.message}`,
+          err.stack,
+        );
+        reject(err);
       }
     });
   }

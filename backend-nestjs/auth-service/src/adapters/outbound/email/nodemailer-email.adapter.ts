@@ -46,8 +46,11 @@ export class NodemailerEmailAdapter implements EmailServicePort {
 
       await this.transporter.sendMail(mailOptions);
       this.logger.log(`Email de verificación enviado exitosamente a ${to}`);
-    } catch (error: any) {
-      this.logger.warn(`No se pudo enviar el email de verificación a ${to}: ${error.message}`);
+    } catch (error: unknown) {
+      const message = error instanceof Error ? error.message : String(error);
+      this.logger.warn(
+        `No se pudo enviar el email de verificación a ${to}: ${message}`,
+      );
     }
   }
 }

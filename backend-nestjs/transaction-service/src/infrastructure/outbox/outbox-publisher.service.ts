@@ -1,4 +1,9 @@
-import { Injectable, OnModuleInit, OnModuleDestroy, Logger } from '@nestjs/common';
+import {
+  Injectable,
+  OnModuleInit,
+  OnModuleDestroy,
+  Logger,
+} from '@nestjs/common';
 import { OutboxService } from './outbox.service';
 
 @Injectable()
@@ -9,15 +14,21 @@ export class OutboxPublisherService implements OnModuleInit, OnModuleDestroy {
   constructor(private readonly outboxService: OutboxService) {}
 
   onModuleInit() {
-    this.timer = setInterval(async () => {
-      try {
-        const count = await this.outboxService.processPendingEvents();
-        if (count > 0) {
-          this.logger.log(`Publicados ${count} eventos pendientes del Outbox a Kafka.`);
-        }
-      } catch (error: any) {
-        this.logger.error(`Error en poller de Outbox: ${error.message}`);
-      }
+    this.timer = setInterval(() => {
+      void this.outboxService
+        .processPendingEvents()
+        .then((count) => {
+          if (count > 0) {
+            this.logger.log(
+              `Publicados ${count} eventos pendientes del Outbox a Kafka.`,
+            );
+          }
+        })
+        .catch((error: unknown) => {
+          const message =
+            error instanceof Error ? error.message : 'Unknown error';
+          this.logger.error(`Error en poller de Outbox: ${message}`);
+        });
     }, 3000);
   }
 

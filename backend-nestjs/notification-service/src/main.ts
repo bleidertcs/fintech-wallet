@@ -1,4 +1,7 @@
-import { startTelemetry, createWinstonLogger } from './infrastructure/telemetry';
+import {
+  startTelemetry,
+  createWinstonLogger,
+} from './infrastructure/telemetry';
 startTelemetry();
 
 import { NestFactory } from '@nestjs/core';
@@ -24,7 +27,9 @@ async function bootstrap() {
   // Configurar Swagger UI
   const config = new DocumentBuilder()
     .setTitle('Notification Service API')
-    .setDescription('Microservicio de Notificaciones y Alertas por Correo (FinTech Wallet)')
+    .setDescription(
+      'Microservicio de Notificaciones y Alertas por Correo (FinTech Wallet)',
+    )
     .setVersion('1.0')
     .addTag('Notifications')
     .addTag('Health')
@@ -39,6 +44,8 @@ async function bootstrap() {
   const port = process.env.PORT || 3004;
   await app.listen(port);
   logger.log(`[Notification Service] corriendo en el puerto ${port}`);
-  logger.log(`[Swagger UI] disponible en http://localhost:${port}/notifications/docs`);
+  logger.log(
+    `[Swagger UI] disponible en http://localhost:${port}/notifications/docs`,
+  );
 }
-bootstrap();
+void bootstrap();

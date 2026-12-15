@@ -1,4 +1,7 @@
-import { startTelemetry, createWinstonLogger } from './infrastructure/telemetry';
+import {
+  startTelemetry,
+  createWinstonLogger,
+} from './infrastructure/telemetry';
 startTelemetry();
 
 import { NestFactory } from '@nestjs/core';
@@ -37,4 +40,4 @@ async function bootstrap() {
   logger.log(`Transaction Service iniciado exitosamente en puerto ${httpPort}`);
 }
 
-bootstrap();
+void bootstrap();

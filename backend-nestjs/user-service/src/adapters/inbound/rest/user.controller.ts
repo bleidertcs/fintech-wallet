@@ -1,6 +1,20 @@
-import { Controller, Get, Post, Put, Body, Param, ParseIntPipe, Inject, Query, BadRequestException } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Put,
+  Body,
+  Param,
+  ParseIntPipe,
+  Inject,
+  Query,
+  BadRequestException,
+} from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiResponse } from '@nestjs/swagger';
-import { IUserServicePort, USER_SERVICE_PORT } from '../../../domain/ports/inbound/user.service.port';
+import {
+  IUserServicePort,
+  USER_SERVICE_PORT,
+} from '../../../domain/ports/inbound/user.service.port';
 import { CreateUserProfileDto } from './dto/create-user-profile.dto';
 import { UpdateBalanceDto } from './dto/update-balance.dto';
 import { UpdateSettingsDto } from './dto/update-settings.dto';
@@ -16,7 +30,11 @@ export class UserController {
   @Get('health')
   @ApiOperation({ summary: 'Healthcheck para Ingress' })
   getHealth() {
-    return { status: 'OK', service: 'user-service', timestamp: new Date().toISOString() };
+    return {
+      status: 'OK',
+      service: 'user-service',
+      timestamp: new Date().toISOString(),
+    };
   }
 
   @Get()
@@ -24,16 +42,23 @@ export class UserController {
   @ApiResponse({ status: 200, description: 'Lista de perfiles devuelta' })
   async getAllProfiles() {
     const profiles = await this.userService.getAllProfiles();
-    return profiles.map(p => p.toJSON());
+    return profiles.map((p) => p.toJSON());
   }
 
   @Post()
   @Post('profile')
   @ApiOperation({ summary: 'Crear o registrar perfil de usuario' })
-  @ApiResponse({ status: 201, description: 'Perfil creado o existente devuelto' })
+  @ApiResponse({
+    status: 201,
+    description: 'Perfil creado o existente devuelto',
+  })
   async createProfile(@Body() dto: CreateUserProfileDto) {
     const balance = dto.initialBalance ?? dto.balance ?? 0;
-    const profile = await this.userService.createProfile(dto.name, dto.email, balance);
+    const profile = await this.userService.createProfile(
+      dto.name,
+      dto.email,
+      balance,
+    );
     return profile.toJSON();
   }
 
@@ -60,9 +85,13 @@ export class UserController {
     @Body() dto: UpdateBalanceDto,
     @Query('amount') queryAmount?: string,
   ) {
-    const rawAmount = dto?.amount ?? (queryAmount !== undefined ? parseFloat(queryAmount) : undefined);
+    const rawAmount =
+      dto?.amount ??
+      (queryAmount !== undefined ? parseFloat(queryAmount) : undefined);
     if (rawAmount === undefined || isNaN(Number(rawAmount))) {
-      throw new BadRequestException('El monto (amount) es requerido en el body o query param');
+      throw new BadRequestException(
+        'El monto (amount) es requerido en el body o query param',
+      );
     }
     return this.userService.updateBalance(id, Number(rawAmount));
   }
@@ -76,10 +105,15 @@ export class UserController {
     @Query('dailyLimit') queryDailyLimit?: string,
     @Query('currency') queryCurrency?: string,
   ) {
-    const dailyLimit = dto?.dailyLimit ?? (queryDailyLimit !== undefined ? parseFloat(queryDailyLimit) : undefined);
+    const dailyLimit =
+      dto?.dailyLimit ??
+      (queryDailyLimit !== undefined ? parseFloat(queryDailyLimit) : undefined);
     const currency = dto?.currency ?? queryCurrency;
-    const profile = await this.userService.updateSettings(id, dailyLimit, currency);
+    const profile = await this.userService.updateSettings(
+      id,
+      dailyLimit,
+      currency,
+    );
     return profile.toJSON();
   }
 }
-

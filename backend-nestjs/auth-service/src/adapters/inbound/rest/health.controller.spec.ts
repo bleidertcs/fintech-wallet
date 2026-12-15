@@ -30,7 +30,12 @@ describe('HealthController & Telemetry Version (auth-service)', () => {
   });
 
   it('resolves service.version dynamically from OTEL_SERVICE_VERSION, APP_VERSION, or default 1.0.0', () => {
-    expect(resolveServiceVersion({ OTEL_SERVICE_VERSION: '2.3.1', APP_VERSION: '1.9.0' })).toBe('2.3.1');
+    expect(
+      resolveServiceVersion({
+        OTEL_SERVICE_VERSION: '2.3.1',
+        APP_VERSION: '1.9.0',
+      }),
+    ).toBe('2.3.1');
     expect(resolveServiceVersion({ APP_VERSION: '1.4.0' })).toBe('1.4.0');
     expect(resolveServiceVersion({})).toBe('1.0.0');
   });

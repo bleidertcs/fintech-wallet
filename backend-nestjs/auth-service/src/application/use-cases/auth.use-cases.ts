@@ -1,4 +1,9 @@
-import { Injectable, Inject, UnauthorizedException, BadRequestException, NotFoundException } from '@nestjs/common';
+import {
+  Injectable,
+  Inject,
+  BadRequestException,
+  NotFoundException,
+} from '@nestjs/common';
 import * as bcrypt from 'bcrypt';
 import { randomUUID } from 'crypto';
 import { User } from '../../domain/entities/user.entity';
@@ -38,7 +43,11 @@ export class AuthUseCases implements AuthServicePort {
     private readonly userProfileClient: UserProfileClientPort,
   ) {}
 
-  async register(email: string, password: string, name?: string): Promise<User> {
+  async register(
+    email: string,
+    password: string,
+    name?: string,
+  ): Promise<User> {
     const normalizedEmail = email.toLowerCase().trim();
     const existing = await this.userRepository.findByEmail(normalizedEmail);
     if (existing) {
@@ -60,11 +69,18 @@ export class AuthUseCases implements AuthServicePort {
     const savedUser = await this.userRepository.save(user);
 
     // Enviar email de verificación (best-effort)
-    await this.emailService.sendVerificationEmail(savedUser.email, verificationToken);
+    await this.emailService.sendVerificationEmail(
+      savedUser.email,
+      verificationToken,
+    );
 
     // Crear perfil en user-service (best-effort)
     if (savedUser.id) {
-      await this.userProfileClient.createUserProfile(savedUser.id, name || '', savedUser.email);
+      await this.userProfileClient.createUserProfile(
+        savedUser.id,
+        name || '',
+        savedUser.email,
+      );
     }
 
     return savedUser;
@@ -182,7 +198,9 @@ export class AuthUseCases implements AuthServicePort {
   }
 
   async getUserByEmail(email: string): Promise<User> {
-    const user = await this.userRepository.findByEmail(email.toLowerCase().trim());
+    const user = await this.userRepository.findByEmail(
+      email.toLowerCase().trim(),
+    );
     if (!user) {
       throw new NotFoundException('User not found');
     }
@@ -200,7 +218,11 @@ export class AuthUseCases implements AuthServicePort {
     await this.emailService.sendVerificationEmail(user.email, token);
   }
 
-  async changePassword(email: string, oldPass: string, newPass: string): Promise<void> {
+  async changePassword(
+    email: string,
+    oldPass: string,
+    newPass: string,
+  ): Promise<void> {
     const user = await this.getUserByEmail(email);
     const match = await bcrypt.compare(oldPass, user.password);
     if (!match) {

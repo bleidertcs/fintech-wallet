@@ -1,4 +1,7 @@
-import { startTelemetry, createWinstonLogger } from './infrastructure/telemetry';
+import {
+  startTelemetry,
+  createWinstonLogger,
+} from './infrastructure/telemetry';
 startTelemetry();
 
 import { NestFactory } from '@nestjs/core';
@@ -21,7 +24,9 @@ async function bootstrap() {
 
   const config = new DocumentBuilder()
     .setTitle('Worker Service API')
-    .setDescription('Servicio de Procesamiento Asíncrono de Extractos PDF y Auditoría de FinTech Wallet')
+    .setDescription(
+      'Servicio de Procesamiento Asíncrono de Extractos PDF y Auditoría de FinTech Wallet',
+    )
     .setVersion('1.0')
     .build();
 
@@ -33,4 +38,4 @@ async function bootstrap() {
   await app.listen(port);
   logger.log(`Worker Service (NestJS) ejecutándose en puerto ${port}`);
 }
-bootstrap();
+void bootstrap();

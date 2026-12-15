@@ -1,6 +1,15 @@
-import { Injectable, OnModuleInit, OnModuleDestroy, Logger, Inject } from '@nestjs/common';
+import {
+  Injectable,
+  OnModuleInit,
+  OnModuleDestroy,
+  Logger,
+  Inject,
+} from '@nestjs/common';
 import { Kafka, Consumer, Producer, Partitioners } from 'kafkajs';
-import { WORKER_SERVICE_PORT, WorkerServicePort } from '../../../domain/ports/worker-service.port';
+import {
+  WORKER_SERVICE_PORT,
+  WorkerServicePort,
+} from '../../../domain/ports/worker-service.port';
 import { TransferCompletedEventDto } from '../../../domain/entities/transfer-event.dto';
 
 @Injectable()
@@ -29,20 +38,28 @@ export class KafkaWorkerConsumer implements OnModuleInit, OnModuleDestroy {
     try {
       await this.consumer.connect();
       await this.producer.connect();
-      
-      const topic = process.env.KAFKA_TOPIC_TRANSFER_COMPLETED || 'transfer_completed';
+
+      const topic =
+        process.env.KAFKA_TOPIC_TRANSFER_COMPLETED || 'transfer_completed';
       await this.consumer.subscribe({ topic, fromBeginning: false });
 
-      this.logger.log(`Consumidor Kafka de Worker Service suscrito al tópico ${topic}`);
+      this.logger.log(
+        `Consumidor Kafka de Worker Service suscrito al tópico ${topic}`,
+      );
 
       await this.consumer.run({
-        eachMessage: async ({ topic, partition, message }) => {
+        eachMessage: async ({ topic, message }) => {
           const rawMessage = message.value?.toString() || '';
-          this.logger.log(`[Worker Consumer] Mensaje recibido en tópico ${topic}: ${rawMessage}`);
+          this.logger.log(
+            `[Worker Consumer] Mensaje recibido en tópico ${topic}: ${rawMessage}`,
+          );
 
           try {
-            const eventData: TransferCompletedEventDto = JSON.parse(rawMessage);
-            const fromUser = eventData.sourceUserId || eventData.fromUser || null;
+            const eventData = JSON.parse(
+              rawMessage,
+            ) as TransferCompletedEventDto;
+            const fromUser =
+              eventData.sourceUserId || eventData.fromUser || null;
             const toUser = eventData.targetUserId || eventData.toUser || null;
             const amount = eventData.amount || 0;
 
@@ -53,21 +70,34 @@ export class KafkaWorkerConsumer implements OnModuleInit, OnModuleDestroy {
               'TRANSFER_COMPLETED',
               `Procesado asíncronamente por Worker Service desde tópico ${topic}`,
             );
-          } catch (error) {
-            this.logger.error(`Error procesando mensaje Kafka en tópico ${topic}: ${error.message}`, error.stack);
-            await this.sendToDeadLetterQueue(topic, rawMessage, error.message);
+          } catch (error: unknown) {
+            const msg =
+              error instanceof Error ? error.message : 'Unknown error';
+            const stack = error instanceof Error ? error.stack : undefined;
+            this.logger.error(
+              `Error procesando mensaje Kafka en tópico ${topic}: ${msg}`,
+              stack,
+            );
+            await this.sendToDeadLetterQueue(topic, rawMessage, msg);
           }
         },
       });
-    } catch (error) {
-      this.logger.warn(`Consumidor Kafka Worker diferido: ${error.message}`);
+    } catch (error: unknown) {
+      const msg = error instanceof Error ? error.message : 'Unknown error';
+      this.logger.warn(`Consumidor Kafka Worker diferido: ${msg}`);
     }
   }
 
-  private async sendToDeadLetterQueue(originalTopic: string, rawMessage: string, errorMessage: string) {
+  private async sendToDeadLetterQueue(
+    originalTopic: string,
+    rawMessage: string,
+    errorMessage: string,
+  ) {
     const dlqTopic = 'transfer-events-dlq';
     try {
-      this.logger.warn(`Enviando mensaje fallido a Dead Letter Queue '${dlqTopic}': ${rawMessage}`);
+      this.logger.warn(
+        `Enviando mensaje fallido a Dead Letter Queue '${dlqTopic}': ${rawMessage}`,
+      );
 
       await this.producer.send({
         topic: dlqTopic,
@@ -91,8 +121,14 @@ export class KafkaWorkerConsumer implements OnModuleInit, OnModuleDestroy {
         'DLQ_TRANSFER_FAILED',
         `Mensaje no procesable enviado a DLQ ${dlqTopic}: ${errorMessage}`,
       );
-    } catch (dlqError) {
-      this.logger.error(`Error crítico enviando mensaje a DLQ ${dlqTopic}: ${dlqError.message}`, dlqError.stack);
+    } catch (dlqError: unknown) {
+      const msg =
+        dlqError instanceof Error ? dlqError.message : 'Unknown error';
+      const stack = dlqError instanceof Error ? dlqError.stack : undefined;
+      this.logger.error(
+        `Error crítico enviando mensaje a DLQ ${dlqTopic}: ${msg}`,
+        stack,
+      );
     }
   }
 
@@ -100,8 +136,9 @@ export class KafkaWorkerConsumer implements OnModuleInit, OnModuleDestroy {
     try {
       await this.consumer.disconnect();
       await this.producer.disconnect();
-    } catch (err) {
-      this.logger.error(`Error al desconectar consumidor Kafka: ${err.message}`);
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : 'Unknown error';
+      this.logger.error(`Error al desconectar consumidor Kafka: ${msg}`);
     }
   }
 }

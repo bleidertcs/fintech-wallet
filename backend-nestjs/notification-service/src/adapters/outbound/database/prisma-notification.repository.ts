@@ -8,14 +8,18 @@ import { NotificationModel } from '@prisma/client';
 export class PrismaNotificationRepository implements NotificationRepositoryPort {
   constructor(private readonly prisma: PrismaService) {}
 
-  async save(notification: Partial<NotificationEntity>): Promise<NotificationEntity> {
+  async save(
+    notification: Partial<NotificationEntity>,
+  ): Promise<NotificationEntity> {
     const created = await this.prisma.notificationModel.create({
       data: {
         userId: BigInt(notification.userId!),
         type: notification.type!,
         message: notification.message!,
         amount: notification.amount!,
-        fromUserId: notification.fromUserId ? BigInt(notification.fromUserId) : null,
+        fromUserId: notification.fromUserId
+          ? BigInt(notification.fromUserId)
+          : null,
         read: notification.read ?? false,
         createdAt: notification.createdAt ?? new Date(),
       },

@@ -1,7 +1,13 @@
 import { Inject, Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { WorkerServicePort } from '../../domain/ports/worker-service.port';
-import { WORKER_REPOSITORY_PORT, WorkerRepositoryPort } from '../../domain/ports/worker-repository.port';
-import { PDF_GENERATOR_PORT, PdfGeneratorPort } from '../../domain/ports/pdf-generator.port';
+import {
+  WORKER_REPOSITORY_PORT,
+  WorkerRepositoryPort,
+} from '../../domain/ports/worker-repository.port';
+import {
+  PDF_GENERATOR_PORT,
+  PdfGeneratorPort,
+} from '../../domain/ports/pdf-generator.port';
 import { StatementJobEntity } from '../../domain/entities/statement-job.entity';
 import { AuditLogEntity } from '../../domain/entities/audit-log.entity';
 
@@ -17,25 +23,42 @@ export class WorkerUseCases implements WorkerServicePort {
   ) {}
 
   async requestStatement(userId: number): Promise<StatementJobEntity> {
-    this.logger.log(`Creando trabajo de extracto bancario para userId: ${userId}`);
+    this.logger.log(
+      `Creando trabajo de extracto bancario para userId: ${userId}`,
+    );
     const job = await this.repository.createJob(userId);
 
     // Generar PDF asincrónicamente
-    this.processPdfGeneration(job.id, userId).catch((err) => {
-      this.logger.error(`Error procesando PDF para jobId ${job.id}: ${err.message}`, err.stack);
+    this.processPdfGeneration(job.id, userId).catch((err: unknown) => {
+      const msg = err instanceof Error ? err.message : 'Unknown error';
+      const stack = err instanceof Error ? err.stack : undefined;
+      this.logger.error(
+        `Error procesando PDF para jobId ${job.id}: ${msg}`,
+        stack,
+      );
     });
 
     return job;
   }
 
-  private async processPdfGeneration(jobId: number, userId: number): Promise<void> {
+  private async processPdfGeneration(
+    jobId: number,
+    userId: number,
+  ): Promise<void> {
     try {
       await this.repository.updateJobStatus(jobId, 'IN_PROGRESS');
-      const pdfPath = await this.pdfGenerator.generateStatementPdf(jobId, userId);
+      const pdfPath = await this.pdfGenerator.generateStatementPdf(
+        jobId,
+        userId,
+      );
       await this.repository.updateJobStatus(jobId, 'COMPLETED', pdfPath);
-      this.logger.log(`PDF generado exitosamente para jobId ${jobId} en ${pdfPath}`);
-    } catch (error) {
-      await this.repository.updateJobStatus(jobId, 'FAILED', undefined, error.message || 'Error al generar PDF');
+      this.logger.log(
+        `PDF generado exitosamente para jobId ${jobId} en ${pdfPath}`,
+      );
+    } catch (error: unknown) {
+      const msg =
+        error instanceof Error ? error.message : 'Error al generar PDF';
+      await this.repository.updateJobStatus(jobId, 'FAILED', undefined, msg);
       throw error;
     }
   }
@@ -43,7 +66,9 @@ export class WorkerUseCases implements WorkerServicePort {
   async getJob(jobId: number): Promise<StatementJobEntity> {
     const job = await this.repository.findJobById(jobId);
     if (!job) {
-      throw new NotFoundException(`Trabajo de extracto id ${jobId} no encontrado`);
+      throw new NotFoundException(
+        `Trabajo de extracto id ${jobId} no encontrado`,
+      );
     }
     return job;
   }

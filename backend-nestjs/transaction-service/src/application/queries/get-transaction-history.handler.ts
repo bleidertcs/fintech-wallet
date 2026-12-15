@@ -7,16 +7,15 @@ import {
 } from '../../domain/ports/outbound/transaction-repository.port';
 
 @QueryHandler(GetTransactionHistoryQuery)
-export class GetTransactionHistoryQueryHandler
-  implements IQueryHandler<GetTransactionHistoryQuery>
-{
+export class GetTransactionHistoryQueryHandler implements IQueryHandler<GetTransactionHistoryQuery> {
   constructor(
     @Inject(TRANSACTION_REPOSITORY_PORT)
     private readonly transactionRepository: TransactionRepositoryPort,
   ) {}
 
   async execute(query: GetTransactionHistoryQuery): Promise<any[]> {
-    const transactions = await this.transactionRepository.findTransactionsByUserId(query.userId);
+    const transactions =
+      await this.transactionRepository.findTransactionsByUserId(query.userId);
     return transactions.map((t) => ({
       id: Number(t.id),
       fromUserId: Number(t.fromUserId),

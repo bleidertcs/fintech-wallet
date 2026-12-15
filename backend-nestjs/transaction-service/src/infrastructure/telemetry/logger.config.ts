@@ -1,4 +1,7 @@
-import { utilities as nestWinstonModuleUtilities, WinstonModule } from 'nest-winston';
+import {
+  utilities as nestWinstonModuleUtilities,
+  WinstonModule,
+} from 'nest-winston';
 import * as winston from 'winston';
 import { trace, context } from '@opentelemetry/api';
 
@@ -7,16 +10,30 @@ const podNamespace = process.env.POD_NAMESPACE || 'fintech';
 const nodeName = process.env.NODE_NAME || 'k8s-node';
 const clusterName = process.env.CLUSTER_NAME || 'fintech-k8s-cluster';
 const serviceName = process.env.OTEL_SERVICE_NAME || 'transaction-service';
-const serviceVersion = process.env.OTEL_SERVICE_VERSION || process.env.APP_VERSION || process.env.npm_package_version || '1.0.0';
+const serviceVersion =
+  process.env.OTEL_SERVICE_VERSION ||
+  process.env.APP_VERSION ||
+  process.env.npm_package_version ||
+  '1.0.0';
 const environment = process.env.NODE_ENV || 'production';
 const isProduction = environment === 'production';
-const otelEndpoint = process.env.OTEL_EXPORTER_OTLP_ENDPOINT || 'http://otel-collector.fintech.svc.cluster.local:4318';
+const otelEndpoint =
+  process.env.OTEL_EXPORTER_OTLP_ENDPOINT ||
+  'http://otel-collector.fintech.svc.cluster.local:4318';
 
 export const otelLogFormat = winston.format((info) => {
-  const msgStr = typeof info.message === 'string' ? info.message : JSON.stringify(info.message || '');
-  
+  const msgStr =
+    typeof info.message === 'string'
+      ? info.message
+      : JSON.stringify(info.message || '');
+
   // Suprimir logs de health checks 200 OK periódicos de kubelet
-  if (msgStr.includes('/health') || msgStr.includes('kube-probe') || msgStr.includes('health/live') || msgStr.includes('health/ready')) {
+  if (
+    msgStr.includes('/health') ||
+    msgStr.includes('kube-probe') ||
+    msgStr.includes('health/live') ||
+    msgStr.includes('health/ready')
+  ) {
     const levelStr = String(info.level || '').toLowerCase();
     if (!levelStr.includes('error') && !levelStr.includes('warn')) {
       return false; // Silenciar
@@ -52,7 +69,10 @@ export const otelLogFormat = winston.format((info) => {
     else if (levelStr.includes('warn')) severityNumber = 13;
     else if (levelStr.includes('debug')) severityNumber = 5;
 
-    const logBody = typeof info.message === 'string' ? info.message : JSON.stringify(info.message);
+    const logBody =
+      typeof info.message === 'string'
+        ? info.message
+        : JSON.stringify(info.message);
 
     const payload = {
       resourceLogs: [
@@ -60,15 +80,30 @@ export const otelLogFormat = winston.format((info) => {
           resource: {
             attributes: [
               { key: 'service.name', value: { stringValue: serviceName } },
-              { key: 'service.version', value: { stringValue: serviceVersion } },
+              {
+                key: 'service.version',
+                value: { stringValue: serviceVersion },
+              },
               { key: 'k8s.pod.name', value: { stringValue: podName } },
-              { key: 'k8s.namespace.name', value: { stringValue: podNamespace } },
+              {
+                key: 'k8s.namespace.name',
+                value: { stringValue: podNamespace },
+              },
               { key: 'k8s.node.name', value: { stringValue: nodeName } },
-              { key: 'k8s.deployment.name', value: { stringValue: serviceName } },
-              { key: 'k8s.container.name', value: { stringValue: serviceName } },
+              {
+                key: 'k8s.deployment.name',
+                value: { stringValue: serviceName },
+              },
+              {
+                key: 'k8s.container.name',
+                value: { stringValue: serviceName },
+              },
               { key: 'k8s.cluster.name', value: { stringValue: clusterName } },
               { key: 'host.name', value: { stringValue: podName } },
-              { key: 'deployment.environment', value: { stringValue: environment } },
+              {
+                key: 'deployment.environment',
+                value: { stringValue: environment },
+              },
             ],
           },
           scopeLogs: [
@@ -83,7 +118,15 @@ export const otelLogFormat = winston.format((info) => {
                   traceId: traceId,
                   spanId: spanId,
                   attributes: [
-                    { key: 'context', value: { stringValue: String(info.context || serviceName) } },
+                    {
+                      key: 'context',
+                      value: {
+                        stringValue:
+                          typeof info.context === 'string'
+                            ? info.context
+                            : serviceName,
+                      },
+                    },
                   ],
                 },
               ],
@@ -98,7 +141,7 @@ export const otelLogFormat = winston.format((info) => {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
     }).catch(() => {});
-  } catch (e) {
+  } catch {
     // Ignorar errores en exportador OTLP
   }
 

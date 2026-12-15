@@ -17,6 +17,7 @@ import {
   AUTH_SERVICE_PORT,
   AuthServicePort,
 } from '../../../domain/ports/inbound/auth.service.port';
+import { TokenServicePort } from '../../../domain/ports/outbound/token.service.port';
 import {
   RegisterRequestDto,
   LoginRequestDto,
@@ -37,14 +38,24 @@ export class AuthController {
   @Get('health')
   @ApiOperation({ summary: 'Healthcheck para Ingress' })
   getHealth() {
-    return { status: 'OK', service: 'auth-service', timestamp: new Date().toISOString() };
+    return {
+      status: 'OK',
+      service: 'auth-service',
+      timestamp: new Date().toISOString(),
+    };
   }
 
   @Post('register')
   @ApiOperation({ summary: 'Registro de usuario' })
   @ApiResponse({ status: 200, type: AuthResponseDto })
-  async register(@Body() request: RegisterRequestDto): Promise<AuthResponseDto> {
-    const user = await this.authService.register(request.email, request.password, request.name);
+  async register(
+    @Body() request: RegisterRequestDto,
+  ): Promise<AuthResponseDto> {
+    const user = await this.authService.register(
+      request.email,
+      request.password,
+      request.name,
+    );
     return {
       token: null,
       email: user.email,
@@ -60,7 +71,10 @@ export class AuthController {
   @ApiOperation({ summary: 'Inicio de sesión' })
   @ApiResponse({ status: 200, type: AuthResponseDto })
   async login(@Body() request: LoginRequestDto): Promise<AuthResponseDto> {
-    const result = await this.authService.login(request.email, request.password);
+    const result = await this.authService.login(
+      request.email,
+      request.password,
+    );
     return {
       token: result.token || null,
       email: result.user.email,
@@ -75,12 +89,17 @@ export class AuthController {
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: 'Verificación 2FA TOTP para login' })
   @ApiResponse({ status: 200, type: AuthResponseDto })
-  async verifyTotp(@Body() request: TotpVerifyRequestDto): Promise<AuthResponseDto> {
+  async verifyTotp(
+    @Body() request: TotpVerifyRequestDto,
+  ): Promise<AuthResponseDto> {
     const user = await this.authService.getUserByEmail(request.email);
     await this.authService.verifyTotp(user.id!, request.code);
 
-    const token = (this.authService as any).tokenService
-      ? (this.authService as any).tokenService.generateToken({
+    const { tokenService } = this.authService as unknown as {
+      tokenService?: TokenServicePort;
+    };
+    const token = tokenService
+      ? tokenService.generateToken({
           userId: user.id!,
           email: user.email,
           role: user.role,
@@ -109,13 +128,22 @@ export class AuthController {
       await this.authService.verifyEmail(token);
       const acceptsJson = req.headers['accept']?.includes('application/json');
       if (acceptsJson) {
-        return res.status(HttpStatus.OK).json({ message: 'Email verified successfully', verified: true });
+        return res
+          .status(HttpStatus.OK)
+          .json({ message: 'Email verified successfully', verified: true });
       }
-      return res.redirect(`${frontendUrl}/verify?token=${token}&status=success`);
-    } catch (error: any) {
+      return res.redirect(
+        `${frontendUrl}/verify?token=${token}&status=success`,
+      );
+    } catch (error: unknown) {
       const acceptsJson = req.headers['accept']?.includes('application/json');
       if (acceptsJson) {
-        return res.status(HttpStatus.BAD_REQUEST).json({ message: error?.message || 'Verification failed', verified: false });
+        const message =
+          error instanceof Error ? error.message : 'Verification failed';
+        return res.status(HttpStatus.BAD_REQUEST).json({
+          message,
+          verified: false,
+        });
       }
       return res.redirect(`${frontendUrl}/verify?token=${token}&status=error`);
     }
@@ -125,7 +153,9 @@ export class AuthController {
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: 'Inicialización de 2FA TOTP' })
   @ApiResponse({ status: 200, type: TotpSetupResponseDto })
-  async setupTotp(@Body() body: { email: string }): Promise<TotpSetupResponseDto> {
+  async setupTotp(
+    @Body() body: { email: string },
+  ): Promise<TotpSetupResponseDto> {
     const user = await this.authService.getUserByEmail(body.email);
     const result = await this.authService.setupTotp(user.id!);
     return {
@@ -179,7 +209,11 @@ export class AuthController {
   @Put('change-password')
   @ApiOperation({ summary: 'Cambiar contraseña' })
   async changePassword(@Body() request: ChangePasswordRequestDto) {
-    await this.authService.changePassword(request.email, request.oldPassword, request.newPassword);
+    await this.authService.changePassword(
+      request.email,
+      request.oldPassword,
+      request.newPassword,
+    );
     return { message: 'Password changed successfully' };
   }
 

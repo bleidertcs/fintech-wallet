@@ -1,9 +1,27 @@
-import { Injectable, OnModuleInit, OnModuleDestroy, Logger, Inject } from '@nestjs/common';
+import {
+  Injectable,
+  OnModuleInit,
+  OnModuleDestroy,
+  Logger,
+  Inject,
+} from '@nestjs/common';
 import { Kafka, Consumer } from 'kafkajs';
 import {
   NOTIFICATION_SERVICE_PORT,
   NotificationServicePort,
 } from '../../../domain/ports/inbound/notification-service.port';
+
+interface KafkaTransferEnvelope {
+  eventId?: string;
+  data?: {
+    fromUser?: number | string;
+    toUser?: number | string;
+    amount?: number | string;
+  };
+  fromUser?: number | string;
+  toUser?: number | string;
+  amount?: number | string;
+}
 
 @Injectable()
 export class KafkaConsumerService implements OnModuleInit, OnModuleDestroy {
@@ -33,7 +51,8 @@ export class KafkaConsumerService implements OnModuleInit, OnModuleDestroy {
       this.logger.log('Conectado exitosamente a Apache Kafka broker');
 
       await this.consumer.subscribe({
-        topic: process.env.KAFKA_TOPIC_TRANSFER_COMPLETED || 'transfer_completed',
+        topic:
+          process.env.KAFKA_TOPIC_TRANSFER_COMPLETED || 'transfer_completed',
         fromBeginning: true,
       });
 
@@ -43,12 +62,15 @@ export class KafkaConsumerService implements OnModuleInit, OnModuleDestroy {
           if (!rawValue) return;
 
           try {
-            const parsed = JSON.parse(rawValue);
-            const eventId = parsed.eventId || `${topic}-${partition}-${message.offset}`;
-            
+            const parsed = JSON.parse(rawValue) as KafkaTransferEnvelope;
+            const eventId =
+              parsed.eventId || `${topic}-${partition}-${message.offset}`;
+
             // Deduplication Check
             if (this.processedEventIds.has(eventId)) {
-              this.logger.warn(`Mensaje duplicado detectado e ignorado (eventId=${eventId})`);
+              this.logger.warn(
+                `Mensaje duplicado detectado e ignorado (eventId=${eventId})`,
+              );
               return;
             }
 
@@ -63,30 +85,44 @@ export class KafkaConsumerService implements OnModuleInit, OnModuleDestroy {
             // Mark as processed (bounded sliding window)
             this.processedEventIds.add(eventId);
             if (this.processedEventIds.size > 2000) {
-              const first = this.processedEventIds.values().next().value;
+              const [first] = this.processedEventIds.values();
               if (first) this.processedEventIds.delete(first);
             }
-          } catch (err: any) {
-            this.logger.error(`Error procesando mensaje Kafka [Topic: ${topic}]: ${err.message}`, err.stack);
+          } catch (err: unknown) {
+            const msg = err instanceof Error ? err.message : 'Unknown error';
+            const stack = err instanceof Error ? err.stack : undefined;
+            this.logger.error(
+              `Error procesando mensaje Kafka [Topic: ${topic}]: ${msg}`,
+              stack,
+            );
           }
         },
       });
-    } catch (err: any) {
-      this.logger.warn(`No se pudo conectar el consumidor Kafka: ${err.message}`);
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : 'Unknown error';
+      this.logger.warn(`No se pudo conectar el consumidor Kafka: ${msg}`);
     }
   }
 
-  private async processWithRetry(payload: { fromUser: number; toUser: number; amount: number }, maxRetries: number) {
+  private async processWithRetry(
+    payload: { fromUser: number; toUser: number; amount: number },
+    maxRetries: number,
+  ) {
     let attempt = 0;
     while (attempt < maxRetries) {
       try {
         await this.notificationService.processTransferNotification(payload);
         return;
-      } catch (error: any) {
+      } catch (error: unknown) {
         attempt++;
-        this.logger.warn(`Intento ${attempt}/${maxRetries} falló para notificación transfer: ${error.message}`);
+        const msg = error instanceof Error ? error.message : 'Unknown error';
+        this.logger.warn(
+          `Intento ${attempt}/${maxRetries} falló para notificación transfer: ${msg}`,
+        );
         if (attempt >= maxRetries) {
-          this.logger.error(`Mensaje movido a DLQ tras ${maxRetries} intentos fallidos.`);
+          this.logger.error(
+            `Mensaje movido a DLQ tras ${maxRetries} intentos fallidos.`,
+          );
           throw error;
         }
         await new Promise((res) => setTimeout(res, Math.pow(2, attempt) * 500));
@@ -98,8 +134,9 @@ export class KafkaConsumerService implements OnModuleInit, OnModuleDestroy {
     try {
       await this.consumer.disconnect();
       this.logger.log('Consumidor Kafka desconectado limpiamente.');
-    } catch (err: any) {
-      this.logger.error(`Error al desconectar consumidor Kafka: ${err.message}`);
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : 'Unknown error';
+      this.logger.error(`Error al desconectar consumidor Kafka: ${msg}`);
     }
   }
 }

@@ -19,11 +19,17 @@ export interface TransactionServicePort {
   transfer(params: TransferParams): Promise<TransactionEntity>;
   getUserTransactions(userId: number): Promise<TransactionEntity[]>;
   getAllTransactions(): Promise<TransactionEntity[]>;
-  
+
   createMoneyRequest(params: MoneyRequestParams): Promise<MoneyRequestEntity>;
   getUserMoneyRequests(userId: number): Promise<MoneyRequestEntity[]>;
-  acceptMoneyRequest(requestId: number, currentUserId?: number): Promise<TransactionEntity>;
-  rejectMoneyRequest(requestId: number, currentUserId?: number): Promise<MoneyRequestEntity>;
+  acceptMoneyRequest(
+    requestId: number,
+    currentUserId?: number,
+  ): Promise<TransactionEntity>;
+  rejectMoneyRequest(
+    requestId: number,
+    currentUserId?: number,
+  ): Promise<MoneyRequestEntity>;
 }
 
 export const TRANSACTION_SERVICE_PORT = Symbol('TransactionServicePort');

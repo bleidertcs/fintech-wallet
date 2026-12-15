@@ -45,13 +45,17 @@ export class PrismaWorkerRepository implements WorkerRepositoryPort {
         status,
         ...(pdfPath && { pdfPath }),
         ...(errorMessage && { errorMessage }),
-        ...(status === 'COMPLETED' || status === 'FAILED' ? { completedAt: new Date() } : {}),
+        ...(status === 'COMPLETED' || status === 'FAILED'
+          ? { completedAt: new Date() }
+          : {}),
       },
     });
     return this.mapJobToEntity(updated);
   }
 
-  async createAuditLog(auditLog: Partial<AuditLogEntity>): Promise<AuditLogEntity> {
+  async createAuditLog(
+    auditLog: Partial<AuditLogEntity>,
+  ): Promise<AuditLogEntity> {
     const created = await this.prisma.auditLog.create({
       data: {
         fromUserId: auditLog.fromUserId ? BigInt(auditLog.fromUserId) : null,
@@ -76,7 +80,15 @@ export class PrismaWorkerRepository implements WorkerRepositoryPort {
     return logs.map((log) => this.mapAuditToEntity(log));
   }
 
-  private mapJobToEntity(raw: any): StatementJobEntity {
+  private mapJobToEntity(raw: {
+    id: bigint | number;
+    userId: bigint | number;
+    status: string;
+    pdfPath: string | null;
+    errorMessage: string | null;
+    createdAt: Date;
+    completedAt: Date | null;
+  }): StatementJobEntity {
     return new StatementJobEntity({
       id: Number(raw.id),
       userId: Number(raw.userId),
@@ -88,7 +100,15 @@ export class PrismaWorkerRepository implements WorkerRepositoryPort {
     });
   }
 
-  private mapAuditToEntity(raw: any): AuditLogEntity {
+  private mapAuditToEntity(raw: {
+    id: bigint | number;
+    fromUserId: bigint | null;
+    toUserId: bigint | null;
+    amount: unknown;
+    eventType: string;
+    details: string | null;
+    timestamp: Date;
+  }): AuditLogEntity {
     return new AuditLogEntity({
       id: Number(raw.id),
       fromUserId: raw.fromUserId ? Number(raw.fromUserId) : undefined,

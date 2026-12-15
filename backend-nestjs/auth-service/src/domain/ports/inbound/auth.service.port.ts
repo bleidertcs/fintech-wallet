@@ -24,6 +24,10 @@ export interface AuthServicePort {
   disableTotp(userId: bigint): Promise<boolean>;
   getUserByEmail(email: string): Promise<User>;
   resendVerification(email: string): Promise<void>;
-  changePassword(email: string, oldPass: string, newPass: string): Promise<void>;
+  changePassword(
+    email: string,
+    oldPass: string,
+    newPass: string,
+  ): Promise<void>;
   promoteToAdmin(email: string): Promise<void>;
 }

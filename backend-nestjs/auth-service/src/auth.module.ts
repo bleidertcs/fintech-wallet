@@ -1,8 +1,14 @@
 import { Module } from '@nestjs/common';
 import { AuthController } from './adapters/inbound/rest';
 import { AuthUseCases } from './application/use-cases';
-import { PrismaUserRepository, PrismaModule } from './adapters/outbound/persistence';
-import { RedisTokenBlacklistAdapter, RedisModule } from './adapters/outbound/redis';
+import {
+  PrismaUserRepository,
+  PrismaModule,
+} from './adapters/outbound/persistence';
+import {
+  RedisTokenBlacklistAdapter,
+  RedisModule,
+} from './adapters/outbound/redis';
 import { UserProfileHttpClient } from './adapters/outbound/http';
 import { NodemailerEmailAdapter } from './adapters/outbound/email';
 import { JwtUtil } from './infrastructure/security';
