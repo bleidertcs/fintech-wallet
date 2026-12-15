@@ -10,11 +10,11 @@
     },
     {
       "id": "feat-002",
-      "name": "Backend ESLint Gate, gRPC Text Cleanup & Frontend Lazy Loading",
-      "description": "Fix remaining ESLint/Prettier and unsafe any errors across all 5 NestJS services, remove continue-on-error: true in .github/workflows/ci.yml, remove stale gRPC mention in backend-nestjs/user-service/package.json, and add React.lazy() route code-splitting in frontend/src/App.jsx.",
+      "name": "Backend ESLint Gate, gRPC Text Cleanup, Security Patching & Frontend Lazy Loading",
+      "description": "Fix remaining ESLint/Prettier and unsafe any errors across all 5 NestJS services, remove continue-on-error: true in .github/workflows/ci.yml, remove stale gRPC mention in backend-nestjs/user-service/package.json, add React.lazy() route code-splitting in frontend/src/App.jsx, and remediate Trivy HIGH container/dependency alerts (nodemailer, zod, effect override, runtime npm/corepack/yarn strip).",
       "dependencies": ["feat-001"],
-      "status": "not-started",
-      "evidence": ""
+      "status": "done",
+      "evidence": "All 5 NestJS services passed eslint --max-warnings=0, nest build, jest (auth 4/11, user 3/7, transaction 5/11, notification 3/10, worker 4/14), and pnpm audit --audit-level=high (0 HIGH/CRITICAL). Frontend passed eslint and vite build with lazy route chunks. CI YAML validated."
     },
     {
       "id": "feat-003",
