@@ -682,5 +682,10 @@
   "680": "typescript-eslint",
   "681": "@nestjs/platform-express",
   "682": "axios",
-  "683": "init.sh"
+  "683": "init.sh",
+  "684": "@types/node",
+  "685": "@types/pg",
+  "686": "rxjs",
+  "687": "@types/pg",
+  "688": "class-validator"
 }
