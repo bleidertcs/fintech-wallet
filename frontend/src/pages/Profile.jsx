@@ -7,7 +7,7 @@ import { QRCodeSVG } from 'qrcode.react';
 import {
   HiOutlineUser, HiOutlineEnvelope, HiOutlineBanknotes,
   HiOutlineLockClosed, HiOutlineShieldCheck, HiOutlineCurrencyDollar,
-  HiOutlineCheckBadge,
+  HiOutlineCheckBadge, HiOutlineDevicePhoneMobile,
 } from 'react-icons/hi2';
 
 export default function Profile() {
@@ -29,6 +29,11 @@ export default function Profile() {
   const [showSettings, setShowSettings] = useState(false);
   const [dailyLimit, setDailyLimit] = useState('');
   const [currency, setCurrency] = useState('');
+  // Active sessions
+  const [showSessions, setShowSessions] = useState(false);
+  const [sessions, setSessions] = useState([]);
+  const [loadingSessions, setLoadingSessions] = useState(false);
+  const currentSessionId = typeof window !== 'undefined' ? localStorage.getItem('sessionId') : null;
 
   const loadProfile = useCallback(async () => {
     if (!user?.email) return;
@@ -279,6 +284,72 @@ export default function Profile() {
               {changingPw ? 'Cambiando...' : 'Cambiar contrasena'}
             </button>
           </form>
+        )}
+      </div>
+
+      {/* Active Sessions */}
+      <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl">
+        <button
+          onClick={async () => {
+            const next = !showSessions;
+            setShowSessions(next);
+            if (next) {
+              setLoadingSessions(true);
+              try {
+                const res = await authService.getSessions();
+                setSessions(Array.isArray(res.data) ? res.data : []);
+              } catch {
+                toast.error('No se pudieron cargar las sesiones activas');
+              } finally {
+                setLoadingSessions(false);
+              }
+            }
+          }}
+          className="w-full flex items-center gap-3 p-4 text-left"
+        >
+          <HiOutlineDevicePhoneMobile className="w-5 h-5 text-gray-400" />
+          <span className="text-sm font-medium text-gray-900 dark:text-white">Sesiones activas</span>
+          <span className="ml-auto text-gray-400 text-sm">{showSessions ? '▲' : '▼'}</span>
+        </button>
+        {showSessions && (
+          <div className="px-4 pb-4 space-y-3 border-t border-gray-100 dark:border-gray-800 pt-4">
+            {loadingSessions ? (
+              <p className="text-xs text-gray-500">Cargando sesiones...</p>
+            ) : sessions.length === 0 ? (
+              <p className="text-xs text-gray-500">No hay sesiones activas registradas.</p>
+            ) : (
+              sessions.map((session) => (
+                <div
+                  key={session.sessionId}
+                  className="flex items-center justify-between gap-3 p-3 rounded-lg bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700"
+                >
+                  <div className="min-w-0">
+                    <p className="text-xs font-medium text-gray-900 dark:text-white truncate">
+                      {session.userAgent || 'Dispositivo desconocido'}
+                      {session.sessionId === currentSessionId ? ' (Actual)' : ''}
+                    </p>
+                    <p className="text-xs text-gray-500">
+                      IP: {session.ip || 'Unknown'} · Activa: {new Date(session.lastActiveAt).toLocaleString()}
+                    </p>
+                  </div>
+                  <button
+                    onClick={async () => {
+                      try {
+                        await authService.revokeSession(session.sessionId);
+                        setSessions((prev) => prev.filter((s) => s.sessionId !== session.sessionId));
+                        toast.success('Sesion cerrada');
+                      } catch {
+                        toast.error('Error al cerrar la sesion');
+                      }
+                    }}
+                    className="shrink-0 px-3 py-1.5 text-xs font-medium text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg"
+                  >
+                    Cerrar sesion
+                  </button>
+                </div>
+              ))
+            )}
+          </div>
         )}
       </div>
     </div>

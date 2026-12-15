@@ -22,6 +22,12 @@ export function AuthProvider({ children }) {
     }
 
     localStorage.setItem('token', data.token);
+    if (data.refreshToken) {
+      localStorage.setItem('refreshToken', data.refreshToken);
+    }
+    if (data.sessionId) {
+      localStorage.setItem('sessionId', data.sessionId);
+    }
     try {
       const profileRes = await userService.getProfileByEmail(email);
       const profile = profileRes.data;
@@ -42,6 +48,12 @@ export function AuthProvider({ children }) {
     const res = await authService.verifyTotp(email, code);
     const data = res.data;
     localStorage.setItem('token', data.token);
+    if (data.refreshToken) {
+      localStorage.setItem('refreshToken', data.refreshToken);
+    }
+    if (data.sessionId) {
+      localStorage.setItem('sessionId', data.sessionId);
+    }
     try {
       const profileRes = await userService.getProfileByEmail(email);
       const profile = profileRes.data;
@@ -64,6 +76,12 @@ export function AuthProvider({ children }) {
     const data = res.data;
     if (data.token) {
       localStorage.setItem('token', data.token);
+    if (data.refreshToken) {
+      localStorage.setItem('refreshToken', data.refreshToken);
+    }
+    if (data.sessionId) {
+      localStorage.setItem('sessionId', data.sessionId);
+    }
     }
     localStorage.setItem('user', JSON.stringify(data));
     setUser(data);
@@ -71,7 +89,14 @@ export function AuthProvider({ children }) {
   };
 
   const logout = () => {
+    const token = localStorage.getItem('token');
+    const sessionId = localStorage.getItem('sessionId');
+    if (token) {
+      void authService.logout(sessionId || undefined).catch(() => {});
+    }
     localStorage.removeItem('token');
+    localStorage.removeItem('refreshToken');
+    localStorage.removeItem('sessionId');
     localStorage.removeItem('user');
     setUser(null);
     setPendingTotp(null);
