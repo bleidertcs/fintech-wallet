@@ -97,11 +97,21 @@ export const transactionService = {
   transfer: (data) => api.post('/transactions/transfer', data),
   getByUser: (userId) => api.get(`/transactions/user/${userId}`),
   getAll: () => api.get('/transactions/all'),
+  createQrIntent: (data) => api.post('/transactions/qr-intent', data),
+  getQrIntent: (intentId) => api.get(`/transactions/qr-intent/${intentId}`),
   // Money requests
   createRequest: (data) => api.post('/transactions/request', data),
   getRequests: (userId) => api.get(`/transactions/requests/${userId}`),
   acceptRequest: (id) => api.put(`/transactions/requests/${id}/accept`),
   rejectRequest: (id) => api.put(`/transactions/requests/${id}/reject`),
+};
+
+export const workerService = {
+  downloadReceiptPdf: (transactionId, params) =>
+    api.get(`/worker/receipts/${transactionId}/pdf`, {
+      params,
+      responseType: 'blob',
+    }),
 };
 
 export const notificationService = {

@@ -32,6 +32,7 @@ describe('TransactionUseCases', () => {
 
     const mockRepository: TransactionRepositoryPort = {
       saveTransaction: saveTransactionMock,
+      findTransactionById: jest.fn(),
       findTransactionsByUserId: jest.fn(),
       findAllTransactions: jest.fn(),
       saveMoneyRequest: jest.fn(),
@@ -48,6 +49,7 @@ describe('TransactionUseCases', () => {
     const mockIdempotency = {
       isDuplicateKey: isDuplicateKeyMock,
       registerKey: registerKeyMock,
+      computeRequestHash: jest.fn().mockReturnValue('hash-123'),
       removeKey: jest.fn().mockResolvedValue(undefined),
     } as unknown as IdempotencyService;
 
@@ -150,6 +152,14 @@ describe('TransactionUseCases', () => {
         'test-key-123',
         BigInt(1),
         24,
+        'hash-123',
+        expect.objectContaining({
+          id: 101,
+          fromUserId: 1,
+          toUserId: 2,
+          amount: 100,
+          status: 'SUCCESS',
+        }),
       );
     });
   });

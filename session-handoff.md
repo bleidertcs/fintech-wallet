@@ -2,9 +2,9 @@
 
 ## Current Objective
 
-- Goal: Complete `feat-001` (clean up obsolete planning documents).
-- Current status: `feat-001` done (`feat-001`, `feat-002`, and `feat-003` all complete; `feat-004` is next).
-- Branch / commit: `chore/feat-001-obsolete-plans-cleanup` (stacked on `feat/feat-003-application-security`).
+- Goal: Complete `feat-004` (Transactional Resilience, Dynamic QR & Individual PDF Receipts) and advance through `feat-005` and `feat-006`.
+- Current status: `feat-004` done; `feat-005` is next.
+- Branch / commit: `feat/feat-004-transactional-resilience-qr-pdf`.
 
 ## Completed This Session
 

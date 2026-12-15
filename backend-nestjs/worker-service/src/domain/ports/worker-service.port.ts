@@ -1,5 +1,6 @@
 import { StatementJobEntity } from '../entities/statement-job.entity';
 import { AuditLogEntity } from '../entities/audit-log.entity';
+import { TransactionReceiptData } from './pdf-generator.port';
 
 export const WORKER_SERVICE_PORT = Symbol('WORKER_SERVICE_PORT');
 
@@ -15,4 +16,8 @@ export interface WorkerServicePort {
     eventType: string,
     details: string,
   ): Promise<AuditLogEntity>;
+  generateTransactionReceipt(
+    transactionId: number,
+    hints?: Partial<TransactionReceiptData>,
+  ): Promise<Buffer>;
 }

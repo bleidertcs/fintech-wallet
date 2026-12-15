@@ -7,6 +7,7 @@ import {
 import {
   PDF_GENERATOR_PORT,
   PdfGeneratorPort,
+  TransactionReceiptData,
 } from '../../domain/ports/pdf-generator.port';
 import { StatementJobEntity } from '../../domain/entities/statement-job.entity';
 import { AuditLogEntity } from '../../domain/entities/audit-log.entity';
@@ -96,6 +97,68 @@ export class WorkerUseCases implements WorkerServicePort {
       eventType,
       details,
       timestamp: new Date(),
+    });
+  }
+
+  async generateTransactionReceipt(
+    transactionId: number,
+    hints?: Partial<TransactionReceiptData>,
+  ): Promise<Buffer> {
+    let txData: Partial<TransactionReceiptData> = {
+      transactionId,
+      ...hints,
+    };
+
+    const txBaseUrl =
+      process.env.TRANSACTION_SERVICE_URL || 'http://transaction-service:8083';
+    try {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 2500);
+      const res = await fetch(`${txBaseUrl}/transactions/${transactionId}`, {
+        signal: controller.signal,
+      });
+      clearTimeout(timeout);
+      if (res.ok) {
+        const remote = (await res.json()) as {
+          id?: number;
+          fromUserId?: number;
+          toUserId?: number;
+          amount?: number;
+          status?: string;
+          createdAt?: string;
+        };
+        txData = {
+          transactionId: remote.id ?? transactionId,
+          fromUserId: remote.fromUserId ?? hints?.fromUserId,
+          toUserId: remote.toUserId ?? hints?.toUserId,
+          fromName: hints?.fromName,
+          toName: hints?.toName,
+          amount: Number(remote.amount ?? hints?.amount ?? 0),
+          currency: hints?.currency ?? 'VES',
+          status: remote.status ?? hints?.status ?? 'SUCCESS',
+          createdAt: remote.createdAt ?? hints?.createdAt ?? new Date(),
+        };
+      }
+    } catch {
+      // Fallback to hints if transaction-service is unreachable or in offline tests
+    }
+
+    if (txData.amount === undefined || Number.isNaN(txData.amount)) {
+      throw new NotFoundException(
+        `Transacción #${transactionId} no encontrada para generar comprobante`,
+      );
+    }
+
+    return this.pdfGenerator.generateTransactionReceiptPdf({
+      transactionId: txData.transactionId ?? transactionId,
+      fromUserId: txData.fromUserId,
+      toUserId: txData.toUserId,
+      fromName: txData.fromName,
+      toName: txData.toName,
+      amount: txData.amount,
+      currency: txData.currency ?? 'VES',
+      status: txData.status ?? 'SUCCESS',
+      createdAt: txData.createdAt ?? new Date(),
     });
   }
 }

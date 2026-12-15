@@ -29,8 +29,8 @@
       "name": "Transactional Resilience, Dynamic QR & Individual PDF Receipts",
       "description": "Harden OutboxService multi-replica locking with SELECT ... FOR UPDATE SKIP LOCKED, persist durable IdempotencyRecord in PostgreSQL, add single-use dynamic QR payment intents (POST /transactions/qr-intent + QRPage.jsx), and add GET /worker/receipts/:transactionId/pdf + History.jsx download.",
       "dependencies": ["feat-003"],
-      "status": "not-started",
-      "evidence": ""
+      "status": "done",
+      "evidence": "transaction-service passed eslint --fix, nest build, jest (7 suites, 15 tests including outbox.service.spec.ts and qr-intent.service.spec.ts); worker-service passed eslint --fix, nest build, jest (4 suites, 15 tests including PDF receipt endpoint); frontend passed eslint and vite build."
     },
     {
       "id": "feat-005",

@@ -4,6 +4,7 @@ import {
   Logger,
   BadRequestException,
   NotFoundException,
+  Optional,
 } from '@nestjs/common';
 import { TransferMoneyCommand } from './transfer-money.command';
 import {
@@ -15,6 +16,7 @@ import {
   USER_SERVICE_CLIENT_PORT,
 } from '../../domain/ports/outbound/user-service-client.port';
 import { IdempotencyService } from '../../adapters/outbound/redis/idempotency.service';
+import { QrIntentService } from '../../adapters/outbound/redis/qr-intent.service';
 import { OutboxService } from '../../infrastructure/outbox/outbox.service';
 import { TransferCompletedEvent } from '../../domain/events/transfer-completed.event';
 import { Money } from '../../domain/value-objects/money.vo';
@@ -33,10 +35,12 @@ export class TransferMoneyCommandHandler implements ICommandHandler<TransferMone
     private readonly idempotencyService: IdempotencyService,
     private readonly outboxService: OutboxService,
     private readonly eventBus: EventBus,
+    @Optional() private readonly qrIntentService?: QrIntentService,
   ) {}
 
   async execute(command: TransferMoneyCommand): Promise<any> {
-    const { fromUserId, toUserId, amount, idempotencyKey } = command;
+    const { fromUserId, toUserId, amount, idempotencyKey, qrIntentId } =
+      command;
 
     const money = new Money(amount);
     const senderId = new UserId(fromUserId);
@@ -102,6 +106,36 @@ export class TransferMoneyCommandHandler implements ICommandHandler<TransferMone
       );
     }
 
+    if (qrIntentId && this.qrIntentService) {
+      const intent = await this.qrIntentService.getIntent(qrIntentId);
+      if (intent.recipientId !== receiverId.toNumber()) {
+        if (idempotencyKey) {
+          await this.idempotencyService.removeKey(
+            idempotencyKey,
+            senderId.toBigInt(),
+          );
+        }
+        throw new BadRequestException(
+          'El código QR no corresponde al destinatario indicado',
+        );
+      }
+      if (
+        intent.amount !== undefined &&
+        Math.abs(intent.amount - money.amount) > 0.001
+      ) {
+        if (idempotencyKey) {
+          await this.idempotencyService.removeKey(
+            idempotencyKey,
+            senderId.toBigInt(),
+          );
+        }
+        throw new BadRequestException(
+          `El código QR exige un monto exacto de ${intent.amount}`,
+        );
+      }
+      await this.qrIntentService.consumeIntent(qrIntentId);
+    }
+
     // Atomic Debit via tRPC / DB
     const debitSuccess = await this.userServiceClient.updateBalance(
       senderId.toNumber(),
@@ -152,11 +186,31 @@ export class TransferMoneyCommandHandler implements ICommandHandler<TransferMone
       },
     );
 
+    const responsePayload = {
+      id: Number(transaction.id),
+      fromUserId: senderId.toNumber(),
+      toUserId: receiverId.toNumber(),
+      amount: money.amount,
+      status: 'SUCCESS',
+      createdAt: transaction.createdAt,
+    };
+
     if (idempotencyKey) {
+      const requestHash = this.idempotencyService.computeRequestHash?.({
+        fromUserId: senderId.toNumber(),
+        toUserId: receiverId.toNumber(),
+        amount: money.amount,
+        ...(qrIntentId ? { qrIntentId } : {}),
+      });
       await this.idempotencyService.registerKey(
         idempotencyKey,
         senderId.toBigInt(),
         24,
+        requestHash,
+        {
+          ...responsePayload,
+          createdAt: transaction.createdAt?.toISOString(),
+        },
       );
     }
 
@@ -170,13 +224,6 @@ export class TransferMoneyCommandHandler implements ICommandHandler<TransferMone
       ),
     );
 
-    return {
-      id: Number(transaction.id),
-      fromUserId: senderId.toNumber(),
-      toUserId: receiverId.toNumber(),
-      amount: money.amount,
-      status: 'SUCCESS',
-      createdAt: transaction.createdAt,
-    };
+    return responsePayload;
   }
 }

@@ -1,5 +1,8 @@
 import { Injectable, Logger } from '@nestjs/common';
-import { PdfGeneratorPort } from '../../../domain/ports/pdf-generator.port';
+import {
+  PdfGeneratorPort,
+  TransactionReceiptData,
+} from '../../../domain/ports/pdf-generator.port';
 import * as PDFDocument from 'pdfkit';
 import * as fs from 'fs';
 import * as path from 'path';
@@ -113,6 +116,87 @@ export class PdfKitAdapter implements PdfGeneratorPort {
           err.stack,
         );
         reject(err);
+      }
+    });
+  }
+
+  async generateTransactionReceiptPdf(
+    data: TransactionReceiptData,
+  ): Promise<Buffer> {
+    return new Promise((resolve, reject) => {
+      try {
+        const doc = new PDFDocument({ margin: 50, size: 'A5' });
+        const chunks: Buffer[] = [];
+
+        doc.on('data', (chunk: Buffer) => chunks.push(chunk));
+        doc.on('end', () => {
+          resolve(Buffer.concat(chunks));
+        });
+        doc.on('error', (err: Error) => {
+          reject(err);
+        });
+
+        doc
+          .fillColor('#0d9488')
+          .fontSize(20)
+          .text('FINTECH WALLET', { align: 'center' })
+          .moveDown(0.3);
+
+        doc
+          .fillColor('#1e293b')
+          .fontSize(13)
+          .text('COMPROBANTE DE TRANSACCIÓN', { align: 'center' })
+          .moveDown(1);
+
+        doc
+          .moveTo(50, doc.y)
+          .lineTo(370, doc.y)
+          .stroke('#cbd5e1')
+          .moveDown(0.8);
+
+        const currency = data.currency || 'VES';
+        const formattedDate = new Date(data.createdAt).toLocaleString('es-VE');
+
+        doc
+          .fillColor('#334155')
+          .fontSize(11)
+          .text(`Comprobante #: TX-${data.transactionId}`)
+          .text(`Estado: ${data.status}`)
+          .text(`Fecha y Hora: ${formattedDate}`)
+          .moveDown(0.6);
+
+        doc
+          .fillColor('#0f766e')
+          .fontSize(15)
+          .text(`Monto: ${data.amount.toFixed(2)} ${currency}`)
+          .moveDown(0.6);
+
+        doc
+          .fillColor('#334155')
+          .fontSize(10)
+          .text(
+            `Remitente: ${data.fromName || (data.fromUserId ? `Usuario #${data.fromUserId}` : 'N/D')}`,
+          )
+          .text(
+            `Beneficiario: ${data.toName || (data.toUserId ? `Usuario #${data.toUserId}` : 'N/D')}`,
+          )
+          .moveDown(1.5);
+
+        doc
+          .fillColor('#64748b')
+          .fontSize(8)
+          .text(
+            'Documento digital oficial emitido por Worker Service (FinTech Wallet).',
+            { align: 'center' },
+          );
+
+        doc.end();
+      } catch (error: unknown) {
+        reject(
+          error instanceof Error
+            ? error
+            : new Error('Error generando comprobante PDF'),
+        );
       }
     });
   }

@@ -6,6 +6,7 @@ export interface TransferParams {
   toUserId: number;
   amount: number;
   idempotencyKey?: string;
+  qrIntentId?: string;
 }
 
 export interface MoneyRequestParams {
@@ -17,6 +18,7 @@ export interface MoneyRequestParams {
 
 export interface TransactionServicePort {
   transfer(params: TransferParams): Promise<TransactionEntity>;
+  getTransactionById(id: number): Promise<TransactionEntity>;
   getUserTransactions(userId: number): Promise<TransactionEntity[]>;
   getAllTransactions(): Promise<TransactionEntity[]>;
 

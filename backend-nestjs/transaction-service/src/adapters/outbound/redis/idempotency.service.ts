@@ -5,6 +5,8 @@ import {
   OnModuleDestroy,
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
+import { Prisma } from '@prisma/client';
+import { createHash } from 'crypto';
 import { PrismaService } from '../../../adapters/outbound/persistence/prisma.service';
 import Redis from 'ioredis';
 
@@ -40,6 +42,10 @@ export class IdempotencyService implements OnModuleInit, OnModuleDestroy {
 
   onModuleDestroy() {
     this.redisClient?.disconnect();
+  }
+
+  computeRequestHash(payload: Record<string, unknown>): string {
+    return createHash('sha256').update(JSON.stringify(payload)).digest('hex');
   }
 
   async acquireLock(
@@ -130,6 +136,8 @@ export class IdempotencyService implements OnModuleInit, OnModuleDestroy {
     idempotencyKey?: string,
     userId?: bigint,
     ttlHours: number = 24,
+    requestHash?: string,
+    response?: Prisma.InputJsonValue,
   ): Promise<void> {
     if (!idempotencyKey || idempotencyKey.trim() === '') {
       return;
@@ -149,7 +157,7 @@ export class IdempotencyService implements OnModuleInit, OnModuleDestroy {
       this.logger.error(`Error registrando idempotencia en Redis: ${message}`);
     }
 
-    // 2. Persist in PostgreSQL
+    // 2. Persist durable record in PostgreSQL
     if (userId) {
       try {
         await this.prisma.idempotencyRecord.upsert({
@@ -162,9 +170,13 @@ export class IdempotencyService implements OnModuleInit, OnModuleDestroy {
           create: {
             userId,
             key: idempotencyKey,
+            ...(requestHash ? { requestHash } : {}),
+            ...(response !== undefined ? { response } : {}),
             status: 'COMPLETED',
           },
           update: {
+            ...(requestHash ? { requestHash } : {}),
+            ...(response !== undefined ? { response } : {}),
             status: 'COMPLETED',
           },
         });

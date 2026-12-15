@@ -30,6 +30,22 @@ export class PrismaTransactionRepository implements TransactionRepositoryPort {
     });
   }
 
+  async findTransactionById(id: number): Promise<TransactionEntity | null> {
+    const record = await this.prisma.transaction.findUnique({
+      where: { id: BigInt(id) },
+    });
+    if (!record) return null;
+
+    return new TransactionEntity({
+      id: Number(record.id),
+      fromUserId: Number(record.fromUserId),
+      toUserId: Number(record.toUserId),
+      amount: Number(record.amount),
+      status: record.status,
+      createdAt: record.createdAt,
+    });
+  }
+
   async findTransactionsByUserId(userId: number): Promise<TransactionEntity[]> {
     const records = await this.prisma.transaction.findMany({
       where: {

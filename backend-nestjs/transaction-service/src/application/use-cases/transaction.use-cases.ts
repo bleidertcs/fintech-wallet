@@ -51,10 +51,13 @@ export class TransactionUseCases implements TransactionServicePort {
       throw new BadRequestException('El monto debe ser positivo');
     }
 
-    // 1. Verificar idempotencia en Redis
+    // 1. Verificar idempotencia durable (Redis + PostgreSQL)
     if (
       idempotencyKey &&
-      (await this.idempotencyService.isDuplicateKey(idempotencyKey))
+      (await this.idempotencyService.isDuplicateKey(
+        idempotencyKey,
+        BigInt(fromUserId),
+      ))
     ) {
       this.logger.warn(
         `Solicitud de transferencia duplicada detectada para key=${idempotencyKey}`,
@@ -133,16 +136,38 @@ export class TransactionUseCases implements TransactionServicePort {
       });
     }
 
-    // 8. Registrar la clave de idempotencia en Redis con TTL de 24 horas
+    // 8. Registrar la clave de idempotencia en Redis + PostgreSQL con hash y snapshot
     if (idempotencyKey) {
+      const requestHash = this.idempotencyService.computeRequestHash?.({
+        fromUserId,
+        toUserId,
+        amount,
+      });
       await this.idempotencyService.registerKey(
         idempotencyKey,
         BigInt(fromUserId),
         24,
+        requestHash,
+        {
+          id: Number(transaction.id),
+          fromUserId,
+          toUserId,
+          amount,
+          status: transaction.status,
+          createdAt: transaction.createdAt?.toISOString() ?? null,
+        },
       );
     }
 
     return transaction;
+  }
+
+  async getTransactionById(id: number): Promise<TransactionEntity> {
+    const tx = await this.transactionRepository.findTransactionById(id);
+    if (!tx) {
+      throw new NotFoundException(`Transacción id=${id} no encontrada`);
+    }
+    return tx;
   }
 
   async getUserTransactions(userId: number): Promise<TransactionEntity[]> {
