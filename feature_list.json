@@ -5,8 +5,8 @@
       "name": "Obsolete Plans Cleanup",
       "description": "Delete obsolete PLAN_POR_FASES.md and docs/superpowers/plans/2026-12-11-fintech-features-roadmap.md after user confirmation (and decide whether to keep 2026-12-09-container-versioning-cicd-design.md as historical spec).",
       "dependencies": [],
-      "status": "not-started",
-      "evidence": ""
+      "status": "done",
+      "evidence": "Deleted obsolete PLAN_POR_FASES.md and docs/superpowers/plans/2026-12-11-fintech-features-roadmap.md; preserved docs/superpowers/specs/2026-12-09-container-versioning-cicd-design.md as historical spec."
     },
     {
       "id": "feat-002",
