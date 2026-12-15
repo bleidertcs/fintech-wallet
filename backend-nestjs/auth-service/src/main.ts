@@ -1,4 +1,7 @@
-import { startTelemetry, createWinstonLogger } from './infrastructure/telemetry';
+import {
+  startTelemetry,
+  createWinstonLogger,
+} from './infrastructure/telemetry';
 
 // Inicializar telemetría ANTES de cargar cualquier otro módulo para auto-instrumentar HTTP/Prisma
 startTelemetry();
@@ -26,7 +29,9 @@ async function bootstrap() {
 
   const config = new DocumentBuilder()
     .setTitle('Auth Service API')
-    .setDescription('Servicio de Autenticación y 2FA de FinTech Wallet (NestJS)')
+    .setDescription(
+      'Servicio de Autenticación y 2FA de FinTech Wallet (NestJS)',
+    )
     .setVersion('1.0')
     .addBearerAuth()
     .build();
@@ -38,6 +43,8 @@ async function bootstrap() {
   const port = process.env.PORT || 3001;
   await app.listen(port);
   logger.log(`Auth Service iniciado exitosamente en puerto ${port}`);
-  logger.log(`Documentación Swagger disponible en http://localhost/auth/docs o http://localhost:${port}/auth/docs`);
+  logger.log(
+    `Documentación Swagger disponible en http://localhost/auth/docs o http://localhost:${port}/auth/docs`,
+  );
 }
-bootstrap();
+void bootstrap();

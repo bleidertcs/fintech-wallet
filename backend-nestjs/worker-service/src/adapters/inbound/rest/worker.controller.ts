@@ -31,19 +31,26 @@ export class WorkerController {
   @Get('health')
   @ApiOperation({ summary: 'Healthcheck para Ingress' })
   getHealth() {
-    return { status: 'OK', service: 'worker-service', timestamp: new Date().toISOString() };
+    return {
+      status: 'OK',
+      service: 'worker-service',
+      timestamp: new Date().toISOString(),
+    };
   }
 
   @Post('statements/request')
   @ApiOperation({ summary: 'Solicitar generación de extracto bancario en PDF' })
   @ApiResponse({ status: 201, description: 'Trabajo de extracto registrado' })
   async requestStatement(
-    @Body() body?: any,
+    @Body() body?: { userId?: number | string },
     @Query('userId') queryUserId?: string,
   ) {
-    const rawId = body?.userId ?? (queryUserId ? parseInt(queryUserId, 10) : undefined);
+    const rawId =
+      body?.userId ?? (queryUserId ? parseInt(queryUserId, 10) : undefined);
     if (!rawId || isNaN(Number(rawId))) {
-      throw new BadRequestException('userId es requerido en el body o query param');
+      throw new BadRequestException(
+        'userId es requerido en el body o query param',
+      );
     }
     return this.workerService.requestStatement(Number(rawId));
   }
@@ -60,7 +67,9 @@ export class WorkerController {
   }
 
   @Get('statements/user/:userId')
-  @ApiOperation({ summary: 'Obtener lista de trabajos de extractos de un usuario' })
+  @ApiOperation({
+    summary: 'Obtener lista de trabajos de extractos de un usuario',
+  })
   @ApiResponse({ status: 200, description: 'Lista de trabajos del usuario' })
   async getStatementsByUser(@Param('userId', ParseIntPipe) userId: number) {
     return this.workerService.getJobsByUser(userId);
@@ -77,16 +86,23 @@ export class WorkerController {
     const job = await this.workerService.getJob(numJobId);
 
     if (job.status !== 'COMPLETED' || !job.pdfPath) {
-      throw new BadRequestException('El extracto aún no está listo o falló su generación');
+      throw new BadRequestException(
+        'El extracto aún no está listo o falló su generación',
+      );
     }
 
     const file = path.resolve(job.pdfPath);
     if (!fs.existsSync(file)) {
-      throw new NotFoundException('El archivo PDF no fue encontrado en el servidor');
+      throw new NotFoundException(
+        'El archivo PDF no fue encontrado en el servidor',
+      );
     }
 
     res.setHeader('Content-Type', 'application/pdf');
-    res.setHeader('Content-Disposition', `attachment; filename="statement_job_${numJobId}.pdf"`);
+    res.setHeader(
+      'Content-Disposition',
+      `attachment; filename="statement_job_${numJobId}.pdf"`,
+    );
 
     const filestream = fs.createReadStream(file);
     filestream.pipe(res);

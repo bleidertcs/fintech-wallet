@@ -1,12 +1,15 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
 import { TransactionController } from './transaction.controller';
-import { TRANSACTION_SERVICE_PORT } from '../../../domain/ports/inbound/transaction-service.port';
+import {
+  TRANSACTION_SERVICE_PORT,
+  TransactionServicePort,
+} from '../../../domain/ports/inbound/transaction-service.port';
 import { TransferMoneyCommand } from '../../../application/commands/transfer-money.command';
 
 describe('TransactionController', () => {
   let controller: TransactionController;
-  let mockService: any;
+  let mockService: jest.Mocked<TransactionServicePort>;
   let mockCommandBus: { execute: jest.Mock };
   let mockQueryBus: { execute: jest.Mock };
 
@@ -55,6 +58,8 @@ describe('TransactionController', () => {
     );
 
     expect(response.id).toBe(1);
-    expect(mockCommandBus.execute).toHaveBeenCalledWith(expect.any(TransferMoneyCommand));
+    expect(mockCommandBus.execute).toHaveBeenCalledWith(
+      expect.any(TransferMoneyCommand),
+    );
   });
 });

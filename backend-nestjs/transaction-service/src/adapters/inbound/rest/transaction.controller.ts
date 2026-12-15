@@ -42,26 +42,48 @@ export class TransactionController {
   @Get('health')
   @ApiOperation({ summary: 'Healthcheck para Ingress' })
   getHealth() {
-    return { status: 'OK', service: 'transaction-service', timestamp: new Date().toISOString() };
+    return {
+      status: 'OK',
+      service: 'transaction-service',
+      timestamp: new Date().toISOString(),
+    };
   }
 
   @Post('transfer')
   @HttpCode(HttpStatus.OK)
-  @ApiOperation({ summary: 'Realizar transferencia entre usuarios (Idempotente + CQRS)' })
+  @ApiOperation({
+    summary: 'Realizar transferencia entre usuarios (Idempotente + CQRS)',
+  })
   @ApiHeader({
     name: 'X-Idempotency-Key',
     required: false,
-    description: 'Clave única para garantizar la idempotencia de la transferencia',
+    description:
+      'Clave única para garantizar la idempotencia de la transferencia',
   })
-  @ApiResponse({ status: 200, type: TransferResponseDto, description: 'Transferencia realizada con éxito' })
-  @ApiResponse({ status: 400, description: 'Saldo insuficiente o datos inválidos' })
+  @ApiResponse({
+    status: 200,
+    type: TransferResponseDto,
+    description: 'Transferencia realizada con éxito',
+  })
+  @ApiResponse({
+    status: 400,
+    description: 'Saldo insuficiente o datos inválidos',
+  })
   async transfer(
     @Body() dto: TransferRequestDto,
     @Headers('x-idempotency-key') idempotencyKey?: string,
   ): Promise<TransferResponseDto> {
     const finalIdempotencyKey = idempotencyKey || dto.idempotencyKey;
-    const result = await this.commandBus.execute(
-      new TransferMoneyCommand(dto.fromUserId, dto.toUserId, dto.amount, finalIdempotencyKey),
+    const result = await this.commandBus.execute<
+      TransferMoneyCommand,
+      TransferResponseDto
+    >(
+      new TransferMoneyCommand(
+        dto.fromUserId,
+        dto.toUserId,
+        dto.amount,
+        finalIdempotencyKey,
+      ),
     );
 
     return {
@@ -75,7 +97,9 @@ export class TransactionController {
   }
 
   @Get('user/:userId')
-  @ApiOperation({ summary: 'Obtener historial de transacciones por usuario (CQRS Query)' })
+  @ApiOperation({
+    summary: 'Obtener historial de transacciones por usuario (CQRS Query)',
+  })
   @ApiParam({ name: 'userId', description: 'ID del usuario' })
   @ApiResponse({ status: 200, type: [TransferResponseDto] })
   async getByUser(
@@ -90,12 +114,12 @@ export class TransactionController {
   async getAll(): Promise<TransferResponseDto[]> {
     const list = await this.transactionService.getAllTransactions();
     return list.map((t) => ({
-      id: t.id!,
+      id: t.id,
       fromUserId: t.fromUserId,
       toUserId: t.toUserId,
       amount: t.amount,
       status: t.status,
-      createdAt: t.createdAt!,
+      createdAt: t.createdAt,
     }));
   }
 
@@ -122,7 +146,9 @@ export class TransactionController {
   }
 
   @Get('requests/:userId')
-  @ApiOperation({ summary: 'Obtener solicitudes de dinero vinculadas a un usuario' })
+  @ApiOperation({
+    summary: 'Obtener solicitudes de dinero vinculadas a un usuario',
+  })
   @ApiParam({ name: 'userId', description: 'ID del usuario' })
   @ApiResponse({ status: 200, type: [MoneyRequestDto] })
   async getRequests(
@@ -141,7 +167,9 @@ export class TransactionController {
   }
 
   @Put('requests/:id/accept')
-  @ApiOperation({ summary: 'Aceptar solicitud de dinero (Ejecuta transferencia implícita)' })
+  @ApiOperation({
+    summary: 'Aceptar solicitud de dinero (Ejecuta transferencia implícita)',
+  })
   @ApiParam({ name: 'id', description: 'ID de la solicitud' })
   @ApiResponse({ status: 200, type: TransferResponseDto })
   async acceptRequest(
@@ -149,12 +177,12 @@ export class TransactionController {
   ): Promise<TransferResponseDto> {
     const result = await this.transactionService.acceptMoneyRequest(id, 0);
     return {
-      id: result.id!,
+      id: result.id,
       fromUserId: result.fromUserId,
       toUserId: result.toUserId,
       amount: result.amount,
       status: result.status,
-      createdAt: result.createdAt!,
+      createdAt: result.createdAt,
     };
   }
 

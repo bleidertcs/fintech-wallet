@@ -40,10 +40,10 @@ export class HealthController {
         service: 'transaction-service',
         version: resolveServiceVersion(),
       };
-    } catch (err: any) {
+    } catch (err: unknown) {
       return {
         status: 'error',
-        database: err.message,
+        database: err instanceof Error ? err.message : 'Unknown database error',
         service: 'transaction-service',
         version: resolveServiceVersion(),
       };

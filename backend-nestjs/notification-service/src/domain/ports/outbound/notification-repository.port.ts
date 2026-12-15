@@ -1,6 +1,8 @@
 import { NotificationEntity } from '../../entities/notification.entity';
 
-export const NOTIFICATION_REPOSITORY_PORT = Symbol('NOTIFICATION_REPOSITORY_PORT');
+export const NOTIFICATION_REPOSITORY_PORT = Symbol(
+  'NOTIFICATION_REPOSITORY_PORT',
+);
 
 export interface NotificationRepositoryPort {
   save(notification: Partial<NotificationEntity>): Promise<NotificationEntity>;

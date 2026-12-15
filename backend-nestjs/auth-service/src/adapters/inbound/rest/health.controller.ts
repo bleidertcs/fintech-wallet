@@ -36,10 +36,10 @@ export class HealthController {
         service: 'auth-service',
         version: resolveServiceVersion(),
       };
-    } catch (err: any) {
+    } catch (err: unknown) {
       return {
         status: 'error',
-        database: err.message,
+        database: err instanceof Error ? err.message : String(err),
         service: 'auth-service',
         version: resolveServiceVersion(),
       };

@@ -8,7 +8,9 @@ import { MoneyRequestEntity } from '../../../domain/entities/money-request.entit
 export class PrismaTransactionRepository implements TransactionRepositoryPort {
   constructor(private readonly prisma: PrismaService) {}
 
-  async saveTransaction(transaction: TransactionEntity): Promise<TransactionEntity> {
+  async saveTransaction(
+    transaction: TransactionEntity,
+  ): Promise<TransactionEntity> {
     const created = await this.prisma.transaction.create({
       data: {
         fromUserId: BigInt(transaction.fromUserId),
@@ -31,10 +33,7 @@ export class PrismaTransactionRepository implements TransactionRepositoryPort {
   async findTransactionsByUserId(userId: number): Promise<TransactionEntity[]> {
     const records = await this.prisma.transaction.findMany({
       where: {
-        OR: [
-          { fromUserId: BigInt(userId) },
-          { toUserId: BigInt(userId) },
-        ],
+        OR: [{ fromUserId: BigInt(userId) }, { toUserId: BigInt(userId) }],
       },
       orderBy: { createdAt: 'desc' },
     });
@@ -70,7 +69,9 @@ export class PrismaTransactionRepository implements TransactionRepositoryPort {
     );
   }
 
-  async saveMoneyRequest(request: MoneyRequestEntity): Promise<MoneyRequestEntity> {
+  async saveMoneyRequest(
+    request: MoneyRequestEntity,
+  ): Promise<MoneyRequestEntity> {
     const created = await this.prisma.moneyRequest.create({
       data: {
         requesterId: BigInt(request.requesterId),
@@ -110,13 +111,12 @@ export class PrismaTransactionRepository implements TransactionRepositoryPort {
     });
   }
 
-  async findMoneyRequestsByUserId(userId: number): Promise<MoneyRequestEntity[]> {
+  async findMoneyRequestsByUserId(
+    userId: number,
+  ): Promise<MoneyRequestEntity[]> {
     const records = await this.prisma.moneyRequest.findMany({
       where: {
-        OR: [
-          { requesterId: BigInt(userId) },
-          { targetId: BigInt(userId) },
-        ],
+        OR: [{ requesterId: BigInt(userId) }, { targetId: BigInt(userId) }],
       },
       orderBy: { createdAt: 'desc' },
     });
@@ -135,7 +135,10 @@ export class PrismaTransactionRepository implements TransactionRepositoryPort {
     );
   }
 
-  async updateMoneyRequestStatus(id: number, status: string): Promise<MoneyRequestEntity> {
+  async updateMoneyRequestStatus(
+    id: number,
+    status: string,
+  ): Promise<MoneyRequestEntity> {
     const updated = await this.prisma.moneyRequest.update({
       where: { id: BigInt(id) },
       data: { status },

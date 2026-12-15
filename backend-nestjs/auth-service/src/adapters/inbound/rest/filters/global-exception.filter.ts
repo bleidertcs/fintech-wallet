@@ -21,14 +21,22 @@ export class GlobalExceptionFilter implements ExceptionFilter {
 
     if (exception instanceof HttpException) {
       status = exception.getStatus();
-      const res = exception.getResponse() as any;
-      message = typeof res === 'string' ? res : res.message || res.error || 'Exception';
-      if (Array.isArray(message)) {
-        message = message.join(', ');
+      const res = exception.getResponse();
+      if (typeof res === 'string') {
+        message = res;
+      } else if (typeof res === 'object' && res !== null) {
+        const body = res as { message?: string | string[]; error?: string };
+        const raw = body.message ?? body.error ?? 'Exception';
+        message = Array.isArray(raw) ? raw.join(', ') : raw;
+      } else {
+        message = 'Exception';
       }
     } else if (exception instanceof Error) {
       message = exception.message;
-      this.logger.error(`Unhandled Exception: ${exception.message}`, exception.stack);
+      this.logger.error(
+        `Unhandled Exception: ${exception.message}`,
+        exception.stack,
+      );
     }
 
     response.status(status).json({

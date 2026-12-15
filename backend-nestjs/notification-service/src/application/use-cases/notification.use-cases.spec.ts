@@ -6,25 +6,37 @@ import { NotificationEntity } from '../../domain/entities/notification.entity';
 
 describe('NotificationUseCases', () => {
   let useCases: NotificationUseCases;
-  let mockRepository: jest.Mocked<NotificationRepositoryPort>;
-  let mockEmailAdapter: jest.Mocked<EmailAdapterPort>;
-  let mockUserServiceClient: jest.Mocked<UserServiceClientPort>;
+  let saveMock: jest.Mock;
+  let findByUserIdMock: jest.Mock;
+  let findByIdMock: jest.Mock;
+  let markAsReadMock: jest.Mock;
+  let getUnreadCountMock: jest.Mock;
+  let sendEmailMock: jest.Mock;
+  let getUserProfileMock: jest.Mock;
 
   beforeEach(() => {
-    mockRepository = {
-      save: jest.fn(),
-      findByUserId: jest.fn(),
-      findById: jest.fn(),
-      markAsRead: jest.fn(),
-      getUnreadCount: jest.fn(),
+    saveMock = jest.fn();
+    findByUserIdMock = jest.fn();
+    findByIdMock = jest.fn();
+    markAsReadMock = jest.fn();
+    getUnreadCountMock = jest.fn();
+    sendEmailMock = jest.fn();
+    getUserProfileMock = jest.fn();
+
+    const mockRepository: NotificationRepositoryPort = {
+      save: saveMock,
+      findByUserId: findByUserIdMock,
+      findById: findByIdMock,
+      markAsRead: markAsReadMock,
+      getUnreadCount: getUnreadCountMock,
     };
 
-    mockEmailAdapter = {
-      sendEmail: jest.fn(),
+    const mockEmailAdapter: EmailAdapterPort = {
+      sendEmail: sendEmailMock,
     };
 
-    mockUserServiceClient = {
-      getUserProfile: jest.fn(),
+    const mockUserServiceClient: UserServiceClientPort = {
+      getUserProfile: getUserProfileMock,
     };
 
     useCases = new NotificationUseCases(
@@ -38,28 +50,36 @@ describe('NotificationUseCases', () => {
     it('debe procesar la transferencia, guardar 2 notificaciones y enviar email a remitente y destinatario', async () => {
       const event = { fromUser: 1, toUser: 2, amount: 150.0 };
 
-      mockUserServiceClient.getUserProfile
-        .mockResolvedValueOnce({ id: 1, name: 'Alice', email: 'alice@example.com' })
-        .mockResolvedValueOnce({ id: 2, name: 'Bob', email: 'bob@example.com' });
+      getUserProfileMock
+        .mockResolvedValueOnce({
+          id: 1,
+          name: 'Alice',
+          email: 'alice@example.com',
+        })
+        .mockResolvedValueOnce({
+          id: 2,
+          name: 'Bob',
+          email: 'bob@example.com',
+        });
 
-      mockRepository.save.mockImplementation(async (data) => {
-        return new NotificationEntity({ id: 100, ...data } as any);
-      });
+      saveMock.mockImplementation((data: Partial<NotificationEntity>) =>
+        Promise.resolve(new NotificationEntity({ id: 100, ...data })),
+      );
 
-      mockEmailAdapter.sendEmail.mockResolvedValue(true);
+      sendEmailMock.mockResolvedValue(true);
 
       await useCases.processTransferNotification(event);
 
-      expect(mockUserServiceClient.getUserProfile).toHaveBeenCalledWith(1);
-      expect(mockUserServiceClient.getUserProfile).toHaveBeenCalledWith(2);
-      expect(mockRepository.save).toHaveBeenCalledTimes(2);
-      expect(mockEmailAdapter.sendEmail).toHaveBeenCalledTimes(2);
-      expect(mockEmailAdapter.sendEmail).toHaveBeenCalledWith(
+      expect(getUserProfileMock).toHaveBeenCalledWith(1);
+      expect(getUserProfileMock).toHaveBeenCalledWith(2);
+      expect(saveMock).toHaveBeenCalledTimes(2);
+      expect(sendEmailMock).toHaveBeenCalledTimes(2);
+      expect(sendEmailMock).toHaveBeenCalledWith(
         'alice@example.com',
         'Enviaste una transferencia',
         expect.stringContaining('150.00'),
       );
-      expect(mockEmailAdapter.sendEmail).toHaveBeenCalledWith(
+      expect(sendEmailMock).toHaveBeenCalledWith(
         'bob@example.com',
         'Recibiste una transferencia',
         expect.stringContaining('150.00'),
@@ -69,47 +89,65 @@ describe('NotificationUseCases', () => {
     it('debe manejar errores al consultar perfiles gRPC sin fallar la ejecución', async () => {
       const event = { fromUser: 5, toUser: 6, amount: 50.0 };
 
-      mockUserServiceClient.getUserProfile.mockRejectedValue(new Error('gRPC timeout'));
-      mockRepository.save.mockImplementation(async (data) => new NotificationEntity({ id: 101, ...data } as any));
+      getUserProfileMock.mockRejectedValue(new Error('gRPC timeout'));
+      saveMock.mockImplementation((data: Partial<NotificationEntity>) =>
+        Promise.resolve(new NotificationEntity({ id: 101, ...data })),
+      );
 
       await useCases.processTransferNotification(event);
 
-      expect(mockRepository.save).toHaveBeenCalledTimes(2);
-      expect(mockEmailAdapter.sendEmail).not.toHaveBeenCalled();
+      expect(saveMock).toHaveBeenCalledTimes(2);
+      expect(sendEmailMock).not.toHaveBeenCalled();
     });
   });
 
   describe('getUserNotifications', () => {
     it('debe retornar la lista de notificaciones del usuario', async () => {
       const mockList = [
-        new NotificationEntity({ id: 1, userId: 1, type: 'TRANSFER_SENT', message: 'Enviaste $50', amount: 50, read: false, createdAt: new Date() }),
+        new NotificationEntity({
+          id: 1,
+          userId: 1,
+          type: 'TRANSFER_SENT',
+          message: 'Enviaste $50',
+          amount: 50,
+          read: false,
+          createdAt: new Date(),
+        }),
       ];
-      mockRepository.findByUserId.mockResolvedValue(mockList);
+      findByUserIdMock.mockResolvedValue(mockList);
 
       const result = await useCases.getUserNotifications(1);
       expect(result).toEqual(mockList);
-      expect(mockRepository.findByUserId).toHaveBeenCalledWith(1);
+      expect(findByUserIdMock).toHaveBeenCalledWith(1);
     });
   });
 
   describe('markAsRead', () => {
     it('debe marcar como leída una notificación existente', async () => {
-      const mockNotification = new NotificationEntity({ id: 10, userId: 1, type: 'TRANSFER_SENT', message: 'Msg', amount: 10, read: true, createdAt: new Date() });
-      mockRepository.markAsRead.mockResolvedValue(mockNotification);
+      const mockNotification = new NotificationEntity({
+        id: 10,
+        userId: 1,
+        type: 'TRANSFER_SENT',
+        message: 'Msg',
+        amount: 10,
+        read: true,
+        createdAt: new Date(),
+      });
+      markAsReadMock.mockResolvedValue(mockNotification);
 
       const result = await useCases.markAsRead(10);
       expect(result.read).toBe(true);
-      expect(mockRepository.markAsRead).toHaveBeenCalledWith(10);
+      expect(markAsReadMock).toHaveBeenCalledWith(10);
     });
   });
 
   describe('getUnreadCount', () => {
     it('debe retornar el objeto con el conteo unreadCount', async () => {
-      mockRepository.getUnreadCount.mockResolvedValue(5);
+      getUnreadCountMock.mockResolvedValue(5);
 
       const result = await useCases.getUnreadCount(1);
       expect(result).toEqual({ unreadCount: 5 });
-      expect(mockRepository.getUnreadCount).toHaveBeenCalledWith(1);
+      expect(getUnreadCountMock).toHaveBeenCalledWith(1);
     });
   });
 });

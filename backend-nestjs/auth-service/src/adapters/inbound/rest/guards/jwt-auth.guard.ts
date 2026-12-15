@@ -5,8 +5,18 @@ import {
   UnauthorizedException,
   Inject,
 } from '@nestjs/common';
-import { TOKEN_SERVICE_PORT, TokenServicePort } from '../../../../domain/ports/outbound/token.service.port';
-import { CACHE_SERVICE_PORT, CacheServicePort } from '../../../../domain/ports/outbound/cache.service.port';
+import { Request } from 'express';
+import {
+  TOKEN_SERVICE_PORT,
+  TokenPayload,
+  TokenServicePort,
+} from '../../../../domain/ports/outbound/token.service.port';
+import {
+  CACHE_SERVICE_PORT,
+  CacheServicePort,
+} from '../../../../domain/ports/outbound/cache.service.port';
+
+type AuthenticatedRequest = Request & { user?: TokenPayload };
 
 @Injectable()
 export class JwtAuthGuard implements CanActivate {
@@ -18,11 +28,13 @@ export class JwtAuthGuard implements CanActivate {
   ) {}
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
-    const request = context.switchToHttp().getRequest();
+    const request = context.switchToHttp().getRequest<AuthenticatedRequest>();
     const authHeader = request.headers['authorization'];
 
-    if (!authHeader || !authHeader.startsWith('Bearer ')) {
-      throw new UnauthorizedException('Missing or invalid Authorization header');
+    if (typeof authHeader !== 'string' || !authHeader.startsWith('Bearer ')) {
+      throw new UnauthorizedException(
+        'Missing or invalid Authorization header',
+      );
     }
 
     const token = authHeader.substring(7);

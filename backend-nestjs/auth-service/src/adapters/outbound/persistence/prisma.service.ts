@@ -4,12 +4,16 @@ import { PrismaPg } from '@prisma/adapter-pg';
 import { Pool } from 'pg';
 
 @Injectable()
-export class PrismaService extends PrismaClient implements OnModuleInit, OnModuleDestroy {
+export class PrismaService
+  extends PrismaClient
+  implements OnModuleInit, OnModuleDestroy
+{
   private pool: Pool;
 
   constructor() {
     const connectionString =
-      process.env.DATABASE_URL || 'postgresql://postgres:12345@postgres-core:5432/authdb?schema=public';
+      process.env.DATABASE_URL ||
+      'postgresql://postgres:12345@postgres-core:5432/authdb?schema=public';
     const pool = new Pool({ connectionString });
     const adapter = new PrismaPg(pool);
     super({ adapter });
@@ -25,5 +29,3 @@ export class PrismaService extends PrismaClient implements OnModuleInit, OnModul
     await this.pool.end();
   }
 }
-
-

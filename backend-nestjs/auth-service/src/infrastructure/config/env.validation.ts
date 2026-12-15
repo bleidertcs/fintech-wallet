@@ -1,5 +1,11 @@
 import { plainToInstance } from 'class-transformer';
-import { IsEnum, IsNumber, IsOptional, IsString, validateSync } from 'class-validator';
+import {
+  IsEnum,
+  IsNumber,
+  IsOptional,
+  IsString,
+  validateSync,
+} from 'class-validator';
 
 enum Environment {
   Development = 'development',
@@ -51,7 +57,9 @@ export function validateEnv(config: Record<string, unknown>) {
   });
 
   if (errors.length > 0) {
-    throw new Error(`Error de validación de variables de entorno:\n${errors.toString()}`);
+    throw new Error(
+      `Error de validación de variables de entorno:\n${errors.toString()}`,
+    );
   }
   return validatedConfig;
 }

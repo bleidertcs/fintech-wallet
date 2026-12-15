@@ -5,7 +5,9 @@ import { appConfig } from '../../../infrastructure/config/app.config';
 import { CacheServicePort } from '../../../domain/ports/outbound/cache.service.port';
 
 @Injectable()
-export class RedisTokenBlacklistAdapter implements CacheServicePort, OnModuleDestroy {
+export class RedisTokenBlacklistAdapter
+  implements CacheServicePort, OnModuleDestroy
+{
   private readonly redisClient: Redis;
   private static readonly BLACKLIST_PREFIX = 'token:blacklist:';
 

@@ -29,8 +29,12 @@ export class NotificationUseCases implements NotificationServicePort {
     private readonly userServiceClient: UserServiceClientPort,
   ) {}
 
-  async processTransferNotification(event: TransferCompletedEvent): Promise<void> {
-    this.logger.log(`Procesando notificación para transferencia: ${JSON.stringify(event)}`);
+  async processTransferNotification(
+    event: TransferCompletedEvent,
+  ): Promise<void> {
+    this.logger.log(
+      `Procesando notificación para transferencia: ${JSON.stringify(event)}`,
+    );
 
     const fromUserId = Number(event.fromUser);
     const toUserId = Number(event.toUser);
@@ -41,14 +45,20 @@ export class NotificationUseCases implements NotificationServicePort {
 
     try {
       senderProfile = await this.userServiceClient.getUserProfile(fromUserId);
-    } catch (err) {
-      this.logger.warn(`No se pudo obtener perfil del remitente ID ${fromUserId}: ${err.message}`);
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : 'Unknown error';
+      this.logger.warn(
+        `No se pudo obtener perfil del remitente ID ${fromUserId}: ${msg}`,
+      );
     }
 
     try {
       receiverProfile = await this.userServiceClient.getUserProfile(toUserId);
-    } catch (err) {
-      this.logger.warn(`No se pudo obtener perfil del destinatario ID ${toUserId}: ${err.message}`);
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : 'Unknown error';
+      this.logger.warn(
+        `No se pudo obtener perfil del destinatario ID ${toUserId}: ${msg}`,
+      );
     }
 
     const senderName = senderProfile?.name || `Usuario #${fromUserId}`;
@@ -91,7 +101,11 @@ export class NotificationUseCases implements NotificationServicePort {
     if (receiverEmail) {
       const receiverSubject = 'Recibiste una transferencia';
       const receiverBody = `Hola ${receiverName},\n\nRecibiste una transferencia de Bs. ${amount.toFixed(2)} de parte de ${senderName} (${senderEmail || 'N/A'}).\n\n¡Gracias por usar FinTech Wallet!`;
-      await this.emailAdapter.sendEmail(receiverEmail, receiverSubject, receiverBody);
+      await this.emailAdapter.sendEmail(
+        receiverEmail,
+        receiverSubject,
+        receiverBody,
+      );
     }
   }
 

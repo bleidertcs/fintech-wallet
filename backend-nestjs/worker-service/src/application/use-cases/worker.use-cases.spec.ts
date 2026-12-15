@@ -1,28 +1,43 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { WorkerUseCases } from './worker.use-cases';
-import { WORKER_REPOSITORY_PORT, WorkerRepositoryPort } from '../../domain/ports/worker-repository.port';
-import { PDF_GENERATOR_PORT, PdfGeneratorPort } from '../../domain/ports/pdf-generator.port';
+import {
+  WORKER_REPOSITORY_PORT,
+  WorkerRepositoryPort,
+} from '../../domain/ports/worker-repository.port';
+import {
+  PDF_GENERATOR_PORT,
+  PdfGeneratorPort,
+} from '../../domain/ports/pdf-generator.port';
 import { StatementJobEntity } from '../../domain/entities/statement-job.entity';
 import { AuditLogEntity } from '../../domain/entities/audit-log.entity';
 import { NotFoundException } from '@nestjs/common';
 
 describe('WorkerUseCases', () => {
   let useCases: WorkerUseCases;
-  let repository: jest.Mocked<WorkerRepositoryPort>;
-  let pdfGenerator: jest.Mocked<PdfGeneratorPort>;
+  let createJobMock: jest.Mock;
+  let findJobByIdMock: jest.Mock;
+  let updateJobStatusMock: jest.Mock;
+  let createAuditLogMock: jest.Mock;
+  let generateStatementPdfMock: jest.Mock;
 
   beforeEach(async () => {
+    createJobMock = jest.fn();
+    findJobByIdMock = jest.fn();
+    updateJobStatusMock = jest.fn();
+    createAuditLogMock = jest.fn();
+    generateStatementPdfMock = jest.fn();
+
     const mockRepository: Partial<jest.Mocked<WorkerRepositoryPort>> = {
-      createJob: jest.fn(),
-      findJobById: jest.fn(),
+      createJob: createJobMock,
+      findJobById: findJobByIdMock,
       findJobsByUserId: jest.fn(),
-      updateJobStatus: jest.fn(),
-      createAuditLog: jest.fn(),
+      updateJobStatus: updateJobStatusMock,
+      createAuditLog: createAuditLogMock,
       findAuditLogsByUserId: jest.fn(),
     };
 
     const mockPdfGenerator: Partial<jest.Mocked<PdfGeneratorPort>> = {
-      generateStatementPdf: jest.fn(),
+      generateStatementPdf: generateStatementPdfMock,
     };
 
     const module: TestingModule = await Test.createTestingModule({
@@ -40,8 +55,6 @@ describe('WorkerUseCases', () => {
     }).compile();
 
     useCases = module.get<WorkerUseCases>(WorkerUseCases);
-    repository = module.get(WORKER_REPOSITORY_PORT);
-    pdfGenerator = module.get(PDF_GENERATOR_PORT);
   });
 
   it('should be defined', () => {
@@ -57,28 +70,34 @@ describe('WorkerUseCases', () => {
         createdAt: new Date(),
       });
 
-      repository.createJob.mockResolvedValue(mockJob);
-      repository.updateJobStatus.mockResolvedValue(mockJob);
-      pdfGenerator.generateStatementPdf.mockResolvedValue('/tmp/statements/statement_job_1.pdf');
+      createJobMock.mockResolvedValue(mockJob);
+      updateJobStatusMock.mockResolvedValue(mockJob);
+      generateStatementPdfMock.mockResolvedValue(
+        '/tmp/statements/statement_job_1.pdf',
+      );
 
       const result = await useCases.requestStatement(10);
 
       expect(result).toEqual(mockJob);
-      expect(repository.createJob).toHaveBeenCalledWith(10);
+      expect(createJobMock).toHaveBeenCalledWith(10);
     });
   });
 
   describe('getJob', () => {
     it('should return a statement job if found', async () => {
-      const mockJob = new StatementJobEntity({ id: 1, userId: 10, status: 'COMPLETED' });
-      repository.findJobById.mockResolvedValue(mockJob);
+      const mockJob = new StatementJobEntity({
+        id: 1,
+        userId: 10,
+        status: 'COMPLETED',
+      });
+      findJobByIdMock.mockResolvedValue(mockJob);
 
       const result = await useCases.getJob(1);
       expect(result).toEqual(mockJob);
     });
 
     it('should throw NotFoundException if job is not found', async () => {
-      repository.findJobById.mockResolvedValue(null);
+      findJobByIdMock.mockResolvedValue(null);
 
       await expect(useCases.getJob(999)).rejects.toThrow(NotFoundException);
     });
@@ -96,12 +115,18 @@ describe('WorkerUseCases', () => {
         timestamp: new Date(),
       });
 
-      repository.createAuditLog.mockResolvedValue(mockAudit);
+      createAuditLogMock.mockResolvedValue(mockAudit);
 
-      const result = await useCases.recordTransactionAudit(1, 2, 150.0, 'TRANSFER_COMPLETED', 'Audit test');
+      const result = await useCases.recordTransactionAudit(
+        1,
+        2,
+        150.0,
+        'TRANSFER_COMPLETED',
+        'Audit test',
+      );
 
       expect(result).toEqual(mockAudit);
-      expect(repository.createAuditLog).toHaveBeenCalledWith(
+      expect(createAuditLogMock).toHaveBeenCalledWith(
         expect.objectContaining({
           fromUserId: 1,
           toUserId: 2,

@@ -8,7 +8,9 @@ const nodeName = process.env.NODE_NAME || 'k8s-node';
 const clusterName = process.env.CLUSTER_NAME || 'fintech-k8s-cluster';
 const serviceName = process.env.OTEL_SERVICE_NAME || 'user-service';
 const environment = process.env.NODE_ENV || 'production';
-const otelEndpoint = process.env.OTEL_EXPORTER_OTLP_ENDPOINT || 'http://otel-collector.fintech.svc.cluster.local:4318';
+const otelEndpoint =
+  process.env.OTEL_EXPORTER_OTLP_ENDPOINT ||
+  'http://otel-collector.fintech.svc.cluster.local:4318';
 
 export const otelLogFormat = winston.format((info) => {
   const currentSpan = trace.getSpan(context.active());
@@ -30,7 +32,10 @@ export const otelLogFormat = winston.format((info) => {
     else if (levelStr.includes('warn')) severityNumber = 13;
     else if (levelStr.includes('debug')) severityNumber = 5;
 
-    const logBody = typeof info.message === 'string' ? info.message : JSON.stringify(info.message);
+    const logBody =
+      typeof info.message === 'string'
+        ? info.message
+        : JSON.stringify(info.message);
 
     const payload = {
       resourceLogs: [
@@ -39,13 +44,25 @@ export const otelLogFormat = winston.format((info) => {
             attributes: [
               { key: 'service.name', value: { stringValue: serviceName } },
               { key: 'k8s.pod.name', value: { stringValue: podName } },
-              { key: 'k8s.namespace.name', value: { stringValue: podNamespace } },
+              {
+                key: 'k8s.namespace.name',
+                value: { stringValue: podNamespace },
+              },
               { key: 'k8s.node.name', value: { stringValue: nodeName } },
-              { key: 'k8s.deployment.name', value: { stringValue: serviceName } },
-              { key: 'k8s.container.name', value: { stringValue: serviceName } },
+              {
+                key: 'k8s.deployment.name',
+                value: { stringValue: serviceName },
+              },
+              {
+                key: 'k8s.container.name',
+                value: { stringValue: serviceName },
+              },
               { key: 'k8s.cluster.name', value: { stringValue: clusterName } },
               { key: 'host.name', value: { stringValue: podName } },
-              { key: 'deployment.environment', value: { stringValue: environment } },
+              {
+                key: 'deployment.environment',
+                value: { stringValue: environment },
+              },
             ],
           },
           scopeLogs: [
@@ -60,7 +77,15 @@ export const otelLogFormat = winston.format((info) => {
                   traceId: traceId,
                   spanId: spanId,
                   attributes: [
-                    { key: 'context', value: { stringValue: String(info.context || serviceName) } },
+                    {
+                      key: 'context',
+                      value: {
+                        stringValue:
+                          typeof info.context === 'string'
+                            ? info.context
+                            : serviceName,
+                      },
+                    },
                   ],
                 },
               ],
@@ -75,7 +100,7 @@ export const otelLogFormat = winston.format((info) => {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
     }).catch(() => {});
-  } catch (e) {
+  } catch {
     // Ignorar errores en exportador OTLP
   }
 
@@ -97,11 +122,14 @@ export class WinstonLogger implements LoggerService {
         new winston.transports.Console({
           format: winston.format.combine(
             winston.format.colorize(),
-            winston.format.printf(({ timestamp, level, message, ...meta }) => {
+            winston.format.printf(({ timestamp, level, message }) => {
               const currentSpan = trace.getSpan(context.active());
               const traceId = currentSpan?.spanContext().traceId || 'N/A';
               const spanId = currentSpan?.spanContext().spanId || 'N/A';
-              return `[${this.contextName}] ${timestamp} ${level}: ${message} [pod: ${podName}, deployment: ${serviceName}, container: ${serviceName}, namespace: ${podNamespace}, node: ${nodeName}, cluster: ${clusterName}, host: ${podName}, env: ${environment}, trace_id: ${traceId}, span_id: ${spanId}]`;
+              const tsStr = typeof timestamp === 'string' ? timestamp : '';
+              const msgStr =
+                typeof message === 'string' ? message : JSON.stringify(message);
+              return `[${this.contextName}] ${tsStr} ${level}: ${msgStr} [pod: ${podName}, deployment: ${serviceName}, container: ${serviceName}, namespace: ${podNamespace}, node: ${nodeName}, cluster: ${clusterName}, host: ${podName}, env: ${environment}, trace_id: ${traceId}, span_id: ${spanId}]`;
             }),
           ),
         }),

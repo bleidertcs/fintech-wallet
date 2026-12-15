@@ -1,12 +1,13 @@
-import { startTelemetry, createWinstonLogger } from './infrastructure/telemetry';
+import {
+  startTelemetry,
+  createWinstonLogger,
+} from './infrastructure/telemetry';
 startTelemetry();
 
 import { NestFactory } from '@nestjs/core';
-import { MicroserviceOptions, Transport } from '@nestjs/microservices';
 import { ValidationPipe, Logger } from '@nestjs/common';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { AppModule } from './app.module';
-import { join } from 'path';
 
 import * as trpcExpress from '@trpc/server/adapters/express';
 import { UserTrpcRouter } from './adapters/inbound/trpc/user-trpc.router';
@@ -47,8 +48,12 @@ async function bootstrap() {
   const httpPort = process.env.PORT || 3002;
   await app.listen(httpPort);
 
-  logger.log(`User Service iniciado exitosamente (REST + tRPC: http://localhost:${httpPort})`);
-  logger.log(`Documentación Swagger disponible en http://localhost/users/docs o http://localhost:${httpPort}/users/docs`);
+  logger.log(
+    `User Service iniciado exitosamente (REST + tRPC: http://localhost:${httpPort})`,
+  );
+  logger.log(
+    `Documentación Swagger disponible en http://localhost/users/docs o http://localhost:${httpPort}/users/docs`,
+  );
 }
 
-bootstrap();
+void bootstrap();

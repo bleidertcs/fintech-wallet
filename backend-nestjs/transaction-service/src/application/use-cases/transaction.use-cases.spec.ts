@@ -1,7 +1,13 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { TransactionUseCases } from './transaction.use-cases';
-import { TRANSACTION_REPOSITORY_PORT } from '../../domain/ports/outbound/transaction-repository.port';
-import { USER_SERVICE_CLIENT_PORT } from '../../domain/ports/outbound/user-service-client.port';
+import {
+  TRANSACTION_REPOSITORY_PORT,
+  TransactionRepositoryPort,
+} from '../../domain/ports/outbound/transaction-repository.port';
+import {
+  USER_SERVICE_CLIENT_PORT,
+  UserServiceClientPort,
+} from '../../domain/ports/outbound/user-service-client.port';
 import { IdempotencyService } from '../../adapters/outbound/redis/idempotency.service';
 import { KafkaProducerService } from '../../adapters/outbound/kafka/kafka-producer.service';
 import { OutboxService } from '../../infrastructure/outbox/outbox.service';
@@ -9,14 +15,23 @@ import { BadRequestException } from '@nestjs/common';
 
 describe('TransactionUseCases', () => {
   let useCases: TransactionUseCases;
-  let mockRepository: any;
-  let mockUserClient: any;
-  let mockIdempotency: any;
-  let mockKafka: any;
+  let saveTransactionMock: jest.Mock;
+  let getUserMock: jest.Mock;
+  let updateBalanceMock: jest.Mock;
+  let isDuplicateKeyMock: jest.Mock;
+  let registerKeyMock: jest.Mock;
+  let sendTransferCompletedMock: jest.Mock;
 
   beforeEach(async () => {
-    mockRepository = {
-      saveTransaction: jest.fn(),
+    saveTransactionMock = jest.fn();
+    getUserMock = jest.fn();
+    updateBalanceMock = jest.fn();
+    isDuplicateKeyMock = jest.fn().mockResolvedValue(false);
+    registerKeyMock = jest.fn().mockResolvedValue(undefined);
+    sendTransferCompletedMock = jest.fn().mockResolvedValue(undefined);
+
+    const mockRepository: TransactionRepositoryPort = {
+      saveTransaction: saveTransactionMock,
       findTransactionsByUserId: jest.fn(),
       findAllTransactions: jest.fn(),
       saveMoneyRequest: jest.fn(),
@@ -25,20 +40,20 @@ describe('TransactionUseCases', () => {
       updateMoneyRequestStatus: jest.fn(),
     };
 
-    mockUserClient = {
-      getUser: jest.fn(),
-      updateBalance: jest.fn(),
+    const mockUserClient: UserServiceClientPort = {
+      getUser: getUserMock,
+      updateBalance: updateBalanceMock,
     };
 
-    mockIdempotency = {
-      isDuplicateKey: jest.fn().mockResolvedValue(false),
-      registerKey: jest.fn().mockResolvedValue(undefined),
+    const mockIdempotency = {
+      isDuplicateKey: isDuplicateKeyMock,
+      registerKey: registerKeyMock,
       removeKey: jest.fn().mockResolvedValue(undefined),
-    };
+    } as unknown as IdempotencyService;
 
-    mockKafka = {
-      sendTransferCompleted: jest.fn().mockResolvedValue(undefined),
-    };
+    const mockKafka = {
+      sendTransferCompleted: sendTransferCompletedMock,
+    } as unknown as KafkaProducerService;
 
     const module: TestingModule = await Test.createTestingModule({
       providers: [
@@ -90,7 +105,7 @@ describe('TransactionUseCases', () => {
     });
 
     it('debe rechazar si el emisor no tiene saldo suficiente', async () => {
-      mockUserClient.getUser.mockResolvedValueOnce({
+      getUserMock.mockResolvedValueOnce({
         id: 1,
         balance: 50,
       });
@@ -101,13 +116,13 @@ describe('TransactionUseCases', () => {
     });
 
     it('debe realizar transferencia exitosa cuando las validaciones son correctas', async () => {
-      mockUserClient.getUser
+      getUserMock
         .mockResolvedValueOnce({ id: 1, balance: 500 }) // sender
         .mockResolvedValueOnce({ id: 2, balance: 100 }); // receiver
 
-      mockUserClient.updateBalance.mockResolvedValue({ success: true });
+      updateBalanceMock.mockResolvedValue({ success: true });
 
-      mockRepository.saveTransaction.mockResolvedValue({
+      saveTransactionMock.mockResolvedValue({
         id: 101,
         fromUserId: 1,
         toUserId: 2,
@@ -124,14 +139,18 @@ describe('TransactionUseCases', () => {
       });
 
       expect(result.id).toBe(101);
-      expect(mockUserClient.updateBalance).toHaveBeenCalledWith(1, -100);
-      expect(mockUserClient.updateBalance).toHaveBeenCalledWith(2, 100);
-      expect(mockKafka.sendTransferCompleted).toHaveBeenCalledWith({
+      expect(updateBalanceMock).toHaveBeenCalledWith(1, -100);
+      expect(updateBalanceMock).toHaveBeenCalledWith(2, 100);
+      expect(sendTransferCompletedMock).toHaveBeenCalledWith({
         fromUser: 1,
         toUser: 2,
         amount: 100,
       });
-      expect(mockIdempotency.registerKey).toHaveBeenCalledWith('test-key-123', BigInt(1), 24);
+      expect(registerKeyMock).toHaveBeenCalledWith(
+        'test-key-123',
+        BigInt(1),
+        24,
+      );
     });
   });
 });

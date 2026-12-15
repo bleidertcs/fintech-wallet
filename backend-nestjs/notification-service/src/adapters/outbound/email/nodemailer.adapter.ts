@@ -36,10 +36,13 @@ export class NodemailerAdapter implements EmailAdapterPort {
           <p style="font-size: 12px; color: #666;">Este es un correo automático enviado por FinTech Wallet System.</p>
         </div>`,
       });
-      this.logger.log(`Correo enviado exitosamente a ${to} (MessageId: ${info.messageId})`);
+      this.logger.log(
+        `Correo enviado exitosamente a ${to} (MessageId: ${info.messageId})`,
+      );
       return true;
-    } catch (error) {
-      this.logger.warn(`Fallo al enviar correo a ${to}: ${error.message}`);
+    } catch (error: unknown) {
+      const msg = error instanceof Error ? error.message : 'Unknown error';
+      this.logger.warn(`Fallo al enviar correo a ${to}: ${msg}`);
       return false;
     }
   }

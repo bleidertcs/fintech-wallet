@@ -3,13 +3,14 @@ import { getNodeAutoInstrumentations } from '@opentelemetry/auto-instrumentation
 import { OTLPTraceExporter } from '@opentelemetry/exporter-trace-otlp-http';
 import { OTLPMetricExporter } from '@opentelemetry/exporter-metrics-otlp-http';
 import { PeriodicExportingMetricReader } from '@opentelemetry/sdk-metrics';
-import * as resources from '@opentelemetry/resources';
+import { resourceFromAttributes } from '@opentelemetry/resources';
 import { ATTR_SERVICE_NAME } from '@opentelemetry/semantic-conventions';
 import { Logger } from '@nestjs/common';
 
 const logger = new Logger('OpenTelemetry');
 
-const otelEndpoint = process.env.OTEL_EXPORTER_OTLP_ENDPOINT || 'http://localhost:4318';
+const otelEndpoint =
+  process.env.OTEL_EXPORTER_OTLP_ENDPOINT || 'http://localhost:4318';
 const serviceName = process.env.OTEL_SERVICE_NAME || 'auth-service';
 const podName = process.env.POD_NAME || process.env.HOSTNAME || 'unknown-pod';
 const podNamespace = process.env.POD_NAMESPACE || 'fintech';
@@ -20,16 +21,12 @@ const environment = process.env.NODE_ENV || 'production';
 export const resolveServiceVersion = (
   env: Record<string, string | undefined> = process.env,
 ): string =>
-  env.OTEL_SERVICE_VERSION || env.APP_VERSION || env.npm_package_version || '1.0.0';
+  env.OTEL_SERVICE_VERSION ||
+  env.APP_VERSION ||
+  env.npm_package_version ||
+  '1.0.0';
 
 const serviceVersion = resolveServiceVersion();
-
-const createResource = (attrs: Record<string, any>) => {
-  if (typeof (resources as any).resourceFromAttributes === 'function') {
-    return (resources as any).resourceFromAttributes(attrs);
-  }
-  return new (resources as any).Resource(attrs);
-};
 
 const traceExporter = new OTLPTraceExporter({
   url: `${otelEndpoint.replace(/\/$/, '')}/v1/traces`,
@@ -40,7 +37,7 @@ const metricExporter = new OTLPMetricExporter({
 });
 
 export const otelSDK = new NodeSDK({
-  resource: createResource({
+  resource: resourceFromAttributes({
     [ATTR_SERVICE_NAME]: serviceName,
     'service.version': serviceVersion,
     'deployment.environment': environment,
@@ -74,13 +71,17 @@ export const otelSDK = new NodeSDK({
 export function startTelemetry() {
   try {
     otelSDK.start();
-    logger.log(`OpenTelemetry inicializado para ${serviceName} (${podName}) en cluster ${clusterName}`);
-  } catch (error: any) {
-    logger.warn(`No se pudo inicializar OpenTelemetry: ${error.message}`);
+    logger.log(
+      `OpenTelemetry inicializado para ${serviceName} (${podName}) en cluster ${clusterName}`,
+    );
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : String(error);
+    logger.warn(`No se pudo inicializar OpenTelemetry: ${message}`);
   }
 
   const shutdown = () => {
-    otelSDK.shutdown()
+    otelSDK
+      .shutdown()
       .then(() => logger.log('OpenTelemetry terminado limpiamente'))
       .catch((err) => logger.error('Error terminando OpenTelemetry', err));
   };

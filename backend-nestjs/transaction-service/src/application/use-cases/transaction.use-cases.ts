@@ -42,7 +42,9 @@ export class TransactionUseCases implements TransactionServicePort {
     const { fromUserId, toUserId, amount, idempotencyKey } = params;
 
     if (fromUserId === toUserId) {
-      throw new BadRequestException('No puedes realizar una transferencia a ti mismo');
+      throw new BadRequestException(
+        'No puedes realizar una transferencia a ti mismo',
+      );
     }
 
     if (amount <= 0) {
@@ -50,15 +52,24 @@ export class TransactionUseCases implements TransactionServicePort {
     }
 
     // 1. Verificar idempotencia en Redis
-    if (idempotencyKey && (await this.idempotencyService.isDuplicateKey(idempotencyKey))) {
-      this.logger.warn(`Solicitud de transferencia duplicada detectada para key=${idempotencyKey}`);
-      throw new BadRequestException('Transferencia procesada anteriormente (Idempotencia)');
+    if (
+      idempotencyKey &&
+      (await this.idempotencyService.isDuplicateKey(idempotencyKey))
+    ) {
+      this.logger.warn(
+        `Solicitud de transferencia duplicada detectada para key=${idempotencyKey}`,
+      );
+      throw new BadRequestException(
+        'Transferencia procesada anteriormente (Idempotencia)',
+      );
     }
 
     // 2. Verificar saldo y perfil del emisor por gRPC
     const sender = await this.userServiceClient.getUser(fromUserId);
     if (!sender) {
-      throw new NotFoundException(`Usuario emisor id=${fromUserId} no encontrado`);
+      throw new NotFoundException(
+        `Usuario emisor id=${fromUserId} no encontrado`,
+      );
     }
 
     if (sender.balance < amount) {
@@ -70,7 +81,9 @@ export class TransactionUseCases implements TransactionServicePort {
     // 3. Verificar perfil del receptor por gRPC
     const receiver = await this.userServiceClient.getUser(toUserId);
     if (!receiver) {
-      throw new NotFoundException(`Usuario receptor id=${toUserId} no encontrado`);
+      throw new NotFoundException(
+        `Usuario receptor id=${toUserId} no encontrado`,
+      );
     }
 
     // 4. Debitar cuenta emisor vía gRPC
@@ -81,7 +94,9 @@ export class TransactionUseCases implements TransactionServicePort {
       await this.userServiceClient.updateBalance(toUserId, amount);
     } catch (err) {
       // Rollback del débito si falla la acreditación
-      this.logger.error(`Error al acreditar cuenta receptor. Aplicando rollback para emisor id=${fromUserId}`);
+      this.logger.error(
+        `Error al acreditar cuenta receptor. Aplicando rollback para emisor id=${fromUserId}`,
+      );
       await this.userServiceClient.updateBalance(fromUserId, amount);
       throw err;
     }
@@ -105,8 +120,12 @@ export class TransactionUseCases implements TransactionServicePort {
         { fromUser: fromUserId, toUser: toUserId, amount },
       );
       await this.outboxService.processPendingEvents();
-    } catch (outboxErr: any) {
-      this.logger.warn(`Fallback directo a Kafka por error en outbox: ${outboxErr.message}`);
+    } catch (outboxErr: unknown) {
+      const message =
+        outboxErr instanceof Error ? outboxErr.message : 'Unknown error';
+      this.logger.warn(
+        `Fallback directo a Kafka por error en outbox: ${message}`,
+      );
       await this.kafkaProducerService.sendTransferCompleted({
         fromUser: fromUserId,
         toUser: toUserId,
@@ -116,7 +135,11 @@ export class TransactionUseCases implements TransactionServicePort {
 
     // 8. Registrar la clave de idempotencia en Redis con TTL de 24 horas
     if (idempotencyKey) {
-      await this.idempotencyService.registerKey(idempotencyKey, BigInt(fromUserId), 24);
+      await this.idempotencyService.registerKey(
+        idempotencyKey,
+        BigInt(fromUserId),
+        24,
+      );
     }
 
     return transaction;
@@ -130,7 +153,9 @@ export class TransactionUseCases implements TransactionServicePort {
     return this.transactionRepository.findAllTransactions();
   }
 
-  async createMoneyRequest(params: MoneyRequestParams): Promise<MoneyRequestEntity> {
+  async createMoneyRequest(
+    params: MoneyRequestParams,
+  ): Promise<MoneyRequestEntity> {
     const { requesterId, targetId, amount, message } = params;
 
     if (requesterId === targetId) {
@@ -156,14 +181,23 @@ export class TransactionUseCases implements TransactionServicePort {
     return this.transactionRepository.findMoneyRequestsByUserId(userId);
   }
 
-  async acceptMoneyRequest(requestId: number, currentUserId?: number): Promise<TransactionEntity> {
-    const request = await this.transactionRepository.findMoneyRequestById(requestId);
+  async acceptMoneyRequest(
+    requestId: number,
+    _currentUserId?: number,
+  ): Promise<TransactionEntity> {
+    void _currentUserId;
+    const request =
+      await this.transactionRepository.findMoneyRequestById(requestId);
     if (!request) {
-      throw new NotFoundException(`Solicitud de dinero id=${requestId} no encontrada`);
+      throw new NotFoundException(
+        `Solicitud de dinero id=${requestId} no encontrada`,
+      );
     }
 
     if (request.status !== 'PENDING') {
-      throw new BadRequestException(`La solicitud de dinero ya ha sido procesada (${request.status})`);
+      throw new BadRequestException(
+        `La solicitud de dinero ya ha sido procesada (${request.status})`,
+      );
     }
 
     // Realizar la transferencia implícita: desde el targetId (quien paga) hacia el requesterId (quien pidió)
@@ -174,21 +208,36 @@ export class TransactionUseCases implements TransactionServicePort {
     });
 
     // Actualizar estado de la solicitud a ACCEPTED
-    await this.transactionRepository.updateMoneyRequestStatus(requestId, 'ACCEPTED');
+    await this.transactionRepository.updateMoneyRequestStatus(
+      requestId,
+      'ACCEPTED',
+    );
 
     return transaction;
   }
 
-  async rejectMoneyRequest(requestId: number, currentUserId?: number): Promise<MoneyRequestEntity> {
-    const request = await this.transactionRepository.findMoneyRequestById(requestId);
+  async rejectMoneyRequest(
+    requestId: number,
+    _currentUserId?: number,
+  ): Promise<MoneyRequestEntity> {
+    void _currentUserId;
+    const request =
+      await this.transactionRepository.findMoneyRequestById(requestId);
     if (!request) {
-      throw new NotFoundException(`Solicitud de dinero id=${requestId} no encontrada`);
+      throw new NotFoundException(
+        `Solicitud de dinero id=${requestId} no encontrada`,
+      );
     }
 
     if (request.status !== 'PENDING') {
-      throw new BadRequestException(`La solicitud de dinero ya ha sido procesada (${request.status})`);
+      throw new BadRequestException(
+        `La solicitud de dinero ya ha sido procesada (${request.status})`,
+      );
     }
 
-    return this.transactionRepository.updateMoneyRequestStatus(requestId, 'REJECTED');
+    return this.transactionRepository.updateMoneyRequestStatus(
+      requestId,
+      'REJECTED',
+    );
   }
 }

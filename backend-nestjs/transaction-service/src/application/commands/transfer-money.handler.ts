@@ -1,5 +1,10 @@
 import { CommandHandler, ICommandHandler, EventBus } from '@nestjs/cqrs';
-import { Inject, Logger, BadRequestException, NotFoundException } from '@nestjs/common';
+import {
+  Inject,
+  Logger,
+  BadRequestException,
+  NotFoundException,
+} from '@nestjs/common';
 import { TransferMoneyCommand } from './transfer-money.command';
 import {
   TransactionRepositoryPort,
@@ -38,46 +43,90 @@ export class TransferMoneyCommandHandler implements ICommandHandler<TransferMone
     const receiverId = new UserId(toUserId);
 
     if (senderId.equals(receiverId)) {
-      throw new BadRequestException('No puedes realizar una transferencia a ti mismo');
+      throw new BadRequestException(
+        'No puedes realizar una transferencia a ti mismo',
+      );
     }
 
     if (idempotencyKey) {
-      const lockAcquired = await this.idempotencyService.acquireLock(idempotencyKey, senderId.toBigInt());
+      const lockAcquired = await this.idempotencyService.acquireLock(
+        idempotencyKey,
+        senderId.toBigInt(),
+      );
       if (!lockAcquired) {
-        this.logger.warn(`Solicitud concurrente o duplicada para idempotencyKey=${idempotencyKey}`);
-        throw new BadRequestException('Solicitud duplicada procesada previamente');
+        this.logger.warn(
+          `Solicitud concurrente o duplicada para idempotencyKey=${idempotencyKey}`,
+        );
+        throw new BadRequestException(
+          'Solicitud duplicada procesada previamente',
+        );
       }
     }
 
-    const senderProfile = await this.userServiceClient.getUser(senderId.toNumber());
+    const senderProfile = await this.userServiceClient.getUser(
+      senderId.toNumber(),
+    );
     if (!senderProfile) {
-      if (idempotencyKey) await this.idempotencyService.removeKey(idempotencyKey, senderId.toBigInt());
-      throw new NotFoundException(`Usuario origen id=${fromUserId} no encontrado`);
+      if (idempotencyKey)
+        await this.idempotencyService.removeKey(
+          idempotencyKey,
+          senderId.toBigInt(),
+        );
+      throw new NotFoundException(
+        `Usuario origen id=${fromUserId} no encontrado`,
+      );
     }
 
     if (senderProfile.balance < money.amount) {
-      if (idempotencyKey) await this.idempotencyService.removeKey(idempotencyKey, senderId.toBigInt());
-      throw new BadRequestException(`Saldo insuficiente (${senderProfile.balance} Bs.)`);
+      if (idempotencyKey)
+        await this.idempotencyService.removeKey(
+          idempotencyKey,
+          senderId.toBigInt(),
+        );
+      throw new BadRequestException(
+        `Saldo insuficiente (${senderProfile.balance} Bs.)`,
+      );
     }
 
-    const receiverProfile = await this.userServiceClient.getUser(receiverId.toNumber());
+    const receiverProfile = await this.userServiceClient.getUser(
+      receiverId.toNumber(),
+    );
     if (!receiverProfile) {
-      if (idempotencyKey) await this.idempotencyService.removeKey(idempotencyKey, senderId.toBigInt());
-      throw new NotFoundException(`Usuario destino id=${toUserId} no encontrado`);
+      if (idempotencyKey)
+        await this.idempotencyService.removeKey(
+          idempotencyKey,
+          senderId.toBigInt(),
+        );
+      throw new NotFoundException(
+        `Usuario destino id=${toUserId} no encontrado`,
+      );
     }
 
     // Atomic Debit via tRPC / DB
-    const debitSuccess = await this.userServiceClient.updateBalance(senderId.toNumber(), -money.amount);
+    const debitSuccess = await this.userServiceClient.updateBalance(
+      senderId.toNumber(),
+      -money.amount,
+    );
     if (!debitSuccess) {
-      throw new BadRequestException('Error débito: saldo insuficiente o falla concurrente');
+      throw new BadRequestException(
+        'Error débito: saldo insuficiente o falla concurrente',
+      );
     }
 
     // Credit Receiver
-    const creditSuccess = await this.userServiceClient.updateBalance(receiverId.toNumber(), money.amount);
+    const creditSuccess = await this.userServiceClient.updateBalance(
+      receiverId.toNumber(),
+      money.amount,
+    );
     if (!creditSuccess) {
       // Compensate debit
-      await this.userServiceClient.updateBalance(senderId.toNumber(), money.amount);
-      throw new BadRequestException('Error al acreditar cuenta de destino; transferencia revertida');
+      await this.userServiceClient.updateBalance(
+        senderId.toNumber(),
+        money.amount,
+      );
+      throw new BadRequestException(
+        'Error al acreditar cuenta de destino; transferencia revertida',
+      );
     }
 
     // Persist Transaction
@@ -93,10 +142,10 @@ export class TransferMoneyCommandHandler implements ICommandHandler<TransferMone
     // Outbox + Redis Idempotency
     await this.outboxService.createOutboxEvent(
       'Transaction',
-      transaction.id!.toString(),
+      transaction.id.toString(),
       'TRANSFER_COMPLETED',
       {
-        transactionId: transaction.id!.toString(),
+        transactionId: transaction.id.toString(),
         fromUser: senderId.toNumber(),
         toUser: receiverId.toNumber(),
         amount: money.amount,
@@ -104,13 +153,17 @@ export class TransferMoneyCommandHandler implements ICommandHandler<TransferMone
     );
 
     if (idempotencyKey) {
-      await this.idempotencyService.registerKey(idempotencyKey, senderId.toBigInt(), 24);
+      await this.idempotencyService.registerKey(
+        idempotencyKey,
+        senderId.toBigInt(),
+        24,
+      );
     }
 
     // EventBus dispatch
     this.eventBus.publish(
       new TransferCompletedEvent(
-        transaction.id!,
+        transaction.id,
         senderId.toNumber(),
         receiverId.toNumber(),
         money.amount,

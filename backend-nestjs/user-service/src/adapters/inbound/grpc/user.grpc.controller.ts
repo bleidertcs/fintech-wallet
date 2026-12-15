@@ -1,6 +1,9 @@
 import { Controller, Inject } from '@nestjs/common';
 import { GrpcMethod } from '@nestjs/microservices';
-import { IUserServicePort, USER_SERVICE_PORT } from '../../../domain/ports/inbound/user.service.port';
+import {
+  IUserServicePort,
+  USER_SERVICE_PORT,
+} from '../../../domain/ports/inbound/user.service.port';
 
 interface UserRequest {
   id: number;
@@ -42,7 +45,10 @@ export class UserGrpcController {
 
   @GrpcMethod('UserService', 'UpdateBalance')
   async updateBalance(data: UpdateBalanceRequest) {
-    const result = await this.userService.updateBalance(Number(data.id), Number(data.amount));
+    const result = await this.userService.updateBalance(
+      Number(data.id),
+      Number(data.amount),
+    );
     return {
       success: result.success,
       message: result.message,

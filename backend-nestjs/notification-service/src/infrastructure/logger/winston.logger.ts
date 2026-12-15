@@ -2,7 +2,6 @@ import { createLogger, format, transports } from 'winston';
 import { trace, context } from '@opentelemetry/api';
 
 export function createWinstonLogger() {
-  const otelEndpoint = process.env.OTEL_EXPORTER_OTLP_ENDPOINT || 'http://otel-collector.fintech.svc.cluster.local:4318';
   const serviceName = process.env.OTEL_SERVICE_NAME || 'notification-service';
   const podName = process.env.POD_NAME || process.env.HOSTNAME || 'unknown-pod';
 
@@ -22,13 +21,7 @@ export function createWinstonLogger() {
 
   return createLogger({
     level: process.env.LOG_LEVEL || 'info',
-    format: format.combine(
-      traceFormat(),
-      format.timestamp(),
-      format.json(),
-    ),
-    transports: [
-      new transports.Console(),
-    ],
+    format: format.combine(traceFormat(), format.timestamp(), format.json()),
+    transports: [new transports.Console()],
   });
 }

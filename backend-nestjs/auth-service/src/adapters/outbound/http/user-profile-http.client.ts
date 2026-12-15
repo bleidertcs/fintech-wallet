@@ -13,11 +13,16 @@ export class UserProfileHttpClient implements UserProfileClientPort {
     private readonly config: ConfigType<typeof appConfig>,
   ) {}
 
-  async createUserProfile(userId: bigint, name: string, email: string): Promise<void> {
+  async createUserProfile(
+    userId: bigint,
+    name: string,
+    email: string,
+  ): Promise<void> {
     try {
       const baseUrl = this.config.services.userServiceUrl.replace(/\/$/, '');
       const url = `${baseUrl}/users`;
-      const profileName = name && name.trim().length > 0 ? name : email.split('@')[0];
+      const profileName =
+        name && name.trim().length > 0 ? name : email.split('@')[0];
 
       await axios.post(
         url,
@@ -33,9 +38,14 @@ export class UserProfileHttpClient implements UserProfileClientPort {
           },
         },
       );
-      this.logger.log(`Perfil de usuario creado exitosamente en user-service para el email ${email}`);
-    } catch (error: any) {
-      this.logger.warn(`No se pudo crear el perfil en user-service durante el registro: ${error.message}`);
+      this.logger.log(
+        `Perfil de usuario creado exitosamente en user-service para el email ${email}`,
+      );
+    } catch (error: unknown) {
+      const message = error instanceof Error ? error.message : String(error);
+      this.logger.warn(
+        `No se pudo crear el perfil en user-service durante el registro: ${message}`,
+      );
     }
   }
 }

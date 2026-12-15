@@ -7,7 +7,12 @@ export interface WorkerRepositoryPort {
   createJob(userId: number): Promise<StatementJobEntity>;
   findJobById(jobId: number): Promise<StatementJobEntity | null>;
   findJobsByUserId(userId: number): Promise<StatementJobEntity[]>;
-  updateJobStatus(jobId: number, status: string, pdfPath?: string, errorMessage?: string): Promise<StatementJobEntity>;
+  updateJobStatus(
+    jobId: number,
+    status: string,
+    pdfPath?: string,
+    errorMessage?: string,
+  ): Promise<StatementJobEntity>;
   createAuditLog(auditLog: Partial<AuditLogEntity>): Promise<AuditLogEntity>;
   findAuditLogsByUserId(userId: number): Promise<AuditLogEntity[]>;
 }

@@ -17,8 +17,8 @@ describe('HealthController', () => {
     expect(controller).toBeDefined();
   });
 
-  it('should return health check status', async () => {
-    const res = await controller.check();
+  it('should return health check status', () => {
+    const res = controller.check();
     expect(res.status).toBe('OK');
     expect(res.service).toBe('worker-service');
     expect(res.timestamp).toBeDefined();
@@ -38,7 +38,9 @@ describe('HealthController', () => {
   });
 
   it('resolves service.version dynamically from environment', () => {
-    expect(resolveServiceVersion({ OTEL_SERVICE_VERSION: '1.5.2' })).toBe('1.5.2');
+    expect(resolveServiceVersion({ OTEL_SERVICE_VERSION: '1.5.2' })).toBe(
+      '1.5.2',
+    );
     expect(resolveServiceVersion({ APP_VERSION: '1.2.0' })).toBe('1.2.0');
     expect(resolveServiceVersion({})).toBe('1.0.0');
   });

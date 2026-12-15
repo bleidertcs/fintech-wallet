@@ -1,5 +1,9 @@
 import { BadRequestException } from '@nestjs/common';
 import { TransactionUseCases } from './transaction.use-cases';
+import { TransactionRepositoryPort } from '../../domain/ports/outbound/transaction-repository.port';
+import { IdempotencyService } from '../../adapters/outbound/redis/idempotency.service';
+import { KafkaProducerService } from '../../adapters/outbound/kafka/kafka-producer.service';
+import { OutboxService } from '../../infrastructure/outbox/outbox.service';
 
 describe('Concurrency & Financial Consistency Tests (Integration)', () => {
   let useCases: TransactionUseCases;
@@ -8,7 +12,9 @@ describe('Concurrency & Financial Consistency Tests (Integration)', () => {
   let receiverBalance = 0.0;
 
   const mockTransactionRepo = {
-    saveTransaction: jest.fn().mockImplementation((tx) => Promise.resolve({ id: BigInt(1), ...tx })),
+    saveTransaction: jest
+      .fn()
+      .mockImplementation((tx) => Promise.resolve({ id: BigInt(1), ...tx })),
   };
 
   const mockUserServiceClient = {
@@ -17,17 +23,19 @@ describe('Concurrency & Financial Consistency Tests (Integration)', () => {
       if (id === 2) return Promise.resolve({ id: 2, balance: receiverBalance });
       return Promise.resolve(null);
     }),
-    updateBalance: jest.fn().mockImplementation((id: number, amount: number) => {
-      if (id === 1) {
-        if (amount < 0 && senderBalance < Math.abs(amount)) {
-          throw new BadRequestException('Saldo insuficiente');
+    updateBalance: jest
+      .fn()
+      .mockImplementation((id: number, amount: number) => {
+        if (id === 1) {
+          if (amount < 0 && senderBalance < Math.abs(amount)) {
+            throw new BadRequestException('Saldo insuficiente');
+          }
+          senderBalance += amount;
+        } else if (id === 2) {
+          receiverBalance += amount;
         }
-        senderBalance += amount;
-      } else if (id === 2) {
-        receiverBalance += amount;
-      }
-      return Promise.resolve(true);
-    }),
+        return Promise.resolve(true);
+      }),
   };
 
   const mockIdempotencyService = {
@@ -50,11 +58,11 @@ describe('Concurrency & Financial Consistency Tests (Integration)', () => {
     jest.clearAllMocks();
 
     useCases = new TransactionUseCases(
-      mockTransactionRepo as any,
-      mockUserServiceClient as any,
-      mockIdempotencyService as any,
-      mockKafkaProducer as any,
-      mockOutboxService as any,
+      mockTransactionRepo as unknown as TransactionRepositoryPort,
+      mockUserServiceClient,
+      mockIdempotencyService as unknown as IdempotencyService,
+      mockKafkaProducer as unknown as KafkaProducerService,
+      mockOutboxService as unknown as OutboxService,
     );
   });
 
@@ -67,7 +75,7 @@ describe('Concurrency & Financial Consistency Tests (Integration)', () => {
           amount: 30,
           idempotencyKey: `concurrent-tx-${index}`,
         })
-        .catch((err) => err),
+        .catch((err: unknown) => err),
     );
 
     const results = await Promise.all(transferProms);
@@ -81,7 +89,9 @@ describe('Concurrency & Financial Consistency Tests (Integration)', () => {
   });
 
   it('debe bloquear peticiones con la misma clave de idempotencia', async () => {
-    mockIdempotencyService.isDuplicateKey.mockImplementation((key) => Promise.resolve(key === 'same-key'));
+    mockIdempotencyService.isDuplicateKey.mockImplementation((key) =>
+      Promise.resolve(key === 'same-key'),
+    );
 
     await expect(
       useCases.transfer({

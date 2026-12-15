@@ -10,7 +10,7 @@ export class TransferRequestDto {
   @IsNumber()
   toUserId: number;
 
-  @ApiProperty({ description: 'Monto a transferir', example: 1500.50 })
+  @ApiProperty({ description: 'Monto a transferir', example: 1500.5 })
   @IsNumber()
   @IsPositive()
   amount: number;
@@ -25,12 +25,17 @@ export class TransferRequestDto {
   @IsNumber()
   targetUserId?: number;
 
-  @ApiPropertyOptional({ description: 'Descripción opcional de la transferencia' })
+  @ApiPropertyOptional({
+    description: 'Descripción opcional de la transferencia',
+  })
   @IsOptional()
   @IsString()
   description?: string;
 
-  @ApiPropertyOptional({ description: 'Clave única para garantizar la idempotencia de la transferencia' })
+  @ApiPropertyOptional({
+    description:
+      'Clave única para garantizar la idempotencia de la transferencia',
+  })
   @IsOptional()
   @IsString()
   idempotencyKey?: string;

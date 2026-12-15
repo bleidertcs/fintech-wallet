@@ -6,7 +6,11 @@ export interface IUserRepositoryPort {
   findAll(): Promise<UserProfileEntity[]>;
   save(profile: Partial<UserProfileEntity>): Promise<UserProfileEntity>;
   updateBalance(id: number, amount: number): Promise<boolean>;
-  updateSettings(id: number, dailyLimit?: number, currency?: string): Promise<UserProfileEntity | null>;
+  updateSettings(
+    id: number,
+    dailyLimit?: number,
+    currency?: string,
+  ): Promise<UserProfileEntity | null>;
 }
 
 export const USER_REPOSITORY_PORT = Symbol('IUserRepositoryPort');

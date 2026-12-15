@@ -1,7 +1,10 @@
 import { initTRPC, TRPCError } from '@trpc/server';
 import { z } from 'zod';
 import { Injectable, Inject } from '@nestjs/common';
-import { IUserServicePort, USER_SERVICE_PORT } from '../../../domain/ports/inbound/user.service.port';
+import {
+  IUserServicePort,
+  USER_SERVICE_PORT,
+} from '../../../domain/ports/inbound/user.service.port';
 
 const t = initTRPC.create();
 
@@ -23,10 +26,10 @@ export class UserTrpcRouter {
           try {
             const profile = await this.userService.getProfileById(input.id);
             return profile.toJSON();
-          } catch (err: any) {
+          } catch (err: unknown) {
             throw new TRPCError({
               code: 'NOT_FOUND',
-              message: err.message,
+              message: err instanceof Error ? err.message : 'User not found',
             });
           }
         }),
@@ -35,12 +38,14 @@ export class UserTrpcRouter {
         .input(z.object({ email: z.string().email() }))
         .query(async ({ input }) => {
           try {
-            const profile = await this.userService.getProfileByEmail(input.email);
+            const profile = await this.userService.getProfileByEmail(
+              input.email,
+            );
             return profile.toJSON();
-          } catch (err: any) {
+          } catch (err: unknown) {
             throw new TRPCError({
               code: 'NOT_FOUND',
-              message: err.message,
+              message: err instanceof Error ? err.message : 'User not found',
             });
           }
         }),

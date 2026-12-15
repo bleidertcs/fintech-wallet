@@ -12,7 +12,10 @@ export class Money {
     if (this.currency !== other.currency) {
       throw new Error('No se pueden sumar montos de monedas distintas.');
     }
-    return new Money(Number((this.amount + other.amount).toFixed(2)), this.currency);
+    return new Money(
+      Number((this.amount + other.amount).toFixed(2)),
+      this.currency,
+    );
   }
 
   subtract(other: Money): Money {
@@ -22,7 +25,10 @@ export class Money {
     if (this.amount < other.amount) {
       throw new Error('Saldo insuficiente para realizar la resta.');
     }
-    return new Money(Number((this.amount - other.amount).toFixed(2)), this.currency);
+    return new Money(
+      Number((this.amount - other.amount).toFixed(2)),
+      this.currency,
+    );
   }
 
   isGreaterThanOrEqual(other: Money): boolean {
