@@ -162,9 +162,9 @@ ClickHouse opera como StatefulSet (`clickhouse`) con volumen de 5 GiB:
 
 ## 6. Visualización en SigNoz APM UI
 
-La consola web de SigNoz está expuesta mediante el servicio NodePort en el puerto `30301`:
+La consola web de SigNoz está expuesta mediante Traefik IngressRoute en el puerto `3301` (mapeado en Kind sobre `signoz`, servicio NodePort `30301`):
 
-* **URL de Acceso**: [http://localhost:30301/](http://localhost:30301/)
+* **URL de Acceso**: [http://localhost:3301/](http://localhost:3301/)
 
 ### Capacidades del Dashboard:
 1. **Service Map**: Mapa dinámico de dependencias entre `frontend`, `auth-service`, `user-service`, `transaction-service`, `notification-service` y `worker-service`.

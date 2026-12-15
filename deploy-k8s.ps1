@@ -117,13 +117,17 @@ try {
 $targetCluster = if ($ClusterName) { $ClusterName } else { "fintech" }
 $env:KIND_EXPERIMENTAL_PROVIDER = "podman"
 
-# Si el contexto actual es Kind o existe el contenedor del nodo, activar puente previo a la verificación
-if ($currentCtx -match "^kind-" -or (& $podmanCmd ps -a --filter "name=$targetCluster-control-plane" --format "{{.Names}}" 2>$null)) {
-    Setup-KindPodmanBridge -TargetCluster $targetCluster | Out-Null
-}
-
 $k8sOk = $false
 if ($currentCtx) {
+    $k8sCheck = kubectl cluster-info 2>&1
+    if ($LASTEXITCODE -eq 0) {
+        $k8sOk = $true
+    }
+}
+
+# Solo configurar puente WSL2 si la conexión actual falló y existe un nodo Kind
+if (-not $k8sOk -and ($currentCtx -match "^kind-" -or (& $podmanCmd ps -a --filter "name=$targetCluster-control-plane" --format "{{.Names}}" 2>$null))) {
+    Setup-KindPodmanBridge -TargetCluster $targetCluster | Out-Null
     $k8sCheck = kubectl cluster-info 2>&1
     if ($LASTEXITCODE -eq 0) {
         $k8sOk = $true
@@ -180,21 +184,45 @@ Log-Msg "Tipo de clúster detectado: $clusterType $(if($ClusterName){"($ClusterN
 
 # Asegurar CRDs e Ingress Controller de Traefik en el clúster
 Log-Msg "Verificando Custom Resource Definitions (CRDs) e Ingress Controller de Traefik..." Cyan
-$crdCheck = kubectl get crd middlewares.traefik.io 2>&1
-if ($LASTEXITCODE -ne 0) {
-    Log-Msg "Instalando CRDs de Traefik v3..." Yellow
-    kubectl apply -f https://raw.githubusercontent.com/traefik/traefik/v3.1/docs/content/reference/dynamic-configuration/kubernetes-crd-definition-v1.yml 2>&1 | Out-Null
-}
-
 if ($clusterType -eq "kind") {
-    $traefikCheck = kubectl get deployment traefik -n kube-system 2>&1
-    if ($LASTEXITCODE -ne 0) {
-        if (Get-Command helm -ErrorAction SilentlyContinue) {
-            Log-Msg "Instalando Ingress Controller Traefik en Kind (kube-system) vía Helm..." Cyan
-            & helm repo add traefik https://traefik.github.io/charts 2>$null | Out-Null
-            & helm repo update traefik 2>$null | Out-Null
-            & helm upgrade --install traefik traefik/traefik --namespace kube-system --skip-crds --set "ports.web.port=80" --set "ports.websecure.port=443" --set "ports.web.hostPort=80" --set "ports.websecure.hostPort=443" --set "ingressClass.enabled=true" --set "ingressClass.isDefaultClass=true" 2>&1 | Out-Null
+    if (Get-Command helm -ErrorAction SilentlyContinue) {
+        Log-Msg "Instalando/actualizando Ingress Controller Traefik en Kind (kube-system) vía Helm..." Cyan
+        & helm repo add traefik https://traefik.github.io/charts 2>$null | Out-Null
+        & helm repo update traefik 2>&1 | Out-Null
+        & helm upgrade --install traefik traefik/traefik --namespace kube-system `
+            --set "updateStrategy.type=Recreate" `
+            --set "ports.web.port=8000" `
+            --set "ports.web.hostPort=80" `
+            --set "ports.websecure.port=8443" `
+            --set "ports.websecure.hostPort=443" `
+            --set "ports.signoz.port=3301" `
+            --set "ports.signoz.hostPort=3301" `
+            --set "ports.signoz.expose.default=true" `
+            --set "ports.signoz.exposedPort=3301" `
+            --set "ports.signoz.protocol=TCP" `
+            --set "ports.maildev.port=1080" `
+            --set "ports.maildev.hostPort=1080" `
+            --set "ports.maildev.expose.default=true" `
+            --set "ports.maildev.exposedPort=1080" `
+            --set "ports.maildev.protocol=TCP" `
+            --set "ingressClass.enabled=true" `
+            --set "ingressClass.isDefaultClass=true" `
+            --wait --timeout 3m
+        if ($LASTEXITCODE -ne 0) {
+            Log-Msg "ADVERTENCIA: Falló la instalación/actualización de Traefik vía Helm (código $LASTEXITCODE)." Yellow
         }
+    } else {
+        $crdCheck = kubectl get crd middlewares.traefik.io 2>&1
+        if ($LASTEXITCODE -ne 0) {
+            Log-Msg "Instalando CRDs de Traefik v3 (Helm no detectado)..." Yellow
+            kubectl apply -f https://raw.githubusercontent.com/traefik/traefik/v3.1/docs/content/reference/dynamic-configuration/kubernetes-crd-definition-v1.yml 2>&1 | Out-Null
+        }
+    }
+} else {
+    $crdCheck = kubectl get crd middlewares.traefik.io 2>&1
+    if ($LASTEXITCODE -ne 0) {
+        Log-Msg "Instalando CRDs de Traefik v3..." Yellow
+        kubectl apply -f https://raw.githubusercontent.com/traefik/traefik/v3.1/docs/content/reference/dynamic-configuration/kubernetes-crd-definition-v1.yml 2>&1 | Out-Null
     }
 }
 

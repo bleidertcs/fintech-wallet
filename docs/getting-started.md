@@ -196,7 +196,7 @@ Una vez levantado el sistema, todos los componentes quedan accesibles en tu máq
 | **Notification Service Swagger**| [http://localhost/notifications/docs/](http://localhost/notifications/docs/) | Documentación interactiva de notificaciones |
 | **Worker Service Swagger** | [http://localhost/worker/docs/](http://localhost/worker/docs/) | Documentación interactiva de extractos PDF |
 | **Maildev Web UI** | [http://localhost/maildev/](http://localhost/maildev/) | Bandeja de entrada de correos simulados |
-| **SigNoz APM Dashboard** | [http://localhost:30301/](http://localhost:30301/) | Panel de observabilidad, trazas y métricas |
+| **SigNoz APM Dashboard** | [http://localhost:3301/](http://localhost:3301/) | Panel de observabilidad, trazas y métricas |
 | **Traefik Dashboard** | [http://traefik.localhost/dashboard/](http://traefik.localhost/dashboard/) | Consola de administración del Ingress Controller |
 
 ---

@@ -377,14 +377,14 @@ kubectl get ingress -n fintech
 
 | Componente | Servicio K8s | Puerto Interno | Puerto / URL de Acceso Local | Descripción |
 | :--- | :--- | :--- | :--- | :--- |
-| **Frontend Web** | `frontend` | `80` | `http://localhost/` o `http://localhost:30000` | Interfaz gráfica SPA de usuario |
+| **Frontend Web** | `frontend` | `80` (Svc: `8080`) | `http://localhost/` | Interfaz gráfica SPA de usuario |
 | **Auth Service** | `auth-service` | `3001` | `http://localhost/auth/docs/` | Swagger API de autenticación y 2FA |
 | **User Service** | `user-service` | `3002` (Svc: `8082`) | `http://localhost/users/docs/` | Swagger API de perfiles y saldos |
 | **Transaction Service** | `transaction-service` | `3003` (Svc: `8083`) | `http://localhost/transactions/docs/` | Swagger API de transferencias CQRS |
 | **Notification Service** | `notification-service`| `3004` (Svc: `8084`) | `http://localhost/notifications/docs/` | Swagger API de notificaciones |
 | **Worker Service** | `worker-service` | `3005` (Svc: `8085`) | `http://localhost/worker/docs/` | Swagger API de extractos y auditoría |
-| **Maildev Web** | `maildev` | `1080` (NodePort: `30080`)| `http://localhost/maildev/` | Servidor SMTP y visor de correos |
-| **SigNoz APM UI** | `signoz` | `8080` (NodePort: `30301`)| `http://localhost:30301/` | Consola de observabilidad y trazas |
+| **Maildev Web** | `maildev` | `1080` (NodePort: `30080`)| `http://localhost/maildev/` (o `:1080/maildev/`) | Servidor SMTP y visor de correos |
+| **SigNoz APM UI** | `signoz` | `8080` (NodePort: `30301`)| `http://localhost:3301/` | Consola de observabilidad y trazas |
 | **Traefik Dashboard** | `traefik` | `9000` | `http://traefik.localhost/dashboard/` | Métricas y routers del Ingress Controller |
 | **PgBouncer Core** | `pgbouncer-core` | `6432` | `pgbouncer-core.fintech.svc:6432` | Pool de conexiones para `postgres-core` |
 | **Kafka Broker** | `kafka` | `29092` / `9092` | `kafka.fintech.svc:29092` | Broker de eventos KRaft |
