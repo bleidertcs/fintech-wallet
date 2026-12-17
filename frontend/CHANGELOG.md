@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.2.0](https://github.com/bleidertcs/fintech-wallet/compare/frontend-vv1.1.0...frontend-vv1.2.0) (2026-12-17)
+
+
+### Features
+
+* **feat-004:** transactional resilience, dynamic QR & PDF receipts ([eff4351](https://github.com/bleidertcs/fintech-wallet/commit/eff4351b3389073341e9c2c2c14de7199bb4938c))
+* **transactions,worker,frontend:** add outbox skip-locked, durable idempotency, dynamic QR intents, and PDF receipts ([2e2d6c2](https://github.com/bleidertcs/fintech-wallet/commit/2e2d6c20c9295d6b6eebd34c62764d3405520654))
+
 ## [1.1.0](https://github.com/bleidertcs/fintech-wallet/compare/frontend-vv1.0.1...frontend-vv1.1.0) (2026-12-15)
 
 
