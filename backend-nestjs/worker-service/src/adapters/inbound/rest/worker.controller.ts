@@ -108,6 +108,45 @@ export class WorkerController {
     filestream.pipe(res);
   }
 
+  @Get('receipts/:transactionId/pdf')
+  @ApiOperation({
+    summary: 'Descargar comprobante PDF individual de una transacción',
+  })
+  @ApiResponse({ status: 200, description: 'Comprobante PDF de transacción' })
+  async downloadTransactionReceipt(
+    @Param('transactionId', ParseIntPipe) transactionId: number,
+    @Res() res: Response,
+    @Query('fromUserId') fromUserId?: string,
+    @Query('toUserId') toUserId?: string,
+    @Query('amount') amount?: string,
+    @Query('currency') currency?: string,
+    @Query('status') status?: string,
+    @Query('createdAt') createdAt?: string,
+    @Query('fromName') fromName?: string,
+    @Query('toName') toName?: string,
+  ) {
+    const pdfBuffer = await this.workerService.generateTransactionReceipt(
+      transactionId,
+      {
+        ...(fromUserId ? { fromUserId: Number(fromUserId) } : {}),
+        ...(toUserId ? { toUserId: Number(toUserId) } : {}),
+        ...(amount ? { amount: Number(amount) } : {}),
+        ...(currency ? { currency } : {}),
+        ...(status ? { status } : {}),
+        ...(createdAt ? { createdAt } : {}),
+        ...(fromName ? { fromName } : {}),
+        ...(toName ? { toName } : {}),
+      },
+    );
+
+    res.setHeader('Content-Type', 'application/pdf');
+    res.setHeader(
+      'Content-Disposition',
+      `attachment; filename="receipt_tx_${transactionId}.pdf"`,
+    );
+    res.send(pdfBuffer);
+  }
+
   @Get('audit/user/:userId')
   @ApiOperation({ summary: 'Obtener registros de auditoría de un usuario' })
   @ApiResponse({ status: 200, description: 'Lista de registros de auditoría' })

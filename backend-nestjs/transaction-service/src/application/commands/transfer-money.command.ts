@@ -4,5 +4,6 @@ export class TransferMoneyCommand {
     public readonly toUserId: number,
     public readonly amount: number,
     public readonly idempotencyKey?: string,
+    public readonly qrIntentId?: string,
   ) {}
 }

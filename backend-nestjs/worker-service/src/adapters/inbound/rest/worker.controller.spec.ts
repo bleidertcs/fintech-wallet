@@ -1,4 +1,5 @@
 import { Test, TestingModule } from '@nestjs/testing';
+import { Response } from 'express';
 import { WorkerController } from './worker.controller';
 import {
   WORKER_SERVICE_PORT,
@@ -24,6 +25,9 @@ describe('WorkerController', () => {
       getJobsByUser: jest.fn(),
       getAuditLogsForUser: getAuditLogsForUserMock,
       recordTransactionAudit: jest.fn(),
+      generateTransactionReceipt: jest
+        .fn()
+        .mockResolvedValue(Buffer.from('%PDF-1.4 mock')),
     };
 
     const module: TestingModule = await Test.createTestingModule({
@@ -88,6 +92,29 @@ describe('WorkerController', () => {
       const result = await controller.getAuditLogsByUser(5);
       expect(result).toEqual(mockAudit);
       expect(getAuditLogsForUserMock).toHaveBeenCalledWith(5);
+    });
+  });
+
+  describe('downloadTransactionReceipt', () => {
+    it('should return PDF headers and buffer for transaction receipt', async () => {
+      const setHeaderMock = jest.fn();
+      const sendMock = jest.fn();
+      const mockRes = {
+        setHeader: setHeaderMock,
+        send: sendMock,
+      } as unknown as Response;
+
+      await controller.downloadTransactionReceipt(77, mockRes, '1', '2', '120');
+
+      expect(setHeaderMock).toHaveBeenCalledWith(
+        'Content-Type',
+        'application/pdf',
+      );
+      expect(setHeaderMock).toHaveBeenCalledWith(
+        'Content-Disposition',
+        'attachment; filename="receipt_tx_77.pdf"',
+      );
+      expect(sendMock).toHaveBeenCalledWith(expect.any(Buffer));
     });
   });
 });

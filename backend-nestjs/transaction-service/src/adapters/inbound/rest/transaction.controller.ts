@@ -7,6 +7,7 @@ import {
   Param,
   Headers,
   Inject,
+  Optional,
   ParseIntPipe,
   HttpCode,
   HttpStatus,
@@ -26,8 +27,10 @@ import {
 import { TransferRequestDto } from './dto/transfer-request.dto';
 import { TransferResponseDto } from './dto/transfer-response.dto';
 import { MoneyRequestDto } from './dto/money-request.dto';
+import { CreateQrIntentDto, QrIntentResponseDto } from './dto/qr-intent.dto';
 import { TransferMoneyCommand } from '../../../application/commands/transfer-money.command';
 import { GetTransactionHistoryQuery } from '../../../application/queries/get-transaction-history.query';
+import { QrIntentService } from '../../outbound/redis/qr-intent.service';
 
 @ApiTags('Transactions')
 @Controller('transactions')
@@ -37,6 +40,7 @@ export class TransactionController {
     private readonly queryBus: QueryBus,
     @Inject(TRANSACTION_SERVICE_PORT)
     private readonly transactionService: TransactionServicePort,
+    @Optional() private readonly qrIntentService?: QrIntentService,
   ) {}
 
   @Get('health')
@@ -83,6 +87,7 @@ export class TransactionController {
         dto.toUserId,
         dto.amount,
         finalIdempotencyKey,
+        dto.qrIntentId,
       ),
     );
 
@@ -94,6 +99,41 @@ export class TransactionController {
       status: result.status,
       createdAt: result.createdAt,
     };
+  }
+
+  @Post('qr-intent')
+  @ApiOperation({
+    summary: 'Generar intento de pago QR dinámico de un solo uso',
+  })
+  @ApiResponse({ status: 201, type: QrIntentResponseDto })
+  async createQrIntent(
+    @Body() dto: CreateQrIntentDto,
+  ): Promise<QrIntentResponseDto> {
+    if (!this.qrIntentService) {
+      throw new Error('QrIntentService no disponible');
+    }
+    return this.qrIntentService.createIntent({
+      recipientId: dto.recipientId,
+      amount: dto.amount,
+      currency: dto.currency,
+      description: dto.description,
+      ttlSeconds: dto.ttlSeconds,
+    });
+  }
+
+  @Get('qr-intent/:intentId')
+  @ApiOperation({
+    summary: 'Consultar un intento de pago QR dinámico activo',
+  })
+  @ApiParam({ name: 'intentId', description: 'ID del intento QR' })
+  @ApiResponse({ status: 200, type: QrIntentResponseDto })
+  async getQrIntent(
+    @Param('intentId') intentId: string,
+  ): Promise<QrIntentResponseDto> {
+    if (!this.qrIntentService) {
+      throw new Error('QrIntentService no disponible');
+    }
+    return this.qrIntentService.getIntent(intentId);
   }
 
   @Get('user/:userId')
@@ -200,6 +240,24 @@ export class TransactionController {
       targetId: result.targetId,
       amount: result.amount,
       message: result.message,
+      status: result.status,
+      createdAt: result.createdAt,
+    };
+  }
+
+  @Get(':id')
+  @ApiOperation({ summary: 'Obtener una transacción por su ID' })
+  @ApiParam({ name: 'id', description: 'ID de la transacción' })
+  @ApiResponse({ status: 200, type: TransferResponseDto })
+  async getById(
+    @Param('id', ParseIntPipe) id: number,
+  ): Promise<TransferResponseDto> {
+    const result = await this.transactionService.getTransactionById(id);
+    return {
+      id: result.id,
+      fromUserId: result.fromUserId,
+      toUserId: result.toUserId,
+      amount: result.amount,
       status: result.status,
       createdAt: result.createdAt,
     };

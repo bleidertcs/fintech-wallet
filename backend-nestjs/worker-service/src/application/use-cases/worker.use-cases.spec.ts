@@ -19,6 +19,7 @@ describe('WorkerUseCases', () => {
   let updateJobStatusMock: jest.Mock;
   let createAuditLogMock: jest.Mock;
   let generateStatementPdfMock: jest.Mock;
+  let generateTransactionReceiptPdfMock: jest.Mock;
 
   beforeEach(async () => {
     createJobMock = jest.fn();
@@ -26,6 +27,9 @@ describe('WorkerUseCases', () => {
     updateJobStatusMock = jest.fn();
     createAuditLogMock = jest.fn();
     generateStatementPdfMock = jest.fn();
+    generateTransactionReceiptPdfMock = jest
+      .fn()
+      .mockResolvedValue(Buffer.from('%PDF-1.4 receipt'));
 
     const mockRepository: Partial<jest.Mocked<WorkerRepositoryPort>> = {
       createJob: createJobMock,
@@ -38,6 +42,7 @@ describe('WorkerUseCases', () => {
 
     const mockPdfGenerator: Partial<jest.Mocked<PdfGeneratorPort>> = {
       generateStatementPdf: generateStatementPdfMock,
+      generateTransactionReceiptPdf: generateTransactionReceiptPdfMock,
     };
 
     const module: TestingModule = await Test.createTestingModule({

@@ -9,6 +9,16 @@ interface TransferOutboxPayload {
   amount: number;
 }
 
+interface OutboxRow {
+  id: string;
+  aggregateType: string;
+  aggregateId: string;
+  eventType: string;
+  payload: unknown;
+  status: string;
+  createdAt: Date;
+}
+
 @Injectable()
 export class OutboxService {
   private readonly logger = new Logger(OutboxService.name);
@@ -36,43 +46,57 @@ export class OutboxService {
   }
 
   async processPendingEvents(): Promise<number> {
-    const pendingEvents = await this.prisma.outboxEvent.findMany({
-      where: {
-        status: { in: ['PENDING', 'FAILED'] },
-      },
-      take: 20,
-      orderBy: { createdAt: 'asc' },
-    });
+    return this.prisma.$transaction(async (tx) => {
+      const pendingEvents = await tx.$queryRaw<OutboxRow[]>`
+        SELECT
+          id,
+          aggregate_type AS "aggregateType",
+          aggregate_id AS "aggregateId",
+          event_type AS "eventType",
+          payload,
+          status,
+          created_at AS "createdAt"
+        FROM outbox_events
+        WHERE status IN ('PENDING', 'FAILED')
+        ORDER BY created_at ASC
+        LIMIT 20
+        FOR UPDATE SKIP LOCKED
+      `;
 
-    let processedCount = 0;
+      let processedCount = 0;
 
-    for (const event of pendingEvents) {
-      try {
-        if (event.eventType === 'TRANSFER_COMPLETED') {
-          const payload = event.payload as unknown as TransferOutboxPayload;
-          await this.kafkaProducer.sendTransferCompleted({
-            fromUser: Number(payload.fromUser),
-            toUser: Number(payload.toUser),
-            amount: Number(payload.amount),
+      for (const event of pendingEvents) {
+        try {
+          if (event.eventType === 'TRANSFER_COMPLETED') {
+            const payload = event.payload as TransferOutboxPayload;
+            await this.kafkaProducer.sendTransferCompleted({
+              fromUser: Number(payload.fromUser),
+              toUser: Number(payload.toUser),
+              amount: Number(payload.amount),
+            });
+          }
+
+          await tx.outboxEvent.update({
+            where: { id: event.id },
+            data: {
+              status: 'PUBLISHED',
+              processedAt: new Date(),
+            },
+          });
+          processedCount++;
+        } catch (err: unknown) {
+          const message = err instanceof Error ? err.message : 'Unknown error';
+          this.logger.warn(
+            `Error temporal procesando outbox event ${event.id}: ${message}. Se reintentará en el próximo ciclo.`,
+          );
+          await tx.outboxEvent.update({
+            where: { id: event.id },
+            data: { status: 'FAILED' },
           });
         }
-
-        await this.prisma.outboxEvent.update({
-          where: { id: event.id },
-          data: {
-            status: 'PUBLISHED',
-            processedAt: new Date(),
-          },
-        });
-        processedCount++;
-      } catch (err: unknown) {
-        const message = err instanceof Error ? err.message : 'Unknown error';
-        this.logger.warn(
-          `Error temporal procesando outbox event ${event.id}: ${message}. Se reintentará en el próximo ciclo.`,
-        );
       }
-    }
 
-    return processedCount;
+      return processedCount;
+    });
   }
 }

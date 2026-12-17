@@ -3,6 +3,7 @@ import { MoneyRequestEntity } from '../../entities/money-request.entity';
 
 export interface TransactionRepositoryPort {
   saveTransaction(transaction: TransactionEntity): Promise<TransactionEntity>;
+  findTransactionById(id: number): Promise<TransactionEntity | null>;
   findTransactionsByUserId(userId: number): Promise<TransactionEntity[]>;
   findAllTransactions(): Promise<TransactionEntity[]>;
 

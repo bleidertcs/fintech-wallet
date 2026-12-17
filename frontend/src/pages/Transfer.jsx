@@ -11,7 +11,8 @@ export default function Transfer() {
   const [users, setUsers] = useState([]);
   const [myProfile, setMyProfile] = useState(null);
   const [toUserId, setToUserId] = useState(() => location.state?.selectedUser?.id?.toString() || '');
-  const [amount, setAmount] = useState('');
+  const [amount, setAmount] = useState(() => (location.state?.presetAmount ? String(location.state.presetAmount) : ''));
+  const [qrIntentId, setQrIntentId] = useState(() => location.state?.qrIntentId || '');
   const [search, setSearch] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -72,14 +73,21 @@ export default function Transfer() {
 
     setLoading(true);
     try {
+      const idempotencyKey =
+        typeof crypto !== 'undefined' && crypto.randomUUID
+          ? crypto.randomUUID()
+          : `tx-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
       await transactionService.transfer({
         fromUserId: myProfile.id,
         toUserId: parseInt(toUserId),
         amount: parseFloat(amount),
+        idempotencyKey,
+        ...(qrIntentId ? { qrIntentId } : {}),
       });
       toast.success('Transferencia realizada!');
       setToUserId('');
       setAmount('');
+      setQrIntentId('');
       setSearch('');
       loadUsers();
     } catch (err) {

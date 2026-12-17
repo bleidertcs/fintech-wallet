@@ -1,7 +1,8 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useAuth } from '../context/AuthContext';
-import { userService, transactionService } from '../services/api';
+import { userService, transactionService, workerService } from '../services/api';
 import { HiOutlineArrowUpRight, HiOutlineArrowDownLeft, HiOutlineDocumentArrowDown } from 'react-icons/hi2';
+import toast from 'react-hot-toast';
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
 import * as XLSX from 'xlsx';
@@ -114,6 +115,25 @@ export default function History() {
     saveAs(new Blob([buf], { type: 'application/octet-stream' }), 'historial-transacciones.xlsx');
   };
 
+  const downloadReceipt = async (tx) => {
+    const txId = tx.transactionId || tx.id;
+    try {
+      const res = await workerService.downloadReceiptPdf(txId, {
+        fromUserId: tx.fromUserId,
+        toUserId: tx.toUserId,
+        amount: tx.amount,
+        status: tx.status,
+        createdAt: tx.createdAt,
+        fromName: getUserName(tx.fromUserId),
+        toName: getUserName(tx.toUserId),
+      });
+      saveAs(new Blob([res.data], { type: 'application/pdf' }), `comprobante-tx-${txId}.pdf`);
+    } catch (err) {
+      console.error('Error downloading receipt PDF:', err);
+      toast.error('No se pudo descargar el comprobante PDF');
+    }
+  };
+
   if (loading) {
     return (
       <div className="flex items-center justify-center h-64">
@@ -210,11 +230,22 @@ export default function History() {
                       </p>
                     </div>
                   </div>
-                  <div className="text-right">
-                    <p className={`text-sm font-semibold ${isSent ? 'text-red-600 dark:text-red-400' : 'text-emerald-600 dark:text-emerald-400'}`}>
-                      {isSent ? '-' : '+'}Bs. {tx.amount?.toLocaleString('es-VE', { minimumFractionDigits: 2 })}
-                    </p>
-                    <p className="text-xs text-gray-400 dark:text-gray-500">#{tx.transactionId || tx.id}</p>
+                  <div className="flex items-center gap-4">
+                    <div className="text-right">
+                      <p className={`text-sm font-semibold ${isSent ? 'text-red-600 dark:text-red-400' : 'text-emerald-600 dark:text-emerald-400'}`}>
+                        {isSent ? '-' : '+'}Bs. {tx.amount?.toLocaleString('es-VE', { minimumFractionDigits: 2 })}
+                      </p>
+                      <p className="text-xs text-gray-400 dark:text-gray-500">#{tx.transactionId || tx.id}</p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => void downloadReceipt(tx)}
+                      title="Descargar comprobante PDF"
+                      className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-gray-100 hover:bg-gray-200 dark:bg-gray-800 dark:hover:bg-gray-700 text-xs font-medium text-gray-700 dark:text-gray-300 transition-colors"
+                    >
+                      <HiOutlineDocumentArrowDown className="w-4 h-4" />
+                      <span className="hidden sm:inline">Comprobante</span>
+                    </button>
                   </div>
                 </div>
               );

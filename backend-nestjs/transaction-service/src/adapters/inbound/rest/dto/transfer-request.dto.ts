@@ -39,4 +39,11 @@ export class TransferRequestDto {
   @IsOptional()
   @IsString()
   idempotencyKey?: string;
+
+  @ApiPropertyOptional({
+    description: 'ID de intento QR dinámico de un solo uso',
+  })
+  @IsOptional()
+  @IsString()
+  qrIntentId?: string;
 }
