@@ -1,0 +1,60 @@
+syntax = "proto3";
+
+package user.v1;
+
+option go_package = "github.com/bleidertcs/fintech-wallet/backend-go/pkg/pb/user/v1;userv1";
+
+service UserService {
+  rpc GetUserById(GetUserByIdRequest) returns (GetUserByIdResponse);
+  rpc GetUserByEmail(GetUserByEmailRequest) returns (GetUserByEmailResponse);
+  rpc CreateUserProfile(CreateUserProfileRequest) returns (CreateUserProfileResponse);
+  rpc UpdateBalance(UpdateBalanceRequest) returns (UpdateBalanceResponse);
+}
+
+message UserProfile {
+  int64 id = 1;
+  string name = 2;
+  string email = 3;
+  string balance = 4;     // Decimal(15,2) formatted string
+  string daily_limit = 5; // Decimal(15,2) formatted string
+  string currency = 6;
+}
+
+message GetUserByIdRequest {
+  int64 id = 1;
+}
+
+message GetUserByIdResponse {
+  UserProfile profile = 1;
+}
+
+message GetUserByEmailRequest {
+  string email = 1;
+}
+
+message GetUserByEmailResponse {
+  UserProfile profile = 1;
+}
+
+message CreateUserProfileRequest {
+  string name = 1;
+  string email = 2;
+  string initial_balance = 3; // Decimal string; defaults to "10000.00" when empty (SDD INV-04)
+  string daily_limit = 4;     // Decimal string; defaults to "50000.00" when empty (SDD INV-04)
+  string currency = 5;        // "VES" (default) | "ARS" | "USD" | "EUR"
+}
+
+message CreateUserProfileResponse {
+  UserProfile profile = 1;
+}
+
+message UpdateBalanceRequest {
+  int64 id = 1;
+  string delta_amount = 2; // Signed base-10 decimal string, e.g. "-150.25" or "150.25"
+}
+
+message UpdateBalanceResponse {
+  bool success = 1;
+  string message = 2;
+  UserProfile profile = 3;
+}
