@@ -45,8 +45,8 @@
       "name": "Migrate user-service to Go (Hexagonal + GORM + REST + gRPC Server + Decimal)",
       "description": "Implement backend-go/user-service in Go 1.24+ with Hexagonal Architecture, manual constructor DI, GORM v2 over PgBouncer (PreferSimpleProtocol: true, shopspring/decimal, atomic balance updates with WHERE balance >= ?), chi REST endpoints (/users/*, Swagger at /users/docs & /api-docs), gRPC UserService server (:50051 with grpc_health_v1, GetUserById, GetUserByEmail, CreateUserProfile with 10000.00 VES default, UpdateBalance), unit + bufconn tests, and local Go build (no containerization yet). Commit via GitFlow.",
       "dependencies": ["go-001"],
-      "status": "not-started",
-      "evidence": ""
+      "status": "done",
+      "evidence": "backend-go/user-service passed go mod tidy, go vet ./..., go build ./..., and go test -shuffle=on -count=1 -v ./... (service, http httptest, grpc bufconn E2E: 100% PASS). Harness validated 100/100. Committed to feat/go-002-go-user-service."
     },
     {
       "id": "go-003",
