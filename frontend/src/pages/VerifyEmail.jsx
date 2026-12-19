@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
 import { authService } from '../services/api';
 import { useAuth } from '../context/AuthContext';
@@ -7,15 +7,22 @@ import { HiOutlineCheckBadge, HiOutlineXCircle } from 'react-icons/hi2';
 export default function VerifyEmail() {
   const [params] = useSearchParams();
   const token = params.get('token');
-  const [status, setStatus] = useState(() => (token ? 'loading' : 'error'));
+  const queryStatus = params.get('status');
+  const [status, setStatus] = useState(() => {
+    if (queryStatus === 'success') return 'success';
+    if (queryStatus === 'error') return 'error';
+    return token ? 'loading' : 'error';
+  });
   const { user, setUser } = useAuth();
+  const calledRef = useRef(false);
 
   useEffect(() => {
-    if (!token) return;
+    if (!token || queryStatus || calledRef.current) return;
+    calledRef.current = true;
+
     authService.verifyEmail(token)
       .then(() => {
         setStatus('success');
-        // Update user state so profile shows green immediately
         if (user) {
           const updated = { ...user, verified: true };
           localStorage.setItem('user', JSON.stringify(updated));
@@ -24,7 +31,7 @@ export default function VerifyEmail() {
       })
       .catch(() => setStatus('error'));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [token]);
+  }, [token, queryStatus]);
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-950 flex items-center justify-center p-4">
