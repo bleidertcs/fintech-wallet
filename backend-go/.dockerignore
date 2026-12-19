@@ -1,0 +1,14 @@
+.git
+.gitignore
+bin/
+dist/
+*.exe
+*.out
+*.test
+*_test.go
+*.md
+.golangci.yml
+Makefile
+buf.yaml
+buf.gen.yaml
+proto/

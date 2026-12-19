@@ -93,8 +93,8 @@
       "name": "Deferred: Go Distroless Containerization, CI/CD Pipelines & Kubernetes/Helm Cutover",
       "description": "Deferred until user requests containerization: Add multi-stage distroless Containerfiles, update .github/workflows/ci.yml, release-please-config.json, compose.yaml Go services, k8s/02-microservices/*.yaml, Helm values.yaml, and SigNoz Go APM dashboard.",
       "dependencies": ["go-007"],
-      "status": "not-started",
-      "evidence": ""
+      "status": "in-progress",
+      "evidence": "Local Docker Compose part ready (no K8s/CI): added backend-go/Dockerfile (multi-stage distroless nonroot with /server -healthcheck), backend-go/.dockerignore, compose.go.yaml override (preserves compose.yaml & backend-nestjs/), and scripts/build-go-local.ps1. Pending user execution of docker compose / go build commands and future K8s/CI cutover."
     },
     {
       "id": "feat-005",

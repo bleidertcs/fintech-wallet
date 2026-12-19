@@ -1,0 +1,181 @@
+# Docker Compose override: runs the 5 Go microservices locally (no Kubernetes)
+# Usage:
+#   Infra only (run Go binaries on host):
+#     docker compose up -d postgres-core postgres-support pgbouncer-core redis kafka maildev
+#   Full Go stack in Docker:
+#     docker compose -f compose.yaml -f compose.go.yaml up -d --build
+
+services:
+
+  user-service:
+    image: fintech-wallet/user-service-go:${USER_SERVICE_VERSION:-1.1.1}
+    build:
+      context: ./backend-go
+      dockerfile: Dockerfile
+      args:
+        SERVICE: user-service
+        APP_VERSION: ${USER_SERVICE_VERSION:-1.1.1}
+    ports:
+      - "3002:3002"
+      - "8082:3002"
+      - "50051:50051"
+    environment:
+      PORT: "3002"
+      GRPC_PORT: "50051"
+      APP_ENV: production
+      DATABASE_URL: postgresql://postgres:${DB_PASSWORD:-12345}@pgbouncer-core:6432/userdb?schema=public&sslmode=disable
+      OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
+      OTEL_SERVICE_NAME: user-service
+      OTEL_SERVICE_VERSION: ${USER_SERVICE_VERSION:-1.1.1}
+    healthcheck:
+      test: ["CMD", "/server", "-healthcheck"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  auth-service:
+    image: fintech-wallet/auth-service-go:${AUTH_SERVICE_VERSION:-1.1.1}
+    build:
+      context: ./backend-go
+      dockerfile: Dockerfile
+      args:
+        SERVICE: auth-service
+        APP_VERSION: ${AUTH_SERVICE_VERSION:-1.1.1}
+    environment:
+      PORT: "3001"
+      APP_ENV: production
+      DATABASE_URL: postgresql://postgres:${DB_PASSWORD:-12345}@pgbouncer-core:6432/authdb?schema=public&sslmode=disable
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      KAFKA_BROKERS: kafka:29092
+      MAIL_HOST: maildev
+      MAIL_PORT: "1025"
+      MAIL_FROM: noreply@fintechwallet.com
+      JWT_SECRET: ${JWT_SECRET:-dGhpc2lzYXNlY3JldGtleWZvcmp3dHRva2VudmFsaWRhdGlvbmZpbnRlYch3YWxsZXQ=}
+      USER_SERVICE_GRPC_ADDR: user-service:50051
+      OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
+      OTEL_SERVICE_NAME: auth-service
+      OTEL_SERVICE_VERSION: ${AUTH_SERVICE_VERSION:-1.1.1}
+    depends_on:
+      postgres-core:
+        condition: service_healthy
+      pgbouncer-core:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+      maildev:
+        condition: service_started
+      user-service:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "/server", "-healthcheck"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  transaction-service:
+    image: fintech-wallet/transaction-service-go:${TRANSACTION_SERVICE_VERSION:-1.1.1}
+    build:
+      context: ./backend-go
+      dockerfile: Dockerfile
+      args:
+        SERVICE: transaction-service
+        APP_VERSION: ${TRANSACTION_SERVICE_VERSION:-1.1.1}
+    environment:
+      PORT: "3003"
+      APP_ENV: production
+      DATABASE_URL: postgresql://postgres:${DB_PASSWORD:-12345}@pgbouncer-core:6432/transactiondb?schema=public&sslmode=disable
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      KAFKA_BROKERS: kafka:29092
+      USER_SERVICE_GRPC_ADDR: user-service:50051
+      OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
+      OTEL_SERVICE_NAME: transaction-service
+      OTEL_SERVICE_VERSION: ${TRANSACTION_SERVICE_VERSION:-1.1.1}
+    depends_on:
+      postgres-core:
+        condition: service_healthy
+      pgbouncer-core:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      user-service:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "/server", "-healthcheck"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  notification-service:
+    image: fintech-wallet/notification-service-go:${NOTIFICATION_SERVICE_VERSION:-1.1.1}
+    build:
+      context: ./backend-go
+      dockerfile: Dockerfile
+      args:
+        SERVICE: notification-service
+        APP_VERSION: ${NOTIFICATION_SERVICE_VERSION:-1.1.1}
+    environment:
+      PORT: "3004"
+      APP_ENV: production
+      DATABASE_URL: postgresql://postgres:${DB_PASSWORD:-12345}@postgres-support:5432/notificationdb?schema=public&sslmode=disable
+      KAFKA_BROKERS: kafka:29092
+      MAIL_HOST: maildev
+      MAIL_PORT: "1025"
+      MAIL_FROM: noreply@fintechwallet.com
+      USER_SERVICE_GRPC_ADDR: user-service:50051
+      OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
+      OTEL_SERVICE_NAME: notification-service
+      OTEL_SERVICE_VERSION: ${NOTIFICATION_SERVICE_VERSION:-1.1.1}
+    depends_on:
+      postgres-support:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+      maildev:
+        condition: service_started
+      user-service:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "/server", "-healthcheck"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  worker-service:
+    image: fintech-wallet/worker-service-go:${WORKER_SERVICE_VERSION:-1.1.1}
+    build:
+      context: ./backend-go
+      dockerfile: Dockerfile
+      args:
+        SERVICE: worker-service
+        APP_VERSION: ${WORKER_SERVICE_VERSION:-1.1.1}
+    environment:
+      PORT: "3005"
+      APP_ENV: production
+      DATABASE_URL: postgresql://postgres:${DB_PASSWORD:-12345}@postgres-support:5432/workerdb?schema=public&sslmode=disable
+      KAFKA_BROKERS: kafka:29092
+      STATEMENTS_DIR: /tmp/statements
+      TRANSACTION_SERVICE_URL: http://transaction-service:3003
+      OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
+      OTEL_SERVICE_NAME: worker-service
+      OTEL_SERVICE_VERSION: ${WORKER_SERVICE_VERSION:-1.1.1}
+    depends_on:
+      postgres-support:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "/server", "-healthcheck"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
