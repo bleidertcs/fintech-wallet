@@ -44,17 +44,14 @@ export default defineConfig({
   build: {
     rollupOptions: {
       output: {
-        manualChunks: {
-          'vendor-charts': ['recharts'],
-          'vendor-pdf': ['jspdf', 'jspdf-autotable'],
-          'vendor-xlsx': ['xlsx'],
-          'vendor-qr': ['html5-qrcode', 'qrcode.react'],
-          'vendor-otel': [
-            '@opentelemetry/api',
-            '@opentelemetry/sdk-trace-web',
-            '@opentelemetry/sdk-trace-base',
-            '@opentelemetry/exporter-trace-otlp-http',
-          ],
+        manualChunks(id) {
+          if (!id.includes('node_modules')) return undefined
+          if (id.includes('recharts')) return 'vendor-charts'
+          if (id.includes('jspdf')) return 'vendor-pdf'
+          if (id.includes('xlsx')) return 'vendor-xlsx'
+          if (id.includes('html5-qrcode') || id.includes('qrcode.react')) return 'vendor-qr'
+          if (id.includes('@opentelemetry')) return 'vendor-otel'
+          return undefined
         },
       },
     },
