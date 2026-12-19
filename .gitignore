@@ -11,6 +11,8 @@ dist/
 **/dist/
 build/
 **/target/
+backend-go/bin/
+*.exe
 *.tsbuildinfo
 
 # Environment & Secrets

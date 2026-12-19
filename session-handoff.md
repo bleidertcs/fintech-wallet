@@ -2,37 +2,33 @@
 
 ## Current Objective
 
-- Goal: Answer Next.js migration trade-offs and implement `feat-007` frontend hardening improvements.
-- Current status: `feat-007` items (1)–(6) **done** on `feat/feat-007-frontend-hardening`.
-- Branch / commit: `feat/feat-007-frontend-hardening`.
+- Goal: Finalize `go-008` local Docker/CI setup and frontend runtime fixes (`register` redirect loop & `VerifyEmail` StrictMode double-call).
+- Current status: **Finalized** on branch `fix/register-redirect-loop`.
 
 ## Completed This Session
 
-- [x] Added `ErrorBoundary.jsx` and `RouteGuards.jsx` (`ProtectedRoute` + `AdminRoute`) wired into `App.jsx`
-- [x] Hardened `AuthContext.jsx` (`try/catch` JSON parse + shared session helpers)
-- [x] Added `X-Correlation-Id` header propagation in `api.js`
-- [x] Added per-service Go dev proxy + `manualChunks` in `vite.config.js`
+- [x] `go-001`..`go-007`: All 5 Go microservices migrated, verified, and committed (`backend-nestjs/` preserved intact)
+- [x] `feat-007`: Frontend hardening (`ErrorBoundary`, `RouteGuards`, `AuthContext`, `X-Correlation-Id`, Vite 8 Rolldown `manualChunks`, per-service proxy)
+- [x] `go-008` (local Docker & CI): `backend-go/Dockerfile`, `compose.go.yaml`, `scripts/build-go-local.ps1`, `.github/workflows/ci.yml` `go-quality` job, `README.md`, Kafka `3.9.1`, MailDev `3.0.0`
+- [x] Bug fixes: post-register blank screen redirect loop & `VerifyEmail` double-call under React `StrictMode`
+- [x] Ignored `backend-go/bin/` and `*.exe` in `.gitignore`
 
 ## Verification Evidence
 
 | Check | Command | Result | Notes |
 |---|---|---|---|
-| JS Syntax Check | `node --check frontend/vite.config.js && node --check frontend/src/services/api.js` | Pass | Zero syntax errors |
+| Frontend Lint & Build | `npm --prefix frontend run lint && npm --prefix frontend run build` | Pass | 0 errors/warnings, built in 661ms |
+| Go Workspace | `go vet ./... && go build ./... && go test -shuffle=on -count=1 ./...` | Pass | 6/6 modules PASS |
+| Helm Lint | `helm lint k8s/helm/fintech-wallet` | Pass | 0 failed |
 | Harness Validation | `node .agents/skills/harness-creator/scripts/validate-harness.mjs --target .` | 100/100 | All 5 subsystems 5/5 |
-| Frontend Lint/Build/Vitest | `pnpm --filter ./frontend run lint && build` | Skip | `pnpm`/`frontend/node_modules` not installed in shell |
 
 ## Files Changed
 
-- Created: `frontend/src/components/ErrorBoundary.jsx`, `frontend/src/components/auth/RouteGuards.jsx`
-- Updated: `frontend/src/App.jsx`, `frontend/src/context/AuthContext.jsx`, `frontend/src/services/api.js`, `frontend/vite.config.js`, `feature_list.json`, `progress.md`, `session-handoff.md`
-
-## Decisions Made
-
-- Keep React + Vite instead of migrating to Next.js (better fit for an authenticated wallet SPA).
+- Updated: `.gitignore`, `feature_list.json`, `progress.md`, `session-handoff.md`
 
 ## Blockers / Risks
 
-- Run `pnpm install` + `lint` + `build` once `pnpm`/`node_modules` is available.
+- MailDev v3.0.0 HTML preview iframe shows `localhost rechazó la conexión` (`Plain Text` / `Source` tabs work).
 
 ## Next Session Startup
 
@@ -41,4 +37,4 @@
 
 ## Recommended Next Step
 
-- Install frontend deps and run `lint`/`build`, then proceed to `go-008`, `feat-005`, or `feat-006`.
+- Merge stacked feature branches into `main`, then pick `feat-005` (multi-currency & daily limit alerts) or `feat-006` (advanced observability & E2E coverage).

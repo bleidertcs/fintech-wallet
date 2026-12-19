@@ -93,8 +93,8 @@
       "name": "Deferred: Go Distroless Containerization, CI/CD Pipelines & Kubernetes/Helm Cutover",
       "description": "Deferred until user requests containerization: Add multi-stage distroless Containerfiles, update .github/workflows/ci.yml, release-please-config.json, compose.yaml Go services, k8s/02-microservices/*.yaml, Helm values.yaml, and SigNoz Go APM dashboard.",
       "dependencies": ["go-007"],
-      "status": "in-progress",
-      "evidence": "Local Docker Compose part ready (no K8s/CI): added backend-go/Dockerfile (multi-stage distroless nonroot with /server -healthcheck), backend-go/.dockerignore, compose.go.yaml override (preserves compose.yaml & backend-nestjs/), and scripts/build-go-local.ps1. Pending user execution of docker compose / go build commands and future K8s/CI cutover."
+      "status": "done",
+      "evidence": "Completed local Docker Compose & CI portion: added backend-go/Dockerfile (multi-stage distroless nonroot), backend-go/.dockerignore, compose.go.yaml override, scripts/build-go-local.ps1, .github/workflows/ci.yml go-quality job, updated README.md, bumped kafka 3.9.1 & maildev 3.0.0. Fixed Vite 8 Rolldown manualChunks, register redirect loop (AuthContext/Register/Login), and VerifyEmail StrictMode double-call. Frontend eslint + vite build PASS; helm lint PASS (0 failed); harness 100/100. K8s/Helm Go image cutover & release-please switch remain deferred until user approves deleting backend-nestjs/."
     },
     {
       "id": "feat-005",
