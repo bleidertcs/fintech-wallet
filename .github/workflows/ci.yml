@@ -23,6 +23,7 @@ jobs:
     outputs:
       services_matrix: ${{ steps.matrix.outputs.services_matrix }}
       has_services: ${{ steps.matrix.outputs.has_services }}
+      go_changed: ${{ steps.filter.outputs.go-services }}
       helm: ${{ steps.filter.outputs.helm }}
     steps:
       - name: Checkout repository
@@ -59,9 +60,14 @@ jobs:
               - 'frontend/**'
               - '.github/workflows/_container-build.yml'
               - '.github/workflows/ci.yml'
+            go-services:
+              - 'backend-go/**'
+              - 'compose.go.yaml'
+              - '.github/workflows/ci.yml'
             helm:
               - 'k8s/**'
               - 'compose.yaml'
+              - 'compose.go.yaml'
               - '.github/workflows/ci.yml'
 
       - name: Build dynamic service matrix
@@ -145,6 +151,44 @@ jobs:
         if: matrix.service.kind == 'backend'
         working-directory: ${{ matrix.service.context }}
         run: pnpm exec jest --runInBand --passWithNoTests
+
+  go-quality:
+    name: Go Quality (${{ matrix.module }})
+    needs: changes
+    if: needs.changes.outputs.go_changed == 'true'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        module:
+          - pkg
+          - user-service
+          - auth-service
+          - notification-service
+          - worker-service
+          - transaction-service
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Set up Go
+        uses: actions/setup-go@v6
+        with:
+          go-version: "1.26"
+          cache-dependency-path: backend-go/${{ matrix.module }}/go.sum
+
+      - name: Vet, Build & Test (race)
+        working-directory: backend-go/${{ matrix.module }}
+        run: |
+          go vet ./...
+          go build ./...
+          go test -race -shuffle=on -count=1 ./...
+
+      - name: Run govulncheck
+        working-directory: backend-go/${{ matrix.module }}
+        run: go run golang.org/x/vuln/cmd/govulncheck@latest ./...
 
   helm-lint:
     name: Helm Lint & Template Check
