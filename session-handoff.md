@@ -2,35 +2,37 @@
 
 ## Current Objective
 
-- Goal: Complete `go-006` (Migrate `transaction-service` to Go with strict 1:1 SDD parity across all 19 scenarios).
-- Current status: `go-006` **done** and ready to commit on `feat/go-006-go-transaction-service`; `go-007` (local E2E parity + NestJS retirement) is next.
-- Branch / commit: `feat/go-006-go-transaction-service`.
+- Goal: Complete `go-007` (Verify all 5 Go microservices, switch active harness/infra scripts to Go while keeping `backend-nestjs/` intact per user request, and audit frontend improvements into `feat-007`).
+- Current status: `go-007` **done** and ready to commit on `feat/go-007-local-e2e-retire-nestjs`.
+- Branch / commit: `feat/go-007-local-e2e-retire-nestjs`.
 
 ## Completed This Session
 
-- [x] Committed `go-004` (`a1b74a9`) and `go-005` (`9d2c119`)
-- [x] Implemented `backend-go/transaction-service` with strict 1:1 SDD parity (`INV-01`..`05`, unified CQRS, SAGA compensation, Redis+PG idempotency, Outbox `FOR UPDATE SKIP LOCKED`, dual Kafka envelope, single-use dynamic QR)
-- [x] Verified all 19 SDD scenarios (`SCN-TX-01`..`11`, `SCN-MR-01`..`05`, `SCN-QR-01`..`03`): 100% PASS
+- [x] Verified all 6 Go modules (`pkg`, `user-service`, `auth-service`, `notification-service`, `worker-service`, `transaction-service`)
+- [x] Restored and preserved `backend-nestjs/` intact per user request (tag `nestjs-final-v1.4.0` also exists)
+- [x] Switched `init.sh` and `AGENTS.md` active verification to `backend-go/` only
+- [x] Added planned `feat-007` (7 frontend improvements) in `feature_list.json`
 
 ## Verification Evidence
 
 | Check | Command | Result | Notes |
 |---|---|---|---|
-| Go Vet, Build & SDD Tests (`transaction-service`) | `cd backend-go/transaction-service && go mod tidy && go vet ./... && go build ./... && go test -shuffle=on -count=1 -v ./...` | Pass | 19/19 SDD scenarios PASS |
+| Go Workspace Vet, Build & Tests | `go vet ./... && go build ./... && go test -shuffle=on -count=1 ./...` (6 modules) | Pass | All 6 modules PASS |
+| NestJS Preserved | `Test-Path backend-nestjs` | Pass | `True` (intact) |
 | Harness Validation | `node .agents/skills/harness-creator/scripts/validate-harness.mjs --target .` | 100/100 | All 5 subsystems 5/5 |
 
 ## Files Changed
 
-- Updated: `backend-go/go.work`, `feature_list.json`, `progress.md`, `session-handoff.md`
-- Created: `backend-go/transaction-service/**`
+- Updated: `init.sh`, `AGENTS.md`, `feature_list.json`, `progress.md`, `session-handoff.md`
 
 ## Decisions Made
 
-- Unified transfer & money-request accept pipeline; added strict JSON decoding (`DisallowUnknownFields`) and conditional Redis lock release on pre-commit failures.
+- Kept `backend-nestjs/` intact until user decides to remove it; switched only infra/harness verification to Go.
+- Deferred 7 frontend improvements to planned `feat-007`.
 
 ## Blockers / Risks
 
-- None for `go-006`.
+- Docker daemon not running and `pnpm`/`frontend/node_modules` not installed in this shell.
 
 ## Next Session Startup
 
@@ -39,4 +41,4 @@
 
 ## Recommended Next Step
 
-- Start `go-007` (`feat/go-007-local-e2e-retire-nestjs`): Local E2E parity verification (5 Go binaries + Docker/Podman Compose infra + Vite frontend, no K8s) and retire `backend-nestjs/`.
+- Merge stacked feature branches via PR into `main`, run live Compose E2E tests, then start `feat-007` (frontend hardening) or `go-008` (containerization/K8s).

@@ -4,8 +4,12 @@ set -e
 echo "=== Fintech Wallet Harness Initialization ==="
 
 echo "=== Frontend Lint & Build ==="
-pnpm --filter ./frontend run lint
-pnpm --filter ./frontend run build
+if command -v pnpm >/dev/null 2>&1; then
+  pnpm --filter ./frontend run lint
+  pnpm --filter ./frontend run build
+else
+  echo "SKIP: pnpm not installed in PATH (install pnpm to run frontend lint/build)"
+fi
 
 if [ -f "backend-go/go.work" ]; then
   echo "=== Go Workspace Vet, Build & Tests ==="
@@ -21,12 +25,6 @@ if [ -f "backend-go/go.work" ]; then
       (cd "backend-go/$mod" && golangci-lint run ./...)
     fi
   done
-fi
-
-if [ -d "backend-nestjs" ]; then
-  echo "=== Legacy NestJS Microservices Build & Unit Tests (Strangler Fig Coexistence) ==="
-  pnpm --filter ./backend-nestjs/* run build
-  pnpm --filter ./backend-nestjs/* run test
 fi
 
 if command -v helm >/dev/null 2>&1; then

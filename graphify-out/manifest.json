@@ -404,781 +404,6 @@
     "ast_hash": "44b14eed725c55aa4f14aa6f9de96cd6",
     "semantic_hash": ""
   },
-  "backend-nestjs/auth-service/eslint.config.mjs": {
-    "mtime": 1797512965.9570966,
-    "ast_hash": "8744f34bf8b38e3504ce4f17a46ac70c",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/auth-service/nest-cli.json": {
-    "mtime": 1797512965.957626,
-    "ast_hash": "fa439650fa28a1a7aa8c2b6d81c8cc20",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/auth-service/package.json": {
-    "mtime": 1797512965.9581573,
-    "ast_hash": "6edab3156af1dfda8e6f7ada75dd3762",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/auth-service/skills-lock.json": {
-    "mtime": 1797512965.962384,
-    "ast_hash": "6656684c17f8ec22ee5f9c1c58965df6",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/auth-service/src/adapters/inbound/index.ts": {
-    "mtime": 1797512965.964391,
-    "ast_hash": "e66738b0f52319ad6870eaddcd8cb6ea",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/auth-service/src/adapters/inbound/rest/auth.controller.ts": {
-    "mtime": 1797512965.9653912,
-    "ast_hash": "5c7384376ae05ff0aab963d26f325f4e",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/auth-service/src/adapters/inbound/rest/dto/auth.response.dto.ts": {
-    "mtime": 1797512965.967398,
-    "ast_hash": "613ec8c38fb8579ef4228198f780f279",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/auth-service/src/adapters/inbound/rest/dto/change-password.request.dto.ts": {
-    "mtime": 1797512965.9683979,
-    "ast_hash": "3557273f197e13972861b3128b57facf",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/auth-service/src/adapters/inbound/rest/dto/index.ts": {
-    "mtime": 1797512965.9693973,
-    "ast_hash": "ced259f35db19194cd7439be775017d7",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/auth-service/src/adapters/inbound/rest/dto/login.request.dto.ts": {
-    "mtime": 1797512965.9703999,
-    "ast_hash": "8ca428f8aa08982adc8d1888cccc17ba",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/auth-service/src/adapters/inbound/rest/dto/register.request.dto.ts": {
-    "mtime": 1797512965.9713998,
-    "ast_hash": "93245343ae930e0a71f1bc718570dcd0",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/auth-service/src/adapters/inbound/rest/dto/totp-setup.response.dto.ts": {
-    "mtime": 1797512965.9713998,
-    "ast_hash": "f976c61f939b471c215e15f3f3ad0824",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/auth-service/src/adapters/inbound/rest/dto/totp-verify.request.dto.ts": {
-    "mtime": 1797512965.972399,
-    "ast_hash": "c43fdb5c7ca0bd3148d94ad2616fb2f9",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/auth-service/src/adapters/inbound/rest/filters/global-exception.filter.ts": {
-    "mtime": 1797512965.972399,
-    "ast_hash": "aa4674077fa8c1e5bd254bfd80b6165f",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/auth-service/src/adapters/inbound/rest/guards/index.ts": {
-    "mtime": 1797512965.9733973,
-    "ast_hash": "c5e65f8a2ece01e9f301cc607db72ded",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/auth-service/src/adapters/inbound/rest/guards/jwt-auth.guard.ts": {
-    "mtime": 1797512965.9743972,
-    "ast_hash": "cca5b1ef3d1895320a2f3a9e125421d7",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/auth-service/src/adapters/inbound/rest/index.ts": {
-    "mtime": 1797512965.976397,
-    "ast_hash": "fe637e48d05ff8165c55519b88cc5d75",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/auth-service/src/adapters/index.ts": {
-    "mtime": 1797512965.9773965,
-    "ast_hash": "a0bd4c89197a645ee08750d8b3c824ca",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/auth-service/src/adapters/outbound/email/index.ts": {
-    "mtime": 1797512965.9783962,
-    "ast_hash": "3caf68012eec9981674beb46c3eeb997",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/auth-service/src/adapters/outbound/email/nodemailer-email.adapter.ts": {
-    "mtime": 1797512965.9783962,
-    "ast_hash": "ababac9e42d139a95c2ca422b7697ee1",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/auth-service/src/adapters/outbound/http/index.ts": {
-    "mtime": 1797512965.9793968,
-    "ast_hash": "8d260b199f56b1a024390d39ac70d1fd",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/auth-service/src/adapters/outbound/http/user-profile-http.client.ts": {
-    "mtime": 1797512965.9793968,
-    "ast_hash": "8098d4c764397b060abd885603769d7d",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/auth-service/src/adapters/outbound/index.ts": {
-    "mtime": 1797512965.9809024,
-    "ast_hash": "3ce5dae29066199722e0be88a793558e",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/auth-service/src/adapters/outbound/persistence/index.ts": {
-    "mtime": 1797512965.9819088,
-    "ast_hash": "f6c15f646840f1fe72a5bcd975705dcd",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/auth-service/src/adapters/outbound/persistence/prisma-user.repository.ts": {
-    "mtime": 1797512965.9829085,
-    "ast_hash": "f8d3a31854f56f418313abb0c0776921",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/auth-service/src/adapters/outbound/persistence/prisma.module.ts": {
-    "mtime": 1797512965.9829085,
-    "ast_hash": "b115a4ce83db1ebdcea62aa8c8e2d003",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/auth-service/src/adapters/outbound/persistence/prisma.service.ts": {
-    "mtime": 1797512965.983909,
-    "ast_hash": "5ef4fc79cbf6f7d97a7c706616849863",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/auth-service/src/adapters/outbound/redis/index.ts": {
-    "mtime": 1797512965.983909,
-    "ast_hash": "3a3491c49053e8bd3ec9911475a1d11c",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/auth-service/src/adapters/outbound/redis/redis-token-blacklist.adapter.ts": {
-    "mtime": 1797512965.9850717,
-    "ast_hash": "83d6697cc21f848e780dd77bea9aae3d",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/auth-service/src/adapters/outbound/redis/redis.module.ts": {
-    "mtime": 1797512965.9850717,
-    "ast_hash": "6b29e12b1f2391ec59d44116162ad775",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/auth-service/src/app.controller.spec.ts": {
-    "mtime": 1797512965.9860735,
-    "ast_hash": "e91fed2ee35431d60d1adbf1d5739b83",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/auth-service/src/app.controller.ts": {
-    "mtime": 1797512965.9860735,
-    "ast_hash": "1123fb787d7791e5fa9687e9c696ed3b",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/auth-service/src/app.module.ts": {
-    "mtime": 1797512965.9875774,
-    "ast_hash": "9c3ff9aa074ed15cf324976efd4effd3",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/auth-service/src/app.service.ts": {
-    "mtime": 1797512965.9875774,
-    "ast_hash": "08e985e831bca61f6be89c5c2ecef2fa",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/auth-service/src/application/index.ts": {
-    "mtime": 1797512965.9885838,
-    "ast_hash": "5187c00f539cc1e419c2c2d803a23e14",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/auth-service/src/application/use-cases/auth.use-cases.ts": {
-    "mtime": 1797512965.9885838,
-    "ast_hash": "00f9bf09440af5b2c4907d5c06be492b",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/auth-service/src/application/use-cases/index.ts": {
-    "mtime": 1797512965.9885838,
-    "ast_hash": "c54a458a3e16d37d03c4a06fd7979280",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/auth-service/src/auth.module.ts": {
-    "mtime": 1797512965.9900892,
-    "ast_hash": "e828003c094e4d4cbd5ae9aced6b4195",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/auth-service/src/domain/entities/index.ts": {
-    "mtime": 1797512965.9910953,
-    "ast_hash": "4edeba1e93ddb5ee57fb33b9ce454a72",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/auth-service/src/domain/entities/user.entity.ts": {
-    "mtime": 1797512965.9910953,
-    "ast_hash": "435ea9a5bc069aadb71df38eecb27f16",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/auth-service/src/domain/index.ts": {
-    "mtime": 1797512965.992096,
-    "ast_hash": "5e856f020fd25b229854b3b85eb2251d",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/auth-service/src/domain/ports/inbound/auth.service.port.ts": {
-    "mtime": 1797512965.9926012,
-    "ast_hash": "d0c870ad2139d34e6befd8e835ec3479",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/auth-service/src/domain/ports/inbound/index.ts": {
-    "mtime": 1797512965.9936078,
-    "ast_hash": "a2ff59d937a99f1419f78a0566fa1ad2",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/auth-service/src/domain/ports/index.ts": {
-    "mtime": 1797512965.9936078,
-    "ast_hash": "a0bd4c89197a645ee08750d8b3c824ca",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/auth-service/src/domain/ports/outbound/cache.service.port.ts": {
-    "mtime": 1797512965.994608,
-    "ast_hash": "32f5b7aa2c800c17782dbdd4eaac69b5",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/auth-service/src/domain/ports/outbound/email.service.port.ts": {
-    "mtime": 1797512965.994608,
-    "ast_hash": "81f133a7f13934edd0e71de4d4842fc4",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/auth-service/src/domain/ports/outbound/index.ts": {
-    "mtime": 1797512965.994608,
-    "ast_hash": "ffa3758497a51014d439498f9fd5feea",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/auth-service/src/domain/ports/outbound/token.service.port.ts": {
-    "mtime": 1797512965.9956074,
-    "ast_hash": "e2e702898d15509e28ca89aee2f8d9f1",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/auth-service/src/domain/ports/outbound/user-profile.client.port.ts": {
-    "mtime": 1797512965.9966073,
-    "ast_hash": "05f7e819c49e1cb9e637a61530c202b2",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/auth-service/src/domain/ports/outbound/user.repository.port.ts": {
-    "mtime": 1797512965.9966073,
-    "ast_hash": "e6c6ee8e0d793712829a549e03fcb2cf",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/auth-service/src/domain/value-objects/email.vo.ts": {
-    "mtime": 1797512965.9976077,
-    "ast_hash": "4d25bc286499876c14f89d7d16750cca",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/auth-service/src/domain/value-objects/index.ts": {
-    "mtime": 1797512965.9976077,
-    "ast_hash": "c741cbb5d5d2ad38c05c17137d042ae8",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/auth-service/src/infrastructure/config/app.config.ts": {
-    "mtime": 1797512965.9991875,
-    "ast_hash": "12afe36840a1fda70d690cb8d44a6e35",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/auth-service/src/infrastructure/config/env.validation.ts": {
-    "mtime": 1797512965.9991875,
-    "ast_hash": "c61245db599d833bd6d355b5532131fe",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/auth-service/src/infrastructure/config/index.ts": {
-    "mtime": 1797512966.0001943,
-    "ast_hash": "c965ab2ac541b8a69aee5997a7fd28c6",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/auth-service/src/infrastructure/index.ts": {
-    "mtime": 1797512966.0001943,
-    "ast_hash": "32a079a6244477f2ef02155937260d4b",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/auth-service/src/infrastructure/security/index.ts": {
-    "mtime": 1797512966.0011945,
-    "ast_hash": "c6e270e70a910d1a152b05b1e3457312",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/auth-service/src/infrastructure/security/jwt.util.ts": {
-    "mtime": 1797512966.0011945,
-    "ast_hash": "3d6dde8c8876d653876341ed3f1e554f",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/auth-service/src/infrastructure/security/totp.util.ts": {
-    "mtime": 1797512966.0021937,
-    "ast_hash": "63f45823d13d58d186485322d836e0c7",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/auth-service/src/infrastructure/telemetry/index.ts": {
-    "mtime": 1797512966.0021937,
-    "ast_hash": "87ccbd93b5a1f961fb6b7b7e74d57ca6",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/auth-service/src/infrastructure/telemetry/logger.config.ts": {
-    "mtime": 1797512966.0031946,
-    "ast_hash": "986eea67cea0cb4bd19a1877f2be0485",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/auth-service/src/infrastructure/telemetry/otlp-log.transport.ts": {
-    "mtime": 1797512966.0031946,
-    "ast_hash": "a4adc295eacd5478166fa953212b9cd2",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/auth-service/src/infrastructure/telemetry/tracing.ts": {
-    "mtime": 1797512966.0041943,
-    "ast_hash": "75ed1e7c0148cf7d91ab00e1a511e89a",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/auth-service/src/main.ts": {
-    "mtime": 1797512966.0051942,
-    "ast_hash": "0ad95b2bfec8114111fac3016d84c236",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/auth-service/test/app.e2e-spec.ts": {
-    "mtime": 1797512966.0051942,
-    "ast_hash": "909f313d5889be27ac4be4addae4e200",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/auth-service/test/jest-e2e.json": {
-    "mtime": 1797512966.0061984,
-    "ast_hash": "707a50895cb1c565825637916e9cf290",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/auth-service/test/unit/totp.util.spec.ts": {
-    "mtime": 1797512966.0072002,
-    "ast_hash": "ff3c7429d759c53728b7ed6a74f43c93",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/auth-service/test/unit/user.entity.spec.ts": {
-    "mtime": 1797512966.0072002,
-    "ast_hash": "eda014612ae40a0e7e7e579009445932",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/auth-service/tsconfig.build.json": {
-    "mtime": 1797512966.0081987,
-    "ast_hash": "d23fc4aff02c91ce9c424c15aea9b49b",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/auth-service/tsconfig.json": {
-    "mtime": 1797512966.0081987,
-    "ast_hash": "dd5f5641d3ec6e14759ef8d512748b18",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/notification-service/eslint.config.mjs": {
-    "mtime": 1797512966.013276,
-    "ast_hash": "8744f34bf8b38e3504ce4f17a46ac70c",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/notification-service/nest-cli.json": {
-    "mtime": 1797512966.013276,
-    "ast_hash": "2e26788f85e894b076e77a54c29423c9",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/notification-service/package.json": {
-    "mtime": 1797512966.0143828,
-    "ast_hash": "d7496d6b1c1f8e4f457aecf33b365712",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/notification-service/src/main.ts": {
-    "mtime": 1797512966.0366533,
-    "ast_hash": "4d02af421b72e82d4003513c57d4d265",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/notification-service/test/app.e2e-spec.ts": {
-    "mtime": 1797512966.037158,
-    "ast_hash": "909f313d5889be27ac4be4addae4e200",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/notification-service/test/jest-e2e.json": {
-    "mtime": 1797512966.0376852,
-    "ast_hash": "707a50895cb1c565825637916e9cf290",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/notification-service/tsconfig.build.json": {
-    "mtime": 1797512966.038212,
-    "ast_hash": "d23fc4aff02c91ce9c424c15aea9b49b",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/notification-service/tsconfig.json": {
-    "mtime": 1797512966.0387433,
-    "ast_hash": "dd5f5641d3ec6e14759ef8d512748b18",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/transaction-service/eslint.config.mjs": {
-    "mtime": 1797512966.0429525,
-    "ast_hash": "8744f34bf8b38e3504ce4f17a46ac70c",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/transaction-service/nest-cli.json": {
-    "mtime": 1797512966.0434766,
-    "ast_hash": "dfc7363585fe505d14de448fc9addb92",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/transaction-service/package.json": {
-    "mtime": 1797512966.043999,
-    "ast_hash": "c87a7c6f23c99ece3f5d94bc3812f3f2",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/transaction-service/src/adapters/inbound/rest/dto/money-request.dto.ts": {
-    "mtime": 1797512966.0492792,
-    "ast_hash": "f697740bd91406681eb53115feb3cde8",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/transaction-service/src/adapters/inbound/rest/dto/transfer-request.dto.ts": {
-    "mtime": 1797525166.3010566,
-    "ast_hash": "fbc8a93a62371f6d55a9c70933c7527e",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/transaction-service/src/adapters/inbound/rest/dto/transfer-response.dto.ts": {
-    "mtime": 1797512966.0502832,
-    "ast_hash": "cee6c1030f96f0510cf89eb533c9f730",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/transaction-service/src/adapters/inbound/rest/health.controller.ts": {
-    "mtime": 1797512966.0502832,
-    "ast_hash": "574a210663479114304b576c7d917b86",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/transaction-service/src/adapters/inbound/rest/transaction.controller.spec.ts": {
-    "mtime": 1797525166.301587,
-    "ast_hash": "1ac8025ff8183ff2b47c120f95740054",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/transaction-service/src/adapters/inbound/rest/transaction.controller.ts": {
-    "mtime": 1797525166.3026533,
-    "ast_hash": "cd3748bc9735408c5abf7b103e76114e",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/transaction-service/src/adapters/outbound/grpc/user-grpc-client.module.ts": {
-    "mtime": 1797512966.0532897,
-    "ast_hash": "685f8979e1da204f4a9eccb04344832d",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/transaction-service/src/adapters/outbound/grpc/user-service.grpc-adapter.ts": {
-    "mtime": 1797512966.0542896,
-    "ast_hash": "faf1d25cfea053c55b0b420185bcee1d",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/transaction-service/src/adapters/outbound/kafka/kafka-producer.service.ts": {
-    "mtime": 1797512966.0542896,
-    "ast_hash": "07bae94e5f3d36df8fde27bc146cd516",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/transaction-service/src/adapters/outbound/kafka/kafka.module.ts": {
-    "mtime": 1797512966.055289,
-    "ast_hash": "ed6bbe925a6841809bf715e46b075c9b",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/transaction-service/src/adapters/outbound/persistence/prisma-transaction.repository.ts": {
-    "mtime": 1797525166.3031762,
-    "ast_hash": "8a1433a0d755836b3ac050745a8d9dfb",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/transaction-service/src/adapters/outbound/persistence/prisma.module.ts": {
-    "mtime": 1797512966.0567937,
-    "ast_hash": "f095832aebc14cee33633054f79cce25",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/transaction-service/src/adapters/outbound/persistence/prisma.service.ts": {
-    "mtime": 1797512966.0567937,
-    "ast_hash": "be5849d1d0a3aae0c494e5a95710d7f1",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/transaction-service/src/adapters/outbound/redis/idempotency.service.ts": {
-    "mtime": 1797525166.3042178,
-    "ast_hash": "0d51a9ff925d3dae2f166d2e76590d95",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/transaction-service/src/adapters/outbound/redis/redis.module.ts": {
-    "mtime": 1797525166.3062983,
-    "ast_hash": "4e1ca4acd225ae86895d2e9683bd4683",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/transaction-service/src/app.controller.spec.ts": {
-    "mtime": 1797512966.0593047,
-    "ast_hash": "e91fed2ee35431d60d1adbf1d5739b83",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/transaction-service/src/app.controller.ts": {
-    "mtime": 1797512966.060306,
-    "ast_hash": "ae15d1c5a85e6ebfad68b7193766dfb5",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/transaction-service/src/app.module.ts": {
-    "mtime": 1797512966.060306,
-    "ast_hash": "f3ca6ace303195675c6318c5e95db0c5",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/transaction-service/src/app.service.ts": {
-    "mtime": 1797512966.061305,
-    "ast_hash": "08e985e831bca61f6be89c5c2ecef2fa",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/transaction-service/src/application/use-cases/transaction.use-cases.spec.ts": {
-    "mtime": 1797525166.3083851,
-    "ast_hash": "ccd637978d53f7689e435ff81fb97628",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/transaction-service/src/application/use-cases/transaction.use-cases.ts": {
-    "mtime": 1797525166.3088956,
-    "ast_hash": "37523bc4895d69d5ec8e3a3ce22b6db5",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/transaction-service/src/domain/entities/money-request.entity.ts": {
-    "mtime": 1797512966.0683105,
-    "ast_hash": "5729ad377342d8a0f27b7a0d120456d5",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/transaction-service/src/domain/entities/transaction.entity.ts": {
-    "mtime": 1797512966.0683105,
-    "ast_hash": "ad173749e081e5d07a22f8d3ccf02e98",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/transaction-service/src/domain/ports/inbound/transaction-service.port.ts": {
-    "mtime": 1797525166.3088956,
-    "ast_hash": "406b417871953d760739c6c195fce0f4",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/transaction-service/src/domain/ports/outbound/transaction-repository.port.ts": {
-    "mtime": 1797525166.3104062,
-    "ast_hash": "d620bafaf096cb1910bc144004485375",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/transaction-service/src/domain/ports/outbound/user-service-client.port.ts": {
-    "mtime": 1797512966.0733094,
-    "ast_hash": "55437126047d15079950749d6c52d7f1",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/transaction-service/src/infrastructure/logger/winston.logger.ts": {
-    "mtime": 1797512966.0756447,
-    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/transaction-service/src/infrastructure/telemetry/tracing.ts": {
-    "mtime": 1797512966.078206,
-    "ast_hash": "0cef32af0eb834c93445d0391a8bb1a0",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/transaction-service/src/main.ts": {
-    "mtime": 1797512966.078206,
-    "ast_hash": "2e3219049cbc25802fd8f9bbff2b9209",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/transaction-service/test/app.e2e-spec.ts": {
-    "mtime": 1797512966.0797446,
-    "ast_hash": "909f313d5889be27ac4be4addae4e200",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/transaction-service/test/jest-e2e.json": {
-    "mtime": 1797512966.0807557,
-    "ast_hash": "707a50895cb1c565825637916e9cf290",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/transaction-service/tsconfig.build.json": {
-    "mtime": 1797512966.0812614,
-    "ast_hash": "d23fc4aff02c91ce9c424c15aea9b49b",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/transaction-service/tsconfig.json": {
-    "mtime": 1797512966.0812614,
-    "ast_hash": "1f06344cdde2238c4e7728e455a8a077",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/user-service/eslint.config.mjs": {
-    "mtime": 1797512966.0867112,
-    "ast_hash": "8744f34bf8b38e3504ce4f17a46ac70c",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/user-service/jest.config.js": {
-    "mtime": 1797512966.0872364,
-    "ast_hash": "79e75c4433f9c9cc26074986676c4b18",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/user-service/nest-cli.json": {
-    "mtime": 1797512966.0872364,
-    "ast_hash": "45409b67f88ab3a7bcc557f4b335e0d6",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/user-service/package.json": {
-    "mtime": 1797512966.0877635,
-    "ast_hash": "261583b8acddb08650fe8f4920c8fe38",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/user-service/src/adapters/inbound/grpc/user.grpc.controller.ts": {
-    "mtime": 1797512966.0928345,
-    "ast_hash": "71dd7f09981a07aed2d6b83330245cff",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/user-service/src/adapters/inbound/rest/dto/create-user-profile.dto.ts": {
-    "mtime": 1797512966.093888,
-    "ast_hash": "23282b1b7f5f72c2e663fb0350c2034a",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/user-service/src/adapters/inbound/rest/dto/update-balance.dto.ts": {
-    "mtime": 1797512966.093888,
-    "ast_hash": "0159ce8acd7bc168077fe3552bdb34eb",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/user-service/src/adapters/inbound/rest/user.controller.ts": {
-    "mtime": 1797512966.0964985,
-    "ast_hash": "a13d8e9ab85dc758496326e51bb74440",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/user-service/src/adapters/outbound/persistence/prisma-user.repository.ts": {
-    "mtime": 1797512966.0981696,
-    "ast_hash": "d8021744de66b5e54553a5c0b22864f5",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/user-service/src/adapters/outbound/persistence/prisma.module.ts": {
-    "mtime": 1797512966.0997124,
-    "ast_hash": "ba69b2d9808a1236e62b0f5162ce5e38",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/user-service/src/adapters/outbound/persistence/prisma.service.ts": {
-    "mtime": 1797512966.0997124,
-    "ast_hash": "5379ce7e197b3a135cda4cc691ae713e",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/user-service/src/app.controller.spec.ts": {
-    "mtime": 1797512966.0997124,
-    "ast_hash": "758e429a0f35555277a0a4f7b696db91",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/user-service/src/app.controller.ts": {
-    "mtime": 1797512966.1012654,
-    "ast_hash": "f744bed33a85815e6ecfadf43e1b96d7",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/user-service/src/app.module.ts": {
-    "mtime": 1797512966.1012654,
-    "ast_hash": "5dbe6c318865000e60f19fcb96e1d5ce",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/user-service/src/app.service.ts": {
-    "mtime": 1797512966.102273,
-    "ast_hash": "08e985e831bca61f6be89c5c2ecef2fa",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/user-service/src/application/use-cases/user.use-cases.ts": {
-    "mtime": 1797512966.1032772,
-    "ast_hash": "6ee5f641d108aa796f15b01f22b95693",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/user-service/src/domain/entities/user-profile.entity.ts": {
-    "mtime": 1797512966.1042724,
-    "ast_hash": "f782cd4e3fa38d79f7a6a14a4996bc52",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/user-service/src/domain/ports/inbound/user.service.port.ts": {
-    "mtime": 1797512966.1062725,
-    "ast_hash": "122d684ea29e470f2fa1b5962e190103",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/user-service/src/domain/ports/outbound/user.repository.port.ts": {
-    "mtime": 1797512966.1072729,
-    "ast_hash": "b14498fcb3c7fbf4268aea252c655ba5",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/user-service/src/infrastructure/config/app.config.ts": {
-    "mtime": 1797512966.1082747,
-    "ast_hash": "f350dddf547513dbaa603c2151918714",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/user-service/src/infrastructure/logger/winston.logger.ts": {
-    "mtime": 1797512966.1092725,
-    "ast_hash": "03bdf4692200c93c46a76479132666e4",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/user-service/src/infrastructure/telemetry/otlp-log.transport.ts": {
-    "mtime": 1797512966.1112738,
-    "ast_hash": "2a96277be123ed603326f591f84381ab",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/user-service/src/infrastructure/telemetry/tracing.ts": {
-    "mtime": 1797512966.1117795,
-    "ast_hash": "a031a55cac3ca8ca3231df0236c3dcd5",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/user-service/src/main.ts": {
-    "mtime": 1797512966.112785,
-    "ast_hash": "cb2c62607c00751ec879b6842b53448e",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/user-service/test/app.e2e-spec.ts": {
-    "mtime": 1797512966.112785,
-    "ast_hash": "909f313d5889be27ac4be4addae4e200",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/user-service/test/jest-e2e.json": {
-    "mtime": 1797512966.1137855,
-    "ast_hash": "707a50895cb1c565825637916e9cf290",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/user-service/test/unit/user.use-cases.spec.ts": {
-    "mtime": 1797512966.1147869,
-    "ast_hash": "7f772332387ff4e776a3c0ad2f7a9680",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/user-service/tsconfig.build.json": {
-    "mtime": 1797512966.1147869,
-    "ast_hash": "d23fc4aff02c91ce9c424c15aea9b49b",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/user-service/tsconfig.json": {
-    "mtime": 1797512966.1157858,
-    "ast_hash": "2d85b41c6bd808bc303274f7ff9b0a1e",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/worker-service/eslint.config.mjs": {
-    "mtime": 1797512966.1212845,
-    "ast_hash": "8744f34bf8b38e3504ce4f17a46ac70c",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/worker-service/nest-cli.json": {
-    "mtime": 1797512966.1212845,
-    "ast_hash": "fa439650fa28a1a7aa8c2b6d81c8cc20",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/worker-service/package.json": {
-    "mtime": 1797512966.1227918,
-    "ast_hash": "451e0157dcc13d52f4577837e7d31240",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/worker-service/src/app.controller.spec.ts": {
-    "mtime": 1797512966.1332462,
-    "ast_hash": "e91fed2ee35431d60d1adbf1d5739b83",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/worker-service/src/app.controller.ts": {
-    "mtime": 1797512966.1337674,
-    "ast_hash": "ae15d1c5a85e6ebfad68b7193766dfb5",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/worker-service/src/app.module.ts": {
-    "mtime": 1797512966.1342945,
-    "ast_hash": "cf789163ebc0c4fd85c544e5c62ec738",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/worker-service/src/app.service.ts": {
-    "mtime": 1797512966.1348228,
-    "ast_hash": "08e985e831bca61f6be89c5c2ecef2fa",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/worker-service/src/main.ts": {
-    "mtime": 1797512966.1457424,
-    "ast_hash": "0fbe42bdb4eff0231b0c148d70a6f734",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/worker-service/test/app.e2e-spec.ts": {
-    "mtime": 1797512966.1457424,
-    "ast_hash": "909f313d5889be27ac4be4addae4e200",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/worker-service/test/jest-e2e.json": {
-    "mtime": 1797512966.1467433,
-    "ast_hash": "707a50895cb1c565825637916e9cf290",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/worker-service/tsconfig.build.json": {
-    "mtime": 1797512966.1467433,
-    "ast_hash": "d23fc4aff02c91ce9c424c15aea9b49b",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/worker-service/tsconfig.json": {
-    "mtime": 1797512966.147744,
-    "ast_hash": "dd5f5641d3ec6e14759ef8d512748b18",
-    "semantic_hash": ""
-  },
   "scripts/test-services-integration.ps1": {
     "mtime": 1797512966.9381287,
     "ast_hash": "02708d2f1c662b5df864247a125cc5ac",
@@ -1474,56 +699,6 @@
     "ast_hash": "fd1d8f8a78e0548002260c02a224e872",
     "semantic_hash": ""
   },
-  "backend-nestjs/auth-service/README.md": {
-    "mtime": 1797512965.9565582,
-    "ast_hash": "1c63261e0c48a9430a1f2dbac237bb07",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/auth-service/pnpm-workspace.yaml": {
-    "mtime": 1797512965.9618511,
-    "ast_hash": "a52e45a7d09ae489d04058d793d8c0e1",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/notification-service/README.md": {
-    "mtime": 1797512966.0127482,
-    "ast_hash": "2ee3fa6846a3b19277eab88769106ac9",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/notification-service/pnpm-workspace.yaml": {
-    "mtime": 1797512966.016482,
-    "ast_hash": "f3625c8584ca6519be5d39a4a9ff371c",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/transaction-service/README.md": {
-    "mtime": 1797512966.0424218,
-    "ast_hash": "2dbfd82ec2ab20de0e436ff7c977e722",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/transaction-service/pnpm-workspace.yaml": {
-    "mtime": 1797512966.0461857,
-    "ast_hash": "f3625c8584ca6519be5d39a4a9ff371c",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/user-service/README.md": {
-    "mtime": 1797512966.086184,
-    "ast_hash": "e24e60e1d352f88c00de25a84f7620f6",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/user-service/pnpm-workspace.yaml": {
-    "mtime": 1797512966.089555,
-    "ast_hash": "f3e419eb5def93b9d173f9211cb9c43b",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/worker-service/README.md": {
-    "mtime": 1797512966.1212845,
-    "ast_hash": "9d00a875e1d7e5dedd504903ac913ae4",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/worker-service/pnpm-workspace.yaml": {
-    "mtime": 1797512966.1238,
-    "ast_hash": "e9c43425f7db1eb659414a2eb62df925",
-    "semantic_hash": ""
-  },
   "import-signoz-dashboards.ps1": {
     "mtime": 1797512966.8536446,
     "ast_hash": "e99ec94c2de03ad7e0dfc8d7f679e24c",
@@ -1532,316 +707,6 @@
   "import-signoz-dashboards.sh": {
     "mtime": 1797512966.8548546,
     "ast_hash": "90c9a83fe12b0bf0a1a6b01d49053cf2",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/notification-service/src/adapters/inbound/kafka/kafka-consumer.service.ts": {
-    "mtime": 1797512966.0191145,
-    "ast_hash": "dbb1adc90b80b079c1f7684a951fc915",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/notification-service/src/adapters/inbound/rest/health.controller.ts": {
-    "mtime": 1797512966.0201526,
-    "ast_hash": "081d52e8f1490c2c5462b4cf17115c0d",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/notification-service/src/adapters/inbound/rest/notification.controller.ts": {
-    "mtime": 1797512966.0211587,
-    "ast_hash": "873ee2be4115989ea120375fe0571a99",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/notification-service/src/adapters/outbound/database/database.module.ts": {
-    "mtime": 1797512966.022159,
-    "ast_hash": "84eaf8ed99d5f766dee368a0e2319e97",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/notification-service/src/adapters/outbound/database/prisma-notification.repository.ts": {
-    "mtime": 1797512966.022159,
-    "ast_hash": "effbb760fec74fb741e4e59784b41292",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/notification-service/src/adapters/outbound/email/email.module.ts": {
-    "mtime": 1797512966.0231588,
-    "ast_hash": "5f7df50392f7d1e2353f90016bf81beb",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/notification-service/src/adapters/outbound/email/nodemailer.adapter.ts": {
-    "mtime": 1797512966.023663,
-    "ast_hash": "a837e80ebe45154575d59e2a260f09cb",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/notification-service/src/application/notification-application.module.ts": {
-    "mtime": 1797512966.0251677,
-    "ast_hash": "8f264896131db2ac9f695ceaeaa29785",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/notification-service/src/application/use-cases/notification.use-cases.ts": {
-    "mtime": 1797512966.0271735,
-    "ast_hash": "ba3864dcb676870d24bd7948d7c49f06",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/notification-service/src/domain/entities/notification.entity.ts": {
-    "mtime": 1797512966.0281744,
-    "ast_hash": "3719800a01be4ba3290467a3007e3234",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/notification-service/src/domain/events/transfer-completed.event.ts": {
-    "mtime": 1797512966.0281744,
-    "ast_hash": "ddb55e9c39b50d695a263b752c900ae6",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/notification-service/src/domain/ports/inbound/notification-service.port.ts": {
-    "mtime": 1797512966.0291746,
-    "ast_hash": "5a6d8e0b7aae7457afee7614259080ce",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/notification-service/src/domain/ports/outbound/email-adapter.port.ts": {
-    "mtime": 1797512966.030176,
-    "ast_hash": "1c6ebcec78c965a94e51e7e6d596b709",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/notification-service/src/domain/ports/outbound/notification-repository.port.ts": {
-    "mtime": 1797512966.031175,
-    "ast_hash": "57207eb09423627a47721f0c01970c29",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/notification-service/src/domain/ports/outbound/user-service-client.port.ts": {
-    "mtime": 1797512966.0317974,
-    "ast_hash": "ec6249d5da46f86cf879052796c52fd3",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/notification-service/src/infrastructure/database/prisma.service.ts": {
-    "mtime": 1797512966.0333354,
-    "ast_hash": "056da7cba33febd8830831c36e72be4a",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/notification-service/src/infrastructure/logger/winston.logger.ts": {
-    "mtime": 1797512966.0343397,
-    "ast_hash": "bb65a4e47b30eeeefb7300cba9b41feb",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/notification-service/src/infrastructure/telemetry/tracing.ts": {
-    "mtime": 1797512966.0363414,
-    "ast_hash": "9250185d29e16b7f625b7b7f7629d41e",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/notification-service/src/adapters/inbound/rest/health.controller.spec.ts": {
-    "mtime": 1797512966.0196385,
-    "ast_hash": "9484d7b9168f13ed1dda5371b0985b6e",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/notification-service/src/adapters/inbound/rest/notification.controller.spec.ts": {
-    "mtime": 1797512966.0201526,
-    "ast_hash": "919064598e755cbf3ba6542964e3a79a",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/notification-service/src/application/use-cases/notification.use-cases.spec.ts": {
-    "mtime": 1797512966.0261745,
-    "ast_hash": "fb2dbffe2a69bca9714b31aa05f0d9e8",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/worker-service/src/adapters/inbound/kafka/kafka-consumer.service.ts": {
-    "mtime": 1797512966.1279712,
-    "ast_hash": "576cec44624159f12841f9104ad67f83",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/worker-service/src/adapters/inbound/rest/health.controller.spec.ts": {
-    "mtime": 1797512966.1284974,
-    "ast_hash": "7506c1d05be7ed79fb7952524a8735c1",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/worker-service/src/adapters/inbound/rest/health.controller.ts": {
-    "mtime": 1797512966.1290345,
-    "ast_hash": "d8b43e888f0e34707a1d6e012e72c44b",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/worker-service/src/adapters/inbound/rest/worker.controller.spec.ts": {
-    "mtime": 1797525166.3124118,
-    "ast_hash": "60b0928635148423438b954c3d56feed",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/worker-service/src/adapters/inbound/rest/worker.controller.ts": {
-    "mtime": 1797525166.3139174,
-    "ast_hash": "e960b5a82a1133ea21dbb0f8b9a4c976",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/worker-service/src/adapters/outbound/database/database.module.ts": {
-    "mtime": 1797512966.1311345,
-    "ast_hash": "cbdfcca48f1141545cb22565dbdfd986",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/worker-service/src/adapters/outbound/database/prisma-worker.repository.ts": {
-    "mtime": 1797512966.1316617,
-    "ast_hash": "c3c9ef44efb777a16825d6ebe0c320de",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/worker-service/src/adapters/outbound/pdf/pdf.module.ts": {
-    "mtime": 1797512966.1321907,
-    "ast_hash": "9a011693ca1671f87cbc6131d9854ae6",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/worker-service/src/adapters/outbound/pdf/pdfkit.adapter.ts": {
-    "mtime": 1797525166.3139174,
-    "ast_hash": "944f193774fc6de989d29449c3b8fc50",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/worker-service/src/application/use-cases/worker.use-cases.spec.ts": {
-    "mtime": 1797525166.3149233,
-    "ast_hash": "0b03fc9ca1eea670f189b9da1a37008f",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/worker-service/src/application/use-cases/worker.use-cases.ts": {
-    "mtime": 1797525166.3149233,
-    "ast_hash": "a09e84511bffadbddb04c1b76739add2",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/worker-service/src/application/worker-application.module.ts": {
-    "mtime": 1797512966.136884,
-    "ast_hash": "89acebbffee07e4a2d8175ea855d5827",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/worker-service/src/domain/entities/audit-log.entity.ts": {
-    "mtime": 1797512966.137884,
-    "ast_hash": "29d76b733b78db833fa14a4edb4df301",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/worker-service/src/domain/entities/statement-job.entity.ts": {
-    "mtime": 1797512966.137884,
-    "ast_hash": "1089706a76511e020809b50b8a849134",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/worker-service/src/domain/entities/transfer-event.dto.ts": {
-    "mtime": 1797512966.137884,
-    "ast_hash": "4276a15e3f35de1e62b25e5fa613b8c8",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/worker-service/src/domain/ports/pdf-generator.port.ts": {
-    "mtime": 1797525166.3164291,
-    "ast_hash": "9a361d93094df0d513514dda3ff322aa",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/worker-service/src/domain/ports/worker-repository.port.ts": {
-    "mtime": 1797512966.1395721,
-    "ast_hash": "85e7604e699c08be7669bc2ab2f9d390",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/worker-service/src/domain/ports/worker-service.port.ts": {
-    "mtime": 1797525166.3164291,
-    "ast_hash": "ae10ac43c28a32377267f37026f58c28",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/worker-service/src/infrastructure/database/prisma.service.ts": {
-    "mtime": 1797512966.1415813,
-    "ast_hash": "e3eb3953bd5fef8671550dff188c91bc",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/worker-service/src/infrastructure/logging/otel-winston.logger.ts": {
-    "mtime": 1797512966.1415813,
-    "ast_hash": "4ff9fd74fc1eec0f7b8323f83774a799",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/worker-service/src/infrastructure/telemetry/tracing.ts": {
-    "mtime": 1797512966.1447423,
-    "ast_hash": "9f3fba1fdf65f8eb55cd586da03117fc",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/auth-service/src/adapters/inbound/rest/health.controller.ts": {
-    "mtime": 1797512965.976397,
-    "ast_hash": "4bb2c34c4f3b545057b1a018c2b9138d",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/auth-service/src/adapters/outbound/trpc/user-profile-trpc.client.ts": {
-    "mtime": 1797512965.9860735,
-    "ast_hash": "650fdfbd2fd307714ca57b8da302883e",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/notification-service/src/adapters/outbound/trpc/user-service.trpc-adapter.ts": {
-    "mtime": 1797512966.023663,
-    "ast_hash": "3e6219fd4c6003a740b45ab0b6239c4b",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/notification-service/src/adapters/outbound/trpc/user-trpc-client.module.ts": {
-    "mtime": 1797512966.023663,
-    "ast_hash": "7553d7e486bf445bd28e947ea5964178",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/transaction-service/src/adapters/outbound/trpc/user-service.trpc-adapter.ts": {
-    "mtime": 1797512966.0582986,
-    "ast_hash": "c7f233b7f9c79e576c8a0bf1e875a8a0",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/transaction-service/src/adapters/outbound/trpc/user-trpc-client.module.ts": {
-    "mtime": 1797512966.0593047,
-    "ast_hash": "e36ea473572b595d2bcc2f40c58ab533",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/transaction-service/src/application/commands/transfer-money.command.ts": {
-    "mtime": 1797525166.3068242,
-    "ast_hash": "b86311098cb62d6039715e7d508d8fe9",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/transaction-service/src/application/commands/transfer-money.handler.ts": {
-    "mtime": 1797525166.307346,
-    "ast_hash": "51b5f4f7a9b0421f6e0230df8f53bbc3",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/transaction-service/src/application/queries/get-transaction-history.handler.ts": {
-    "mtime": 1797512966.063305,
-    "ast_hash": "14c610f5c665fdecb1d3186e5acdae8b",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/transaction-service/src/application/queries/get-transaction-history.query.ts": {
-    "mtime": 1797512966.0643044,
-    "ast_hash": "b08c5c759ce65890e55192f709576697",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/transaction-service/src/application/use-cases/concurrency.spec.ts": {
-    "mtime": 1797512966.0653045,
-    "ast_hash": "8ffdc1d2daed95fe32d9a4f5d698359c",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/transaction-service/src/domain/events/transfer-completed.event.ts": {
-    "mtime": 1797512966.069311,
-    "ast_hash": "4f353998124df6bb2da8f506f1dffddb",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/transaction-service/src/domain/value-objects/money.vo.ts": {
-    "mtime": 1797512966.0733094,
-    "ast_hash": "2124787dfb1c048c8e5a367e793e67e4",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/transaction-service/src/domain/value-objects/user-id.vo.ts": {
-    "mtime": 1797512966.0733094,
-    "ast_hash": "eabd24a902cda68ad16c2ee4a0b31db1",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/transaction-service/src/infrastructure/outbox/outbox-publisher.service.ts": {
-    "mtime": 1797512966.0766509,
-    "ast_hash": "0825c877aca99fcc26961e53b60d98bc",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/transaction-service/src/infrastructure/outbox/outbox.service.ts": {
-    "mtime": 1797525166.311411,
-    "ast_hash": "9cabc856ca00392c481e1d3234bb3eff",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/transaction-service/test/concurrency.spec.ts": {
-    "mtime": 1797512966.0797446,
-    "ast_hash": "5dbe3e6c3394389c7af0ab749ee67624",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/user-service/src/adapters/inbound/rest/dto/update-settings.dto.ts": {
-    "mtime": 1797512966.094895,
-    "ast_hash": "85aa2e65534b1ddfbde7b3f0e5e4058f",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/user-service/src/adapters/inbound/rest/health.controller.ts": {
-    "mtime": 1797512966.094895,
-    "ast_hash": "bb9e22f511e9a949ab564300ecfb7742",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/user-service/src/adapters/inbound/trpc/user-trpc.router.ts": {
-    "mtime": 1797512966.0971615,
-    "ast_hash": "3f04ad31ae86c6d19abff47eb4d649b9",
     "semantic_hash": ""
   },
   "scripts/baseline-test.js": {
@@ -2077,46 +942,6 @@
   "k8s/08-restore-job-template.yaml": {
     "mtime": 1797512966.877524,
     "ast_hash": "d410aafaf6a7d310e4d1b70ca0dc10a2",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/notification-service/src/infrastructure/telemetry/index.ts": {
-    "mtime": 1797512966.0353415,
-    "ast_hash": "87ccbd93b5a1f961fb6b7b7e74d57ca6",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/notification-service/src/infrastructure/telemetry/logger.config.ts": {
-    "mtime": 1797512966.0353415,
-    "ast_hash": "d5bcd49abc38c6046d279422b34b274f",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/transaction-service/src/infrastructure/telemetry/index.ts": {
-    "mtime": 1797512966.078206,
-    "ast_hash": "87ccbd93b5a1f961fb6b7b7e74d57ca6",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/transaction-service/src/infrastructure/telemetry/logger.config.ts": {
-    "mtime": 1797512966.078206,
-    "ast_hash": "9ad355c9c398cda8345bd1198b97dc91",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/user-service/src/infrastructure/telemetry/index.ts": {
-    "mtime": 1797512966.1102726,
-    "ast_hash": "87ccbd93b5a1f961fb6b7b7e74d57ca6",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/user-service/src/infrastructure/telemetry/logger.config.ts": {
-    "mtime": 1797512966.1102726,
-    "ast_hash": "ed8d4875372be671d8ce7c51fb354225",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/worker-service/src/infrastructure/telemetry/index.ts": {
-    "mtime": 1797512966.1427422,
-    "ast_hash": "87ccbd93b5a1f961fb6b7b7e74d57ca6",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/worker-service/src/infrastructure/telemetry/logger.config.ts": {
-    "mtime": 1797512966.1447423,
-    "ast_hash": "14296255304f8dde01e407116252d12f",
     "semantic_hash": ""
   },
   "docs/database.md": {
@@ -2604,11 +1429,6 @@
     "ast_hash": "001f5bde888265aff46dcd5207bf6cc1",
     "semantic_hash": ""
   },
-  "backend-nestjs/auth-service/src/adapters/inbound/rest/health.controller.spec.ts": {
-    "mtime": 1797512965.9753976,
-    "ast_hash": "c2878f1fb9a76c83247968019b075f84",
-    "semantic_hash": ""
-  },
   "release-please-config.json": {
     "mtime": 1797512966.9161787,
     "ast_hash": "aee85fdc3c626a6b007aeea1c1bb2f8f",
@@ -2684,21 +1504,6 @@
     "ast_hash": "fe0366e9cca869e526551b8efcb6ce76",
     "semantic_hash": ""
   },
-  "backend-nestjs/notification-service/src/app.module.ts": {
-    "mtime": 1797512966.0251677,
-    "ast_hash": "1578886054425f0bbcd8d9421162c913",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/transaction-service/src/adapters/inbound/rest/health.controller.spec.ts": {
-    "mtime": 1797512966.0502832,
-    "ast_hash": "ae8a4f844ae947fa4b7e5cd6a9477745",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/user-service/src/adapters/inbound/rest/health.controller.spec.ts": {
-    "mtime": 1797512966.094895,
-    "ast_hash": "8542e2170a2bc7b1153b5ecf4c038b65",
-    "semantic_hash": ""
-  },
   ".agents/skills/harness-creator/evals/evals.json": {
     "mtime": 1797512965.8915033,
     "ast_hash": "98c7223b469c645d45161f9c03c61780",
@@ -2745,13 +1550,13 @@
     "semantic_hash": ""
   },
   "feature_list.json": {
-    "mtime": 1797640721.1291604,
-    "ast_hash": "c4d8af80b84b2e9b1bc15a751a3afe89",
+    "mtime": 1797641040.4397962,
+    "ast_hash": "359f21e69ae9e4bf3b8c78151d9610f4",
     "semantic_hash": ""
   },
   "init.sh": {
-    "mtime": 1797601306.3433516,
-    "ast_hash": "914f31a72ea342857f274fc13a07015f",
+    "mtime": 1797640984.4350002,
+    "ast_hash": "587ec81e3191f32f54fee4cb5116171f",
     "semantic_hash": ""
   },
   ".agents/skills/harness-creator/README-HI.md": {
@@ -2830,33 +1635,8 @@
     "semantic_hash": ""
   },
   "AGENTS.md": {
-    "mtime": 1797601024.649579,
-    "ast_hash": "788884851fef3888be01dca79cdeb793",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/auth-service/CHANGELOG.md": {
-    "mtime": 1797512965.955517,
-    "ast_hash": "fa508452cf54170385f7c3bac49a1db5",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/notification-service/CHANGELOG.md": {
-    "mtime": 1797512966.0116906,
-    "ast_hash": "84a1670ac8b527abee3fb4ac0d3f24d9",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/transaction-service/CHANGELOG.md": {
-    "mtime": 1797512966.041891,
-    "ast_hash": "dbf1e24d9f5098935c4d229b66aeb32d",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/user-service/CHANGELOG.md": {
-    "mtime": 1797512966.085146,
-    "ast_hash": "6b5b426c593dca5feae23ba2178a1037",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/worker-service/CHANGELOG.md": {
-    "mtime": 1797512966.1202857,
-    "ast_hash": "0a7b349e8b552ca8ea45574da167d9c3",
+    "mtime": 1797641040.2618892,
+    "ast_hash": "0646b00ffe52703a1098979d9a9381bb",
     "semantic_hash": ""
   },
   "frontend/CHANGELOG.md": {
@@ -2870,43 +1650,13 @@
     "semantic_hash": ""
   },
   "progress.md": {
-    "mtime": 1797640721.2837524,
-    "ast_hash": "8b8508a959e78fffc3d33ceb127b08fd",
+    "mtime": 1797641051.8754804,
+    "ast_hash": "104269df6e500d595bc37a32d62b4e1e",
     "semantic_hash": ""
   },
   "session-handoff.md": {
-    "mtime": 1797640721.4257872,
-    "ast_hash": "64d6a0168222129c25284283ccc3fdfb",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/auth-service/src/adapters/inbound/rest/decorators/roles.decorator.ts": {
-    "mtime": 1797512965.9663975,
-    "ast_hash": "6ecfd73c2d7490b4a9b3192a8d31d310",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/auth-service/src/adapters/inbound/rest/dto/refresh-token.request.dto.ts": {
-    "mtime": 1797512965.9703999,
-    "ast_hash": "04c290dfc24093c9c9b184a3b715a7ec",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/auth-service/src/adapters/inbound/rest/guards/roles.guard.ts": {
-    "mtime": 1797512965.9753976,
-    "ast_hash": "021420de0108d3ae3c153fb3c00d243e",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/auth-service/src/adapters/outbound/kafka/kafka-security-alert.adapter.ts": {
-    "mtime": 1797512965.9809024,
-    "ast_hash": "86d4b23df8077ba6c29d0aff9f1193cd",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/auth-service/src/domain/ports/outbound/security-alert.port.ts": {
-    "mtime": 1797512965.9956074,
-    "ast_hash": "327314d01d231491aa207056509f9b6d",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/auth-service/test/unit/auth.security.spec.ts": {
-    "mtime": 1797512966.0061984,
-    "ast_hash": "dbd67910356c47df12d4bf4c5cce888a",
+    "mtime": 1797641052.052519,
+    "ast_hash": "32ffdb8787956e52e314ca066c14d85e",
     "semantic_hash": ""
   },
   ".agents/skills/golang-benchmark/evals/evals.json": {
@@ -3262,26 +2012,6 @@
   "backend-go/pkg/telemetry/telemetry_test.go": {
     "mtime": 1797601188.4517498,
     "ast_hash": "3bdc6e29babee1bfe05aa3d914c2e15c",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/transaction-service/src/adapters/inbound/rest/dto/qr-intent.dto.ts": {
-    "mtime": 1797525166.3000042,
-    "ast_hash": "8eb9bf3a7d6d1c0aaa78cd38a4f7a80f",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/transaction-service/src/adapters/outbound/redis/qr-intent.service.spec.ts": {
-    "mtime": 1797525166.305264,
-    "ast_hash": "ddcc1918e20072e0a2f72325df76e1bc",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/transaction-service/src/adapters/outbound/redis/qr-intent.service.ts": {
-    "mtime": 1797525166.3057797,
-    "ast_hash": "b5170ee6e2ae8ef91341f44d8a23c21f",
-    "semantic_hash": ""
-  },
-  "backend-nestjs/transaction-service/src/infrastructure/outbox/outbox.service.spec.ts": {
-    "mtime": 1797525166.311411,
-    "ast_hash": "abe4aea9d05e7e46a97db921c34ecf1d",
     "semantic_hash": ""
   },
   ".agents/skills/golang-benchmark/SKILL.md": {
@@ -4967,6 +3697,1276 @@
   "backend-go/transaction-service/README.md": {
     "mtime": 1797640665.9974597,
     "ast_hash": "3882cf96b78f7a3fb7dc5740868abaa6",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/auth-service/eslint.config.mjs": {
+    "mtime": 1797641039.7382047,
+    "ast_hash": "8744f34bf8b38e3504ce4f17a46ac70c",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/auth-service/nest-cli.json": {
+    "mtime": 1797641039.7387395,
+    "ast_hash": "fa439650fa28a1a7aa8c2b6d81c8cc20",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/auth-service/package.json": {
+    "mtime": 1797641039.739285,
+    "ast_hash": "6edab3156af1dfda8e6f7ada75dd3762",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/auth-service/skills-lock.json": {
+    "mtime": 1797641039.7459617,
+    "ast_hash": "6656684c17f8ec22ee5f9c1c58965df6",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/auth-service/src/adapters/inbound/index.ts": {
+    "mtime": 1797641039.7482152,
+    "ast_hash": "e66738b0f52319ad6870eaddcd8cb6ea",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/auth-service/src/adapters/inbound/rest/auth.controller.ts": {
+    "mtime": 1797641039.749774,
+    "ast_hash": "5c7384376ae05ff0aab963d26f325f4e",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/auth-service/src/adapters/inbound/rest/decorators/roles.decorator.ts": {
+    "mtime": 1797641039.7503798,
+    "ast_hash": "6ecfd73c2d7490b4a9b3192a8d31d310",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/auth-service/src/adapters/inbound/rest/dto/auth.response.dto.ts": {
+    "mtime": 1797641039.7519565,
+    "ast_hash": "613ec8c38fb8579ef4228198f780f279",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/auth-service/src/adapters/inbound/rest/dto/change-password.request.dto.ts": {
+    "mtime": 1797641039.7524834,
+    "ast_hash": "3557273f197e13972861b3128b57facf",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/auth-service/src/adapters/inbound/rest/dto/index.ts": {
+    "mtime": 1797641039.7530022,
+    "ast_hash": "ced259f35db19194cd7439be775017d7",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/auth-service/src/adapters/inbound/rest/dto/login.request.dto.ts": {
+    "mtime": 1797641039.7540665,
+    "ast_hash": "8ca428f8aa08982adc8d1888cccc17ba",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/auth-service/src/adapters/inbound/rest/dto/refresh-token.request.dto.ts": {
+    "mtime": 1797641039.7546003,
+    "ast_hash": "04c290dfc24093c9c9b184a3b715a7ec",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/auth-service/src/adapters/inbound/rest/dto/register.request.dto.ts": {
+    "mtime": 1797641039.7551353,
+    "ast_hash": "93245343ae930e0a71f1bc718570dcd0",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/auth-service/src/adapters/inbound/rest/dto/totp-setup.response.dto.ts": {
+    "mtime": 1797641039.755661,
+    "ast_hash": "f976c61f939b471c215e15f3f3ad0824",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/auth-service/src/adapters/inbound/rest/dto/totp-verify.request.dto.ts": {
+    "mtime": 1797641039.756192,
+    "ast_hash": "c43fdb5c7ca0bd3148d94ad2616fb2f9",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/auth-service/src/adapters/inbound/rest/filters/global-exception.filter.ts": {
+    "mtime": 1797641039.7572439,
+    "ast_hash": "aa4674077fa8c1e5bd254bfd80b6165f",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/auth-service/src/adapters/inbound/rest/guards/index.ts": {
+    "mtime": 1797641039.758833,
+    "ast_hash": "c5e65f8a2ece01e9f301cc607db72ded",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/auth-service/src/adapters/inbound/rest/guards/jwt-auth.guard.ts": {
+    "mtime": 1797641039.7593644,
+    "ast_hash": "cca5b1ef3d1895320a2f3a9e125421d7",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/auth-service/src/adapters/inbound/rest/guards/roles.guard.ts": {
+    "mtime": 1797641039.7593644,
+    "ast_hash": "021420de0108d3ae3c153fb3c00d243e",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/auth-service/src/adapters/inbound/rest/health.controller.spec.ts": {
+    "mtime": 1797641039.760883,
+    "ast_hash": "c2878f1fb9a76c83247968019b075f84",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/auth-service/src/adapters/inbound/rest/health.controller.ts": {
+    "mtime": 1797641039.760883,
+    "ast_hash": "4bb2c34c4f3b545057b1a018c2b9138d",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/auth-service/src/adapters/inbound/rest/index.ts": {
+    "mtime": 1797641039.7618923,
+    "ast_hash": "fe637e48d05ff8165c55519b88cc5d75",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/auth-service/src/adapters/index.ts": {
+    "mtime": 1797641039.7618923,
+    "ast_hash": "a0bd4c89197a645ee08750d8b3c824ca",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/auth-service/src/adapters/outbound/email/index.ts": {
+    "mtime": 1797641039.7628908,
+    "ast_hash": "3caf68012eec9981674beb46c3eeb997",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/auth-service/src/adapters/outbound/email/nodemailer-email.adapter.ts": {
+    "mtime": 1797641039.7638917,
+    "ast_hash": "ababac9e42d139a95c2ca422b7697ee1",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/auth-service/src/adapters/outbound/http/index.ts": {
+    "mtime": 1797641039.7648902,
+    "ast_hash": "8d260b199f56b1a024390d39ac70d1fd",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/auth-service/src/adapters/outbound/http/user-profile-http.client.ts": {
+    "mtime": 1797641039.7648902,
+    "ast_hash": "8098d4c764397b060abd885603769d7d",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/auth-service/src/adapters/outbound/index.ts": {
+    "mtime": 1797641039.7663958,
+    "ast_hash": "3ce5dae29066199722e0be88a793558e",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/auth-service/src/adapters/outbound/kafka/kafka-security-alert.adapter.ts": {
+    "mtime": 1797641039.7674036,
+    "ast_hash": "86d4b23df8077ba6c29d0aff9f1193cd",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/auth-service/src/adapters/outbound/persistence/index.ts": {
+    "mtime": 1797641039.7674036,
+    "ast_hash": "f6c15f646840f1fe72a5bcd975705dcd",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/auth-service/src/adapters/outbound/persistence/prisma-user.repository.ts": {
+    "mtime": 1797641039.7684069,
+    "ast_hash": "f8d3a31854f56f418313abb0c0776921",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/auth-service/src/adapters/outbound/persistence/prisma.module.ts": {
+    "mtime": 1797641039.769403,
+    "ast_hash": "b115a4ce83db1ebdcea62aa8c8e2d003",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/auth-service/src/adapters/outbound/persistence/prisma.service.ts": {
+    "mtime": 1797641039.770402,
+    "ast_hash": "5ef4fc79cbf6f7d97a7c706616849863",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/auth-service/src/adapters/outbound/redis/index.ts": {
+    "mtime": 1797641039.7714064,
+    "ast_hash": "3a3491c49053e8bd3ec9911475a1d11c",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/auth-service/src/adapters/outbound/redis/redis-token-blacklist.adapter.ts": {
+    "mtime": 1797641039.7714064,
+    "ast_hash": "83d6697cc21f848e780dd77bea9aae3d",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/auth-service/src/adapters/outbound/redis/redis.module.ts": {
+    "mtime": 1797641039.7724023,
+    "ast_hash": "6b29e12b1f2391ec59d44116162ad775",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/auth-service/src/adapters/outbound/trpc/user-profile-trpc.client.ts": {
+    "mtime": 1797641039.7734022,
+    "ast_hash": "650fdfbd2fd307714ca57b8da302883e",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/auth-service/src/app.controller.spec.ts": {
+    "mtime": 1797641039.7734022,
+    "ast_hash": "e91fed2ee35431d60d1adbf1d5739b83",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/auth-service/src/app.controller.ts": {
+    "mtime": 1797641039.7744021,
+    "ast_hash": "1123fb787d7791e5fa9687e9c696ed3b",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/auth-service/src/app.module.ts": {
+    "mtime": 1797641039.7744021,
+    "ast_hash": "9c3ff9aa074ed15cf324976efd4effd3",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/auth-service/src/app.service.ts": {
+    "mtime": 1797641039.7754014,
+    "ast_hash": "08e985e831bca61f6be89c5c2ecef2fa",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/auth-service/src/application/index.ts": {
+    "mtime": 1797641039.7764034,
+    "ast_hash": "5187c00f539cc1e419c2c2d803a23e14",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/auth-service/src/application/use-cases/auth.use-cases.ts": {
+    "mtime": 1797641039.7774057,
+    "ast_hash": "00f9bf09440af5b2c4907d5c06be492b",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/auth-service/src/application/use-cases/index.ts": {
+    "mtime": 1797641039.7784042,
+    "ast_hash": "c54a458a3e16d37d03c4a06fd7979280",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/auth-service/src/auth.module.ts": {
+    "mtime": 1797641039.7784042,
+    "ast_hash": "e828003c094e4d4cbd5ae9aced6b4195",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/auth-service/src/domain/entities/index.ts": {
+    "mtime": 1797641039.779912,
+    "ast_hash": "4edeba1e93ddb5ee57fb33b9ce454a72",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/auth-service/src/domain/entities/user.entity.ts": {
+    "mtime": 1797641039.7809217,
+    "ast_hash": "435ea9a5bc069aadb71df38eecb27f16",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/auth-service/src/domain/index.ts": {
+    "mtime": 1797641039.78143,
+    "ast_hash": "5e856f020fd25b229854b3b85eb2251d",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/auth-service/src/domain/ports/inbound/auth.service.port.ts": {
+    "mtime": 1797641039.7829359,
+    "ast_hash": "d0c870ad2139d34e6befd8e835ec3479",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/auth-service/src/domain/ports/inbound/index.ts": {
+    "mtime": 1797641039.7834516,
+    "ast_hash": "a2ff59d937a99f1419f78a0566fa1ad2",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/auth-service/src/domain/ports/index.ts": {
+    "mtime": 1797641039.7834516,
+    "ast_hash": "a0bd4c89197a645ee08750d8b3c824ca",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/auth-service/src/domain/ports/outbound/cache.service.port.ts": {
+    "mtime": 1797641039.7844586,
+    "ast_hash": "32f5b7aa2c800c17782dbdd4eaac69b5",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/auth-service/src/domain/ports/outbound/email.service.port.ts": {
+    "mtime": 1797641039.7844586,
+    "ast_hash": "81f133a7f13934edd0e71de4d4842fc4",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/auth-service/src/domain/ports/outbound/index.ts": {
+    "mtime": 1797641039.785458,
+    "ast_hash": "ffa3758497a51014d439498f9fd5feea",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/auth-service/src/domain/ports/outbound/security-alert.port.ts": {
+    "mtime": 1797641039.7865512,
+    "ast_hash": "327314d01d231491aa207056509f9b6d",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/auth-service/src/domain/ports/outbound/token.service.port.ts": {
+    "mtime": 1797641039.7865512,
+    "ast_hash": "e2e702898d15509e28ca89aee2f8d9f1",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/auth-service/src/domain/ports/outbound/user-profile.client.port.ts": {
+    "mtime": 1797641039.7874591,
+    "ast_hash": "05f7e819c49e1cb9e637a61530c202b2",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/auth-service/src/domain/ports/outbound/user.repository.port.ts": {
+    "mtime": 1797641039.7874591,
+    "ast_hash": "e6c6ee8e0d793712829a549e03fcb2cf",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/auth-service/src/domain/value-objects/email.vo.ts": {
+    "mtime": 1797641039.7884586,
+    "ast_hash": "4d25bc286499876c14f89d7d16750cca",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/auth-service/src/domain/value-objects/index.ts": {
+    "mtime": 1797641039.7884586,
+    "ast_hash": "c741cbb5d5d2ad38c05c17137d042ae8",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/auth-service/src/infrastructure/config/app.config.ts": {
+    "mtime": 1797641039.79046,
+    "ast_hash": "12afe36840a1fda70d690cb8d44a6e35",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/auth-service/src/infrastructure/config/env.validation.ts": {
+    "mtime": 1797641039.7916899,
+    "ast_hash": "c61245db599d833bd6d355b5532131fe",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/auth-service/src/infrastructure/config/index.ts": {
+    "mtime": 1797641039.7916899,
+    "ast_hash": "c965ab2ac541b8a69aee5997a7fd28c6",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/auth-service/src/infrastructure/index.ts": {
+    "mtime": 1797641039.7926996,
+    "ast_hash": "32a079a6244477f2ef02155937260d4b",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/auth-service/src/infrastructure/security/index.ts": {
+    "mtime": 1797641039.794208,
+    "ast_hash": "c6e270e70a910d1a152b05b1e3457312",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/auth-service/src/infrastructure/security/jwt.util.ts": {
+    "mtime": 1797641039.795215,
+    "ast_hash": "3d6dde8c8876d653876341ed3f1e554f",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/auth-service/src/infrastructure/security/totp.util.ts": {
+    "mtime": 1797641039.795215,
+    "ast_hash": "63f45823d13d58d186485322d836e0c7",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/auth-service/src/infrastructure/telemetry/index.ts": {
+    "mtime": 1797641039.796218,
+    "ast_hash": "87ccbd93b5a1f961fb6b7b7e74d57ca6",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/auth-service/src/infrastructure/telemetry/logger.config.ts": {
+    "mtime": 1797641039.797215,
+    "ast_hash": "986eea67cea0cb4bd19a1877f2be0485",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/auth-service/src/infrastructure/telemetry/otlp-log.transport.ts": {
+    "mtime": 1797641039.7982163,
+    "ast_hash": "a4adc295eacd5478166fa953212b9cd2",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/auth-service/src/infrastructure/telemetry/tracing.ts": {
+    "mtime": 1797641039.7982163,
+    "ast_hash": "75ed1e7c0148cf7d91ab00e1a511e89a",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/auth-service/src/main.ts": {
+    "mtime": 1797641039.7997267,
+    "ast_hash": "0ad95b2bfec8114111fac3016d84c236",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/auth-service/test/app.e2e-spec.ts": {
+    "mtime": 1797641039.8007367,
+    "ast_hash": "909f313d5889be27ac4be4addae4e200",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/auth-service/test/jest-e2e.json": {
+    "mtime": 1797641039.8017392,
+    "ast_hash": "707a50895cb1c565825637916e9cf290",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/auth-service/test/unit/auth.security.spec.ts": {
+    "mtime": 1797641039.8027372,
+    "ast_hash": "dbd67910356c47df12d4bf4c5cce888a",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/auth-service/test/unit/totp.util.spec.ts": {
+    "mtime": 1797641039.8027372,
+    "ast_hash": "ff3c7429d759c53728b7ed6a74f43c93",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/auth-service/test/unit/user.entity.spec.ts": {
+    "mtime": 1797641039.8037372,
+    "ast_hash": "eda014612ae40a0e7e7e579009445932",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/auth-service/tsconfig.build.json": {
+    "mtime": 1797641039.8047395,
+    "ast_hash": "d23fc4aff02c91ce9c424c15aea9b49b",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/auth-service/tsconfig.json": {
+    "mtime": 1797641039.8047395,
+    "ast_hash": "dd5f5641d3ec6e14759ef8d512748b18",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/notification-service/eslint.config.mjs": {
+    "mtime": 1797641039.8124547,
+    "ast_hash": "8744f34bf8b38e3504ce4f17a46ac70c",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/notification-service/nest-cli.json": {
+    "mtime": 1797641039.8124547,
+    "ast_hash": "2e26788f85e894b076e77a54c29423c9",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/notification-service/package.json": {
+    "mtime": 1797641039.813966,
+    "ast_hash": "d7496d6b1c1f8e4f457aecf33b365712",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/notification-service/src/adapters/inbound/kafka/kafka-consumer.service.ts": {
+    "mtime": 1797641039.8199763,
+    "ast_hash": "dbb1adc90b80b079c1f7684a951fc915",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/notification-service/src/adapters/inbound/rest/health.controller.spec.ts": {
+    "mtime": 1797641039.8209748,
+    "ast_hash": "9484d7b9168f13ed1dda5371b0985b6e",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/notification-service/src/adapters/inbound/rest/health.controller.ts": {
+    "mtime": 1797641039.8219743,
+    "ast_hash": "081d52e8f1490c2c5462b4cf17115c0d",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/notification-service/src/adapters/inbound/rest/notification.controller.spec.ts": {
+    "mtime": 1797641039.8229725,
+    "ast_hash": "919064598e755cbf3ba6542964e3a79a",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/notification-service/src/adapters/inbound/rest/notification.controller.ts": {
+    "mtime": 1797641039.8229725,
+    "ast_hash": "873ee2be4115989ea120375fe0571a99",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/notification-service/src/adapters/outbound/database/database.module.ts": {
+    "mtime": 1797641039.8239727,
+    "ast_hash": "84eaf8ed99d5f766dee368a0e2319e97",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/notification-service/src/adapters/outbound/database/prisma-notification.repository.ts": {
+    "mtime": 1797641039.8252358,
+    "ast_hash": "effbb760fec74fb741e4e59784b41292",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/notification-service/src/adapters/outbound/email/email.module.ts": {
+    "mtime": 1797641039.8262396,
+    "ast_hash": "5f7df50392f7d1e2353f90016bf81beb",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/notification-service/src/adapters/outbound/email/nodemailer.adapter.ts": {
+    "mtime": 1797641039.8262396,
+    "ast_hash": "a837e80ebe45154575d59e2a260f09cb",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/notification-service/src/adapters/outbound/trpc/user-service.trpc-adapter.ts": {
+    "mtime": 1797641039.8287544,
+    "ast_hash": "3e6219fd4c6003a740b45ab0b6239c4b",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/notification-service/src/adapters/outbound/trpc/user-trpc-client.module.ts": {
+    "mtime": 1797641039.8291879,
+    "ast_hash": "7553d7e486bf445bd28e947ea5964178",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/notification-service/src/app.module.ts": {
+    "mtime": 1797641039.8297548,
+    "ast_hash": "1578886054425f0bbcd8d9421162c913",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/notification-service/src/application/notification-application.module.ts": {
+    "mtime": 1797641039.8297548,
+    "ast_hash": "8f264896131db2ac9f695ceaeaa29785",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/notification-service/src/application/use-cases/notification.use-cases.spec.ts": {
+    "mtime": 1797641039.8312607,
+    "ast_hash": "fb2dbffe2a69bca9714b31aa05f0d9e8",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/notification-service/src/application/use-cases/notification.use-cases.ts": {
+    "mtime": 1797641039.832269,
+    "ast_hash": "ba3864dcb676870d24bd7948d7c49f06",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/notification-service/src/domain/entities/notification.entity.ts": {
+    "mtime": 1797641039.8327754,
+    "ast_hash": "3719800a01be4ba3290467a3007e3234",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/notification-service/src/domain/events/transfer-completed.event.ts": {
+    "mtime": 1797641039.8337822,
+    "ast_hash": "ddb55e9c39b50d695a263b752c900ae6",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/notification-service/src/domain/ports/inbound/notification-service.port.ts": {
+    "mtime": 1797641039.8347821,
+    "ast_hash": "5a6d8e0b7aae7457afee7614259080ce",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/notification-service/src/domain/ports/outbound/email-adapter.port.ts": {
+    "mtime": 1797641039.835782,
+    "ast_hash": "1c6ebcec78c965a94e51e7e6d596b709",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/notification-service/src/domain/ports/outbound/notification-repository.port.ts": {
+    "mtime": 1797641039.8367822,
+    "ast_hash": "57207eb09423627a47721f0c01970c29",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/notification-service/src/domain/ports/outbound/user-service-client.port.ts": {
+    "mtime": 1797641039.8377812,
+    "ast_hash": "ec6249d5da46f86cf879052796c52fd3",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/notification-service/src/infrastructure/database/prisma.service.ts": {
+    "mtime": 1797641039.8387823,
+    "ast_hash": "056da7cba33febd8830831c36e72be4a",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/notification-service/src/infrastructure/logger/winston.logger.ts": {
+    "mtime": 1797641039.8397822,
+    "ast_hash": "bb65a4e47b30eeeefb7300cba9b41feb",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/notification-service/src/infrastructure/telemetry/index.ts": {
+    "mtime": 1797641039.840782,
+    "ast_hash": "87ccbd93b5a1f961fb6b7b7e74d57ca6",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/notification-service/src/infrastructure/telemetry/logger.config.ts": {
+    "mtime": 1797641039.841287,
+    "ast_hash": "d5bcd49abc38c6046d279422b34b274f",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/notification-service/src/infrastructure/telemetry/tracing.ts": {
+    "mtime": 1797641039.841287,
+    "ast_hash": "9250185d29e16b7f625b7b7f7629d41e",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/notification-service/src/main.ts": {
+    "mtime": 1797641039.8422942,
+    "ast_hash": "4d02af421b72e82d4003513c57d4d265",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/notification-service/test/app.e2e-spec.ts": {
+    "mtime": 1797641039.8438015,
+    "ast_hash": "909f313d5889be27ac4be4addae4e200",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/notification-service/test/jest-e2e.json": {
+    "mtime": 1797641039.8443232,
+    "ast_hash": "707a50895cb1c565825637916e9cf290",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/notification-service/tsconfig.build.json": {
+    "mtime": 1797641039.8443232,
+    "ast_hash": "d23fc4aff02c91ce9c424c15aea9b49b",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/notification-service/tsconfig.json": {
+    "mtime": 1797641039.8443232,
+    "ast_hash": "dd5f5641d3ec6e14759ef8d512748b18",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/transaction-service/eslint.config.mjs": {
+    "mtime": 1797641039.850843,
+    "ast_hash": "8744f34bf8b38e3504ce4f17a46ac70c",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/transaction-service/nest-cli.json": {
+    "mtime": 1797641039.8518434,
+    "ast_hash": "dfc7363585fe505d14de448fc9addb92",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/transaction-service/package.json": {
+    "mtime": 1797641039.8518434,
+    "ast_hash": "c87a7c6f23c99ece3f5d94bc3812f3f2",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/transaction-service/src/adapters/inbound/rest/dto/money-request.dto.ts": {
+    "mtime": 1797641039.8573494,
+    "ast_hash": "f697740bd91406681eb53115feb3cde8",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/transaction-service/src/adapters/inbound/rest/dto/qr-intent.dto.ts": {
+    "mtime": 1797641039.8579464,
+    "ast_hash": "8eb9bf3a7d6d1c0aaa78cd38a4f7a80f",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/transaction-service/src/adapters/inbound/rest/dto/transfer-request.dto.ts": {
+    "mtime": 1797641039.8589516,
+    "ast_hash": "fbc8a93a62371f6d55a9c70933c7527e",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/transaction-service/src/adapters/inbound/rest/dto/transfer-response.dto.ts": {
+    "mtime": 1797641039.859956,
+    "ast_hash": "cee6c1030f96f0510cf89eb533c9f730",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/transaction-service/src/adapters/inbound/rest/health.controller.spec.ts": {
+    "mtime": 1797641039.860952,
+    "ast_hash": "ae8a4f844ae947fa4b7e5cd6a9477745",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/transaction-service/src/adapters/inbound/rest/health.controller.ts": {
+    "mtime": 1797641039.8614604,
+    "ast_hash": "574a210663479114304b576c7d917b86",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/transaction-service/src/adapters/inbound/rest/transaction.controller.spec.ts": {
+    "mtime": 1797641039.8614604,
+    "ast_hash": "1ac8025ff8183ff2b47c120f95740054",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/transaction-service/src/adapters/inbound/rest/transaction.controller.ts": {
+    "mtime": 1797641039.8624623,
+    "ast_hash": "cd3748bc9735408c5abf7b103e76114e",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/transaction-service/src/adapters/outbound/grpc/user-grpc-client.module.ts": {
+    "mtime": 1797641039.8644624,
+    "ast_hash": "685f8979e1da204f4a9eccb04344832d",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/transaction-service/src/adapters/outbound/grpc/user-service.grpc-adapter.ts": {
+    "mtime": 1797641039.8644624,
+    "ast_hash": "faf1d25cfea053c55b0b420185bcee1d",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/transaction-service/src/adapters/outbound/kafka/kafka-producer.service.ts": {
+    "mtime": 1797641039.8659675,
+    "ast_hash": "07bae94e5f3d36df8fde27bc146cd516",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/transaction-service/src/adapters/outbound/kafka/kafka.module.ts": {
+    "mtime": 1797641039.8669732,
+    "ast_hash": "ed6bbe925a6841809bf715e46b075c9b",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/transaction-service/src/adapters/outbound/persistence/prisma-transaction.repository.ts": {
+    "mtime": 1797641039.867977,
+    "ast_hash": "8a1433a0d755836b3ac050745a8d9dfb",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/transaction-service/src/adapters/outbound/persistence/prisma.module.ts": {
+    "mtime": 1797641039.8689735,
+    "ast_hash": "f095832aebc14cee33633054f79cce25",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/transaction-service/src/adapters/outbound/persistence/prisma.service.ts": {
+    "mtime": 1797641039.8689735,
+    "ast_hash": "be5849d1d0a3aae0c494e5a95710d7f1",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/transaction-service/src/adapters/outbound/redis/idempotency.service.ts": {
+    "mtime": 1797641039.8699758,
+    "ast_hash": "0d51a9ff925d3dae2f166d2e76590d95",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/transaction-service/src/adapters/outbound/redis/qr-intent.service.spec.ts": {
+    "mtime": 1797641039.870976,
+    "ast_hash": "ddcc1918e20072e0a2f72325df76e1bc",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/transaction-service/src/adapters/outbound/redis/qr-intent.service.ts": {
+    "mtime": 1797641039.870976,
+    "ast_hash": "b5170ee6e2ae8ef91341f44d8a23c21f",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/transaction-service/src/adapters/outbound/redis/redis.module.ts": {
+    "mtime": 1797641039.8724506,
+    "ast_hash": "4e1ca4acd225ae86895d2e9683bd4683",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/transaction-service/src/adapters/outbound/trpc/user-service.trpc-adapter.ts": {
+    "mtime": 1797641039.8724506,
+    "ast_hash": "c7f233b7f9c79e576c8a0bf1e875a8a0",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/transaction-service/src/adapters/outbound/trpc/user-trpc-client.module.ts": {
+    "mtime": 1797641039.8724506,
+    "ast_hash": "e36ea473572b595d2bcc2f40c58ab533",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/transaction-service/src/app.controller.spec.ts": {
+    "mtime": 1797641039.8739564,
+    "ast_hash": "e91fed2ee35431d60d1adbf1d5739b83",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/transaction-service/src/app.controller.ts": {
+    "mtime": 1797641039.874964,
+    "ast_hash": "ae15d1c5a85e6ebfad68b7193766dfb5",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/transaction-service/src/app.module.ts": {
+    "mtime": 1797641039.8754697,
+    "ast_hash": "f3ca6ace303195675c6318c5e95db0c5",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/transaction-service/src/app.service.ts": {
+    "mtime": 1797641039.876476,
+    "ast_hash": "08e985e831bca61f6be89c5c2ecef2fa",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/transaction-service/src/application/commands/transfer-money.command.ts": {
+    "mtime": 1797641039.8774753,
+    "ast_hash": "b86311098cb62d6039715e7d508d8fe9",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/transaction-service/src/application/commands/transfer-money.handler.ts": {
+    "mtime": 1797641039.8784773,
+    "ast_hash": "51b5f4f7a9b0421f6e0230df8f53bbc3",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/transaction-service/src/application/queries/get-transaction-history.handler.ts": {
+    "mtime": 1797641039.8794768,
+    "ast_hash": "14c610f5c665fdecb1d3186e5acdae8b",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/transaction-service/src/application/queries/get-transaction-history.query.ts": {
+    "mtime": 1797641039.8794768,
+    "ast_hash": "b08c5c759ce65890e55192f709576697",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/transaction-service/src/application/use-cases/concurrency.spec.ts": {
+    "mtime": 1797641039.8814983,
+    "ast_hash": "8ffdc1d2daed95fe32d9a4f5d698359c",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/transaction-service/src/application/use-cases/transaction.use-cases.spec.ts": {
+    "mtime": 1797641039.8814983,
+    "ast_hash": "ccd637978d53f7689e435ff81fb97628",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/transaction-service/src/application/use-cases/transaction.use-cases.ts": {
+    "mtime": 1797641039.8825054,
+    "ast_hash": "37523bc4895d69d5ec8e3a3ce22b6db5",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/transaction-service/src/domain/entities/money-request.entity.ts": {
+    "mtime": 1797641039.8835075,
+    "ast_hash": "5729ad377342d8a0f27b7a0d120456d5",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/transaction-service/src/domain/entities/transaction.entity.ts": {
+    "mtime": 1797641039.884918,
+    "ast_hash": "ad173749e081e5d07a22f8d3ccf02e98",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/transaction-service/src/domain/events/transfer-completed.event.ts": {
+    "mtime": 1797641039.8859181,
+    "ast_hash": "4f353998124df6bb2da8f506f1dffddb",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/transaction-service/src/domain/ports/inbound/transaction-service.port.ts": {
+    "mtime": 1797641039.8869176,
+    "ast_hash": "406b417871953d760739c6c195fce0f4",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/transaction-service/src/domain/ports/outbound/transaction-repository.port.ts": {
+    "mtime": 1797641039.8879175,
+    "ast_hash": "d620bafaf096cb1910bc144004485375",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/transaction-service/src/domain/ports/outbound/user-service-client.port.ts": {
+    "mtime": 1797641039.8879175,
+    "ast_hash": "55437126047d15079950749d6c52d7f1",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/transaction-service/src/domain/value-objects/money.vo.ts": {
+    "mtime": 1797641039.888918,
+    "ast_hash": "2124787dfb1c048c8e5a367e793e67e4",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/transaction-service/src/domain/value-objects/user-id.vo.ts": {
+    "mtime": 1797641039.889918,
+    "ast_hash": "eabd24a902cda68ad16c2ee4a0b31db1",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/transaction-service/src/infrastructure/logger/winston.logger.ts": {
+    "mtime": 1797641039.891587,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/transaction-service/src/infrastructure/outbox/outbox-publisher.service.ts": {
+    "mtime": 1797641039.8926206,
+    "ast_hash": "0825c877aca99fcc26961e53b60d98bc",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/transaction-service/src/infrastructure/outbox/outbox.service.spec.ts": {
+    "mtime": 1797641039.8941276,
+    "ast_hash": "abe4aea9d05e7e46a97db921c34ecf1d",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/transaction-service/src/infrastructure/outbox/outbox.service.ts": {
+    "mtime": 1797641039.8951359,
+    "ast_hash": "9cabc856ca00392c481e1d3234bb3eff",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/transaction-service/src/infrastructure/telemetry/index.ts": {
+    "mtime": 1797641039.8961358,
+    "ast_hash": "87ccbd93b5a1f961fb6b7b7e74d57ca6",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/transaction-service/src/infrastructure/telemetry/logger.config.ts": {
+    "mtime": 1797641039.8961358,
+    "ast_hash": "9ad355c9c398cda8345bd1198b97dc91",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/transaction-service/src/infrastructure/telemetry/tracing.ts": {
+    "mtime": 1797641039.8971355,
+    "ast_hash": "0cef32af0eb834c93445d0391a8bb1a0",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/transaction-service/src/main.ts": {
+    "mtime": 1797641039.8971355,
+    "ast_hash": "2e3219049cbc25802fd8f9bbff2b9209",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/transaction-service/test/app.e2e-spec.ts": {
+    "mtime": 1797641039.898561,
+    "ast_hash": "909f313d5889be27ac4be4addae4e200",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/transaction-service/test/concurrency.spec.ts": {
+    "mtime": 1797641039.8990667,
+    "ast_hash": "5dbe3e6c3394389c7af0ab749ee67624",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/transaction-service/test/jest-e2e.json": {
+    "mtime": 1797641039.8990667,
+    "ast_hash": "707a50895cb1c565825637916e9cf290",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/transaction-service/tsconfig.build.json": {
+    "mtime": 1797641039.9000728,
+    "ast_hash": "d23fc4aff02c91ce9c424c15aea9b49b",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/transaction-service/tsconfig.json": {
+    "mtime": 1797641039.9000728,
+    "ast_hash": "1f06344cdde2238c4e7728e455a8a077",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/user-service/eslint.config.mjs": {
+    "mtime": 1797641039.9055412,
+    "ast_hash": "8744f34bf8b38e3504ce4f17a46ac70c",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/user-service/jest.config.js": {
+    "mtime": 1797641039.9055412,
+    "ast_hash": "79e75c4433f9c9cc26074986676c4b18",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/user-service/nest-cli.json": {
+    "mtime": 1797641039.9070885,
+    "ast_hash": "45409b67f88ab3a7bcc557f4b335e0d6",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/user-service/package.json": {
+    "mtime": 1797641039.9080968,
+    "ast_hash": "261583b8acddb08650fe8f4920c8fe38",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/user-service/src/adapters/inbound/grpc/user.grpc.controller.ts": {
+    "mtime": 1797641039.913614,
+    "ast_hash": "71dd7f09981a07aed2d6b83330245cff",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/user-service/src/adapters/inbound/rest/dto/create-user-profile.dto.ts": {
+    "mtime": 1797641039.9146109,
+    "ast_hash": "23282b1b7f5f72c2e663fb0350c2034a",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/user-service/src/adapters/inbound/rest/dto/update-balance.dto.ts": {
+    "mtime": 1797641039.9156106,
+    "ast_hash": "0159ce8acd7bc168077fe3552bdb34eb",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/user-service/src/adapters/inbound/rest/dto/update-settings.dto.ts": {
+    "mtime": 1797641039.9166126,
+    "ast_hash": "85aa2e65534b1ddfbde7b3f0e5e4058f",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/user-service/src/adapters/inbound/rest/health.controller.spec.ts": {
+    "mtime": 1797641039.9181187,
+    "ast_hash": "8542e2170a2bc7b1153b5ecf4c038b65",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/user-service/src/adapters/inbound/rest/health.controller.ts": {
+    "mtime": 1797641039.9181187,
+    "ast_hash": "bb9e22f511e9a949ab564300ecfb7742",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/user-service/src/adapters/inbound/rest/user.controller.ts": {
+    "mtime": 1797641039.9191265,
+    "ast_hash": "a13d8e9ab85dc758496326e51bb74440",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/user-service/src/adapters/inbound/trpc/user-trpc.router.ts": {
+    "mtime": 1797641039.920127,
+    "ast_hash": "3f04ad31ae86c6d19abff47eb4d649b9",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/user-service/src/adapters/outbound/persistence/prisma-user.repository.ts": {
+    "mtime": 1797641039.9217057,
+    "ast_hash": "d8021744de66b5e54553a5c0b22864f5",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/user-service/src/adapters/outbound/persistence/prisma.module.ts": {
+    "mtime": 1797641039.9227123,
+    "ast_hash": "ba69b2d9808a1236e62b0f5162ce5e38",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/user-service/src/adapters/outbound/persistence/prisma.service.ts": {
+    "mtime": 1797641039.9237108,
+    "ast_hash": "5379ce7e197b3a135cda4cc691ae713e",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/user-service/src/app.controller.spec.ts": {
+    "mtime": 1797641039.9237108,
+    "ast_hash": "758e429a0f35555277a0a4f7b696db91",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/user-service/src/app.controller.ts": {
+    "mtime": 1797641039.9248173,
+    "ast_hash": "f744bed33a85815e6ecfadf43e1b96d7",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/user-service/src/app.module.ts": {
+    "mtime": 1797641039.9248173,
+    "ast_hash": "5dbe6c318865000e60f19fcb96e1d5ce",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/user-service/src/app.service.ts": {
+    "mtime": 1797641039.9258187,
+    "ast_hash": "08e985e831bca61f6be89c5c2ecef2fa",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/user-service/src/application/use-cases/user.use-cases.ts": {
+    "mtime": 1797641039.9273238,
+    "ast_hash": "6ee5f641d108aa796f15b01f22b95693",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/user-service/src/domain/entities/user-profile.entity.ts": {
+    "mtime": 1797641039.9283297,
+    "ast_hash": "f782cd4e3fa38d79f7a6a14a4996bc52",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/user-service/src/domain/ports/inbound/user.service.port.ts": {
+    "mtime": 1797641039.9303312,
+    "ast_hash": "122d684ea29e470f2fa1b5962e190103",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/user-service/src/domain/ports/outbound/user.repository.port.ts": {
+    "mtime": 1797641039.93133,
+    "ast_hash": "b14498fcb3c7fbf4268aea252c655ba5",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/user-service/src/infrastructure/config/app.config.ts": {
+    "mtime": 1797641039.9323833,
+    "ast_hash": "f350dddf547513dbaa603c2151918714",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/user-service/src/infrastructure/logger/winston.logger.ts": {
+    "mtime": 1797641039.9333918,
+    "ast_hash": "03bdf4692200c93c46a76479132666e4",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/user-service/src/infrastructure/telemetry/index.ts": {
+    "mtime": 1797641039.93491,
+    "ast_hash": "87ccbd93b5a1f961fb6b7b7e74d57ca6",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/user-service/src/infrastructure/telemetry/logger.config.ts": {
+    "mtime": 1797641039.9359155,
+    "ast_hash": "ed8d4875372be671d8ce7c51fb354225",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/user-service/src/infrastructure/telemetry/otlp-log.transport.ts": {
+    "mtime": 1797641039.9359155,
+    "ast_hash": "2a96277be123ed603326f591f84381ab",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/user-service/src/infrastructure/telemetry/tracing.ts": {
+    "mtime": 1797641039.9379258,
+    "ast_hash": "a031a55cac3ca8ca3231df0236c3dcd5",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/user-service/src/main.ts": {
+    "mtime": 1797641039.9379258,
+    "ast_hash": "cb2c62607c00751ec879b6842b53448e",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/user-service/test/app.e2e-spec.ts": {
+    "mtime": 1797641039.938923,
+    "ast_hash": "909f313d5889be27ac4be4addae4e200",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/user-service/test/jest-e2e.json": {
+    "mtime": 1797641039.939926,
+    "ast_hash": "707a50895cb1c565825637916e9cf290",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/user-service/test/unit/user.use-cases.spec.ts": {
+    "mtime": 1797641039.9409254,
+    "ast_hash": "7f772332387ff4e776a3c0ad2f7a9680",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/user-service/tsconfig.build.json": {
+    "mtime": 1797641039.9409254,
+    "ast_hash": "d23fc4aff02c91ce9c424c15aea9b49b",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/user-service/tsconfig.json": {
+    "mtime": 1797641039.9419227,
+    "ast_hash": "2d85b41c6bd808bc303274f7ff9b0a1e",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/worker-service/eslint.config.mjs": {
+    "mtime": 1797641039.9490812,
+    "ast_hash": "8744f34bf8b38e3504ce4f17a46ac70c",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/worker-service/nest-cli.json": {
+    "mtime": 1797641039.950074,
+    "ast_hash": "fa439650fa28a1a7aa8c2b6d81c8cc20",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/worker-service/package.json": {
+    "mtime": 1797641039.950074,
+    "ast_hash": "451e0157dcc13d52f4577837e7d31240",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/worker-service/src/adapters/inbound/kafka/kafka-consumer.service.ts": {
+    "mtime": 1797641039.9560742,
+    "ast_hash": "576cec44624159f12841f9104ad67f83",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/worker-service/src/adapters/inbound/rest/health.controller.spec.ts": {
+    "mtime": 1797641039.9575796,
+    "ast_hash": "7506c1d05be7ed79fb7952524a8735c1",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/worker-service/src/adapters/inbound/rest/health.controller.ts": {
+    "mtime": 1797641039.9585855,
+    "ast_hash": "d8b43e888f0e34707a1d6e012e72c44b",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/worker-service/src/adapters/inbound/rest/worker.controller.spec.ts": {
+    "mtime": 1797641039.9595878,
+    "ast_hash": "60b0928635148423438b954c3d56feed",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/worker-service/src/adapters/inbound/rest/worker.controller.ts": {
+    "mtime": 1797641039.9605868,
+    "ast_hash": "e960b5a82a1133ea21dbb0f8b9a4c976",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/worker-service/src/adapters/outbound/database/database.module.ts": {
+    "mtime": 1797641039.9620197,
+    "ast_hash": "cbdfcca48f1141545cb22565dbdfd986",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/worker-service/src/adapters/outbound/database/prisma-worker.repository.ts": {
+    "mtime": 1797641039.9630284,
+    "ast_hash": "c3c9ef44efb777a16825d6ebe0c320de",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/worker-service/src/adapters/outbound/pdf/pdf.module.ts": {
+    "mtime": 1797641039.9630284,
+    "ast_hash": "9a011693ca1671f87cbc6131d9854ae6",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/worker-service/src/adapters/outbound/pdf/pdfkit.adapter.ts": {
+    "mtime": 1797641039.9645355,
+    "ast_hash": "944f193774fc6de989d29449c3b8fc50",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/worker-service/src/app.controller.spec.ts": {
+    "mtime": 1797641039.9645355,
+    "ast_hash": "e91fed2ee35431d60d1adbf1d5739b83",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/worker-service/src/app.controller.ts": {
+    "mtime": 1797641039.9655454,
+    "ast_hash": "ae15d1c5a85e6ebfad68b7193766dfb5",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/worker-service/src/app.module.ts": {
+    "mtime": 1797641039.9660525,
+    "ast_hash": "cf789163ebc0c4fd85c544e5c62ec738",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/worker-service/src/app.service.ts": {
+    "mtime": 1797641039.9670632,
+    "ast_hash": "08e985e831bca61f6be89c5c2ecef2fa",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/worker-service/src/application/use-cases/worker.use-cases.spec.ts": {
+    "mtime": 1797641039.968063,
+    "ast_hash": "0b03fc9ca1eea670f189b9da1a37008f",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/worker-service/src/application/use-cases/worker.use-cases.ts": {
+    "mtime": 1797641039.9690604,
+    "ast_hash": "a09e84511bffadbddb04c1b76739add2",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/worker-service/src/application/worker-application.module.ts": {
+    "mtime": 1797641039.9690604,
+    "ast_hash": "89acebbffee07e4a2d8175ea855d5827",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/worker-service/src/domain/entities/audit-log.entity.ts": {
+    "mtime": 1797641039.9700606,
+    "ast_hash": "29d76b733b78db833fa14a4edb4df301",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/worker-service/src/domain/entities/statement-job.entity.ts": {
+    "mtime": 1797641039.9700606,
+    "ast_hash": "1089706a76511e020809b50b8a849134",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/worker-service/src/domain/entities/transfer-event.dto.ts": {
+    "mtime": 1797641039.9725728,
+    "ast_hash": "4276a15e3f35de1e62b25e5fa613b8c8",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/worker-service/src/domain/ports/pdf-generator.port.ts": {
+    "mtime": 1797641039.973573,
+    "ast_hash": "9a361d93094df0d513514dda3ff322aa",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/worker-service/src/domain/ports/worker-repository.port.ts": {
+    "mtime": 1797641039.973573,
+    "ast_hash": "85e7604e699c08be7669bc2ab2f9d390",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/worker-service/src/domain/ports/worker-service.port.ts": {
+    "mtime": 1797641039.974573,
+    "ast_hash": "ae10ac43c28a32377267f37026f58c28",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/worker-service/src/infrastructure/database/prisma.service.ts": {
+    "mtime": 1797641039.9765768,
+    "ast_hash": "e3eb3953bd5fef8671550dff188c91bc",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/worker-service/src/infrastructure/logging/otel-winston.logger.ts": {
+    "mtime": 1797641039.9785745,
+    "ast_hash": "4ff9fd74fc1eec0f7b8323f83774a799",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/worker-service/src/infrastructure/telemetry/index.ts": {
+    "mtime": 1797641039.9785745,
+    "ast_hash": "87ccbd93b5a1f961fb6b7b7e74d57ca6",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/worker-service/src/infrastructure/telemetry/logger.config.ts": {
+    "mtime": 1797641039.9800792,
+    "ast_hash": "14296255304f8dde01e407116252d12f",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/worker-service/src/infrastructure/telemetry/tracing.ts": {
+    "mtime": 1797641039.9800792,
+    "ast_hash": "9f3fba1fdf65f8eb55cd586da03117fc",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/worker-service/src/main.ts": {
+    "mtime": 1797641039.9800792,
+    "ast_hash": "0fbe42bdb4eff0231b0c148d70a6f734",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/worker-service/test/app.e2e-spec.ts": {
+    "mtime": 1797641039.9826016,
+    "ast_hash": "909f313d5889be27ac4be4addae4e200",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/worker-service/test/jest-e2e.json": {
+    "mtime": 1797641039.983305,
+    "ast_hash": "707a50895cb1c565825637916e9cf290",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/worker-service/tsconfig.build.json": {
+    "mtime": 1797641039.983305,
+    "ast_hash": "d23fc4aff02c91ce9c424c15aea9b49b",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/worker-service/tsconfig.json": {
+    "mtime": 1797641039.9843137,
+    "ast_hash": "dd5f5641d3ec6e14759ef8d512748b18",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/auth-service/CHANGELOG.md": {
+    "mtime": 1797641039.7360847,
+    "ast_hash": "fa508452cf54170385f7c3bac49a1db5",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/auth-service/README.md": {
+    "mtime": 1797641039.737675,
+    "ast_hash": "1c63261e0c48a9430a1f2dbac237bb07",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/auth-service/pnpm-workspace.yaml": {
+    "mtime": 1797641039.743818,
+    "ast_hash": "a52e45a7d09ae489d04058d793d8c0e1",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/notification-service/CHANGELOG.md": {
+    "mtime": 1797641039.8104467,
+    "ast_hash": "84a1670ac8b527abee3fb4ac0d3f24d9",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/notification-service/README.md": {
+    "mtime": 1797641039.8114538,
+    "ast_hash": "2ee3fa6846a3b19277eab88769106ac9",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/notification-service/pnpm-workspace.yaml": {
+    "mtime": 1797641039.8169746,
+    "ast_hash": "f3625c8584ca6519be5d39a4a9ff371c",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/transaction-service/CHANGELOG.md": {
+    "mtime": 1797641039.848835,
+    "ast_hash": "dbf1e24d9f5098935c4d229b66aeb32d",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/transaction-service/README.md": {
+    "mtime": 1797641039.8498425,
+    "ast_hash": "2dbfd82ec2ab20de0e436ff7c977e722",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/transaction-service/pnpm-workspace.yaml": {
+    "mtime": 1797641039.8538432,
+    "ast_hash": "f3625c8584ca6519be5d39a4a9ff371c",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/user-service/CHANGELOG.md": {
+    "mtime": 1797641039.904125,
+    "ast_hash": "6b5b426c593dca5feae23ba2178a1037",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/user-service/README.md": {
+    "mtime": 1797641039.9055412,
+    "ast_hash": "e24e60e1d352f88c00de25a84f7620f6",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/user-service/pnpm-workspace.yaml": {
+    "mtime": 1797641039.9106157,
+    "ast_hash": "f3e419eb5def93b9d173f9211cb9c43b",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/worker-service/CHANGELOG.md": {
+    "mtime": 1797641039.9470766,
+    "ast_hash": "0a7b349e8b552ca8ea45574da167d9c3",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/worker-service/README.md": {
+    "mtime": 1797641039.9490812,
+    "ast_hash": "9d00a875e1d7e5dedd504903ac913ae4",
+    "semantic_hash": ""
+  },
+  "backend-nestjs/worker-service/pnpm-workspace.yaml": {
+    "mtime": 1797641039.9530773,
+    "ast_hash": "e9c43425f7db1eb659414a2eb62df925",
     "semantic_hash": ""
   }
 }

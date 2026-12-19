@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Project harness for reliable agent-assisted development in **fintech-wallet** (polyglot monorepo: React/Vite `frontend/`, 5 Go 1.24+ microservices in `backend-go/` replacing legacy `backend-nestjs/` via Strangler Fig, PostgreSQL 16 + PgBouncer, Redis 7, Kafka KRaft, SigNoz OTel, and Helm/Kubernetes).
+Project harness for reliable agent-assisted development in **fintech-wallet** (polyglot monorepo: React/Vite `frontend/`, 5 Go 1.24+ microservices in `backend-go/`, legacy `backend-nestjs/` preserved intact alongside tag `nestjs-final-v1.4.0` until user approves deletion, PostgreSQL 16 + PgBouncer, Redis 7, Kafka KRaft, SigNoz OTel, and Helm/Kubernetes).
 
 ## Startup Workflow
 
@@ -87,7 +87,6 @@ Required checks:
 - `cd backend-go/<module> && go vet ./... && go build ./... && go test -race -shuffle=on -count=1 ./...`
 - `cd backend-go/<module> && golangci-lint run ./...` (when `golangci-lint` is installed)
 - `helm lint k8s/helm/fintech-wallet`
-- *(Transitional until `go-007` retires `backend-nestjs/`)*: `pnpm --filter ./backend-nestjs/* run build && pnpm --filter ./backend-nestjs/* run test`
 
 ## Escalation
 
