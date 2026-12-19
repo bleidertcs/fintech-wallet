@@ -75,9 +75,11 @@ export function AuthProvider({ children }) {
   const register = async (name, email, password) => {
     const res = await authService.register(email, password, name);
     const data = res.data;
-    saveSessionTokens(data);
-    localStorage.setItem('user', JSON.stringify(data));
-    setUser(data);
+    if (data?.token) {
+      saveSessionTokens(data);
+      localStorage.setItem('user', JSON.stringify(data));
+      setUser(data);
+    }
     return data;
   };
 
