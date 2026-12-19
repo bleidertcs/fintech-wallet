@@ -77,8 +77,8 @@
       "name": "Migrate transaction-service to Go — Strict 1:1 SDD Parity (CQRS, GORM, gRPC, SAGA, Idempotency, Outbox & Dynamic QR)",
       "description": "Implement backend-go/transaction-service satisfying 100% of docs/superpowers/specs/2026-12-17-transactions-sdd-parity-spec.md (INV-01..05 and all 19 executable scenarios SCN-TX-01..11, SCN-MR-01..05, SCN-QR-01..03): Hexagonal Architecture, GORM v2 over PgBouncer, unified CQRS TransferMoney pipeline, gRPC client to user-service with SAGA compensation, Redis transaction:idempotency:<key> + PostgreSQL idempotency_records (requestHash + response), Outbox relay with GORM clause.Locking SKIP LOCKED, single-use dynamic QR intents (POST/GET /transactions/qr-intent + qrIntentId), GET /transactions/:id, dual-compatible Kafka envelope, Swagger at /transactions/docs, SDD contract/race tests, and local Go build. Commit via GitFlow.",
       "dependencies": ["go-002", "go-004", "go-005"],
-      "status": "not-started",
-      "evidence": ""
+      "status": "done",
+      "evidence": "backend-go/transaction-service passed go mod tidy, go vet ./..., go build ./..., and go test -shuffle=on -count=1 -v ./... (all 19 SDD scenarios SCN-TX-01..11, SCN-MR-01..05, SCN-QR-01..03: 100% PASS). Harness validated 100/100. Committed to feat/go-006-go-transaction-service."
     },
     {
       "id": "go-007",

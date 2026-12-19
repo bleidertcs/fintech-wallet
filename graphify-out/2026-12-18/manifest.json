@@ -2745,8 +2745,8 @@
     "semantic_hash": ""
   },
   "feature_list.json": {
-    "mtime": 1797640229.2740712,
-    "ast_hash": "432f3083826c07539883a9fbe356d1d1",
+    "mtime": 1797640444.3269565,
+    "ast_hash": "7ff73329497bd9db0e2c1a983d59326a",
     "semantic_hash": ""
   },
   "init.sh": {
@@ -2870,13 +2870,13 @@
     "semantic_hash": ""
   },
   "progress.md": {
-    "mtime": 1797640229.4468007,
-    "ast_hash": "d82b50161b294db96808ed284d0d8412",
+    "mtime": 1797640435.6756568,
+    "ast_hash": "b495724b55a8a6b758e3e91190139ecd",
     "semantic_hash": ""
   },
   "session-handoff.md": {
-    "mtime": 1797640229.6484113,
-    "ast_hash": "8fadcdafef8776d015960d264bf7e05c",
+    "mtime": 1797640435.8644338,
+    "ast_hash": "45d2fc8002ec92e8085ae82fa2d73114",
     "semantic_hash": ""
   },
   "backend-nestjs/auth-service/src/adapters/inbound/rest/decorators/roles.decorator.ts": {
@@ -4817,6 +4817,86 @@
   "backend-go/notification-service/README.md": {
     "mtime": 1797640084.3788047,
     "ast_hash": "1db0711e1e545ce9cababe0449de50a4",
+    "semantic_hash": ""
+  },
+  "backend-go/worker-service/cmd/server/main.go": {
+    "mtime": 1797640386.3884847,
+    "ast_hash": "91f92f9a75dd208a13c298af550412bb",
+    "semantic_hash": ""
+  },
+  "backend-go/worker-service/go.mod": {
+    "mtime": 1797640415.276443,
+    "ast_hash": "9a0c89dc2a76a5d5b9bec9de882946ce",
+    "semantic_hash": ""
+  },
+  "backend-go/worker-service/internal/adapter/primary/http/handler.go": {
+    "mtime": 1797640386.2082307,
+    "ast_hash": "2b05b68cef24844ad4d3f5b90449a518",
+    "semantic_hash": ""
+  },
+  "backend-go/worker-service/internal/adapter/primary/http/handler_test.go": {
+    "mtime": 1797640409.3414469,
+    "ast_hash": "ceec8dd11440810d2ffc817ab8b95442",
+    "semantic_hash": ""
+  },
+  "backend-go/worker-service/internal/adapter/primary/kafka/consumer.go": {
+    "mtime": 1797640385.993054,
+    "ast_hash": "af305e890be1db8e60dbb52e062a66f7",
+    "semantic_hash": ""
+  },
+  "backend-go/worker-service/internal/adapter/primary/kafka/consumer_test.go": {
+    "mtime": 1797640409.1260138,
+    "ast_hash": "bf58c932164c9f9e95ff34ee41fcf8d2",
+    "semantic_hash": ""
+  },
+  "backend-go/worker-service/internal/adapter/secondary/pdf/fpdf_generator.go": {
+    "mtime": 1797640363.9104059,
+    "ast_hash": "3958899e5ca8257da6021cbe77d98688",
+    "semantic_hash": ""
+  },
+  "backend-go/worker-service/internal/adapter/secondary/pdf/fpdf_generator_test.go": {
+    "mtime": 1797640408.9619012,
+    "ast_hash": "2ee17f98a69574d76d2c1057c76f469f",
+    "semantic_hash": ""
+  },
+  "backend-go/worker-service/internal/adapter/secondary/postgres/worker_repo.go": {
+    "mtime": 1797640363.767264,
+    "ast_hash": "b239a8da5e366b52a98fec6d3e5965be",
+    "semantic_hash": ""
+  },
+  "backend-go/worker-service/internal/adapter/secondary/txclient/http_client.go": {
+    "mtime": 1797640364.0529623,
+    "ast_hash": "373b7af6e35c1a18725c1fcc6fd1113c",
+    "semantic_hash": ""
+  },
+  "backend-go/worker-service/internal/config/config.go": {
+    "mtime": 1797640340.3938973,
+    "ast_hash": "e1c70b4c6d392ea6823feb2681932035",
+    "semantic_hash": ""
+  },
+  "backend-go/worker-service/internal/domain/worker.go": {
+    "mtime": 1797640340.5500946,
+    "ast_hash": "3b9080f93f41ceaaf002e02d2977ac5c",
+    "semantic_hash": ""
+  },
+  "backend-go/worker-service/internal/port/ports.go": {
+    "mtime": 1797640340.7334032,
+    "ast_hash": "59c5df48381b0fb391591e521864109c",
+    "semantic_hash": ""
+  },
+  "backend-go/worker-service/internal/service/worker_service.go": {
+    "mtime": 1797640363.630602,
+    "ast_hash": "71eec197fff946bca38954e589c61887",
+    "semantic_hash": ""
+  },
+  "backend-go/worker-service/internal/service/worker_service_test.go": {
+    "mtime": 1797640408.7952228,
+    "ast_hash": "7056e8b950a6bd0e03a7a8e67be476e5",
+    "semantic_hash": ""
+  },
+  "backend-go/worker-service/README.md": {
+    "mtime": 1797640386.569146,
+    "ast_hash": "c23d396f47b432aaaeaca1fcdae64608",
     "semantic_hash": ""
   }
 }

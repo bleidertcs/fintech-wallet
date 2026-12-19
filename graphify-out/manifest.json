@@ -2745,8 +2745,8 @@
     "semantic_hash": ""
   },
   "feature_list.json": {
-    "mtime": 1797640444.3269565,
-    "ast_hash": "7ff73329497bd9db0e2c1a983d59326a",
+    "mtime": 1797640721.1291604,
+    "ast_hash": "c4d8af80b84b2e9b1bc15a751a3afe89",
     "semantic_hash": ""
   },
   "init.sh": {
@@ -2870,13 +2870,13 @@
     "semantic_hash": ""
   },
   "progress.md": {
-    "mtime": 1797640435.6756568,
-    "ast_hash": "b495724b55a8a6b758e3e91190139ecd",
+    "mtime": 1797640721.2837524,
+    "ast_hash": "8b8508a959e78fffc3d33ceb127b08fd",
     "semantic_hash": ""
   },
   "session-handoff.md": {
-    "mtime": 1797640435.8644338,
-    "ast_hash": "45d2fc8002ec92e8085ae82fa2d73114",
+    "mtime": 1797640721.4257872,
+    "ast_hash": "64d6a0168222129c25284283ccc3fdfb",
     "semantic_hash": ""
   },
   "backend-nestjs/auth-service/src/adapters/inbound/rest/decorators/roles.decorator.ts": {
@@ -4897,6 +4897,76 @@
   "backend-go/worker-service/README.md": {
     "mtime": 1797640386.569146,
     "ast_hash": "c23d396f47b432aaaeaca1fcdae64608",
+    "semantic_hash": ""
+  },
+  "backend-go/transaction-service/cmd/server/main.go": {
+    "mtime": 1797640665.8178403,
+    "ast_hash": "6d9200766a85a03b2a513ff20a76e8b5",
+    "semantic_hash": ""
+  },
+  "backend-go/transaction-service/go.mod": {
+    "mtime": 1797640698.748638,
+    "ast_hash": "ae907bb87d602573624548c54387eb8c",
+    "semantic_hash": ""
+  },
+  "backend-go/transaction-service/internal/adapter/primary/http/handler.go": {
+    "mtime": 1797640665.652892,
+    "ast_hash": "6b422962aaa9d63e07b3aa19b7809510",
+    "semantic_hash": ""
+  },
+  "backend-go/transaction-service/internal/adapter/primary/http/sdd_parity_test.go": {
+    "mtime": 1797640689.9086788,
+    "ast_hash": "282c0e0df9973614b55e6851247fc273",
+    "semantic_hash": ""
+  },
+  "backend-go/transaction-service/internal/adapter/secondary/grpcclient/user_client.go": {
+    "mtime": 1797640647.173448,
+    "ast_hash": "895fb83a1fd08b1de4dfb272d08ee25e",
+    "semantic_hash": ""
+  },
+  "backend-go/transaction-service/internal/adapter/secondary/kafka/producer.go": {
+    "mtime": 1797640647.328052,
+    "ast_hash": "bff79eb17237bb34d93669c16cae49e0",
+    "semantic_hash": ""
+  },
+  "backend-go/transaction-service/internal/adapter/secondary/postgres/transaction_repo.go": {
+    "mtime": 1797640646.8501892,
+    "ast_hash": "10aa11c35e5484385abfa2d6904c5648",
+    "semantic_hash": ""
+  },
+  "backend-go/transaction-service/internal/adapter/secondary/redis/store.go": {
+    "mtime": 1797640647.0153587,
+    "ast_hash": "2a4c1263cda8824a52883d01852118f9",
+    "semantic_hash": ""
+  },
+  "backend-go/transaction-service/internal/config/config.go": {
+    "mtime": 1797640596.2773857,
+    "ast_hash": "bb4d576629b84eb5a7f8fe57dd9eea89",
+    "semantic_hash": ""
+  },
+  "backend-go/transaction-service/internal/domain/transaction.go": {
+    "mtime": 1797640596.4440055,
+    "ast_hash": "061b7e4fe687bcd1da042907bf042ca0",
+    "semantic_hash": ""
+  },
+  "backend-go/transaction-service/internal/port/ports.go": {
+    "mtime": 1797640596.6195407,
+    "ast_hash": "34da1f3fb76fff98be1a16ec8322dc60",
+    "semantic_hash": ""
+  },
+  "backend-go/transaction-service/internal/service/outbox_relay.go": {
+    "mtime": 1797640619.9281836,
+    "ast_hash": "726ffffd0f00d19cf23194197fe71a80",
+    "semantic_hash": ""
+  },
+  "backend-go/transaction-service/internal/service/transaction_service.go": {
+    "mtime": 1797640619.7644217,
+    "ast_hash": "badbcf30daf1ffedbcccb5d2815d8f27",
+    "semantic_hash": ""
+  },
+  "backend-go/transaction-service/README.md": {
+    "mtime": 1797640665.9974597,
+    "ast_hash": "3882cf96b78f7a3fb7dc5740868abaa6",
     "semantic_hash": ""
   }
 }

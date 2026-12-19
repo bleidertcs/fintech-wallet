@@ -2,9 +2,9 @@
 
 ## Current State
 
-**Last Updated:** 2026-12-18 20:34
+**Last Updated:** 2026-12-18 20:39
 **Session ID:** ccc51bc0-842b-48f1-8b0c-c0b39685778c
-**Active Feature:** go-005 - Completed (Ready for go-006)
+**Active Feature:** go-006 - Completed (Ready for go-007)
 
 ## Status
 
@@ -15,20 +15,19 @@
 - [x] `go-002` Migrate `user-service` to Go (`feat/go-002-go-user-service`, `b02e11e`)
 - [x] `go-003` Migrate `auth-service` to Go (`feat/go-003-go-auth-service`, `dbfd208`)
 - [x] `go-004` Migrate `notification-service` to Go (`feat/go-004-go-notification-service`, `a1b74a9`)
-- [x] `go-005` Migrate `worker-service` to Go (`feat/go-005-go-worker-service`):
-  - Registered `./worker-service` in `backend-go/go.work`.
-  - Implemented Hexagonal layers: `internal/config`, `internal/domain` (`shopspring/decimal`), `internal/port`, `internal/service`, `internal/adapter/secondary/{postgres,pdf,txclient}`, `internal/adapter/primary/{kafka,http}`, and `cmd/server/main.go`.
-  - Pure-Go `go-pdf/fpdf` generator produces A4 bank statements (`/worker/statements/*`) with path traversal guard and 2h cleanup, plus A5 individual receipts (`GET /worker/receipts/{transactionId}/pdf`, PR #10 parity) with `transaction-service` lookup and query-hint fallback.
-  - `franz-go` Kafka consumer (`worker-group`, topic `transfer_completed`) parses both root-level and nested `data.*` envelopes, persists `audit_logs`, and publishes failures to DLQ (`transfer-events-dlq`).
+- [x] `go-005` Migrate `worker-service` to Go (`feat/go-005-go-worker-service`, `9d2c119`)
+- [x] `go-006` Migrate `transaction-service` to Go (`feat/go-006-go-transaction-service`):
+  - Registered `./transaction-service` in `backend-go/go.work`.
+  - Implemented strict 1:1 SDD parity against `docs/superpowers/specs/2026-12-17-transactions-sdd-parity-spec.md` (`INV-01`..`INV-05`, unified CQRS `TransferMoney`, SAGA 3-retry compensation, Redis `SET NX` idempotency with conditional release + PostgreSQL `idempotency_records`, GORM `FOR UPDATE SKIP LOCKED` Outbox relay + dual Kafka envelope, single-use dynamic QR intents with `GETDEL`, `GET /transactions/{id}`, strict JSON `DisallowUnknownFields`).
+  - All 19 executable SDD scenarios (`SCN-TX-01`..`11`, `SCN-MR-01`..`05`, `SCN-QR-01`..`03`) PASS 100%.
 
 ### What's In Progress
 
-- [ ] Ready to start `go-006` (`feat/go-006-go-transaction-service`): Migrate `transaction-service` to Go with strict 1:1 SDD parity (`docs/superpowers/specs/2026-12-17-transactions-sdd-parity-spec.md`).
+- [ ] Ready to start `go-007` (`feat/go-007-local-e2e-retire-nestjs`): Local E2E parity verification (5 Go binaries + Docker/Podman Compose infra + Vite frontend, no K8s) and retire `backend-nestjs/`.
 
 ### What's Next
 
-1. Branch `feat/go-006-go-transaction-service` and implement `backend-go/transaction-service` (all 19 SDD scenarios `SCN-TX-01`..`11`, `SCN-MR-01`..`05`, `SCN-QR-01`..`03`).
-2. Complete `go-007` (local E2E parity + NestJS retirement).
+1. Branch `feat/go-007-local-e2e-retire-nestjs`, run local E2E parity verification across all 5 Go microservices against Compose infra + frontend, and retire `backend-nestjs/`.
 
 ## Blockers / Risks
 
@@ -36,20 +35,21 @@
 
 ## Decisions Made
 
-- Used pure-Go `github.com/go-pdf/fpdf` for lightweight, zero-CGO A4 statement and A5 receipt PDF rendering.
-- Confined statement PDF downloads strictly inside `STATEMENTS_DIR` via `filepath.Rel` check to prevent path traversal.
+- Unified `POST /transactions/transfer` and `PUT /transactions/requests/{id}/accept` into one `TransferMoney` pipeline.
+- Added conditional `defer` lock release in Redis for all pre-commit failure paths so retries do not stall for 60s.
+- Used `encoding/json.Decoder.DisallowUnknownFields()` across all `POST` handlers to satisfy SDD `INV-05`.
 
 ## Files Modified This Session
 
-- `backend-go/go.work` - Added `./worker-service`
-- `backend-go/worker-service/**` - Full Go Hexagonal `worker-service` + tests + `README.md`
-- `feature_list.json`, `progress.md`, `session-handoff.md` - Marked `go-005` done
+- `backend-go/go.work` - Added `./transaction-service`
+- `backend-go/transaction-service/**` - Full Go Hexagonal `transaction-service` + 19 SDD scenario tests + `README.md`
+- `feature_list.json`, `progress.md`, `session-handoff.md` - Marked `go-006` done
 
 ## Evidence of Completion
 
-- [x] `cd backend-go/worker-service && go mod tidy && go vet ./... && go build ./... && go test -shuffle=on -count=1 -v ./...`: **100% PASS** (`service`, `pdf`, `kafka`, `http`)
+- [x] `cd backend-go/transaction-service && go mod tidy && go vet ./... && go build ./... && go test -shuffle=on -count=1 -v ./...`: **100% PASS** (19/19 SDD scenarios)
 - [x] `node .agents/skills/harness-creator/scripts/validate-harness.mjs --target .`: **100/100**
 
 ## Notes for Next Session
 
-Branch `feat/go-006-go-transaction-service` and implement `backend-go/transaction-service` (`go-006`).
+Branch `feat/go-007-local-e2e-retire-nestjs` and run local E2E verification before retiring `backend-nestjs/`.

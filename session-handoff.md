@@ -2,35 +2,35 @@
 
 ## Current Objective
 
-- Goal: Complete `go-005` (Migrate `worker-service` to Go with Hexagonal Architecture, GORM v2, `franz-go` Kafka consumer + DLQ, audit logs, and statement/receipt PDFs).
-- Current status: `go-005` **done** and ready to commit on `feat/go-005-go-worker-service`; `go-006` (`transaction-service`) is next.
-- Branch / commit: `feat/go-005-go-worker-service`.
+- Goal: Complete `go-006` (Migrate `transaction-service` to Go with strict 1:1 SDD parity across all 19 scenarios).
+- Current status: `go-006` **done** and ready to commit on `feat/go-006-go-transaction-service`; `go-007` (local E2E parity + NestJS retirement) is next.
+- Branch / commit: `feat/go-006-go-transaction-service`.
 
 ## Completed This Session
 
-- [x] Committed `go-004` (`a1b74a9`) on `feat/go-004-go-notification-service`
-- [x] Implemented `backend-go/worker-service` with GORM `workerdb`, `go-pdf/fpdf` A4 statements & A5 receipts, `franz-go` dual-envelope Kafka consumer + DLQ, and REST parity
-- [x] Verified with unit, PDF, Kafka dual-envelope, and HTTP tests (100% PASS)
+- [x] Committed `go-004` (`a1b74a9`) and `go-005` (`9d2c119`)
+- [x] Implemented `backend-go/transaction-service` with strict 1:1 SDD parity (`INV-01`..`05`, unified CQRS, SAGA compensation, Redis+PG idempotency, Outbox `FOR UPDATE SKIP LOCKED`, dual Kafka envelope, single-use dynamic QR)
+- [x] Verified all 19 SDD scenarios (`SCN-TX-01`..`11`, `SCN-MR-01`..`05`, `SCN-QR-01`..`03`): 100% PASS
 
 ## Verification Evidence
 
 | Check | Command | Result | Notes |
 |---|---|---|---|
-| Go Vet, Build & Tests (`worker-service`) | `cd backend-go/worker-service && go mod tidy && go vet ./... && go build ./... && go test -shuffle=on -count=1 -v ./...` | Pass | `service`, `pdf`, `kafka`, `http` all PASS |
+| Go Vet, Build & SDD Tests (`transaction-service`) | `cd backend-go/transaction-service && go mod tidy && go vet ./... && go build ./... && go test -shuffle=on -count=1 -v ./...` | Pass | 19/19 SDD scenarios PASS |
 | Harness Validation | `node .agents/skills/harness-creator/scripts/validate-harness.mjs --target .` | 100/100 | All 5 subsystems 5/5 |
 
 ## Files Changed
 
 - Updated: `backend-go/go.work`, `feature_list.json`, `progress.md`, `session-handoff.md`
-- Created: `backend-go/worker-service/**`
+- Created: `backend-go/transaction-service/**`
 
 ## Decisions Made
 
-- Used `github.com/go-pdf/fpdf` (pure Go, zero CGO) for A4 statements and A5 receipts; enforced `STATEMENTS_DIR` confinement on download.
+- Unified transfer & money-request accept pipeline; added strict JSON decoding (`DisallowUnknownFields`) and conditional Redis lock release on pre-commit failures.
 
 ## Blockers / Risks
 
-- None for `go-005`.
+- None for `go-006`.
 
 ## Next Session Startup
 
@@ -39,4 +39,4 @@
 
 ## Recommended Next Step
 
-- Start `go-006` (`feat/go-006-go-transaction-service`): Migrate `transaction-service` to Go with strict 1:1 SDD parity (`docs/superpowers/specs/2026-12-17-transactions-sdd-parity-spec.md`).
+- Start `go-007` (`feat/go-007-local-e2e-retire-nestjs`): Local E2E parity verification (5 Go binaries + Docker/Podman Compose infra + Vite frontend, no K8s) and retire `backend-nestjs/`.

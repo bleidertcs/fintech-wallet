@@ -489,6 +489,8 @@
   "487": "@opentelemetry/resources",
   "488": "@swc/cli",
   "489": "@opentelemetry/sdk-node",
+  "490": "@trpc/client",
+  "491": "@eslint/js",
   "492": "winston",
   "493": "@nestjs/cli",
   "495": "eslint",
