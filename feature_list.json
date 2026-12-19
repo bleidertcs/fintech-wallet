@@ -53,8 +53,8 @@
       "name": "Migrate auth-service to Go (Hexagonal + GORM + JWT Refresh Rotation, 2FA, Sessions & gRPC Client)",
       "description": "Implement backend-go/auth-service with Hexagonal Architecture, GORM v2 on authdb, chi REST parity (/auth/*, Swagger at /auth/docs), BCrypt (cost 10), HMAC-SHA256 JWT + Refresh Token family rotation & reuse detection in Redis, active session listing/revocation (/auth/sessions), Redis brute-force lockout (5 attempts/15m -> 429 + franz-go Kafka auth_security_alert), TOTP RFC 6238 + QR PNG data URL, Maildev SMTP verification, ADMIN RBAC middleware, gRPC client to user-service (CreateUserProfile), security unit tests, and local Go build. Commit via GitFlow.",
       "dependencies": ["go-002"],
-      "status": "not-started",
-      "evidence": ""
+      "status": "done",
+      "evidence": "backend-go/auth-service passed go mod tidy, go vet ./..., go build ./..., and go test -shuffle=on -count=1 -v ./... (service security suite + http RBAC/429 tests: 100% PASS). Harness validated 100/100. Committed to feat/go-003-go-auth-service."
     },
     {
       "id": "go-004",

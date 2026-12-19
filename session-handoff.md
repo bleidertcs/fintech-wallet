@@ -2,35 +2,35 @@
 
 ## Current Objective
 
-- Goal: Complete `go-002` (Migrate `user-service` to Go with Hexagonal Architecture, GORM v2, REST `:3002`, gRPC `:50051`, and `shopspring/decimal`).
-- Current status: `go-002` **done** and committed on `feat/go-002-go-user-service`; `go-003` (`auth-service`) is next.
-- Branch / commit: `feat/go-002-go-user-service`.
+- Goal: Complete `go-003` (Migrate `auth-service` to Go with Hexagonal Architecture, GORM v2, JWT Refresh Rotation, 2FA TOTP, Sessions, Brute-Force Lockout, Kafka alerts, Maildev SMTP, and gRPC client to `user-service`).
+- Current status: `go-003` **done** and committed on `feat/go-003-go-auth-service`; `go-004` (`notification-service`) is next.
+- Branch / commit: `feat/go-003-go-auth-service`.
 
 ## Completed This Session
 
-- [x] Committed previous skills cleanup + graphify update (`a94444c` on `feat/go-001-workspace-harness`)
-- [x] Implemented `backend-go/user-service` with 1:1 REST + gRPC parity and `shopspring/decimal`
-- [x] Verified with unit, `httptest`, and `bufconn` gRPC tests (100% PASS)
+- [x] Implemented `backend-go/auth-service` with 1:1 REST + security parity and gRPC `user-service` client
+- [x] Verified with unit security suite (refresh rotation/reuse detection, brute-force lockout, TOTP) and HTTP RBAC/429 tests (100% PASS)
 
 ## Verification Evidence
 
 | Check | Command | Result | Notes |
 |---|---|---|---|
-| Go Vet, Build & Tests (`user-service`) | `cd backend-go/user-service && go vet ./... && go build ./... && go test -shuffle=on -count=1 -v ./...` | Pass | `service`, `http`, `grpc` (`bufconn`) all PASS |
+| Go Vet, Build & Tests (`auth-service`) | `cd backend-go/auth-service && go vet ./... && go build ./... && go test -shuffle=on -count=1 -v ./...` | Pass | `service` & `http` all PASS |
 | Harness Validation | `node .agents/skills/harness-creator/scripts/validate-harness.mjs --target .` | 100/100 | All 5 subsystems 5/5 |
 
 ## Files Changed
 
 - Updated: `backend-go/go.work`, `feature_list.json`, `progress.md`, `session-handoff.md`
-- Created: `backend-go/user-service/**`
+- Created: `backend-go/auth-service/**`
 
 ## Decisions Made
 
-- `user-service` exposes REST on `:3002` and gRPC (`user.v1.UserService` + `grpc_health_v1`) on `:50051`, with atomic conditional debit in GORM (`WHERE id = ? AND balance >= ?`).
+- Preserved NestJS `JwtUtil` base64 secret decoding and claim layout for seamless token interoperability.
+- Created archival tag `nestjs-final-v1.4.0` on `eff4351` (`origin/main`) before continuing Go migration.
 
 ## Blockers / Risks
 
-- None for `go-002`.
+- None for `go-003`.
 
 ## Next Session Startup
 
@@ -39,4 +39,4 @@
 
 ## Recommended Next Step
 
-- Start `go-003` (`feat/go-003-go-auth-service`): Migrate `auth-service` to Go (Hexagonal + GORM + JWT Refresh Rotation, 2FA TOTP, Sessions, Brute-Force Lockout & gRPC Client to `user-service`).
+- Start `go-004` (`feat/go-004-go-notification-service`): Migrate `notification-service` to Go (Hexagonal + GORM + `franz-go` Kafka Consumer + Maildev SMTP + REST).

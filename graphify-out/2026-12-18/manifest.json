@@ -2745,8 +2745,8 @@
     "semantic_hash": ""
   },
   "feature_list.json": {
-    "mtime": 1797601392.8104155,
-    "ast_hash": "9faefd1072e8b56007304f7cb05d63ee",
+    "mtime": 1797601931.4833567,
+    "ast_hash": "fa485eea7deebbee393de1a6974f1f75",
     "semantic_hash": ""
   },
   "init.sh": {
@@ -2870,13 +2870,13 @@
     "semantic_hash": ""
   },
   "progress.md": {
-    "mtime": 1797601392.9547882,
-    "ast_hash": "72c12e2fefe3b69ee805bfd98f9f88e6",
+    "mtime": 1797601931.6274593,
+    "ast_hash": "65bc5a9268932ccbd8b76b6930315baf",
     "semantic_hash": ""
   },
   "session-handoff.md": {
-    "mtime": 1797601393.1116307,
-    "ast_hash": "711944693217b32a0af879b5b09e27ce",
+    "mtime": 1797601931.7596884,
+    "ast_hash": "5cdba6e8d9f8ba46835ed14b06cb4362",
     "semantic_hash": ""
   },
   "backend-nestjs/auth-service/src/adapters/inbound/rest/decorators/roles.decorator.ts": {
@@ -4592,6 +4592,71 @@
   "docs/superpowers/specs/2026-12-17-transactions-sdd-parity-spec.md": {
     "mtime": 1797525363.116096,
     "ast_hash": "cde3957f45acc750123d6cc8944c3635",
+    "semantic_hash": ""
+  },
+  "backend-go/user-service/cmd/server/main.go": {
+    "mtime": 1797601671.7509973,
+    "ast_hash": "9c192f98cffb7d9a4b1e09d3143b2a32",
+    "semantic_hash": ""
+  },
+  "backend-go/user-service/go.mod": {
+    "mtime": 1797601903.9018147,
+    "ast_hash": "89664bd6f32a4ca26cec1b15c74fbb1e",
+    "semantic_hash": ""
+  },
+  "backend-go/user-service/internal/adapter/primary/grpc/server.go": {
+    "mtime": 1797601671.5853858,
+    "ast_hash": "53041825b16f42c8d0aebef2f457d162",
+    "semantic_hash": ""
+  },
+  "backend-go/user-service/internal/adapter/primary/grpc/server_test.go": {
+    "mtime": 1797601891.4136252,
+    "ast_hash": "e56750443b8a606ea7a3d6f11f793653",
+    "semantic_hash": ""
+  },
+  "backend-go/user-service/internal/adapter/primary/http/handler.go": {
+    "mtime": 1797601671.453957,
+    "ast_hash": "8d66bc5549c6e344c7ce47210b03ebe9",
+    "semantic_hash": ""
+  },
+  "backend-go/user-service/internal/adapter/primary/http/handler_test.go": {
+    "mtime": 1797601891.2723324,
+    "ast_hash": "28b52720b104f10fc3b1d9399f6106b4",
+    "semantic_hash": ""
+  },
+  "backend-go/user-service/internal/adapter/secondary/postgres/user_repo.go": {
+    "mtime": 1797601671.3240075,
+    "ast_hash": "ae261c3fb8e8a76d3dac31adc51b91e8",
+    "semantic_hash": ""
+  },
+  "backend-go/user-service/internal/config/config.go": {
+    "mtime": 1797601619.4858294,
+    "ast_hash": "63d24873dd3f02ae765f4dea3587e980",
+    "semantic_hash": ""
+  },
+  "backend-go/user-service/internal/domain/user_profile.go": {
+    "mtime": 1797601619.617749,
+    "ast_hash": "2ed135841385db54eb7f328555ee704f",
+    "semantic_hash": ""
+  },
+  "backend-go/user-service/internal/port/ports.go": {
+    "mtime": 1797601619.7361326,
+    "ast_hash": "3c73ffd3827007b27d6752dfa70f4d8e",
+    "semantic_hash": ""
+  },
+  "backend-go/user-service/internal/service/user_service.go": {
+    "mtime": 1797601619.8597608,
+    "ast_hash": "6b0072c6314bf8ac0d083ef91c970159",
+    "semantic_hash": ""
+  },
+  "backend-go/user-service/internal/service/user_service_test.go": {
+    "mtime": 1797601891.1443129,
+    "ast_hash": "c081d9cb6b54006213b62e989f15ea98",
+    "semantic_hash": ""
+  },
+  "backend-go/user-service/README.md": {
+    "mtime": 1797601671.8818655,
+    "ast_hash": "1901550e1741ae61e30b29be17402893",
     "semantic_hash": ""
   }
 }

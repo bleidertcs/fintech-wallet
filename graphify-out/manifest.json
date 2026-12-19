@@ -2745,8 +2745,8 @@
     "semantic_hash": ""
   },
   "feature_list.json": {
-    "mtime": 1797601931.4833567,
-    "ast_hash": "fa485eea7deebbee393de1a6974f1f75",
+    "mtime": 1797639846.3352046,
+    "ast_hash": "171456acc433719841e96a5d9466bfbc",
     "semantic_hash": ""
   },
   "init.sh": {
@@ -2870,13 +2870,13 @@
     "semantic_hash": ""
   },
   "progress.md": {
-    "mtime": 1797601931.6274593,
-    "ast_hash": "65bc5a9268932ccbd8b76b6930315baf",
+    "mtime": 1797639846.4828806,
+    "ast_hash": "d5e03c1b8c6ce673da484b055cc68ad4",
     "semantic_hash": ""
   },
   "session-handoff.md": {
-    "mtime": 1797601931.7596884,
-    "ast_hash": "5cdba6e8d9f8ba46835ed14b06cb4362",
+    "mtime": 1797639846.6333582,
+    "ast_hash": "26a9c8bb96172e3eb9b5fcbbe969272a",
     "semantic_hash": ""
   },
   "backend-nestjs/auth-service/src/adapters/inbound/rest/decorators/roles.decorator.ts": {
@@ -4657,6 +4657,91 @@
   "backend-go/user-service/README.md": {
     "mtime": 1797601671.8818655,
     "ast_hash": "1901550e1741ae61e30b29be17402893",
+    "semantic_hash": ""
+  },
+  "backend-go/auth-service/cmd/server/main.go": {
+    "mtime": 1797639758.441542,
+    "ast_hash": "58f85c1e3a8ee59231a84a9e8485926c",
+    "semantic_hash": ""
+  },
+  "backend-go/auth-service/go.mod": {
+    "mtime": 1797639789.8803988,
+    "ast_hash": "6ceadcd369402aeda539583016266a43",
+    "semantic_hash": ""
+  },
+  "backend-go/auth-service/internal/adapter/primary/http/handler.go": {
+    "mtime": 1797639758.2984998,
+    "ast_hash": "6f37c58aa6ae13284774dfbe0958f279",
+    "semantic_hash": ""
+  },
+  "backend-go/auth-service/internal/adapter/primary/http/handler_test.go": {
+    "mtime": 1797639775.1295755,
+    "ast_hash": "edcb5a68f13d3a69610116b044432428",
+    "semantic_hash": ""
+  },
+  "backend-go/auth-service/internal/adapter/secondary/grpcclient/user_profile_client.go": {
+    "mtime": 1797639734.279906,
+    "ast_hash": "5bb504165769148edd5870bbfc29ddf7",
+    "semantic_hash": ""
+  },
+  "backend-go/auth-service/internal/adapter/secondary/kafka/security_alert.go": {
+    "mtime": 1797639734.0132527,
+    "ast_hash": "4980f6ea6c3075c0abc6ce0f950255aa",
+    "semantic_hash": ""
+  },
+  "backend-go/auth-service/internal/adapter/secondary/postgres/user_repo.go": {
+    "mtime": 1797639733.7387798,
+    "ast_hash": "b1704727f0e3a6759f5dccf041a82342",
+    "semantic_hash": ""
+  },
+  "backend-go/auth-service/internal/adapter/secondary/redis/cache_adapter.go": {
+    "mtime": 1797639733.8782923,
+    "ast_hash": "a01f65a4751ce23ffacd6b46c7094fa5",
+    "semantic_hash": ""
+  },
+  "backend-go/auth-service/internal/adapter/secondary/security/jwt_service.go": {
+    "mtime": 1797639734.4138644,
+    "ast_hash": "448f94417f0d093b3951e084fce89b3a",
+    "semantic_hash": ""
+  },
+  "backend-go/auth-service/internal/adapter/secondary/security/totp_service.go": {
+    "mtime": 1797639734.5453336,
+    "ast_hash": "d47dd8b104a0b974e37925d10c552f2c",
+    "semantic_hash": ""
+  },
+  "backend-go/auth-service/internal/adapter/secondary/smtp/mailer.go": {
+    "mtime": 1797639734.1495152,
+    "ast_hash": "24dde703a9a06c76bb535717f9cb1f60",
+    "semantic_hash": ""
+  },
+  "backend-go/auth-service/internal/config/config.go": {
+    "mtime": 1797639707.396319,
+    "ast_hash": "ec448d05103803492fa023825f681da3",
+    "semantic_hash": ""
+  },
+  "backend-go/auth-service/internal/domain/user.go": {
+    "mtime": 1797639707.6311224,
+    "ast_hash": "96ffdaeb75d74e092dfa407df6ee1eb4",
+    "semantic_hash": ""
+  },
+  "backend-go/auth-service/internal/port/ports.go": {
+    "mtime": 1797639707.822649,
+    "ast_hash": "bd51879313cedba3fe2150cb015e9338",
+    "semantic_hash": ""
+  },
+  "backend-go/auth-service/internal/service/auth_service.go": {
+    "mtime": 1797639708.011688,
+    "ast_hash": "75056f0dc6090f6ceaf365fd49c7c289",
+    "semantic_hash": ""
+  },
+  "backend-go/auth-service/internal/service/auth_service_test.go": {
+    "mtime": 1797639774.9906552,
+    "ast_hash": "538d2a5067d4ef73ecb9aedb0807f9c4",
+    "semantic_hash": ""
+  },
+  "backend-go/auth-service/README.md": {
+    "mtime": 1797639758.5917127,
+    "ast_hash": "d37b3da9d8c186263e3d00a961fda717",
     "semantic_hash": ""
   }
 }
