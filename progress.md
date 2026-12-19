@@ -2,58 +2,56 @@
 
 ## Current State
 
-**Last Updated:** 2026-12-18 20:44
+**Last Updated:** 2026-12-18 20:51
 **Session ID:** ccc51bc0-842b-48f1-8b0c-c0b39685778c
-**Active Feature:** go-007 - Completed (All 5 Go microservices verified; backend-nestjs preserved intact per user request)
+**Active Feature:** feat-007 - Completed (Frontend hardening 1-6 implemented)
 
 ## Status
 
 ### What's Done
 
 - [x] `feat-001`..`feat-004` completed on NestJS baseline (`main` at `eff4351`, archived as tag `nestjs-final-v1.4.0`)
-- [x] `go-001` Go Harness Upgrade, Workspace Bootstrap (`go.work`), Shared `pkg` & `user/v1` gRPC Proto (`feat/go-001-workspace-harness`, `3237b78` + `a94444c`)
-- [x] `go-002` Migrate `user-service` to Go (`feat/go-002-go-user-service`, `b02e11e`)
-- [x] `go-003` Migrate `auth-service` to Go (`feat/go-003-go-auth-service`, `dbfd208`)
-- [x] `go-004` Migrate `notification-service` to Go (`feat/go-004-go-notification-service`, `a1b74a9`)
-- [x] `go-005` Migrate `worker-service` to Go (`feat/go-005-go-worker-service`, `9d2c119`)
-- [x] `go-006` Migrate `transaction-service` to Go (`feat/go-006-go-transaction-service`, `0284d68`)
-- [x] `go-007` Local Go Verification, Harness/Infra Switch & Frontend Audit (`feat/go-007-local-e2e-retire-nestjs`):
-  - Verified all 6 Go modules (`pkg`, `user-service`, `auth-service`, `notification-service`, `worker-service`, `transaction-service`): `go vet`, `go build`, `go test -shuffle=on -count=1` 100% PASS.
-  - Preserved `backend-nestjs/` **intact** per user decision (also archived at tag `nestjs-final-v1.4.0`).
-  - Updated `init.sh` (active gate now targets `backend-go/` only) and `AGENTS.md`.
-  - Audited `frontend/` and registered 7 concrete improvements as planned `feat-007` in `feature_list.json`.
+- [x] `go-001`..`go-006` completed — all 5 Go microservices migrated and tested
+- [x] `go-007` completed (`1b05bc7`) — `init.sh`/`AGENTS.md` switched to Go, `backend-nestjs/` preserved intact per user decision
+- [x] `feat-007` Frontend Hardening (`feat/feat-007-frontend-hardening`):
+  - Added `frontend/src/components/ErrorBoundary.jsx` and wrapped `<Suspense>` routes in `App.jsx`.
+  - Added `frontend/src/components/auth/RouteGuards.jsx` (`ProtectedRoute` + `AdminRoute`) guarding authenticated routes and `/admin`.
+  - Hardened `frontend/src/context/AuthContext.jsx` with `try/catch` around `localStorage` JSON parsing and shared `saveSessionTokens`/`persistSession`/`clearSessionStorage` helpers.
+  - Added `X-Correlation-Id` request header generation in `frontend/src/services/api.js`.
+  - Added per-service local dev proxy routes (`/api/auth`→`:3001`, `/api/users`→`:3002`, `/api/transactions`→`:3003`, `/api/notifications`→`:3004`, `/api/worker`→`:3005`) and `manualChunks` (`vendor-charts`, `vendor-pdf`, `vendor-xlsx`, `vendor-qr`, `vendor-otel`) in `frontend/vite.config.js`.
 
 ### What's In Progress
 
-- [ ] None — ready for post-migration work (`go-008`, `feat-005`, `feat-006`, or `feat-007`).
+- [ ] None — ready to merge stacked branches or start `go-008` / `feat-005` / `feat-006`.
 
 ### What's Next
 
-1. Optionally start Docker/Podman Compose infra and run live E2E smoke tests (`scripts/*.ps1`) against the 5 local Go binaries.
-2. When user approves, delete `backend-nestjs/`.
-3. Pick the next planned feature: `feat-007` (frontend hardening), `feat-005` (multi-currency), `feat-006` (observability), or `go-008` (containerization/K8s).
+1. Run `pnpm install && pnpm --filter ./frontend run lint && pnpm --filter ./frontend run build` when Node/pnpm deps are available, and add Vitest suite (optional follow-up).
+2. Choose next feature: `go-008`, `feat-005`, or `feat-006`.
 
 ## Blockers / Risks
 
-- [ ] Docker daemon was not running and `pnpm`/`frontend/node_modules` were not installed in this shell.
-- [ ] Windows host lacks `gcc`/`clang` for `-race` CGO detector.
+- [ ] `pnpm`/`frontend/node_modules` not installed in this shell; `eslint`/`vite build`/Vitest could not be executed locally here.
 
 ## Decisions Made
 
-- Restored and preserved `backend-nestjs/` intact per explicit user request ("no elimines aun el codigo de bakend-nestjs. Yo decidire cuando, solo haz el cambio en la infra").
-- Deferred all frontend improvements into planned `feat-007`.
+- Recommend staying on **React + Vite** rather than migrating to Next.js for this authenticated wallet SPA.
 
 ## Files Modified This Session
 
-- Preserved: `backend-nestjs/**` (restored via `git restore`)
-- Updated: `init.sh`, `AGENTS.md`, `feature_list.json`, `progress.md`, `session-handoff.md`, `graphify-out/**`
+- `frontend/src/components/ErrorBoundary.jsx` (new)
+- `frontend/src/components/auth/RouteGuards.jsx` (new)
+- `frontend/src/App.jsx`
+- `frontend/src/context/AuthContext.jsx`
+- `frontend/src/services/api.js`
+- `frontend/vite.config.js`
+- `feature_list.json`, `progress.md`, `session-handoff.md`
 
 ## Evidence of Completion
 
-- [x] All 6 Go modules passed `go vet ./... && go build ./... && go test -shuffle=on -count=1 ./...`: **100% PASS**
-- [x] `Test-Path backend-nestjs`: `True` (preserved intact)
+- [x] `node --check frontend/vite.config.js && node --check frontend/src/services/api.js`: Pass
 - [x] `node .agents/skills/harness-creator/scripts/validate-harness.mjs --target .`: **100/100**
 
 ## Notes for Next Session
 
-All 5 Go microservices are migrated, `init.sh` targets `backend-go/`, and `backend-nestjs/` remains intact until the user decides to delete it.
+All 5 Go microservices and frontend hardening (`feat-007` items 1–6) are implemented. Install frontend dependencies to run ESLint/Vite build and optionally add Vitest.

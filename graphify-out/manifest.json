@@ -50,8 +50,8 @@
     "semantic_hash": ""
   },
   "frontend/src/App.jsx": {
-    "mtime": 1797512966.1786325,
-    "ast_hash": "dc1e04340a9ad51bb604c681b6f0bcec",
+    "mtime": 1797641318.4802155,
+    "ast_hash": "db33f2b4f52ea10035af0185e22dd46a",
     "semantic_hash": ""
   },
   "frontend/src/components/layout/AppLayout.jsx": {
@@ -65,8 +65,8 @@
     "semantic_hash": ""
   },
   "frontend/src/context/AuthContext.jsx": {
-    "mtime": 1797512966.1802073,
-    "ast_hash": "70c81c084bb48aca0d5ce2bc386b14e1",
+    "mtime": 1797641326.1359854,
+    "ast_hash": "ef9c66c8170d7af52440062aa631f8b8",
     "semantic_hash": ""
   },
   "frontend/src/context/ThemeContext.jsx": {
@@ -145,8 +145,8 @@
     "semantic_hash": ""
   },
   "frontend/src/services/api.js": {
-    "mtime": 1797525166.3204527,
-    "ast_hash": "bd19719a8460b62e79d162debc4a2036",
+    "mtime": 1797641326.3354006,
+    "ast_hash": "8e4b79438cb5262f44ce056756f90ba4",
     "semantic_hash": ""
   },
   "frontend/src/telemetry.js": {
@@ -155,8 +155,8 @@
     "semantic_hash": ""
   },
   "frontend/vite.config.js": {
-    "mtime": 1784391325.2088258,
-    "ast_hash": "b84ed12d569276a29a08cff2a584d4e4",
+    "mtime": 1797641326.5387301,
+    "ast_hash": "78f882c20772a710128c738853cd5db6",
     "semantic_hash": ""
   },
   "infra/mysql/init-databases.sql": {
@@ -1550,8 +1550,8 @@
     "semantic_hash": ""
   },
   "feature_list.json": {
-    "mtime": 1797641040.4397962,
-    "ast_hash": "359f21e69ae9e4bf3b8c78151d9610f4",
+    "mtime": 1797641339.103712,
+    "ast_hash": "906bbcd342f74570236b7bcfd4999da0",
     "semantic_hash": ""
   },
   "init.sh": {
@@ -1650,13 +1650,13 @@
     "semantic_hash": ""
   },
   "progress.md": {
-    "mtime": 1797641051.8754804,
-    "ast_hash": "104269df6e500d595bc37a32d62b4e1e",
+    "mtime": 1797641339.2883825,
+    "ast_hash": "c4980eb8ab2544888da0a8cb9cf5fda5",
     "semantic_hash": ""
   },
   "session-handoff.md": {
-    "mtime": 1797641052.052519,
-    "ast_hash": "32ffdb8787956e52e314ca066c14d85e",
+    "mtime": 1797641339.4556327,
+    "ast_hash": "38329ab6390f9f6d3d1837ca39343e6b",
     "semantic_hash": ""
   },
   ".agents/skills/golang-benchmark/evals/evals.json": {
@@ -4967,6 +4967,16 @@
   "backend-nestjs/worker-service/pnpm-workspace.yaml": {
     "mtime": 1797641039.9530773,
     "ast_hash": "e9c43425f7db1eb659414a2eb62df925",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/ErrorBoundary.jsx": {
+    "mtime": 1797641318.0763545,
+    "ast_hash": "d41edb63f38e0094881e3020475d3e6f",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/auth/RouteGuards.jsx": {
+    "mtime": 1797641318.258652,
+    "ast_hash": "c4b9f77170df1a0cebeca6f0386c2b9d",
     "semantic_hash": ""
   }
 }

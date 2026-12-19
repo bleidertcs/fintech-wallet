@@ -6934,8 +6934,8 @@
       "source_location": "L70",
       "_origin": "ast",
       "id": "backend_go_pkg_httpx_httpx_correlationidfromcontext",
-      "community": 249,
-      "community_name": "package.json",
+      "community": 55,
+      "community_name": "GatewayConfig",
       "norm_label": "correlationidfromcontext()"
     },
     {
@@ -6945,8 +6945,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "backend_go_pkg_httpx_httpx_go_context",
-      "community": 249,
-      "community_name": "package.json",
+      "community": 55,
+      "community_name": "GatewayConfig",
       "norm_label": "context"
     },
     {
@@ -6956,8 +6956,8 @@
       "source_location": "L78",
       "_origin": "ast",
       "id": "backend_go_pkg_httpx_httpx_correlationidmiddleware",
-      "community": 249,
-      "community_name": "package.json",
+      "community": 55,
+      "community_name": "GatewayConfig",
       "norm_label": "correlationidmiddleware()"
     },
     {
@@ -7077,8 +7077,8 @@
       "source_location": "L86",
       "_origin": "ast",
       "id": "backend_go_pkg_httpx_httpx_test_testcorrelationidmiddleware",
-      "community": 249,
-      "community_name": "package.json",
+      "community": 55,
+      "community_name": "GatewayConfig",
       "norm_label": "testcorrelationidmiddleware()"
     },
     {
@@ -8430,8 +8430,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "backend_go_pkg_postgres_gorm",
-      "community": 145,
-      "community_name": "FinTech Wallet",
+      "community": 249,
+      "community_name": "package.json",
       "norm_label": "gorm.go"
     },
     {
@@ -8441,8 +8441,8 @@
       "source_location": "L17",
       "_origin": "ast",
       "id": "postgres_option",
-      "community": 145,
-      "community_name": "FinTech Wallet",
+      "community": 249,
+      "community_name": "package.json",
       "norm_label": "option"
     },
     {
@@ -8452,8 +8452,8 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "postgres_config",
-      "community": 145,
-      "community_name": "FinTech Wallet",
+      "community": 249,
+      "community_name": "package.json",
       "norm_label": "config"
     },
     {
@@ -8463,8 +8463,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "backend_go_pkg_postgres_gorm_go_duration",
-      "community": 145,
-      "community_name": "FinTech Wallet",
+      "community": 249,
+      "community_name": "package.json",
       "norm_label": "duration"
     },
     {
@@ -8474,8 +8474,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "loglevel",
-      "community": 145,
-      "community_name": "FinTech Wallet",
+      "community": 249,
+      "community_name": "package.json",
       "norm_label": "loglevel"
     },
     {
@@ -8485,8 +8485,8 @@
       "source_location": "L29",
       "_origin": "ast",
       "id": "backend_go_pkg_postgres_gorm_withmaxopenconns",
-      "community": 145,
-      "community_name": "FinTech Wallet",
+      "community": 249,
+      "community_name": "package.json",
       "norm_label": "withmaxopenconns()"
     },
     {
@@ -8496,8 +8496,8 @@
       "source_location": "L38",
       "_origin": "ast",
       "id": "backend_go_pkg_postgres_gorm_withmaxidleconns",
-      "community": 145,
-      "community_name": "FinTech Wallet",
+      "community": 249,
+      "community_name": "package.json",
       "norm_label": "withmaxidleconns()"
     },
     {
@@ -8507,8 +8507,8 @@
       "source_location": "L47",
       "_origin": "ast",
       "id": "backend_go_pkg_postgres_gorm_withconnmaxlifetime",
-      "community": 145,
-      "community_name": "FinTech Wallet",
+      "community": 249,
+      "community_name": "package.json",
       "norm_label": "withconnmaxlifetime()"
     },
     {
@@ -8518,8 +8518,8 @@
       "source_location": "L56",
       "_origin": "ast",
       "id": "backend_go_pkg_postgres_gorm_withconnmaxidletime",
-      "community": 145,
-      "community_name": "FinTech Wallet",
+      "community": 249,
+      "community_name": "package.json",
       "norm_label": "withconnmaxidletime()"
     },
     {
@@ -8529,8 +8529,8 @@
       "source_location": "L65",
       "_origin": "ast",
       "id": "backend_go_pkg_postgres_gorm_withloglevel",
-      "community": 145,
-      "community_name": "FinTech Wallet",
+      "community": 249,
+      "community_name": "package.json",
       "norm_label": "withloglevel()"
     },
     {
@@ -8540,8 +8540,8 @@
       "source_location": "L72",
       "_origin": "ast",
       "id": "backend_go_pkg_postgres_gorm_withoteltracing",
-      "community": 145,
-      "community_name": "FinTech Wallet",
+      "community": 249,
+      "community_name": "package.json",
       "norm_label": "withoteltracing()"
     },
     {
@@ -8551,8 +8551,8 @@
       "source_location": "L80",
       "_origin": "ast",
       "id": "backend_go_pkg_postgres_gorm_sanitizedsnforpgbouncer",
-      "community": 145,
-      "community_name": "FinTech Wallet",
+      "community": 249,
+      "community_name": "package.json",
       "norm_label": "sanitizedsnforpgbouncer()"
     },
     {
@@ -8595,8 +8595,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "backend_go_pkg_postgres_gorm_test",
-      "community": 145,
-      "community_name": "FinTech Wallet",
+      "community": 249,
+      "community_name": "package.json",
       "norm_label": "gorm_test.go"
     },
     {
@@ -8606,8 +8606,8 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "backend_go_pkg_postgres_gorm_test_testsanitizedsnforpgbouncer",
-      "community": 145,
-      "community_name": "FinTech Wallet",
+      "community": 249,
+      "community_name": "package.json",
       "norm_label": "testsanitizedsnforpgbouncer()"
     },
     {
@@ -8617,8 +8617,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "backend_go_pkg_postgres_gorm_test_go_t",
-      "community": 145,
-      "community_name": "FinTech Wallet",
+      "community": 249,
+      "community_name": "package.json",
       "norm_label": "t"
     },
     {
@@ -21691,8 +21691,8 @@
       "source_location": "L28",
       "_origin": "ast",
       "id": "backend_nestjs_notification_service_package_dependencies_nestjs_microservices",
-      "community": 474,
-      "community_name": "@nestjs/microservices",
+      "community": 48,
+      "community_name": "ConditionalOnModuleEnabled.java",
       "norm_label": "@nestjs/microservices"
     },
     {
@@ -21702,8 +21702,8 @@
       "source_location": "L28",
       "_origin": "ast",
       "id": "backend_nestjs_notification_service_package_json_nestjs_microservices",
-      "community": 474,
-      "community_name": "@nestjs/microservices",
+      "community": 48,
+      "community_name": "ConditionalOnModuleEnabled.java",
       "norm_label": "@nestjs/microservices"
     },
     {
@@ -21713,8 +21713,8 @@
       "source_location": "L29",
       "_origin": "ast",
       "id": "backend_nestjs_notification_service_package_dependencies_nestjs_platform_express",
-      "community": 48,
-      "community_name": "ConditionalOnModuleEnabled.java",
+      "community": 476,
+      "community_name": "@opentelemetry/exporter-logs-otlp-http",
       "norm_label": "@nestjs/platform-express"
     },
     {
@@ -21724,8 +21724,8 @@
       "source_location": "L29",
       "_origin": "ast",
       "id": "backend_nestjs_notification_service_package_json_nestjs_platform_express",
-      "community": 48,
-      "community_name": "ConditionalOnModuleEnabled.java",
+      "community": 476,
+      "community_name": "@opentelemetry/exporter-logs-otlp-http",
       "norm_label": "@nestjs/platform-express"
     },
     {
@@ -21801,8 +21801,8 @@
       "source_location": "L33",
       "_origin": "ast",
       "id": "backend_nestjs_notification_service_package_dependencies_opentelemetry_auto_instrumentations_node",
-      "community": 475,
-      "community_name": "@opentelemetry/auto-instrumentations-node",
+      "community": 48,
+      "community_name": "ConditionalOnModuleEnabled.java",
       "norm_label": "@opentelemetry/auto-instrumentations-node"
     },
     {
@@ -21812,8 +21812,8 @@
       "source_location": "L33",
       "_origin": "ast",
       "id": "backend_nestjs_notification_service_package_json_opentelemetry_auto_instrumentations_node",
-      "community": 475,
-      "community_name": "@opentelemetry/auto-instrumentations-node",
+      "community": 48,
+      "community_name": "ConditionalOnModuleEnabled.java",
       "norm_label": "@opentelemetry/auto-instrumentations-node"
     },
     {
@@ -21823,8 +21823,8 @@
       "source_location": "L34",
       "_origin": "ast",
       "id": "backend_nestjs_notification_service_package_dependencies_opentelemetry_exporter_logs_otlp_http",
-      "community": 476,
-      "community_name": "@opentelemetry/exporter-logs-otlp-http",
+      "community": 48,
+      "community_name": "ConditionalOnModuleEnabled.java",
       "norm_label": "@opentelemetry/exporter-logs-otlp-http"
     },
     {
@@ -21834,8 +21834,8 @@
       "source_location": "L34",
       "_origin": "ast",
       "id": "backend_nestjs_notification_service_package_json_opentelemetry_exporter_logs_otlp_http",
-      "community": 476,
-      "community_name": "@opentelemetry/exporter-logs-otlp-http",
+      "community": 48,
+      "community_name": "ConditionalOnModuleEnabled.java",
       "norm_label": "@opentelemetry/exporter-logs-otlp-http"
     },
     {
@@ -21845,8 +21845,8 @@
       "source_location": "L35",
       "_origin": "ast",
       "id": "backend_nestjs_notification_service_package_dependencies_opentelemetry_exporter_metrics_otlp_http",
-      "community": 48,
-      "community_name": "ConditionalOnModuleEnabled.java",
+      "community": 479,
+      "community_name": "@prisma/client",
       "norm_label": "@opentelemetry/exporter-metrics-otlp-http"
     },
     {
@@ -21856,8 +21856,8 @@
       "source_location": "L35",
       "_origin": "ast",
       "id": "backend_nestjs_notification_service_package_json_opentelemetry_exporter_metrics_otlp_http",
-      "community": 48,
-      "community_name": "ConditionalOnModuleEnabled.java",
+      "community": 479,
+      "community_name": "@prisma/client",
       "norm_label": "@opentelemetry/exporter-metrics-otlp-http"
     },
     {
@@ -21977,8 +21977,8 @@
       "source_location": "L41",
       "_origin": "ast",
       "id": "backend_nestjs_notification_service_package_dependencies_opentelemetry_semantic_conventions",
-      "community": 478,
-      "community_name": "@opentelemetry/semantic-conventions",
+      "community": 48,
+      "community_name": "ConditionalOnModuleEnabled.java",
       "norm_label": "@opentelemetry/semantic-conventions"
     },
     {
@@ -21988,8 +21988,8 @@
       "source_location": "L41",
       "_origin": "ast",
       "id": "backend_nestjs_notification_service_package_json_opentelemetry_semantic_conventions",
-      "community": 478,
-      "community_name": "@opentelemetry/semantic-conventions",
+      "community": 48,
+      "community_name": "ConditionalOnModuleEnabled.java",
       "norm_label": "@opentelemetry/semantic-conventions"
     },
     {
@@ -22021,8 +22021,8 @@
       "source_location": "L43",
       "_origin": "ast",
       "id": "backend_nestjs_notification_service_package_dependencies_prisma_client",
-      "community": 479,
-      "community_name": "@prisma/client",
+      "community": 48,
+      "community_name": "ConditionalOnModuleEnabled.java",
       "norm_label": "@prisma/client"
     },
     {
@@ -22032,8 +22032,8 @@
       "source_location": "L43",
       "_origin": "ast",
       "id": "backend_nestjs_notification_service_package_json_prisma_client",
-      "community": 479,
-      "community_name": "@prisma/client",
+      "community": 48,
+      "community_name": "ConditionalOnModuleEnabled.java",
       "norm_label": "@prisma/client"
     },
     {
@@ -22043,8 +22043,8 @@
       "source_location": "L44",
       "_origin": "ast",
       "id": "backend_nestjs_notification_service_package_dependencies_trpc_client",
-      "community": 480,
-      "community_name": "@trpc/client",
+      "community": 48,
+      "community_name": "ConditionalOnModuleEnabled.java",
       "norm_label": "@trpc/client"
     },
     {
@@ -22054,8 +22054,8 @@
       "source_location": "L44",
       "_origin": "ast",
       "id": "backend_nestjs_notification_service_package_json_trpc_client",
-      "community": 480,
-      "community_name": "@trpc/client",
+      "community": 48,
+      "community_name": "ConditionalOnModuleEnabled.java",
       "norm_label": "@trpc/client"
     },
     {
@@ -22087,8 +22087,8 @@
       "source_location": "L46",
       "_origin": "ast",
       "id": "backend_nestjs_notification_service_package_dependencies_class_transformer",
-      "community": 48,
-      "community_name": "ConditionalOnModuleEnabled.java",
+      "community": 475,
+      "community_name": "@opentelemetry/auto-instrumentations-node",
       "norm_label": "class-transformer"
     },
     {
@@ -22098,8 +22098,8 @@
       "source_location": "L46",
       "_origin": "ast",
       "id": "backend_nestjs_notification_service_package_json_class_transformer",
-      "community": 48,
-      "community_name": "ConditionalOnModuleEnabled.java",
+      "community": 475,
+      "community_name": "@opentelemetry/auto-instrumentations-node",
       "norm_label": "class-transformer"
     },
     {
@@ -22175,8 +22175,8 @@
       "source_location": "L50",
       "_origin": "ast",
       "id": "backend_nestjs_notification_service_package_dependencies_nodemailer",
-      "community": 48,
-      "community_name": "ConditionalOnModuleEnabled.java",
+      "community": 478,
+      "community_name": "@opentelemetry/semantic-conventions",
       "norm_label": "nodemailer"
     },
     {
@@ -22186,8 +22186,8 @@
       "source_location": "L50",
       "_origin": "ast",
       "id": "backend_nestjs_notification_service_package_json_nodemailer",
-      "community": 48,
-      "community_name": "ConditionalOnModuleEnabled.java",
+      "community": 478,
+      "community_name": "@opentelemetry/semantic-conventions",
       "norm_label": "nodemailer"
     },
     {
@@ -22197,8 +22197,8 @@
       "source_location": "L51",
       "_origin": "ast",
       "id": "backend_nestjs_notification_service_package_dependencies_pg",
-      "community": 48,
-      "community_name": "ConditionalOnModuleEnabled.java",
+      "community": 480,
+      "community_name": "@trpc/client",
       "norm_label": "pg"
     },
     {
@@ -22208,8 +22208,8 @@
       "source_location": "L51",
       "_origin": "ast",
       "id": "backend_nestjs_notification_service_package_json_pg",
-      "community": 48,
-      "community_name": "ConditionalOnModuleEnabled.java",
+      "community": 480,
+      "community_name": "@trpc/client",
       "norm_label": "pg"
     },
     {
@@ -22219,8 +22219,8 @@
       "source_location": "L52",
       "_origin": "ast",
       "id": "backend_nestjs_notification_service_package_dependencies_reflect_metadata",
-      "community": 48,
-      "community_name": "ConditionalOnModuleEnabled.java",
+      "community": 482,
+      "community_name": "@nestjs/testing",
       "norm_label": "reflect-metadata"
     },
     {
@@ -22230,8 +22230,8 @@
       "source_location": "L52",
       "_origin": "ast",
       "id": "backend_nestjs_notification_service_package_json_reflect_metadata",
-      "community": 48,
-      "community_name": "ConditionalOnModuleEnabled.java",
+      "community": 482,
+      "community_name": "@nestjs/testing",
       "norm_label": "reflect-metadata"
     },
     {
@@ -22362,8 +22362,8 @@
       "source_location": "L60",
       "_origin": "ast",
       "id": "backend_nestjs_notification_service_package_devdependencies_nestjs_testing",
-      "community": 482,
-      "community_name": "@nestjs/testing",
+      "community": 36,
+      "community_name": "Overview",
       "norm_label": "@nestjs/testing"
     },
     {
@@ -22373,8 +22373,8 @@
       "source_location": "L60",
       "_origin": "ast",
       "id": "backend_nestjs_notification_service_package_json_nestjs_testing",
-      "community": 482,
-      "community_name": "@nestjs/testing",
+      "community": 36,
+      "community_name": "Overview",
       "norm_label": "@nestjs/testing"
     },
     {
@@ -22450,8 +22450,8 @@
       "source_location": "L64",
       "_origin": "ast",
       "id": "backend_nestjs_notification_service_package_devdependencies_types_jest",
-      "community": 485,
-      "community_name": "@types/jest",
+      "community": 36,
+      "community_name": "Overview",
       "norm_label": "@types/jest"
     },
     {
@@ -22461,8 +22461,8 @@
       "source_location": "L64",
       "_origin": "ast",
       "id": "backend_nestjs_notification_service_package_json_types_jest",
-      "community": 485,
-      "community_name": "@types/jest",
+      "community": 36,
+      "community_name": "Overview",
       "norm_label": "@types/jest"
     },
     {
@@ -22472,8 +22472,8 @@
       "source_location": "L65",
       "_origin": "ast",
       "id": "backend_nestjs_notification_service_package_devdependencies_types_node",
-      "community": 36,
-      "community_name": "Overview",
+      "community": 487,
+      "community_name": "class-validator",
       "norm_label": "@types/node"
     },
     {
@@ -22483,8 +22483,8 @@
       "source_location": "L65",
       "_origin": "ast",
       "id": "backend_nestjs_notification_service_package_json_types_node",
-      "community": 36,
-      "community_name": "Overview",
+      "community": 487,
+      "community_name": "class-validator",
       "norm_label": "@types/node"
     },
     {
@@ -22824,8 +22824,8 @@
       "source_location": "L81",
       "_origin": "ast",
       "id": "backend_nestjs_notification_service_package_devdependencies_tsconfig_paths",
-      "community": 36,
-      "community_name": "Overview",
+      "community": 485,
+      "community_name": "@types/jest",
       "norm_label": "tsconfig-paths"
     },
     {
@@ -22835,8 +22835,8 @@
       "source_location": "L81",
       "_origin": "ast",
       "id": "backend_nestjs_notification_service_package_json_tsconfig_paths",
-      "community": 36,
-      "community_name": "Overview",
+      "community": 485,
+      "community_name": "@types/jest",
       "norm_label": "tsconfig-paths"
     },
     {
@@ -25585,8 +25585,8 @@
       "source_location": "L43",
       "_origin": "ast",
       "id": "backend_nestjs_transaction_service_package_dependencies_trpc_client",
-      "community": 50,
-      "community_name": "MoneyRequestDto",
+      "community": 507,
+      "community_name": "@nestjs/config",
       "norm_label": "@trpc/client"
     },
     {
@@ -25596,8 +25596,8 @@
       "source_location": "L43",
       "_origin": "ast",
       "id": "backend_nestjs_transaction_service_package_json_trpc_client",
-      "community": 50,
-      "community_name": "MoneyRequestDto",
+      "community": 507,
+      "community_name": "@nestjs/config",
       "norm_label": "@trpc/client"
     },
     {
@@ -25651,8 +25651,8 @@
       "source_location": "L46",
       "_origin": "ast",
       "id": "backend_nestjs_transaction_service_package_dependencies_class_validator",
-      "community": 487,
-      "community_name": "class-validator",
+      "community": 50,
+      "community_name": "MoneyRequestDto",
       "norm_label": "class-validator"
     },
     {
@@ -25662,8 +25662,8 @@
       "source_location": "L46",
       "_origin": "ast",
       "id": "backend_nestjs_transaction_service_package_json_class_validator",
-      "community": 487,
-      "community_name": "class-validator",
+      "community": 50,
+      "community_name": "MoneyRequestDto",
       "norm_label": "class-validator"
     },
     {
@@ -30403,8 +30403,8 @@
       "source_location": "L20",
       "_origin": "ast",
       "id": "backend_nestjs_user_service_package_dependencies_nestjs_config",
-      "community": 507,
-      "community_name": "@nestjs/config",
+      "community": 106,
+      "community_name": "UserServiceApplication",
       "norm_label": "@nestjs/config"
     },
     {
@@ -30414,8 +30414,8 @@
       "source_location": "L20",
       "_origin": "ast",
       "id": "backend_nestjs_user_service_package_json_nestjs_config",
-      "community": 507,
-      "community_name": "@nestjs/config",
+      "community": 106,
+      "community_name": "UserServiceApplication",
       "norm_label": "@nestjs/config"
     },
     {
@@ -30469,8 +30469,8 @@
       "source_location": "L23",
       "_origin": "ast",
       "id": "backend_nestjs_user_service_package_dependencies_nestjs_platform_express",
-      "community": 106,
-      "community_name": "UserServiceApplication",
+      "community": 545,
+      "community_name": "@types/jest",
       "norm_label": "@nestjs/platform-express"
     },
     {
@@ -30480,8 +30480,8 @@
       "source_location": "L23",
       "_origin": "ast",
       "id": "backend_nestjs_user_service_package_json_nestjs_platform_express",
-      "community": 106,
-      "community_name": "UserServiceApplication",
+      "community": 545,
+      "community_name": "@types/jest",
       "norm_label": "@nestjs/platform-express"
     },
     {
@@ -31140,8 +31140,8 @@
       "source_location": "L55",
       "_origin": "ast",
       "id": "backend_nestjs_user_service_package_devdependencies_types_jest",
-      "community": 545,
-      "community_name": "@types/jest",
+      "community": 105,
+      "community_name": "TransactionServiceApplication",
       "norm_label": "@types/jest"
     },
     {
@@ -31151,8 +31151,8 @@
       "source_location": "L55",
       "_origin": "ast",
       "id": "backend_nestjs_user_service_package_json_types_jest",
-      "community": 545,
-      "community_name": "@types/jest",
+      "community": 105,
+      "community_name": "TransactionServiceApplication",
       "norm_label": "@types/jest"
     },
     {
@@ -31250,8 +31250,8 @@
       "source_location": "L60",
       "_origin": "ast",
       "id": "backend_nestjs_user_service_package_devdependencies_eslint_config_prettier",
-      "community": 105,
-      "community_name": "TransactionServiceApplication",
+      "community": 560,
+      "community_name": "reflect-metadata",
       "norm_label": "eslint-config-prettier"
     },
     {
@@ -31261,8 +31261,8 @@
       "source_location": "L60",
       "_origin": "ast",
       "id": "backend_nestjs_user_service_package_json_eslint_config_prettier",
-      "community": 105,
-      "community_name": "TransactionServiceApplication",
+      "community": 560,
+      "community_name": "reflect-metadata",
       "norm_label": "eslint-config-prettier"
     },
     {
@@ -31756,8 +31756,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "backend_nestjs_user_service_src_adapters_inbound_rest_dto_update_balance_dto",
-      "community": 128,
-      "community_name": "WorkerController",
+      "community": 179,
+      "community_name": "UserController",
       "norm_label": "update-balance.dto.ts"
     },
     {
@@ -31767,8 +31767,8 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "backend_nestjs_user_service_src_adapters_inbound_rest_dto_update_balance_dto_updatebalancedto",
-      "community": 128,
-      "community_name": "WorkerController",
+      "community": 179,
+      "community_name": "UserController",
       "norm_label": "updatebalancedto"
     },
     {
@@ -31778,8 +31778,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "backend_nestjs_user_service_src_adapters_inbound_rest_dto_update_balance_dto_ts_apipropertyoptional",
-      "community": 128,
-      "community_name": "WorkerController",
+      "community": 179,
+      "community_name": "UserController",
       "norm_label": "apipropertyoptional"
     },
     {
@@ -31789,8 +31789,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "backend_nestjs_user_service_src_adapters_inbound_rest_dto_update_balance_dto_ts_isoptional",
-      "community": 128,
-      "community_name": "WorkerController",
+      "community": 179,
+      "community_name": "UserController",
       "norm_label": "isoptional"
     },
     {
@@ -31800,8 +31800,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "backend_nestjs_user_service_src_adapters_inbound_rest_dto_update_balance_dto_ts_type",
-      "community": 128,
-      "community_name": "WorkerController",
+      "community": 179,
+      "community_name": "UserController",
       "norm_label": "type"
     },
     {
@@ -31811,8 +31811,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "backend_nestjs_user_service_src_adapters_inbound_rest_dto_update_balance_dto_ts_isnumber",
-      "community": 128,
-      "community_name": "WorkerController",
+      "community": 179,
+      "community_name": "UserController",
       "norm_label": "isnumber"
     },
     {
@@ -31822,8 +31822,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "backend_nestjs_user_service_src_adapters_inbound_rest_dto_update_settings_dto",
-      "community": 361,
-      "community_name": "UpdateSettingsDto",
+      "community": 179,
+      "community_name": "UserController",
       "norm_label": "update-settings.dto.ts"
     },
     {
@@ -31833,8 +31833,8 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "backend_nestjs_user_service_src_adapters_inbound_rest_dto_update_settings_dto_updatesettingsdto",
-      "community": 361,
-      "community_name": "UpdateSettingsDto",
+      "community": 179,
+      "community_name": "UserController",
       "norm_label": "updatesettingsdto"
     },
     {
@@ -31844,8 +31844,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "backend_nestjs_user_service_src_adapters_inbound_rest_dto_update_settings_dto_ts_apipropertyoptional",
-      "community": 361,
-      "community_name": "UpdateSettingsDto",
+      "community": 179,
+      "community_name": "UserController",
       "norm_label": "apipropertyoptional"
     },
     {
@@ -31855,8 +31855,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "backend_nestjs_user_service_src_adapters_inbound_rest_dto_update_settings_dto_ts_isnumber",
-      "community": 361,
-      "community_name": "UpdateSettingsDto",
+      "community": 179,
+      "community_name": "UserController",
       "norm_label": "isnumber"
     },
     {
@@ -31866,8 +31866,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "backend_nestjs_user_service_src_adapters_inbound_rest_dto_update_settings_dto_ts_isoptional",
-      "community": 361,
-      "community_name": "UpdateSettingsDto",
+      "community": 179,
+      "community_name": "UserController",
       "norm_label": "isoptional"
     },
     {
@@ -31877,8 +31877,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "backend_nestjs_user_service_src_adapters_inbound_rest_dto_update_settings_dto_ts_isstring",
-      "community": 361,
-      "community_name": "UpdateSettingsDto",
+      "community": 179,
+      "community_name": "UserController",
       "norm_label": "isstring"
     },
     {
@@ -32955,8 +32955,8 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "backend_nestjs_user_service_src_domain_ports_inbound_user_service_port_iuserserviceport_getallprofiles",
-      "community": 128,
-      "community_name": "WorkerController",
+      "community": 179,
+      "community_name": "UserController",
       "norm_label": ".getallprofiles()"
     },
     {
@@ -32966,8 +32966,8 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "backend_nestjs_user_service_src_domain_ports_inbound_user_service_port_iuserserviceport_createprofile",
-      "community": 128,
-      "community_name": "WorkerController",
+      "community": 179,
+      "community_name": "UserController",
       "norm_label": ".createprofile()"
     },
     {
@@ -32988,8 +32988,8 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "backend_nestjs_user_service_src_domain_ports_inbound_user_service_port_iuserserviceport_updatesettings",
-      "community": 128,
-      "community_name": "WorkerController",
+      "community": 179,
+      "community_name": "UserController",
       "norm_label": ".updatesettings()"
     },
     {
@@ -33318,8 +33318,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "backend_nestjs_user_service_src_infrastructure_telemetry_tracing",
-      "community": 152,
-      "community_name": "PrismaService",
+      "community": 201,
+      "community_name": "app.module.ts",
       "norm_label": "tracing.ts"
     },
     {
@@ -33329,8 +33329,8 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "backend_nestjs_user_service_src_infrastructure_telemetry_tracing_logger",
-      "community": 152,
-      "community_name": "PrismaService",
+      "community": 201,
+      "community_name": "app.module.ts",
       "norm_label": "logger"
     },
     {
@@ -33351,8 +33351,8 @@
       "source_location": "L29",
       "_origin": "ast",
       "id": "backend_nestjs_user_service_src_infrastructure_telemetry_tracing_serviceversion",
-      "community": 152,
-      "community_name": "PrismaService",
+      "community": 201,
+      "community_name": "app.module.ts",
       "norm_label": "serviceversion"
     },
     {
@@ -33362,8 +33362,8 @@
       "source_location": "L31",
       "_origin": "ast",
       "id": "backend_nestjs_user_service_src_infrastructure_telemetry_tracing_traceexporter",
-      "community": 152,
-      "community_name": "PrismaService",
+      "community": 201,
+      "community_name": "app.module.ts",
       "norm_label": "traceexporter"
     },
     {
@@ -33373,8 +33373,8 @@
       "source_location": "L35",
       "_origin": "ast",
       "id": "backend_nestjs_user_service_src_infrastructure_telemetry_tracing_metricexporter",
-      "community": 152,
-      "community_name": "PrismaService",
+      "community": 201,
+      "community_name": "app.module.ts",
       "norm_label": "metricexporter"
     },
     {
@@ -33384,8 +33384,8 @@
       "source_location": "L39",
       "_origin": "ast",
       "id": "backend_nestjs_user_service_src_infrastructure_telemetry_tracing_otelsdk",
-      "community": 152,
-      "community_name": "PrismaService",
+      "community": 201,
+      "community_name": "app.module.ts",
       "norm_label": "otelsdk"
     },
     {
@@ -33395,8 +33395,8 @@
       "source_location": "L71",
       "_origin": "ast",
       "id": "backend_nestjs_user_service_src_infrastructure_telemetry_tracing_starttelemetry",
-      "community": 152,
-      "community_name": "PrismaService",
+      "community": 201,
+      "community_name": "app.module.ts",
       "norm_label": "starttelemetry()"
     },
     {
@@ -34220,8 +34220,8 @@
       "source_location": "L30",
       "_origin": "ast",
       "id": "backend_nestjs_worker_service_package_dependencies_opentelemetry_auto_instrumentations_node",
-      "community": 56,
-      "community_name": "mvnw",
+      "community": 564,
+      "community_name": "ts-jest",
       "norm_label": "@opentelemetry/auto-instrumentations-node"
     },
     {
@@ -34231,8 +34231,8 @@
       "source_location": "L30",
       "_origin": "ast",
       "id": "backend_nestjs_worker_service_package_json_opentelemetry_auto_instrumentations_node",
-      "community": 56,
-      "community_name": "mvnw",
+      "community": 564,
+      "community_name": "ts-jest",
       "norm_label": "@opentelemetry/auto-instrumentations-node"
     },
     {
@@ -34594,8 +34594,8 @@
       "source_location": "L47",
       "_origin": "ast",
       "id": "backend_nestjs_worker_service_package_dependencies_reflect_metadata",
-      "community": 560,
-      "community_name": "reflect-metadata",
+      "community": 56,
+      "community_name": "mvnw",
       "norm_label": "reflect-metadata"
     },
     {
@@ -34605,8 +34605,8 @@
       "source_location": "L47",
       "_origin": "ast",
       "id": "backend_nestjs_worker_service_package_json_reflect_metadata",
-      "community": 560,
-      "community_name": "reflect-metadata",
+      "community": 56,
+      "community_name": "mvnw",
       "norm_label": "reflect-metadata"
     },
     {
@@ -34759,8 +34759,8 @@
       "source_location": "L56",
       "_origin": "ast",
       "id": "backend_nestjs_worker_service_package_devdependencies_nestjs_testing",
-      "community": 67,
-      "community_name": "AuthService",
+      "community": 598,
+      "community_name": "@nestjs/testing",
       "norm_label": "@nestjs/testing"
     },
     {
@@ -34770,8 +34770,8 @@
       "source_location": "L56",
       "_origin": "ast",
       "id": "backend_nestjs_worker_service_package_json_nestjs_testing",
-      "community": 67,
-      "community_name": "AuthService",
+      "community": 598,
+      "community_name": "@nestjs/testing",
       "norm_label": "@nestjs/testing"
     },
     {
@@ -35155,8 +35155,8 @@
       "source_location": "L74",
       "_origin": "ast",
       "id": "backend_nestjs_worker_service_package_devdependencies_ts_jest",
-      "community": 564,
-      "community_name": "ts-jest",
+      "community": 67,
+      "community_name": "AuthService",
       "norm_label": "ts-jest"
     },
     {
@@ -35166,8 +35166,8 @@
       "source_location": "L74",
       "_origin": "ast",
       "id": "backend_nestjs_worker_service_package_json_ts_jest",
-      "community": 564,
-      "community_name": "ts-jest",
+      "community": 67,
+      "community_name": "AuthService",
       "norm_label": "ts-jest"
     },
     {
@@ -37548,8 +37548,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "frontend_package",
-      "community": 11,
-      "community_name": "devDependencies",
+      "community": 145,
+      "community_name": "FinTech Wallet",
       "norm_label": "package.json"
     },
     {
@@ -37559,8 +37559,8 @@
       "source_location": "L2",
       "_origin": "ast",
       "id": "frontend_package_name",
-      "community": 11,
-      "community_name": "devDependencies",
+      "community": 145,
+      "community_name": "FinTech Wallet",
       "norm_label": "name"
     },
     {
@@ -37570,8 +37570,8 @@
       "source_location": "L3",
       "_origin": "ast",
       "id": "frontend_package_private",
-      "community": 11,
-      "community_name": "devDependencies",
+      "community": 145,
+      "community_name": "FinTech Wallet",
       "norm_label": "private"
     },
     {
@@ -37581,8 +37581,8 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "frontend_package_version",
-      "community": 11,
-      "community_name": "devDependencies",
+      "community": 145,
+      "community_name": "FinTech Wallet",
       "norm_label": "version"
     },
     {
@@ -37592,8 +37592,8 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "frontend_package_type",
-      "community": 11,
-      "community_name": "devDependencies",
+      "community": 145,
+      "community_name": "FinTech Wallet",
       "norm_label": "type"
     },
     {
@@ -37603,8 +37603,8 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "frontend_package_scripts",
-      "community": 11,
-      "community_name": "devDependencies",
+      "community": 145,
+      "community_name": "FinTech Wallet",
       "norm_label": "scripts"
     },
     {
@@ -37614,8 +37614,8 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "frontend_package_scripts_dev",
-      "community": 11,
-      "community_name": "devDependencies",
+      "community": 145,
+      "community_name": "FinTech Wallet",
       "norm_label": "dev"
     },
     {
@@ -37625,8 +37625,8 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "frontend_package_scripts_build",
-      "community": 11,
-      "community_name": "devDependencies",
+      "community": 145,
+      "community_name": "FinTech Wallet",
       "norm_label": "build"
     },
     {
@@ -37636,8 +37636,8 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "frontend_package_scripts_lint",
-      "community": 11,
-      "community_name": "devDependencies",
+      "community": 145,
+      "community_name": "FinTech Wallet",
       "norm_label": "lint"
     },
     {
@@ -37647,8 +37647,8 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "frontend_package_scripts_preview",
-      "community": 11,
-      "community_name": "devDependencies",
+      "community": 145,
+      "community_name": "FinTech Wallet",
       "norm_label": "preview"
     },
     {
@@ -37691,8 +37691,8 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "frontend_package_dependencies_opentelemetry_auto_instrumentations_web",
-      "community": 6,
-      "community_name": "dependencies",
+      "community": 603,
+      "community_name": "@opentelemetry/auto-instrumentations-web",
       "norm_label": "@opentelemetry/auto-instrumentations-web"
     },
     {
@@ -37702,8 +37702,8 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "opentelemetry_auto_instrumentations_web",
-      "community": 6,
-      "community_name": "dependencies",
+      "community": 603,
+      "community_name": "@opentelemetry/auto-instrumentations-web",
       "norm_label": "@opentelemetry/auto-instrumentations-web"
     },
     {
@@ -37713,8 +37713,8 @@
       "source_location": "L15",
       "_origin": "ast",
       "id": "frontend_package_dependencies_opentelemetry_context_zone",
-      "community": 6,
-      "community_name": "dependencies",
+      "community": 604,
+      "community_name": "@opentelemetry/context-zone",
       "norm_label": "@opentelemetry/context-zone"
     },
     {
@@ -37724,8 +37724,8 @@
       "source_location": "L15",
       "_origin": "ast",
       "id": "opentelemetry_context_zone",
-      "community": 6,
-      "community_name": "dependencies",
+      "community": 604,
+      "community_name": "@opentelemetry/context-zone",
       "norm_label": "@opentelemetry/context-zone"
     },
     {
@@ -37757,8 +37757,8 @@
       "source_location": "L17",
       "_origin": "ast",
       "id": "frontend_package_dependencies_opentelemetry_instrumentation",
-      "community": 6,
-      "community_name": "dependencies",
+      "community": 605,
+      "community_name": "@opentelemetry/instrumentation",
       "norm_label": "@opentelemetry/instrumentation"
     },
     {
@@ -37768,8 +37768,8 @@
       "source_location": "L17",
       "_origin": "ast",
       "id": "opentelemetry_instrumentation",
-      "community": 6,
-      "community_name": "dependencies",
+      "community": 605,
+      "community_name": "@opentelemetry/instrumentation",
       "norm_label": "@opentelemetry/instrumentation"
     },
     {
@@ -37823,8 +37823,8 @@
       "source_location": "L20",
       "_origin": "ast",
       "id": "frontend_package_dependencies_opentelemetry_sdk_trace_web",
-      "community": 6,
-      "community_name": "dependencies",
+      "community": 631,
+      "community_name": "@opentelemetry/sdk-trace-web",
       "norm_label": "@opentelemetry/sdk-trace-web"
     },
     {
@@ -37834,8 +37834,8 @@
       "source_location": "L20",
       "_origin": "ast",
       "id": "opentelemetry_sdk_trace_web",
-      "community": 6,
-      "community_name": "dependencies",
+      "community": 631,
+      "community_name": "@opentelemetry/sdk-trace-web",
       "norm_label": "@opentelemetry/sdk-trace-web"
     },
     {
@@ -37867,8 +37867,8 @@
       "source_location": "L22",
       "_origin": "ast",
       "id": "frontend_package_dependencies_axios",
-      "community": 6,
-      "community_name": "dependencies",
+      "community": 602,
+      "community_name": "axios",
       "norm_label": "axios"
     },
     {
@@ -37878,8 +37878,8 @@
       "source_location": "L22",
       "_origin": "ast",
       "id": "frontend_package_json_axios",
-      "community": 6,
-      "community_name": "dependencies",
+      "community": 602,
+      "community_name": "axios",
       "norm_label": "axios"
     },
     {
@@ -37977,8 +37977,8 @@
       "source_location": "L27",
       "_origin": "ast",
       "id": "frontend_package_dependencies_qrcode_react",
-      "community": 6,
-      "community_name": "dependencies",
+      "community": 632,
+      "community_name": "qrcode.react",
       "norm_label": "qrcode.react"
     },
     {
@@ -37988,8 +37988,8 @@
       "source_location": "L27",
       "_origin": "ast",
       "id": "qrcode_react",
-      "community": 6,
-      "community_name": "dependencies",
+      "community": 632,
+      "community_name": "qrcode.react",
       "norm_label": "qrcode.react"
     },
     {
@@ -38043,8 +38043,8 @@
       "source_location": "L30",
       "_origin": "ast",
       "id": "frontend_package_dependencies_react_hot_toast",
-      "community": 6,
-      "community_name": "dependencies",
+      "community": 633,
+      "community_name": "react-hot-toast",
       "norm_label": "react-hot-toast"
     },
     {
@@ -38054,8 +38054,8 @@
       "source_location": "L30",
       "_origin": "ast",
       "id": "react_hot_toast",
-      "community": 6,
-      "community_name": "dependencies",
+      "community": 633,
+      "community_name": "react-hot-toast",
       "norm_label": "react-hot-toast"
     },
     {
@@ -38065,8 +38065,8 @@
       "source_location": "L31",
       "_origin": "ast",
       "id": "frontend_package_dependencies_react_icons",
-      "community": 6,
-      "community_name": "dependencies",
+      "community": 634,
+      "community_name": "react-icons",
       "norm_label": "react-icons"
     },
     {
@@ -38076,8 +38076,8 @@
       "source_location": "L31",
       "_origin": "ast",
       "id": "react_icons",
-      "community": 6,
-      "community_name": "dependencies",
+      "community": 634,
+      "community_name": "react-icons",
       "norm_label": "react-icons"
     },
     {
@@ -38087,8 +38087,8 @@
       "source_location": "L32",
       "_origin": "ast",
       "id": "frontend_package_dependencies_react_router_dom",
-      "community": 6,
-      "community_name": "dependencies",
+      "community": 635,
+      "community_name": "react-router-dom",
       "norm_label": "react-router-dom"
     },
     {
@@ -38098,8 +38098,8 @@
       "source_location": "L32",
       "_origin": "ast",
       "id": "react_router_dom",
-      "community": 6,
-      "community_name": "dependencies",
+      "community": 635,
+      "community_name": "react-router-dom",
       "norm_label": "react-router-dom"
     },
     {
@@ -38109,8 +38109,8 @@
       "source_location": "L33",
       "_origin": "ast",
       "id": "frontend_package_dependencies_recharts",
-      "community": 6,
-      "community_name": "dependencies",
+      "community": 636,
+      "community_name": "recharts",
       "norm_label": "recharts"
     },
     {
@@ -38120,8 +38120,8 @@
       "source_location": "L33",
       "_origin": "ast",
       "id": "recharts",
-      "community": 6,
-      "community_name": "dependencies",
+      "community": 636,
+      "community_name": "recharts",
       "norm_label": "recharts"
     },
     {
@@ -38414,7 +38414,7 @@
       "label": "Login",
       "file_type": "code",
       "source_file": "frontend/src/App.jsx",
-      "source_location": "L8",
+      "source_location": "L10",
       "_origin": "ast",
       "id": "frontend_src_app_login",
       "community": 169,
@@ -38425,7 +38425,7 @@
       "label": "Register",
       "file_type": "code",
       "source_file": "frontend/src/App.jsx",
-      "source_location": "L9",
+      "source_location": "L11",
       "_origin": "ast",
       "id": "frontend_src_app_register",
       "community": 169,
@@ -38436,7 +38436,7 @@
       "label": "VerifyEmail",
       "file_type": "code",
       "source_file": "frontend/src/App.jsx",
-      "source_location": "L10",
+      "source_location": "L12",
       "_origin": "ast",
       "id": "frontend_src_app_verifyemail",
       "community": 169,
@@ -38447,7 +38447,7 @@
       "label": "Dashboard",
       "file_type": "code",
       "source_file": "frontend/src/App.jsx",
-      "source_location": "L11",
+      "source_location": "L13",
       "_origin": "ast",
       "id": "frontend_src_app_dashboard",
       "community": 169,
@@ -38458,7 +38458,7 @@
       "label": "Transfer",
       "file_type": "code",
       "source_file": "frontend/src/App.jsx",
-      "source_location": "L12",
+      "source_location": "L14",
       "_origin": "ast",
       "id": "frontend_src_app_transfer",
       "community": 169,
@@ -38469,7 +38469,7 @@
       "label": "Wallet",
       "file_type": "code",
       "source_file": "frontend/src/App.jsx",
-      "source_location": "L13",
+      "source_location": "L15",
       "_origin": "ast",
       "id": "frontend_src_app_wallet",
       "community": 169,
@@ -38480,7 +38480,7 @@
       "label": "History",
       "file_type": "code",
       "source_file": "frontend/src/App.jsx",
-      "source_location": "L14",
+      "source_location": "L16",
       "_origin": "ast",
       "id": "frontend_src_app_history",
       "community": 169,
@@ -38491,7 +38491,7 @@
       "label": "Profile",
       "file_type": "code",
       "source_file": "frontend/src/App.jsx",
-      "source_location": "L15",
+      "source_location": "L17",
       "_origin": "ast",
       "id": "frontend_src_app_profile",
       "community": 169,
@@ -38502,7 +38502,7 @@
       "label": "Notifications",
       "file_type": "code",
       "source_file": "frontend/src/App.jsx",
-      "source_location": "L16",
+      "source_location": "L18",
       "_origin": "ast",
       "id": "frontend_src_app_notifications",
       "community": 169,
@@ -38513,7 +38513,7 @@
       "label": "Favorites",
       "file_type": "code",
       "source_file": "frontend/src/App.jsx",
-      "source_location": "L17",
+      "source_location": "L19",
       "_origin": "ast",
       "id": "frontend_src_app_favorites",
       "community": 169,
@@ -38524,7 +38524,7 @@
       "label": "QRPage",
       "file_type": "code",
       "source_file": "frontend/src/App.jsx",
-      "source_location": "L18",
+      "source_location": "L20",
       "_origin": "ast",
       "id": "frontend_src_app_qrpage",
       "community": 169,
@@ -38535,7 +38535,7 @@
       "label": "RequestMoney",
       "file_type": "code",
       "source_file": "frontend/src/App.jsx",
-      "source_location": "L19",
+      "source_location": "L21",
       "_origin": "ast",
       "id": "frontend_src_app_requestmoney",
       "community": 169,
@@ -38546,7 +38546,7 @@
       "label": "Admin",
       "file_type": "code",
       "source_file": "frontend/src/App.jsx",
-      "source_location": "L20",
+      "source_location": "L22",
       "_origin": "ast",
       "id": "frontend_src_app_admin",
       "community": 169,
@@ -38557,12 +38557,133 @@
       "label": "App()",
       "file_type": "code",
       "source_file": "frontend/src/App.jsx",
-      "source_location": "L22",
+      "source_location": "L24",
       "_origin": "ast",
       "id": "frontend_src_app_app",
       "community": 169,
       "community_name": "App.jsx",
       "norm_label": "app()"
+    },
+    {
+      "label": "ErrorBoundary.jsx",
+      "file_type": "code",
+      "source_file": "frontend/src/components/ErrorBoundary.jsx",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "frontend_src_components_errorboundary",
+      "community": 334,
+      "community_name": "Framework-Specific Guides",
+      "norm_label": "errorboundary.jsx"
+    },
+    {
+      "label": "ErrorBoundary",
+      "file_type": "code",
+      "source_file": "frontend/src/components/ErrorBoundary.jsx",
+      "source_location": "L3",
+      "_origin": "ast",
+      "id": "frontend_src_components_errorboundary_errorboundary",
+      "community": 334,
+      "community_name": "Framework-Specific Guides",
+      "norm_label": "errorboundary"
+    },
+    {
+      "label": ".constructor()",
+      "file_type": "code",
+      "source_file": "frontend/src/components/ErrorBoundary.jsx",
+      "source_location": "L4",
+      "_origin": "ast",
+      "id": "frontend_src_components_errorboundary_errorboundary_constructor",
+      "community": 334,
+      "community_name": "Framework-Specific Guides",
+      "norm_label": ".constructor()"
+    },
+    {
+      "label": ".getDerivedStateFromError()",
+      "file_type": "code",
+      "source_file": "frontend/src/components/ErrorBoundary.jsx",
+      "source_location": "L9",
+      "_origin": "ast",
+      "id": "frontend_src_components_errorboundary_errorboundary_getderivedstatefromerror",
+      "community": 334,
+      "community_name": "Framework-Specific Guides",
+      "norm_label": ".getderivedstatefromerror()"
+    },
+    {
+      "label": ".componentDidCatch()",
+      "file_type": "code",
+      "source_file": "frontend/src/components/ErrorBoundary.jsx",
+      "source_location": "L16",
+      "_origin": "ast",
+      "id": "frontend_src_components_errorboundary_errorboundary_componentdidcatch",
+      "community": 334,
+      "community_name": "Framework-Specific Guides",
+      "norm_label": ".componentdidcatch()"
+    },
+    {
+      "label": ".handleReload()",
+      "file_type": "code",
+      "source_file": "frontend/src/components/ErrorBoundary.jsx",
+      "source_location": "L20",
+      "_origin": "ast",
+      "id": "frontend_src_components_errorboundary_errorboundary_handlereload",
+      "community": 334,
+      "community_name": "Framework-Specific Guides",
+      "norm_label": ".handlereload()"
+    },
+    {
+      "label": ".handleGoHome()",
+      "file_type": "code",
+      "source_file": "frontend/src/components/ErrorBoundary.jsx",
+      "source_location": "L27",
+      "_origin": "ast",
+      "id": "frontend_src_components_errorboundary_errorboundary_handlegohome",
+      "community": 334,
+      "community_name": "Framework-Specific Guides",
+      "norm_label": ".handlegohome()"
+    },
+    {
+      "label": ".render()",
+      "file_type": "code",
+      "source_file": "frontend/src/components/ErrorBoundary.jsx",
+      "source_location": "L34",
+      "_origin": "ast",
+      "id": "frontend_src_components_errorboundary_errorboundary_render",
+      "community": 334,
+      "community_name": "Framework-Specific Guides",
+      "norm_label": ".render()"
+    },
+    {
+      "label": "RouteGuards.jsx",
+      "file_type": "code",
+      "source_file": "frontend/src/components/auth/RouteGuards.jsx",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "frontend_src_components_auth_routeguards",
+      "community": 104,
+      "community_name": "NotificationServiceApplication",
+      "norm_label": "routeguards.jsx"
+    },
+    {
+      "label": "ProtectedRoute()",
+      "file_type": "code",
+      "source_file": "frontend/src/components/auth/RouteGuards.jsx",
+      "source_location": "L4",
+      "_origin": "ast",
+      "id": "frontend_src_components_auth_routeguards_protectedroute",
+      "community": 104,
+      "community_name": "NotificationServiceApplication",
+      "norm_label": "protectedroute()"
+    },
+    {
+      "label": "AdminRoute()",
+      "file_type": "code",
+      "source_file": "frontend/src/components/auth/RouteGuards.jsx",
+      "source_location": "L24",
+      "_origin": "ast",
+      "id": "frontend_src_components_auth_routeguards_adminroute",
+      "community": 104,
+      "community_name": "NotificationServiceApplication",
+      "norm_label": "adminroute()"
     },
     {
       "label": "AppLayout.jsx",
@@ -38571,8 +38692,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "frontend_src_components_layout_applayout",
-      "community": 169,
-      "community_name": "App.jsx",
+      "community": 261,
+      "community_name": "Best Practices",
       "norm_label": "applayout.jsx"
     },
     {
@@ -38582,8 +38703,8 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "frontend_src_components_layout_applayout_applayout",
-      "community": 169,
-      "community_name": "App.jsx",
+      "community": 261,
+      "community_name": "Best Practices",
       "norm_label": "applayout()"
     },
     {
@@ -38593,8 +38714,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "frontend_src_components_layout_sidebar",
-      "community": 169,
-      "community_name": "App.jsx",
+      "community": 261,
+      "community_name": "Best Practices",
       "norm_label": "sidebar.jsx"
     },
     {
@@ -38604,8 +38725,8 @@
       "source_location": "L21",
       "_origin": "ast",
       "id": "frontend_src_components_layout_sidebar_links",
-      "community": 169,
-      "community_name": "App.jsx",
+      "community": 261,
+      "community_name": "Best Practices",
       "norm_label": "links"
     },
     {
@@ -38615,8 +38736,8 @@
       "source_location": "L33",
       "_origin": "ast",
       "id": "frontend_src_components_layout_sidebar_sidebar",
-      "community": 169,
-      "community_name": "App.jsx",
+      "community": 261,
+      "community_name": "Best Practices",
       "norm_label": "sidebar()"
     },
     {
@@ -38626,8 +38747,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "frontend_src_context_authcontext",
-      "community": 3,
-      "community_name": "App.jsx",
+      "community": 378,
+      "community_name": "AuthProvider",
       "norm_label": "authcontext.jsx"
     },
     {
@@ -38637,15 +38758,48 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "frontend_src_context_authcontext_authcontext",
-      "community": 3,
-      "community_name": "App.jsx",
+      "community": 378,
+      "community_name": "AuthProvider",
       "norm_label": "authcontext"
+    },
+    {
+      "label": "readStoredUser()",
+      "file_type": "code",
+      "source_file": "frontend/src/context/AuthContext.jsx",
+      "source_location": "L6",
+      "_origin": "ast",
+      "id": "frontend_src_context_authcontext_readstoreduser",
+      "community": 378,
+      "community_name": "AuthProvider",
+      "norm_label": "readstoreduser()"
+    },
+    {
+      "label": "saveSessionTokens()",
+      "file_type": "code",
+      "source_file": "frontend/src/context/AuthContext.jsx",
+      "source_location": "L18",
+      "_origin": "ast",
+      "id": "frontend_src_context_authcontext_savesessiontokens",
+      "community": 378,
+      "community_name": "AuthProvider",
+      "norm_label": "savesessiontokens()"
+    },
+    {
+      "label": "clearSessionStorage()",
+      "file_type": "code",
+      "source_file": "frontend/src/context/AuthContext.jsx",
+      "source_location": "L24",
+      "_origin": "ast",
+      "id": "frontend_src_context_authcontext_clearsessionstorage",
+      "community": 378,
+      "community_name": "AuthProvider",
+      "norm_label": "clearsessionstorage()"
     },
     {
       "label": "AuthProvider()",
       "file_type": "code",
       "source_file": "frontend/src/context/AuthContext.jsx",
-      "source_location": "L6",
+      "source_location": "L31",
       "_origin": "ast",
       "id": "frontend_src_context_authcontext_authprovider",
       "community": 378,
@@ -38656,11 +38810,11 @@
       "label": "useAuth()",
       "file_type": "code",
       "source_file": "frontend/src/context/AuthContext.jsx",
-      "source_location": "L118",
+      "source_location": "L107",
       "_origin": "ast",
       "id": "frontend_src_context_authcontext_useauth",
-      "community": 3,
-      "community_name": "App.jsx",
+      "community": 104,
+      "community_name": "NotificationServiceApplication",
       "norm_label": "useauth()"
     },
     {
@@ -38670,8 +38824,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "frontend_src_context_themecontext",
-      "community": 169,
-      "community_name": "App.jsx",
+      "community": 261,
+      "community_name": "Best Practices",
       "norm_label": "themecontext.jsx"
     },
     {
@@ -38681,8 +38835,8 @@
       "source_location": "L3",
       "_origin": "ast",
       "id": "frontend_src_context_themecontext_themecontext",
-      "community": 169,
-      "community_name": "App.jsx",
+      "community": 261,
+      "community_name": "Best Practices",
       "norm_label": "themecontext"
     },
     {
@@ -38692,8 +38846,8 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "frontend_src_context_themecontext_themeprovider",
-      "community": 169,
-      "community_name": "App.jsx",
+      "community": 261,
+      "community_name": "Best Practices",
       "norm_label": "themeprovider()"
     },
     {
@@ -38703,8 +38857,8 @@
       "source_location": "L26",
       "_origin": "ast",
       "id": "frontend_src_context_themecontext_usetheme",
-      "community": 169,
-      "community_name": "App.jsx",
+      "community": 261,
+      "community_name": "Best Practices",
       "norm_label": "usetheme()"
     },
     {
@@ -38758,8 +38912,8 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "frontend_src_pages_dashboard_dashboard",
-      "community": 3,
-      "community_name": "App.jsx",
+      "community": 104,
+      "community_name": "NotificationServiceApplication",
       "norm_label": "dashboard()"
     },
     {
@@ -38769,8 +38923,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "frontend_src_pages_favorites",
-      "community": 3,
-      "community_name": "App.jsx",
+      "community": 104,
+      "community_name": "NotificationServiceApplication",
       "norm_label": "favorites.jsx"
     },
     {
@@ -38780,8 +38934,8 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "frontend_src_pages_favorites_favorites",
-      "community": 3,
-      "community_name": "App.jsx",
+      "community": 104,
+      "community_name": "NotificationServiceApplication",
       "norm_label": "favorites()"
     },
     {
@@ -38813,8 +38967,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "frontend_src_pages_login",
-      "community": 3,
-      "community_name": "App.jsx",
+      "community": 104,
+      "community_name": "NotificationServiceApplication",
       "norm_label": "login.jsx"
     },
     {
@@ -38824,8 +38978,8 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "frontend_src_pages_login_login",
-      "community": 3,
-      "community_name": "App.jsx",
+      "community": 104,
+      "community_name": "NotificationServiceApplication",
       "norm_label": "login()"
     },
     {
@@ -38868,8 +39022,8 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "frontend_src_pages_profile_profile",
-      "community": 3,
-      "community_name": "App.jsx",
+      "community": 104,
+      "community_name": "NotificationServiceApplication",
       "norm_label": "profile()"
     },
     {
@@ -38890,8 +39044,8 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "frontend_src_pages_qrpage_qrpage",
-      "community": 3,
-      "community_name": "App.jsx",
+      "community": 104,
+      "community_name": "NotificationServiceApplication",
       "norm_label": "qrpage()"
     },
     {
@@ -38901,8 +39055,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "frontend_src_pages_register",
-      "community": 3,
-      "community_name": "App.jsx",
+      "community": 104,
+      "community_name": "NotificationServiceApplication",
       "norm_label": "register.jsx"
     },
     {
@@ -38912,8 +39066,8 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "frontend_src_pages_register_register",
-      "community": 3,
-      "community_name": "App.jsx",
+      "community": 104,
+      "community_name": "NotificationServiceApplication",
       "norm_label": "register()"
     },
     {
@@ -38934,8 +39088,8 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "frontend_src_pages_requestmoney_requestmoney",
-      "community": 3,
-      "community_name": "App.jsx",
+      "community": 104,
+      "community_name": "NotificationServiceApplication",
       "norm_label": "requestmoney()"
     },
     {
@@ -38956,8 +39110,8 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "frontend_src_pages_transfer_transfer",
-      "community": 3,
-      "community_name": "App.jsx",
+      "community": 104,
+      "community_name": "NotificationServiceApplication",
       "norm_label": "transfer()"
     },
     {
@@ -38967,8 +39121,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "frontend_src_pages_verifyemail",
-      "community": 3,
-      "community_name": "App.jsx",
+      "community": 104,
+      "community_name": "NotificationServiceApplication",
       "norm_label": "verifyemail.jsx"
     },
     {
@@ -38978,8 +39132,8 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "frontend_src_pages_verifyemail_verifyemail",
-      "community": 3,
-      "community_name": "App.jsx",
+      "community": 104,
+      "community_name": "NotificationServiceApplication",
       "norm_label": "verifyemail()"
     },
     {
@@ -38989,8 +39143,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "frontend_src_pages_wallet",
-      "community": 3,
-      "community_name": "App.jsx",
+      "community": 104,
+      "community_name": "NotificationServiceApplication",
       "norm_label": "wallet.jsx"
     },
     {
@@ -39000,8 +39154,8 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "frontend_src_pages_wallet_wallet",
-      "community": 3,
-      "community_name": "App.jsx",
+      "community": 104,
+      "community_name": "NotificationServiceApplication",
       "norm_label": "wallet()"
     },
     {
@@ -39027,10 +39181,21 @@
       "norm_label": "api"
     },
     {
+      "label": "generateCorrelationId()",
+      "file_type": "code",
+      "source_file": "frontend/src/services/api.js",
+      "source_location": "L8",
+      "_origin": "ast",
+      "id": "frontend_src_services_api_generatecorrelationid",
+      "community": 3,
+      "community_name": "App.jsx",
+      "norm_label": "generatecorrelationid()"
+    },
+    {
       "label": "authService",
       "file_type": "code",
       "source_file": "frontend/src/services/api.js",
-      "source_location": "L69",
+      "source_location": "L79",
       "_origin": "ast",
       "id": "frontend_src_services_api_authservice",
       "community": 3,
@@ -39041,7 +39206,7 @@
       "label": "userService",
       "file_type": "code",
       "source_file": "frontend/src/services/api.js",
-      "source_location": "L87",
+      "source_location": "L97",
       "_origin": "ast",
       "id": "frontend_src_services_api_userservice",
       "community": 3,
@@ -39052,7 +39217,7 @@
       "label": "transactionService",
       "file_type": "code",
       "source_file": "frontend/src/services/api.js",
-      "source_location": "L96",
+      "source_location": "L106",
       "_origin": "ast",
       "id": "frontend_src_services_api_transactionservice",
       "community": 3,
@@ -39063,7 +39228,7 @@
       "label": "workerService",
       "file_type": "code",
       "source_file": "frontend/src/services/api.js",
-      "source_location": "L109",
+      "source_location": "L119",
       "_origin": "ast",
       "id": "frontend_src_services_api_workerservice",
       "community": 3,
@@ -39074,7 +39239,7 @@
       "label": "notificationService",
       "file_type": "code",
       "source_file": "frontend/src/services/api.js",
-      "source_location": "L117",
+      "source_location": "L127",
       "_origin": "ast",
       "id": "frontend_src_services_api_notificationservice",
       "community": 3,
@@ -39085,7 +39250,7 @@
       "label": "CURRENCIES",
       "file_type": "code",
       "source_file": "frontend/src/services/api.js",
-      "source_location": "L124",
+      "source_location": "L134",
       "_origin": "ast",
       "id": "frontend_src_services_api_currencies",
       "community": 3,
@@ -39096,7 +39261,7 @@
       "label": "EXCHANGE_RATES",
       "file_type": "code",
       "source_file": "frontend/src/services/api.js",
-      "source_location": "L130",
+      "source_location": "L140",
       "_origin": "ast",
       "id": "frontend_src_services_api_exchange_rates",
       "community": 3,
@@ -39107,7 +39272,7 @@
       "label": "convertCurrency()",
       "file_type": "code",
       "source_file": "frontend/src/services/api.js",
-      "source_location": "L136",
+      "source_location": "L146",
       "_origin": "ast",
       "id": "frontend_src_services_api_convertcurrency",
       "community": 3,
@@ -39121,8 +39286,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "frontend_src_telemetry",
-      "community": 380,
-      "community_name": "telemetry.js",
+      "community": 169,
+      "community_name": "App.jsx",
       "norm_label": "telemetry.js"
     },
     {
@@ -39132,8 +39297,8 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "frontend_src_telemetry_provider",
-      "community": 380,
-      "community_name": "telemetry.js",
+      "community": 169,
+      "community_name": "App.jsx",
       "norm_label": "provider"
     },
     {
@@ -39143,8 +39308,8 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "frontend_src_telemetry_exporter",
-      "community": 380,
-      "community_name": "telemetry.js",
+      "community": 169,
+      "community_name": "App.jsx",
       "norm_label": "exporter"
     },
     {
@@ -39154,8 +39319,8 @@
       "source_location": "L43",
       "_origin": "ast",
       "id": "frontend_src_telemetry_tracer",
-      "community": 380,
-      "community_name": "telemetry.js",
+      "community": 169,
+      "community_name": "App.jsx",
       "norm_label": "tracer"
     },
     {
@@ -39168,6 +39333,17 @@
       "community": 118,
       "community_name": "vite.config.js",
       "norm_label": "vite.config.js"
+    },
+    {
+      "label": "rewriteApi()",
+      "file_type": "code",
+      "source_file": "frontend/vite.config.js",
+      "source_location": "L5",
+      "_origin": "ast",
+      "id": "frontend_vite_config_rewriteapi",
+      "community": 118,
+      "community_name": "vite.config.js",
+      "norm_label": "rewriteapi()"
     },
     {
       "label": "import-signoz-dashboards.ps1",
@@ -47013,8 +47189,8 @@
       "source_location": "L48",
       "_origin": "ast",
       "id": "agents_skills_design_doc_mermaid_references_guides_code_to_diagram_readme_analysis_workflow",
-      "community": 350,
-      "community_name": "Analysis Workflow",
+      "community": 59,
+      "community_name": "mvnw",
       "norm_label": "analysis workflow"
     },
     {
@@ -47024,8 +47200,8 @@
       "source_location": "L52",
       "_origin": "ast",
       "id": "agents_skills_design_doc_mermaid_references_guides_code_to_diagram_readme_step_1_identify_framework_and_patterns",
-      "community": 350,
-      "community_name": "Analysis Workflow",
+      "community": 59,
+      "community_name": "mvnw",
       "norm_label": "step 1: identify framework and patterns"
     },
     {
@@ -47035,8 +47211,8 @@
       "source_location": "L76",
       "_origin": "ast",
       "id": "agents_skills_design_doc_mermaid_references_guides_code_to_diagram_readme_step_2_map_code_structure_to_diagram_types",
-      "community": 350,
-      "community_name": "Analysis Workflow",
+      "community": 59,
+      "community_name": "mvnw",
       "norm_label": "step 2: map code structure to diagram types"
     },
     {
@@ -47046,8 +47222,8 @@
       "source_location": "L86",
       "_origin": "ast",
       "id": "agents_skills_design_doc_mermaid_references_guides_code_to_diagram_readme_step_3_extract_key_information",
-      "community": 350,
-      "community_name": "Analysis Workflow",
+      "community": 59,
+      "community_name": "mvnw",
       "norm_label": "step 3: extract key information"
     },
     {
@@ -47057,8 +47233,8 @@
       "source_location": "L108",
       "_origin": "ast",
       "id": "agents_skills_design_doc_mermaid_references_guides_code_to_diagram_readme_step_4_apply_framework_patterns",
-      "community": 350,
-      "community_name": "Analysis Workflow",
+      "community": 59,
+      "community_name": "mvnw",
       "norm_label": "step 4: apply framework patterns"
     },
     {
@@ -47068,8 +47244,8 @@
       "source_location": "L141",
       "_origin": "ast",
       "id": "agents_skills_design_doc_mermaid_references_guides_code_to_diagram_readme_step_5_generate_and_validate",
-      "community": 350,
-      "community_name": "Analysis Workflow",
+      "community": 59,
+      "community_name": "mvnw",
       "norm_label": "step 5: generate and validate"
     },
     {
@@ -47079,8 +47255,8 @@
       "source_location": "L150",
       "_origin": "ast",
       "id": "agents_skills_design_doc_mermaid_references_guides_code_to_diagram_readme_framework_specific_guides",
-      "community": 334,
-      "community_name": "Framework-Specific Guides",
+      "community": 59,
+      "community_name": "mvnw",
       "norm_label": "framework-specific guides"
     },
     {
@@ -47090,8 +47266,8 @@
       "source_location": "L152",
       "_origin": "ast",
       "id": "agents_skills_design_doc_mermaid_references_guides_code_to_diagram_readme_spring_boot_diagrams",
-      "community": 334,
-      "community_name": "Framework-Specific Guides",
+      "community": 59,
+      "community_name": "mvnw",
       "norm_label": "spring boot \u2192 diagrams"
     },
     {
@@ -47101,8 +47277,8 @@
       "source_location": "L224",
       "_origin": "ast",
       "id": "agents_skills_design_doc_mermaid_references_guides_code_to_diagram_readme_fastapi_diagrams",
-      "community": 334,
-      "community_name": "Framework-Specific Guides",
+      "community": 59,
+      "community_name": "mvnw",
       "norm_label": "fastapi \u2192 diagrams"
     },
     {
@@ -47112,8 +47288,8 @@
       "source_location": "L291",
       "_origin": "ast",
       "id": "agents_skills_design_doc_mermaid_references_guides_code_to_diagram_readme_react_diagrams",
-      "community": 334,
-      "community_name": "Framework-Specific Guides",
+      "community": 59,
+      "community_name": "mvnw",
       "norm_label": "react \u2192 diagrams"
     },
     {
@@ -47123,8 +47299,8 @@
       "source_location": "L360",
       "_origin": "ast",
       "id": "agents_skills_design_doc_mermaid_references_guides_code_to_diagram_readme_express_js_diagrams",
-      "community": 334,
-      "community_name": "Framework-Specific Guides",
+      "community": 59,
+      "community_name": "mvnw",
       "norm_label": "express.js \u2192 diagrams"
     },
     {
@@ -47134,8 +47310,8 @@
       "source_location": "L419",
       "_origin": "ast",
       "id": "agents_skills_design_doc_mermaid_references_guides_code_to_diagram_readme_java_servlet_diagrams",
-      "community": 334,
-      "community_name": "Framework-Specific Guides",
+      "community": 59,
+      "community_name": "mvnw",
       "norm_label": "java servlet \u2192 diagrams"
     },
     {
@@ -47145,8 +47321,8 @@
       "source_location": "L476",
       "_origin": "ast",
       "id": "agents_skills_design_doc_mermaid_references_guides_code_to_diagram_readme_python_etl_diagrams",
-      "community": 334,
-      "community_name": "Framework-Specific Guides",
+      "community": 59,
+      "community_name": "mvnw",
       "norm_label": "python etl \u2192 diagrams"
     },
     {
@@ -47255,8 +47431,8 @@
       "source_location": "L659",
       "_origin": "ast",
       "id": "agents_skills_design_doc_mermaid_references_guides_code_to_diagram_readme_best_practices",
-      "community": 261,
-      "community_name": "Best Practices",
+      "community": 59,
+      "community_name": "mvnw",
       "norm_label": "best practices"
     },
     {
@@ -47266,8 +47442,8 @@
       "source_location": "L661",
       "_origin": "ast",
       "id": "agents_skills_design_doc_mermaid_references_guides_code_to_diagram_readme_1_start_high_level_then_zoom_in",
-      "community": 261,
-      "community_name": "Best Practices",
+      "community": 59,
+      "community_name": "mvnw",
       "norm_label": "1. **start high-level, then zoom in**"
     },
     {
@@ -47277,8 +47453,8 @@
       "source_location": "L670",
       "_origin": "ast",
       "id": "agents_skills_design_doc_mermaid_references_guides_code_to_diagram_readme_2_use_framework_examples_as_templates",
-      "community": 261,
-      "community_name": "Best Practices",
+      "community": 59,
+      "community_name": "mvnw",
       "norm_label": "2. **use framework examples as templates**"
     },
     {
@@ -47288,8 +47464,8 @@
       "source_location": "L677",
       "_origin": "ast",
       "id": "agents_skills_design_doc_mermaid_references_guides_code_to_diagram_readme_3_include_technology_stack",
-      "community": 261,
-      "community_name": "Best Practices",
+      "community": 59,
+      "community_name": "mvnw",
       "norm_label": "3. **include technology stack**"
     },
     {
@@ -47299,8 +47475,8 @@
       "source_location": "L686",
       "_origin": "ast",
       "id": "agents_skills_design_doc_mermaid_references_guides_code_to_diagram_readme_4_validate_diagram_syntax",
-      "community": 261,
-      "community_name": "Best Practices",
+      "community": 59,
+      "community_name": "mvnw",
       "norm_label": "4. **validate diagram syntax**"
     },
     {
@@ -47310,8 +47486,8 @@
       "source_location": "L696",
       "_origin": "ast",
       "id": "agents_skills_design_doc_mermaid_references_guides_code_to_diagram_readme_5_keep_diagrams_current",
-      "community": 261,
-      "community_name": "Best Practices",
+      "community": 59,
+      "community_name": "mvnw",
       "norm_label": "5. **keep diagrams current**"
     },
     {
@@ -47321,8 +47497,8 @@
       "source_location": "L702",
       "_origin": "ast",
       "id": "agents_skills_design_doc_mermaid_references_guides_code_to_diagram_readme_6_use_semantic_unicode_symbols",
-      "community": 261,
-      "community_name": "Best Practices",
+      "community": 59,
+      "community_name": "mvnw",
       "norm_label": "6. **use semantic unicode symbols**"
     },
     {
@@ -47332,8 +47508,8 @@
       "source_location": "L711",
       "_origin": "ast",
       "id": "agents_skills_design_doc_mermaid_references_guides_code_to_diagram_readme_7_document_diagram_scope",
-      "community": 261,
-      "community_name": "Best Practices",
+      "community": 59,
+      "community_name": "mvnw",
       "norm_label": "7. **document diagram scope**"
     },
     {
@@ -49422,8 +49598,8 @@
       "source_location": "L47",
       "_origin": "ast",
       "id": "agents_skills_design_doc_mermaid_references_guides_troubleshooting_cross_cutting_issues_all_diagrams",
-      "community": 54,
-      "community_name": "mvnw",
+      "community": 361,
+      "community_name": "UpdateSettingsDto",
       "norm_label": "cross-cutting issues (all diagrams)"
     },
     {
@@ -49433,8 +49609,8 @@
       "source_location": "L49",
       "_origin": "ast",
       "id": "agents_skills_design_doc_mermaid_references_guides_troubleshooting_error_1_reserved_words_as_identifiers",
-      "community": 54,
-      "community_name": "mvnw",
+      "community": 361,
+      "community_name": "UpdateSettingsDto",
       "norm_label": "\u274c error 1: reserved words as identifiers"
     },
     {
@@ -49444,8 +49620,8 @@
       "source_location": "L82",
       "_origin": "ast",
       "id": "agents_skills_design_doc_mermaid_references_guides_troubleshooting_error_2_unescaped_special_characters",
-      "community": 54,
-      "community_name": "mvnw",
+      "community": 361,
+      "community_name": "UpdateSettingsDto",
       "norm_label": "\u274c error 2: unescaped special characters"
     },
     {
@@ -49455,8 +49631,8 @@
       "source_location": "L126",
       "_origin": "ast",
       "id": "agents_skills_design_doc_mermaid_references_guides_troubleshooting_error_3_invalid_classdef_syntax",
-      "community": 54,
-      "community_name": "mvnw",
+      "community": 361,
+      "community_name": "UpdateSettingsDto",
       "norm_label": "\u274c error 3: invalid classdef syntax"
     },
     {
@@ -49466,8 +49642,8 @@
       "source_location": "L162",
       "_origin": "ast",
       "id": "agents_skills_design_doc_mermaid_references_guides_troubleshooting_error_4_empty_comments",
-      "community": 54,
-      "community_name": "mvnw",
+      "community": 361,
+      "community_name": "UpdateSettingsDto",
       "norm_label": "\u274c error 4: empty comments"
     },
     {
@@ -49554,8 +49730,8 @@
       "source_location": "L364",
       "_origin": "ast",
       "id": "agents_skills_design_doc_mermaid_references_guides_troubleshooting_sequence_diagrams",
-      "community": 54,
-      "community_name": "mvnw",
+      "community": 350,
+      "community_name": "Analysis Workflow",
       "norm_label": "sequence diagrams"
     },
     {
@@ -49565,8 +49741,8 @@
       "source_location": "L366",
       "_origin": "ast",
       "id": "agents_skills_design_doc_mermaid_references_guides_troubleshooting_error_11_missing_colon_before_message_text",
-      "community": 54,
-      "community_name": "mvnw",
+      "community": 350,
+      "community_name": "Analysis Workflow",
       "norm_label": "\u274c error 11: missing colon before message text"
     },
     {
@@ -49576,8 +49752,8 @@
       "source_location": "L386",
       "_origin": "ast",
       "id": "agents_skills_design_doc_mermaid_references_guides_troubleshooting_error_12_missing_space_in_participant_declaration",
-      "community": 54,
-      "community_name": "mvnw",
+      "community": 350,
+      "community_name": "Analysis Workflow",
       "norm_label": "\u274c error 12: missing space in participant declaration"
     },
     {
@@ -49587,8 +49763,8 @@
       "source_location": "L406",
       "_origin": "ast",
       "id": "agents_skills_design_doc_mermaid_references_guides_troubleshooting_error_13_missing_end_in_alt_opt_loop_blocks",
-      "community": 54,
-      "community_name": "mvnw",
+      "community": 350,
+      "community_name": "Analysis Workflow",
       "norm_label": "\u274c error 13: missing \"end\" in alt/opt/loop blocks"
     },
     {
@@ -49598,8 +49774,8 @@
       "source_location": "L437",
       "_origin": "ast",
       "id": "agents_skills_design_doc_mermaid_references_guides_troubleshooting_error_14_misplaced_activation_boxes",
-      "community": 54,
-      "community_name": "mvnw",
+      "community": 350,
+      "community_name": "Analysis Workflow",
       "norm_label": "\u274c error 14: misplaced activation boxes"
     },
     {
@@ -49609,8 +49785,8 @@
       "source_location": "L469",
       "_origin": "ast",
       "id": "agents_skills_design_doc_mermaid_references_guides_troubleshooting_error_15_participant_names_starting_with_x",
-      "community": 54,
-      "community_name": "mvnw",
+      "community": 350,
+      "community_name": "Analysis Workflow",
       "norm_label": "\u274c error 15: participant names starting with 'x'"
     },
     {
@@ -49741,8 +49917,8 @@
       "source_location": "L690",
       "_origin": "ast",
       "id": "agents_skills_design_doc_mermaid_references_guides_troubleshooting_gantt_charts",
-      "community": 54,
-      "community_name": "mvnw",
+      "community": 380,
+      "community_name": "telemetry.js",
       "norm_label": "gantt charts"
     },
     {
@@ -49752,8 +49928,8 @@
       "source_location": "L692",
       "_origin": "ast",
       "id": "agents_skills_design_doc_mermaid_references_guides_troubleshooting_error_24_reserved_words_as_task_names",
-      "community": 54,
-      "community_name": "mvnw",
+      "community": 380,
+      "community_name": "telemetry.js",
       "norm_label": "\u274c error 24: reserved words as task names"
     },
     {
@@ -49763,8 +49939,8 @@
       "source_location": "L722",
       "_origin": "ast",
       "id": "agents_skills_design_doc_mermaid_references_guides_troubleshooting_error_25_missing_comma_in_date_specification",
-      "community": 54,
-      "community_name": "mvnw",
+      "community": 380,
+      "community_name": "telemetry.js",
       "norm_label": "\u274c error 25: missing comma in date specification"
     },
     {
@@ -49774,8 +49950,8 @@
       "source_location": "L746",
       "_origin": "ast",
       "id": "agents_skills_design_doc_mermaid_references_guides_troubleshooting_error_26_special_characters_in_task_names",
-      "community": 54,
-      "community_name": "mvnw",
+      "community": 380,
+      "community_name": "telemetry.js",
       "norm_label": "\u274c error 26: special characters in task names"
     },
     {
@@ -49785,8 +49961,8 @@
       "source_location": "L777",
       "_origin": "ast",
       "id": "agents_skills_design_doc_mermaid_references_guides_troubleshooting_error_27_incorrect_after_dependency_syntax",
-      "community": 54,
-      "community_name": "mvnw",
+      "community": 380,
+      "community_name": "telemetry.js",
       "norm_label": "\u274c error 27: incorrect after dependency syntax"
     },
     {
@@ -56330,8 +56506,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "agents_skills_golang_database_skill",
-      "community": 771,
-      "community_name": "Struct Scanning and NULLable Columns",
+      "community": 828,
+      "community_name": "Transactions, Isolation Levels, and Locking",
       "norm_label": "skill.md"
     },
     {
@@ -56550,8 +56726,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "agents_skills_golang_database_references_performance",
-      "community": 771,
-      "community_name": "Struct Scanning and NULLable Columns",
+      "community": 770,
+      "community_name": "Database Performance",
       "norm_label": "performance.md"
     },
     {
@@ -56682,8 +56858,8 @@
       "source_location": "L181",
       "_origin": "ast",
       "id": "agents_skills_golang_database_references_performance_indexing_strategy",
-      "community": 770,
-      "community_name": "Database Performance",
+      "community": 398,
+      "community_name": "@opentelemetry/exporter-metrics-otlp-http",
       "norm_label": "indexing strategy"
     },
     {
@@ -56693,8 +56869,8 @@
       "source_location": "L185",
       "_origin": "ast",
       "id": "agents_skills_golang_database_references_performance_use_sql_mcp_to_check_existing_indexes",
-      "community": 770,
-      "community_name": "Database Performance",
+      "community": 398,
+      "community_name": "@opentelemetry/exporter-metrics-otlp-http",
       "norm_label": "use sql mcp to check existing indexes"
     },
     {
@@ -56704,8 +56880,8 @@
       "source_location": "L202",
       "_origin": "ast",
       "id": "agents_skills_golang_database_references_performance_when_to_suggest_adding_indexes",
-      "community": 770,
-      "community_name": "Database Performance",
+      "community": 398,
+      "community_name": "@opentelemetry/exporter-metrics-otlp-http",
       "norm_label": "when to suggest adding indexes"
     },
     {
@@ -56715,8 +56891,8 @@
       "source_location": "L209",
       "_origin": "ast",
       "id": "agents_skills_golang_database_references_performance_when_to_suggest_removing_indexes",
-      "community": 770,
-      "community_name": "Database Performance",
+      "community": 398,
+      "community_name": "@opentelemetry/exporter-metrics-otlp-http",
       "norm_label": "when to suggest removing indexes"
     },
     {
@@ -56803,8 +56979,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "agents_skills_golang_database_references_testing",
-      "community": 771,
-      "community_name": "Struct Scanning and NULLable Columns",
+      "community": 828,
+      "community_name": "Transactions, Isolation Levels, and Locking",
       "norm_label": "testing.md"
     },
     {
@@ -73006,8 +73182,8 @@
       "source_location": "L217",
       "_origin": "ast",
       "id": "agents_skills_golang_samber_mo_references_advanced_types_state_s_a_stateful_computations",
-      "community": 398,
-      "community_name": "@opentelemetry/exporter-metrics-otlp-http",
+      "community": 89,
+      "community_name": "README.md",
       "norm_label": "state[s, a] \u2014 stateful computations"
     },
     {
@@ -73017,8 +73193,8 @@
       "source_location": "L221",
       "_origin": "ast",
       "id": "agents_skills_golang_samber_mo_references_advanced_types_constructor_221",
-      "community": 398,
-      "community_name": "@opentelemetry/exporter-metrics-otlp-http",
+      "community": 89,
+      "community_name": "README.md",
       "norm_label": "constructor"
     },
     {
@@ -73028,8 +73204,8 @@
       "source_location": "L232",
       "_origin": "ast",
       "id": "agents_skills_golang_samber_mo_references_advanced_types_returnstate_wrap_a_value_without_modifying_state",
-      "community": 398,
-      "community_name": "@opentelemetry/exporter-metrics-otlp-http",
+      "community": 89,
+      "community_name": "README.md",
       "norm_label": "returnstate \u2014 wrap a value without modifying state"
     },
     {
@@ -73039,8 +73215,8 @@
       "source_location": "L239",
       "_origin": "ast",
       "id": "agents_skills_golang_samber_mo_references_advanced_types_state_manipulation",
-      "community": 398,
-      "community_name": "@opentelemetry/exporter-metrics-otlp-http",
+      "community": 89,
+      "community_name": "README.md",
       "norm_label": "state manipulation"
     },
     {
@@ -73050,8 +73226,8 @@
       "source_location": "L254",
       "_origin": "ast",
       "id": "agents_skills_golang_samber_mo_references_advanced_types_chaining_state_computations",
-      "community": 398,
-      "community_name": "@opentelemetry/exporter-metrics-otlp-http",
+      "community": 89,
+      "community_name": "README.md",
       "norm_label": "chaining state computations"
     },
     {
@@ -93697,8 +93873,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "agents_skills_signoz_writing_clickhouse_queries_skill",
-      "community": 104,
-      "community_name": "NotificationServiceApplication",
+      "community": 7,
+      "community_name": "Writing ClickHouse Queries for SigNoz Dashboards",
       "norm_label": "skill.md"
     },
     {
@@ -93829,8 +94005,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "agents_skills_signoz_writing_clickhouse_queries_references_clickhouse_logs_reference",
-      "community": 104,
-      "community_name": "NotificationServiceApplication",
+      "community": 7,
+      "community_name": "Writing ClickHouse Queries for SigNoz Dashboards",
       "norm_label": "clickhouse-logs-reference.md"
     },
     {
@@ -94192,8 +94368,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "agents_skills_signoz_writing_clickhouse_queries_references_clickhouse_traces_reference",
-      "community": 104,
-      "community_name": "NotificationServiceApplication",
+      "community": 7,
+      "community_name": "Writing ClickHouse Queries for SigNoz Dashboards",
       "norm_label": "clickhouse-traces-reference.md"
     },
     {
@@ -94225,8 +94401,8 @@
       "source_location": "L22",
       "_origin": "ast",
       "id": "agents_skills_signoz_writing_clickhouse_queries_references_clickhouse_traces_reference_table_schemas",
-      "community": 7,
-      "community_name": "Writing ClickHouse Queries for SigNoz Dashboards",
+      "community": 474,
+      "community_name": "@nestjs/microservices",
       "norm_label": "table schemas"
     },
     {
@@ -94236,8 +94412,8 @@
       "source_location": "L24",
       "_origin": "ast",
       "id": "agents_skills_signoz_writing_clickhouse_queries_references_clickhouse_traces_reference_distributed_signoz_index_v3_primary_spans_table",
-      "community": 7,
-      "community_name": "Writing ClickHouse Queries for SigNoz Dashboards",
+      "community": 474,
+      "community_name": "@nestjs/microservices",
       "norm_label": "distributed_signoz_index_v3 (primary spans table)"
     },
     {
@@ -94247,8 +94423,8 @@
       "source_location": "L76",
       "_origin": "ast",
       "id": "agents_skills_signoz_writing_clickhouse_queries_references_clickhouse_traces_reference_distributed_traces_v3_resource_resource_lookup_table",
-      "community": 7,
-      "community_name": "Writing ClickHouse Queries for SigNoz Dashboards",
+      "community": 474,
+      "community_name": "@nestjs/microservices",
       "norm_label": "distributed_traces_v3_resource (resource lookup table)"
     },
     {
@@ -94258,8 +94434,8 @@
       "source_location": "L88",
       "_origin": "ast",
       "id": "agents_skills_signoz_writing_clickhouse_queries_references_clickhouse_traces_reference_distributed_signoz_error_index_v2_error_events",
-      "community": 7,
-      "community_name": "Writing ClickHouse Queries for SigNoz Dashboards",
+      "community": 474,
+      "community_name": "@nestjs/microservices",
       "norm_label": "distributed_signoz_error_index_v2 (error events)"
     },
     {
@@ -103143,7 +103319,7 @@
       "label": "What's In Progress",
       "file_type": "document",
       "source_file": "progress.md",
-      "source_location": "L26",
+      "source_location": "L23",
       "_origin": "ast",
       "id": "progress_what_s_in_progress",
       "community": 172,
@@ -103154,7 +103330,7 @@
       "label": "What's Next",
       "file_type": "document",
       "source_file": "progress.md",
-      "source_location": "L30",
+      "source_location": "L27",
       "_origin": "ast",
       "id": "progress_what_s_next",
       "community": 172,
@@ -103165,7 +103341,7 @@
       "label": "Blockers / Risks",
       "file_type": "document",
       "source_file": "progress.md",
-      "source_location": "L36",
+      "source_location": "L32",
       "_origin": "ast",
       "id": "progress_blockers_risks",
       "community": 172,
@@ -103176,7 +103352,7 @@
       "label": "Decisions Made",
       "file_type": "document",
       "source_file": "progress.md",
-      "source_location": "L41",
+      "source_location": "L36",
       "_origin": "ast",
       "id": "progress_decisions_made",
       "community": 172,
@@ -103187,7 +103363,7 @@
       "label": "Files Modified This Session",
       "file_type": "document",
       "source_file": "progress.md",
-      "source_location": "L46",
+      "source_location": "L40",
       "_origin": "ast",
       "id": "progress_files_modified_this_session",
       "community": 172,
@@ -103198,7 +103374,7 @@
       "label": "Evidence of Completion",
       "file_type": "document",
       "source_file": "progress.md",
-      "source_location": "L51",
+      "source_location": "L50",
       "_origin": "ast",
       "id": "progress_evidence_of_completion",
       "community": 172,
@@ -103209,7 +103385,7 @@
       "label": "Notes for Next Session",
       "file_type": "document",
       "source_file": "progress.md",
-      "source_location": "L57",
+      "source_location": "L55",
       "_origin": "ast",
       "id": "progress_notes_for_next_session",
       "community": 172,
@@ -103286,7 +103462,7 @@
       "label": "Decisions Made",
       "file_type": "document",
       "source_file": "session-handoff.md",
-      "source_location": "L28",
+      "source_location": "L29",
       "_origin": "ast",
       "id": "session_handoff_decisions_made",
       "community": 219,
@@ -142558,7 +142734,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "frontend/src/context/AuthContext.jsx",
-      "source_location": "L16",
+      "source_location": "L40",
       "weight": 1.0,
       "_origin": "ast",
       "source": "frontend_src_context_authcontext_authprovider",
@@ -142582,7 +142758,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "frontend/src/context/AuthContext.jsx",
-      "source_location": "L16",
+      "source_location": "L57",
       "weight": 1.0,
       "_origin": "ast",
       "source": "frontend_src_context_authcontext_authprovider",
@@ -171517,7 +171693,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/App.jsx",
-      "source_location": "L20",
+      "source_location": "L22",
       "weight": 1.0,
       "_origin": "ast",
       "source": "frontend_src_app",
@@ -171528,7 +171704,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/App.jsx",
-      "source_location": "L22",
+      "source_location": "L24",
       "weight": 1.0,
       "_origin": "ast",
       "source": "frontend_src_app",
@@ -171539,7 +171715,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/App.jsx",
-      "source_location": "L11",
+      "source_location": "L13",
       "weight": 1.0,
       "_origin": "ast",
       "source": "frontend_src_app",
@@ -171550,7 +171726,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/App.jsx",
-      "source_location": "L17",
+      "source_location": "L19",
       "weight": 1.0,
       "_origin": "ast",
       "source": "frontend_src_app",
@@ -171561,7 +171737,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/App.jsx",
-      "source_location": "L14",
+      "source_location": "L16",
       "weight": 1.0,
       "_origin": "ast",
       "source": "frontend_src_app",
@@ -171572,7 +171748,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/App.jsx",
-      "source_location": "L8",
+      "source_location": "L10",
       "weight": 1.0,
       "_origin": "ast",
       "source": "frontend_src_app",
@@ -171583,7 +171759,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/App.jsx",
-      "source_location": "L16",
+      "source_location": "L18",
       "weight": 1.0,
       "_origin": "ast",
       "source": "frontend_src_app",
@@ -171594,7 +171770,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/App.jsx",
-      "source_location": "L15",
+      "source_location": "L17",
       "weight": 1.0,
       "_origin": "ast",
       "source": "frontend_src_app",
@@ -171605,7 +171781,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/App.jsx",
-      "source_location": "L18",
+      "source_location": "L20",
       "weight": 1.0,
       "_origin": "ast",
       "source": "frontend_src_app",
@@ -171616,7 +171792,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/App.jsx",
-      "source_location": "L9",
+      "source_location": "L11",
       "weight": 1.0,
       "_origin": "ast",
       "source": "frontend_src_app",
@@ -171627,7 +171803,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/App.jsx",
-      "source_location": "L19",
+      "source_location": "L21",
       "weight": 1.0,
       "_origin": "ast",
       "source": "frontend_src_app",
@@ -171638,7 +171814,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/App.jsx",
-      "source_location": "L12",
+      "source_location": "L14",
       "weight": 1.0,
       "_origin": "ast",
       "source": "frontend_src_app",
@@ -171649,7 +171825,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/App.jsx",
-      "source_location": "L10",
+      "source_location": "L12",
       "weight": 1.0,
       "_origin": "ast",
       "source": "frontend_src_app",
@@ -171660,7 +171836,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/App.jsx",
-      "source_location": "L13",
+      "source_location": "L15",
       "weight": 1.0,
       "_origin": "ast",
       "source": "frontend_src_app",
@@ -171672,7 +171848,67 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/App.jsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "frontend_src_app",
+      "target": "frontend_src_components_auth_routeguards",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/App.jsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "frontend_src_app",
+      "target": "frontend_src_components_auth_routeguards_adminroute",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/App.jsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "frontend_src_app",
+      "target": "frontend_src_components_auth_routeguards_protectedroute",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/App.jsx",
       "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "frontend_src_app",
+      "target": "frontend_src_components_errorboundary",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/App.jsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "frontend_src_app",
+      "target": "frontend_src_components_errorboundary_errorboundary",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/App.jsx",
+      "source_location": "L8",
       "weight": 1.0,
       "_origin": "ast",
       "source": "frontend_src_app",
@@ -171684,7 +171920,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/App.jsx",
-      "source_location": "L6",
+      "source_location": "L8",
       "weight": 1.0,
       "_origin": "ast",
       "source": "frontend_src_app",
@@ -171762,6 +171998,153 @@
       "source": "frontend_src_main",
       "target": "frontend_src_app_app",
       "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/components/ErrorBoundary.jsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "frontend_src_components_errorboundary",
+      "target": "frontend_src_components_errorboundary_errorboundary",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/components/ErrorBoundary.jsx",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "frontend_src_components_errorboundary_errorboundary",
+      "target": "frontend_src_components_errorboundary_errorboundary_componentdidcatch",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/components/ErrorBoundary.jsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "frontend_src_components_errorboundary_errorboundary",
+      "target": "frontend_src_components_errorboundary_errorboundary_constructor",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/components/ErrorBoundary.jsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "frontend_src_components_errorboundary_errorboundary",
+      "target": "frontend_src_components_errorboundary_errorboundary_getderivedstatefromerror",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/components/ErrorBoundary.jsx",
+      "source_location": "L27",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "frontend_src_components_errorboundary_errorboundary",
+      "target": "frontend_src_components_errorboundary_errorboundary_handlegohome",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/components/ErrorBoundary.jsx",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "frontend_src_components_errorboundary_errorboundary",
+      "target": "frontend_src_components_errorboundary_errorboundary_handlereload",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/components/ErrorBoundary.jsx",
+      "source_location": "L34",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "frontend_src_components_errorboundary_errorboundary",
+      "target": "frontend_src_components_errorboundary_errorboundary_render",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/components/auth/RouteGuards.jsx",
+      "source_location": "L24",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "frontend_src_components_auth_routeguards",
+      "target": "frontend_src_components_auth_routeguards_adminroute",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/components/auth/RouteGuards.jsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "frontend_src_components_auth_routeguards",
+      "target": "frontend_src_components_auth_routeguards_protectedroute",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/components/auth/RouteGuards.jsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "frontend_src_components_auth_routeguards",
+      "target": "frontend_src_context_authcontext",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/components/auth/RouteGuards.jsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "frontend_src_components_auth_routeguards",
+      "target": "frontend_src_context_authcontext_useauth",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "frontend/src/components/auth/RouteGuards.jsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "frontend_src_components_auth_routeguards_protectedroute",
+      "target": "frontend_src_context_authcontext_useauth"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "frontend/src/components/auth/RouteGuards.jsx",
+      "source_location": "L25",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "frontend_src_components_auth_routeguards_adminroute",
+      "target": "frontend_src_context_authcontext_useauth"
     },
     {
       "relation": "contains",
@@ -171943,7 +172326,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/context/AuthContext.jsx",
-      "source_location": "L6",
+      "source_location": "L31",
       "weight": 1.0,
       "_origin": "ast",
       "source": "frontend_src_context_authcontext",
@@ -171954,7 +172337,40 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/context/AuthContext.jsx",
-      "source_location": "L118",
+      "source_location": "L24",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "frontend_src_context_authcontext",
+      "target": "frontend_src_context_authcontext_clearsessionstorage",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/context/AuthContext.jsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "frontend_src_context_authcontext",
+      "target": "frontend_src_context_authcontext_readstoreduser",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/context/AuthContext.jsx",
+      "source_location": "L18",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "frontend_src_context_authcontext",
+      "target": "frontend_src_context_authcontext_savesessiontokens",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/context/AuthContext.jsx",
+      "source_location": "L107",
       "weight": 1.0,
       "_origin": "ast",
       "source": "frontend_src_context_authcontext",
@@ -172151,6 +172567,42 @@
       "_origin": "ast",
       "source": "frontend_src_pages_wallet",
       "target": "frontend_src_context_authcontext",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "indirect_call",
+      "context": "argument",
+      "confidence": "INFERRED",
+      "source_file": "frontend/src/context/AuthContext.jsx",
+      "source_location": "L32",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "frontend_src_context_authcontext_authprovider",
+      "target": "frontend_src_context_authcontext_readstoreduser",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/context/AuthContext.jsx",
+      "source_location": "L37",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "frontend_src_context_authcontext_authprovider",
+      "target": "frontend_src_context_authcontext_savesessiontokens",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/context/AuthContext.jsx",
+      "source_location": "L90",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "frontend_src_context_authcontext_authprovider",
+      "target": "frontend_src_context_authcontext_clearsessionstorage",
       "confidence_score": 1.0
     },
     {
@@ -173076,7 +173528,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/services/api.js",
-      "source_location": "L69",
+      "source_location": "L79",
       "weight": 1.0,
       "_origin": "ast",
       "source": "frontend_src_services_api",
@@ -173087,7 +173539,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/services/api.js",
-      "source_location": "L136",
+      "source_location": "L146",
       "weight": 1.0,
       "_origin": "ast",
       "source": "frontend_src_services_api",
@@ -173098,7 +173550,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/services/api.js",
-      "source_location": "L124",
+      "source_location": "L134",
       "weight": 1.0,
       "_origin": "ast",
       "source": "frontend_src_services_api",
@@ -173109,7 +173561,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/services/api.js",
-      "source_location": "L130",
+      "source_location": "L140",
       "weight": 1.0,
       "_origin": "ast",
       "source": "frontend_src_services_api",
@@ -173120,7 +173572,18 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/services/api.js",
-      "source_location": "L117",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "frontend_src_services_api",
+      "target": "frontend_src_services_api_generatecorrelationid",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/services/api.js",
+      "source_location": "L127",
       "weight": 1.0,
       "_origin": "ast",
       "source": "frontend_src_services_api",
@@ -173131,7 +173594,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/services/api.js",
-      "source_location": "L96",
+      "source_location": "L106",
       "weight": 1.0,
       "_origin": "ast",
       "source": "frontend_src_services_api",
@@ -173142,7 +173605,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/services/api.js",
-      "source_location": "L87",
+      "source_location": "L97",
       "weight": 1.0,
       "_origin": "ast",
       "source": "frontend_src_services_api",
@@ -173153,7 +173616,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/services/api.js",
-      "source_location": "L109",
+      "source_location": "L119",
       "weight": 1.0,
       "_origin": "ast",
       "source": "frontend_src_services_api",
@@ -173192,6 +173655,18 @@
       "source": "frontend_src_telemetry",
       "target": "frontend_src_telemetry_tracer",
       "confidence_score": 1.0
+    },
+    {
+      "relation": "indirect_call",
+      "confidence": "INFERRED",
+      "source_file": "frontend/vite.config.js",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast",
+      "context": "collection",
+      "source": "frontend_vite_config",
+      "target": "frontend_vite_config_rewriteapi",
+      "confidence_score": 0.5
     },
     {
       "relation": "contains",
@@ -236165,7 +236640,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "progress.md",
-      "source_location": "L36",
+      "source_location": "L32",
       "weight": 1.0,
       "_origin": "ast",
       "source": "progress_session_progress_log",
@@ -236187,7 +236662,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "progress.md",
-      "source_location": "L41",
+      "source_location": "L36",
       "weight": 1.0,
       "_origin": "ast",
       "source": "progress_session_progress_log",
@@ -236198,7 +236673,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "progress.md",
-      "source_location": "L51",
+      "source_location": "L50",
       "weight": 1.0,
       "_origin": "ast",
       "source": "progress_session_progress_log",
@@ -236209,7 +236684,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "progress.md",
-      "source_location": "L46",
+      "source_location": "L40",
       "weight": 1.0,
       "_origin": "ast",
       "source": "progress_session_progress_log",
@@ -236220,7 +236695,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "progress.md",
-      "source_location": "L57",
+      "source_location": "L55",
       "weight": 1.0,
       "_origin": "ast",
       "source": "progress_session_progress_log",
@@ -236253,7 +236728,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "progress.md",
-      "source_location": "L26",
+      "source_location": "L23",
       "weight": 1.0,
       "_origin": "ast",
       "source": "progress_status",
@@ -236264,7 +236739,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "progress.md",
-      "source_location": "L30",
+      "source_location": "L27",
       "weight": 1.0,
       "_origin": "ast",
       "source": "progress_status",
@@ -236319,7 +236794,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "session-handoff.md",
-      "source_location": "L28",
+      "source_location": "L29",
       "weight": 1.0,
       "_origin": "ast",
       "source": "session_handoff_session_handoff",
@@ -236372,5 +236847,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "0284d686a5a3bbb76ea3a986bae1c435749879f1"
+  "built_at_commit": "1b05bc701bf98c07f71fb37d9ede0d009c4ec473"
 }

@@ -5,10 +5,20 @@ const api = axios.create({
   timeout: 15000,
 });
 
+function generateCorrelationId() {
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+    return crypto.randomUUID();
+  }
+  return `web-${Date.now()}-${Math.random().toString(16).slice(2, 10)}`;
+}
+
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem('token');
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
+  }
+  if (!config.headers['X-Correlation-Id']) {
+    config.headers['X-Correlation-Id'] = generateCorrelationId();
   }
   return config;
 });

@@ -2,37 +2,37 @@
 
 ## Current Objective
 
-- Goal: Complete `go-007` (Verify all 5 Go microservices, switch active harness/infra scripts to Go while keeping `backend-nestjs/` intact per user request, and audit frontend improvements into `feat-007`).
-- Current status: `go-007` **done** and ready to commit on `feat/go-007-local-e2e-retire-nestjs`.
-- Branch / commit: `feat/go-007-local-e2e-retire-nestjs`.
+- Goal: Answer Next.js migration trade-offs and implement `feat-007` frontend hardening improvements.
+- Current status: `feat-007` items (1)–(6) **done** on `feat/feat-007-frontend-hardening`.
+- Branch / commit: `feat/feat-007-frontend-hardening`.
 
 ## Completed This Session
 
-- [x] Verified all 6 Go modules (`pkg`, `user-service`, `auth-service`, `notification-service`, `worker-service`, `transaction-service`)
-- [x] Restored and preserved `backend-nestjs/` intact per user request (tag `nestjs-final-v1.4.0` also exists)
-- [x] Switched `init.sh` and `AGENTS.md` active verification to `backend-go/` only
-- [x] Added planned `feat-007` (7 frontend improvements) in `feature_list.json`
+- [x] Added `ErrorBoundary.jsx` and `RouteGuards.jsx` (`ProtectedRoute` + `AdminRoute`) wired into `App.jsx`
+- [x] Hardened `AuthContext.jsx` (`try/catch` JSON parse + shared session helpers)
+- [x] Added `X-Correlation-Id` header propagation in `api.js`
+- [x] Added per-service Go dev proxy + `manualChunks` in `vite.config.js`
 
 ## Verification Evidence
 
 | Check | Command | Result | Notes |
 |---|---|---|---|
-| Go Workspace Vet, Build & Tests | `go vet ./... && go build ./... && go test -shuffle=on -count=1 ./...` (6 modules) | Pass | All 6 modules PASS |
-| NestJS Preserved | `Test-Path backend-nestjs` | Pass | `True` (intact) |
+| JS Syntax Check | `node --check frontend/vite.config.js && node --check frontend/src/services/api.js` | Pass | Zero syntax errors |
 | Harness Validation | `node .agents/skills/harness-creator/scripts/validate-harness.mjs --target .` | 100/100 | All 5 subsystems 5/5 |
+| Frontend Lint/Build/Vitest | `pnpm --filter ./frontend run lint && build` | Skip | `pnpm`/`frontend/node_modules` not installed in shell |
 
 ## Files Changed
 
-- Updated: `init.sh`, `AGENTS.md`, `feature_list.json`, `progress.md`, `session-handoff.md`
+- Created: `frontend/src/components/ErrorBoundary.jsx`, `frontend/src/components/auth/RouteGuards.jsx`
+- Updated: `frontend/src/App.jsx`, `frontend/src/context/AuthContext.jsx`, `frontend/src/services/api.js`, `frontend/vite.config.js`, `feature_list.json`, `progress.md`, `session-handoff.md`
 
 ## Decisions Made
 
-- Kept `backend-nestjs/` intact until user decides to remove it; switched only infra/harness verification to Go.
-- Deferred 7 frontend improvements to planned `feat-007`.
+- Keep React + Vite instead of migrating to Next.js (better fit for an authenticated wallet SPA).
 
 ## Blockers / Risks
 
-- Docker daemon not running and `pnpm`/`frontend/node_modules` not installed in this shell.
+- Run `pnpm install` + `lint` + `build` once `pnpm`/`node_modules` is available.
 
 ## Next Session Startup
 
@@ -41,4 +41,4 @@
 
 ## Recommended Next Step
 
-- Merge stacked feature branches via PR into `main`, run live Compose E2E tests, then start `feat-007` (frontend hardening) or `go-008` (containerization/K8s).
+- Install frontend deps and run `lint`/`build`, then proceed to `go-008`, `feat-005`, or `feat-006`.
