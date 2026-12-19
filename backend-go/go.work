@@ -5,4 +5,5 @@ use (
 	./notification-service
 	./pkg
 	./user-service
+	./worker-service
 )

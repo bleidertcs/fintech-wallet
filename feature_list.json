@@ -69,8 +69,8 @@
       "name": "Migrate worker-service to Go (Hexagonal + GORM + Kafka Consumer, DLQ, Audit Logs, Statement & Receipt PDFs)",
       "description": "Implement backend-go/worker-service with Hexagonal Architecture, GORM v2 on workerdb (statement_jobs & audit_logs), dual-envelope tolerant franz-go consumer group (worker-group) with retry + DLQ producer (transfer-events-dlq), PDF generation (maroto/v2) for async bank statements (/worker/statements/*) AND individual transaction PDF receipts (GET /worker/receipts/:transactionId/pdf, PR #10 parity), Swagger at /worker/docs, unit tests, and local Go build. Commit via GitFlow.",
       "dependencies": ["go-001"],
-      "status": "not-started",
-      "evidence": ""
+      "status": "done",
+      "evidence": "backend-go/worker-service passed go mod tidy, go vet ./..., go build ./..., and go test -shuffle=on -count=1 -v ./... (service, pdf, kafka dual-envelope, http routes/PDF streaming: 100% PASS). Harness validated 100/100. Committed to feat/go-005-go-worker-service."
     },
     {
       "id": "go-006",

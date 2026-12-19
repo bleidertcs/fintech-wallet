@@ -2,9 +2,9 @@
 
 ## Current State
 
-**Last Updated:** 2026-12-18 20:29
+**Last Updated:** 2026-12-18 20:34
 **Session ID:** ccc51bc0-842b-48f1-8b0c-c0b39685778c
-**Active Feature:** go-004 - Completed (Ready for go-005)
+**Active Feature:** go-005 - Completed (Ready for go-006)
 
 ## Status
 
@@ -14,20 +14,21 @@
 - [x] `go-001` Go Harness Upgrade, Workspace Bootstrap (`go.work`), Shared `pkg` & `user/v1` gRPC Proto (`feat/go-001-workspace-harness`, `3237b78` + `a94444c`)
 - [x] `go-002` Migrate `user-service` to Go (`feat/go-002-go-user-service`, `b02e11e`)
 - [x] `go-003` Migrate `auth-service` to Go (`feat/go-003-go-auth-service`, `dbfd208`)
-- [x] `go-004` Migrate `notification-service` to Go (`feat/go-004-go-notification-service`):
-  - Registered `./notification-service` in `backend-go/go.work`.
-  - Implemented Hexagonal layers: `internal/config`, `internal/domain` (`shopspring/decimal`), `internal/port`, `internal/service`, `internal/adapter/secondary/{postgres,smtp,grpcclient}`, `internal/adapter/primary/{kafka,http}`, and `cmd/server/main.go`.
-  - Kafka consumer (`franz-go`) parses both `envelope.data.*` and root-level fields with bounded 2,000-entry sliding-window dedup and context-aware exponential backoff.
-  - HTTP router exposes both controller paths (`/notifications/user/:userId`, `PATCH /notifications/:id/read`, `/notifications/unread-count/:userId`) and frontend `api.js` aliases (`/notifications/:userId`, `PUT /notifications/:id/read`, `/notifications/:userId/unread-count`).
+- [x] `go-004` Migrate `notification-service` to Go (`feat/go-004-go-notification-service`, `a1b74a9`)
+- [x] `go-005` Migrate `worker-service` to Go (`feat/go-005-go-worker-service`):
+  - Registered `./worker-service` in `backend-go/go.work`.
+  - Implemented Hexagonal layers: `internal/config`, `internal/domain` (`shopspring/decimal`), `internal/port`, `internal/service`, `internal/adapter/secondary/{postgres,pdf,txclient}`, `internal/adapter/primary/{kafka,http}`, and `cmd/server/main.go`.
+  - Pure-Go `go-pdf/fpdf` generator produces A4 bank statements (`/worker/statements/*`) with path traversal guard and 2h cleanup, plus A5 individual receipts (`GET /worker/receipts/{transactionId}/pdf`, PR #10 parity) with `transaction-service` lookup and query-hint fallback.
+  - `franz-go` Kafka consumer (`worker-group`, topic `transfer_completed`) parses both root-level and nested `data.*` envelopes, persists `audit_logs`, and publishes failures to DLQ (`transfer-events-dlq`).
 
 ### What's In Progress
 
-- [ ] Ready to start `go-005` (`feat/go-005-go-worker-service`): Migrate `worker-service` to Go (Hexagonal + GORM + `franz-go` Kafka Consumer + DLQ + Audit Logs + Statement & Receipt PDFs).
+- [ ] Ready to start `go-006` (`feat/go-006-go-transaction-service`): Migrate `transaction-service` to Go with strict 1:1 SDD parity (`docs/superpowers/specs/2026-12-17-transactions-sdd-parity-spec.md`).
 
 ### What's Next
 
-1. Branch `feat/go-005-go-worker-service` and migrate `worker-service` to Go
-2. Proceed through `go-006` (`transaction-service` SDD parity) and `go-007` (local E2E + NestJS retirement)
+1. Branch `feat/go-006-go-transaction-service` and implement `backend-go/transaction-service` (all 19 SDD scenarios `SCN-TX-01`..`11`, `SCN-MR-01`..`05`, `SCN-QR-01`..`03`).
+2. Complete `go-007` (local E2E parity + NestJS retirement).
 
 ## Blockers / Risks
 
@@ -35,19 +36,20 @@
 
 ## Decisions Made
 
-- Mounted both NestJS controller routes and `frontend/src/services/api.js` route aliases in `notification-service` to eliminate any path mismatch.
+- Used pure-Go `github.com/go-pdf/fpdf` for lightweight, zero-CGO A4 statement and A5 receipt PDF rendering.
+- Confined statement PDF downloads strictly inside `STATEMENTS_DIR` via `filepath.Rel` check to prevent path traversal.
 
 ## Files Modified This Session
 
-- `backend-go/go.work` - Added `./notification-service`
-- `backend-go/notification-service/**` - Full Go Hexagonal `notification-service` + tests + `README.md`
-- `feature_list.json`, `progress.md`, `session-handoff.md` - Marked `go-004` done
+- `backend-go/go.work` - Added `./worker-service`
+- `backend-go/worker-service/**` - Full Go Hexagonal `worker-service` + tests + `README.md`
+- `feature_list.json`, `progress.md`, `session-handoff.md` - Marked `go-005` done
 
 ## Evidence of Completion
 
-- [x] `cd backend-go/notification-service && go mod tidy && go vet ./... && go build ./... && go test -shuffle=on -count=1 -v ./...`: **100% PASS** (`service`, `kafka`, `http`)
+- [x] `cd backend-go/worker-service && go mod tidy && go vet ./... && go build ./... && go test -shuffle=on -count=1 -v ./...`: **100% PASS** (`service`, `pdf`, `kafka`, `http`)
 - [x] `node .agents/skills/harness-creator/scripts/validate-harness.mjs --target .`: **100/100**
 
 ## Notes for Next Session
 
-Branch `feat/go-005-go-worker-service` and implement `backend-go/worker-service` (`go-005`).
+Branch `feat/go-006-go-transaction-service` and implement `backend-go/transaction-service` (`go-006`).

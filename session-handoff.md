@@ -2,34 +2,35 @@
 
 ## Current Objective
 
-- Goal: Complete `go-004` (Migrate `notification-service` to Go with Hexagonal Architecture, GORM v2, `franz-go` Kafka consumer, Maildev SMTP, gRPC `user-service` client, and REST parity).
-- Current status: `go-004` **done** and committed on `feat/go-004-go-notification-service`; `go-005` (`worker-service`) is next.
-- Branch / commit: `feat/go-004-go-notification-service`.
+- Goal: Complete `go-005` (Migrate `worker-service` to Go with Hexagonal Architecture, GORM v2, `franz-go` Kafka consumer + DLQ, audit logs, and statement/receipt PDFs).
+- Current status: `go-005` **done** and ready to commit on `feat/go-005-go-worker-service`; `go-006` (`transaction-service`) is next.
+- Branch / commit: `feat/go-005-go-worker-service`.
 
 ## Completed This Session
 
-- [x] Implemented `backend-go/notification-service` with dual-envelope Kafka consumer, dedup, Maildev SMTP, GORM `notificationdb`, and REST route aliases
-- [x] Verified with unit, Kafka dual-envelope, and HTTP tests (100% PASS)
+- [x] Committed `go-004` (`a1b74a9`) on `feat/go-004-go-notification-service`
+- [x] Implemented `backend-go/worker-service` with GORM `workerdb`, `go-pdf/fpdf` A4 statements & A5 receipts, `franz-go` dual-envelope Kafka consumer + DLQ, and REST parity
+- [x] Verified with unit, PDF, Kafka dual-envelope, and HTTP tests (100% PASS)
 
 ## Verification Evidence
 
 | Check | Command | Result | Notes |
 |---|---|---|---|
-| Go Vet, Build & Tests (`notification-service`) | `cd backend-go/notification-service && go vet ./... && go build ./... && go test -shuffle=on -count=1 -v ./...` | Pass | `service`, `kafka`, `http` all PASS |
+| Go Vet, Build & Tests (`worker-service`) | `cd backend-go/worker-service && go mod tidy && go vet ./... && go build ./... && go test -shuffle=on -count=1 -v ./...` | Pass | `service`, `pdf`, `kafka`, `http` all PASS |
 | Harness Validation | `node .agents/skills/harness-creator/scripts/validate-harness.mjs --target .` | 100/100 | All 5 subsystems 5/5 |
 
 ## Files Changed
 
 - Updated: `backend-go/go.work`, `feature_list.json`, `progress.md`, `session-handoff.md`
-- Created: `backend-go/notification-service/**`
+- Created: `backend-go/worker-service/**`
 
 ## Decisions Made
 
-- Dual Kafka envelope parsing and frontend route aliases enabled in `notification-service`.
+- Used `github.com/go-pdf/fpdf` (pure Go, zero CGO) for A4 statements and A5 receipts; enforced `STATEMENTS_DIR` confinement on download.
 
 ## Blockers / Risks
 
-- None for `go-004`.
+- None for `go-005`.
 
 ## Next Session Startup
 
@@ -38,4 +39,4 @@
 
 ## Recommended Next Step
 
-- Start `go-005` (`feat/go-005-go-worker-service`): Migrate `worker-service` to Go (Hexagonal + GORM + Kafka Consumer + DLQ + Audit Logs + Statement & Receipt PDFs).
+- Start `go-006` (`feat/go-006-go-transaction-service`): Migrate `transaction-service` to Go with strict 1:1 SDD parity (`docs/superpowers/specs/2026-12-17-transactions-sdd-parity-spec.md`).
