@@ -2,35 +2,34 @@
 
 ## Current Objective
 
-- Goal: Complete `go-003` (Migrate `auth-service` to Go with Hexagonal Architecture, GORM v2, JWT Refresh Rotation, 2FA TOTP, Sessions, Brute-Force Lockout, Kafka alerts, Maildev SMTP, and gRPC client to `user-service`).
-- Current status: `go-003` **done** and committed on `feat/go-003-go-auth-service`; `go-004` (`notification-service`) is next.
-- Branch / commit: `feat/go-003-go-auth-service`.
+- Goal: Complete `go-004` (Migrate `notification-service` to Go with Hexagonal Architecture, GORM v2, `franz-go` Kafka consumer, Maildev SMTP, gRPC `user-service` client, and REST parity).
+- Current status: `go-004` **done** and committed on `feat/go-004-go-notification-service`; `go-005` (`worker-service`) is next.
+- Branch / commit: `feat/go-004-go-notification-service`.
 
 ## Completed This Session
 
-- [x] Implemented `backend-go/auth-service` with 1:1 REST + security parity and gRPC `user-service` client
-- [x] Verified with unit security suite (refresh rotation/reuse detection, brute-force lockout, TOTP) and HTTP RBAC/429 tests (100% PASS)
+- [x] Implemented `backend-go/notification-service` with dual-envelope Kafka consumer, dedup, Maildev SMTP, GORM `notificationdb`, and REST route aliases
+- [x] Verified with unit, Kafka dual-envelope, and HTTP tests (100% PASS)
 
 ## Verification Evidence
 
 | Check | Command | Result | Notes |
 |---|---|---|---|
-| Go Vet, Build & Tests (`auth-service`) | `cd backend-go/auth-service && go vet ./... && go build ./... && go test -shuffle=on -count=1 -v ./...` | Pass | `service` & `http` all PASS |
+| Go Vet, Build & Tests (`notification-service`) | `cd backend-go/notification-service && go vet ./... && go build ./... && go test -shuffle=on -count=1 -v ./...` | Pass | `service`, `kafka`, `http` all PASS |
 | Harness Validation | `node .agents/skills/harness-creator/scripts/validate-harness.mjs --target .` | 100/100 | All 5 subsystems 5/5 |
 
 ## Files Changed
 
 - Updated: `backend-go/go.work`, `feature_list.json`, `progress.md`, `session-handoff.md`
-- Created: `backend-go/auth-service/**`
+- Created: `backend-go/notification-service/**`
 
 ## Decisions Made
 
-- Preserved NestJS `JwtUtil` base64 secret decoding and claim layout for seamless token interoperability.
-- Created archival tag `nestjs-final-v1.4.0` on `eff4351` (`origin/main`) before continuing Go migration.
+- Dual Kafka envelope parsing and frontend route aliases enabled in `notification-service`.
 
 ## Blockers / Risks
 
-- None for `go-003`.
+- None for `go-004`.
 
 ## Next Session Startup
 
@@ -39,4 +38,4 @@
 
 ## Recommended Next Step
 
-- Start `go-004` (`feat/go-004-go-notification-service`): Migrate `notification-service` to Go (Hexagonal + GORM + `franz-go` Kafka Consumer + Maildev SMTP + REST).
+- Start `go-005` (`feat/go-005-go-worker-service`): Migrate `worker-service` to Go (Hexagonal + GORM + Kafka Consumer + DLQ + Audit Logs + Statement & Receipt PDFs).

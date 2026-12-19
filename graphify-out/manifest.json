@@ -2745,8 +2745,8 @@
     "semantic_hash": ""
   },
   "feature_list.json": {
-    "mtime": 1797639846.3352046,
-    "ast_hash": "171456acc433719841e96a5d9466bfbc",
+    "mtime": 1797640229.2740712,
+    "ast_hash": "432f3083826c07539883a9fbe356d1d1",
     "semantic_hash": ""
   },
   "init.sh": {
@@ -2870,13 +2870,13 @@
     "semantic_hash": ""
   },
   "progress.md": {
-    "mtime": 1797639846.4828806,
-    "ast_hash": "d5e03c1b8c6ce673da484b055cc68ad4",
+    "mtime": 1797640229.4468007,
+    "ast_hash": "d82b50161b294db96808ed284d0d8412",
     "semantic_hash": ""
   },
   "session-handoff.md": {
-    "mtime": 1797639846.6333582,
-    "ast_hash": "26a9c8bb96172e3eb9b5fcbbe969272a",
+    "mtime": 1797640229.6484113,
+    "ast_hash": "8fadcdafef8776d015960d264bf7e05c",
     "semantic_hash": ""
   },
   "backend-nestjs/auth-service/src/adapters/inbound/rest/decorators/roles.decorator.ts": {
@@ -4742,6 +4742,81 @@
   "backend-go/auth-service/README.md": {
     "mtime": 1797639758.5917127,
     "ast_hash": "d37b3da9d8c186263e3d00a961fda717",
+    "semantic_hash": ""
+  },
+  "backend-go/notification-service/cmd/server/main.go": {
+    "mtime": 1797640084.220351,
+    "ast_hash": "90d384991f9859989e16f8c4065a8fbc",
+    "semantic_hash": ""
+  },
+  "backend-go/notification-service/go.mod": {
+    "mtime": 1797640101.775359,
+    "ast_hash": "94ce31b9a38a66dd105697e8c4b84523",
+    "semantic_hash": ""
+  },
+  "backend-go/notification-service/internal/adapter/primary/http/handler.go": {
+    "mtime": 1797640084.0471947,
+    "ast_hash": "678739278f9525ce45f02c4d37c2b216",
+    "semantic_hash": ""
+  },
+  "backend-go/notification-service/internal/adapter/primary/http/handler_test.go": {
+    "mtime": 1797640095.2069588,
+    "ast_hash": "4260789ddf5bea44092943a7ddefd15e",
+    "semantic_hash": ""
+  },
+  "backend-go/notification-service/internal/adapter/primary/kafka/consumer.go": {
+    "mtime": 1797640083.8791664,
+    "ast_hash": "5fef587cb87d771dfe020d5083d8bcf7",
+    "semantic_hash": ""
+  },
+  "backend-go/notification-service/internal/adapter/primary/kafka/consumer_test.go": {
+    "mtime": 1797640095.0066593,
+    "ast_hash": "7ee513e5c7041f1a936688d53471283f",
+    "semantic_hash": ""
+  },
+  "backend-go/notification-service/internal/adapter/secondary/grpcclient/user_client.go": {
+    "mtime": 1797640083.706655,
+    "ast_hash": "b246fdd7d5dd327ecfe80316792f6fa0",
+    "semantic_hash": ""
+  },
+  "backend-go/notification-service/internal/adapter/secondary/postgres/notification_repo.go": {
+    "mtime": 1797640083.3564332,
+    "ast_hash": "34e49047831ee7be2cff076f21fb761d",
+    "semantic_hash": ""
+  },
+  "backend-go/notification-service/internal/adapter/secondary/smtp/mailer.go": {
+    "mtime": 1797640083.5020308,
+    "ast_hash": "f36783e9c5cf3da0a111bd1c6d7ab49a",
+    "semantic_hash": ""
+  },
+  "backend-go/notification-service/internal/config/config.go": {
+    "mtime": 1797640056.810965,
+    "ast_hash": "1a198ca19e160574851130b40a5d2e1d",
+    "semantic_hash": ""
+  },
+  "backend-go/notification-service/internal/domain/notification.go": {
+    "mtime": 1797640056.9695995,
+    "ast_hash": "68a1e12e9d23e8e67d8fc1a2f34db7a7",
+    "semantic_hash": ""
+  },
+  "backend-go/notification-service/internal/port/ports.go": {
+    "mtime": 1797640057.1256514,
+    "ast_hash": "16e37a447426c2fe8500cd07ab9ae998",
+    "semantic_hash": ""
+  },
+  "backend-go/notification-service/internal/service/notification_service.go": {
+    "mtime": 1797640057.275346,
+    "ast_hash": "95a97dd9c2892254e1a04c5b18c9b302",
+    "semantic_hash": ""
+  },
+  "backend-go/notification-service/internal/service/notification_service_test.go": {
+    "mtime": 1797640094.8576753,
+    "ast_hash": "82dd1a52206d08c7d3f1862c1e4f9021",
+    "semantic_hash": ""
+  },
+  "backend-go/notification-service/README.md": {
+    "mtime": 1797640084.3788047,
+    "ast_hash": "1db0711e1e545ce9cababe0449de50a4",
     "semantic_hash": ""
   }
 }

@@ -61,8 +61,8 @@
       "name": "Migrate notification-service to Go (Hexagonal + GORM + franz-go Kafka Consumer & Maildev SMTP)",
       "description": "Implement backend-go/notification-service with Hexagonal Architecture, GORM v2 on notificationdb, franz-go consumer group (notification-group) consuming transfer_completed with exponential backoff & idempotent deduplication, HTML SMTP sender (Maildev), chi REST endpoints (/notifications/user/:userId, PATCH /notifications/:id/read, /notifications/unread-count/:userId, Swagger at /notifications/docs), unit tests, and local Go build. Commit via GitFlow.",
       "dependencies": ["go-001"],
-      "status": "not-started",
-      "evidence": ""
+      "status": "done",
+      "evidence": "backend-go/notification-service passed go mod tidy, go vet ./..., go build ./..., and go test -shuffle=on -count=1 -v ./... (service, kafka dual-envelope, http routes/aliases: 100% PASS). Harness validated 100/100. Committed to feat/go-004-go-notification-service."
     },
     {
       "id": "go-005",
