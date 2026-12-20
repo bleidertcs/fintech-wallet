@@ -24,10 +24,12 @@ spec:
           imagePullPolicy: {{ .Values.transactionService.image.pullPolicy | default "IfNotPresent" }}
           securityContext:
             runAsNonRoot: true
-            runAsUser: 1000
-            runAsGroup: 1000
+            runAsUser: {{ ternary 65532 1000 (eq (.Values.global.runtime | default "node") "go") }}
+            runAsGroup: {{ ternary 65532 1000 (eq (.Values.global.runtime | default "node") "go") }}
             readOnlyRootFilesystem: true
             allowPrivilegeEscalation: false
+            seccompProfile:
+              type: RuntimeDefault
             capabilities:
               drop:
                 - ALL
@@ -70,6 +72,12 @@ spec:
               value: "kafka:29092"
             - name: USER_SERVICE_URL
               value: "http://user-service:8082"
+            {{- if eq (.Values.global.runtime | default "node") "go" }}
+            - name: APP_ENV
+              value: {{ .Values.global.environment | quote }}
+            - name: USER_SERVICE_GRPC_ADDR
+              value: "user-service:50051"
+            {{- end }}
             - name: JWT_SECRET
               valueFrom:
                 secretKeyRef:

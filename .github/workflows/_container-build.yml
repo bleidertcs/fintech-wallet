@@ -11,6 +11,16 @@ on:
         description: "Build context directory relative to repo root"
         required: true
         type: string
+      dockerfile:
+        description: "Path to Dockerfile/Containerfile relative to repo root (defaults to <context>/Containerfile)"
+        required: false
+        type: string
+        default: ""
+      service_arg:
+        description: "Optional SERVICE build-arg for multi-service Go Dockerfile"
+        required: false
+        type: string
+        default: ""
       push:
         description: "Push image to GHCR (and Docker Hub if configured) and sign with Cosign"
         required: false
@@ -124,7 +134,7 @@ jobs:
         uses: docker/build-push-action@v7
         with:
           context: ${{ inputs.context }}
-          file: ${{ inputs.context }}/Containerfile
+          file: ${{ inputs.dockerfile || format('{0}/Containerfile', inputs.context) }}
           platforms: linux/amd64
           load: true
           push: false
@@ -133,6 +143,7 @@ jobs:
             APP_VERSION=${{ steps.meta.outputs.app_version }}
             GIT_SHA=${{ steps.meta.outputs.short_sha }}
             BUILD_DATE=${{ steps.meta.outputs.build_date }}
+            SERVICE=${{ inputs.service_arg }}
           cache-from: type=gha,scope=${{ inputs.component }}
           cache-to: type=gha,mode=max,scope=${{ inputs.component }}
 
@@ -184,7 +195,7 @@ jobs:
         uses: docker/build-push-action@v7
         with:
           context: ${{ inputs.context }}
-          file: ${{ inputs.context }}/Containerfile
+          file: ${{ inputs.dockerfile || format('{0}/Containerfile', inputs.context) }}
           platforms: linux/amd64
           push: true
           provenance: mode=max
@@ -194,6 +205,7 @@ jobs:
             APP_VERSION=${{ steps.meta.outputs.app_version }}
             GIT_SHA=${{ steps.meta.outputs.short_sha }}
             BUILD_DATE=${{ steps.meta.outputs.build_date }}
+            SERVICE=${{ inputs.service_arg }}
           labels: |
             org.opencontainers.image.version=${{ steps.meta.outputs.app_version }}
             org.opencontainers.image.revision=${{ github.sha }}
