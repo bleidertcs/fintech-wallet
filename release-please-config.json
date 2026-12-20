@@ -15,78 +15,58 @@
     { "type": "chore", "section": "Miscellaneous", "hidden": true }
   ],
   "packages": {
-    "backend-nestjs/auth-service": {
-      "release-type": "node",
+    "backend-go/auth-service": {
+      "release-type": "go",
       "component": "auth-service",
       "extra-files": [
         {
           "type": "yaml",
-          "path": "/k8s/helm/fintech-wallet/values.yaml",
+          "path": "/k8s/helm/fintech-wallet/values-go.yaml",
           "jsonpath": "$.authService.image.tag"
-        },
-        {
-          "type": "generic",
-          "path": "/k8s/02-microservices/auth-service.yaml"
         }
       ]
     },
-    "backend-nestjs/user-service": {
-      "release-type": "node",
+    "backend-go/user-service": {
+      "release-type": "go",
       "component": "user-service",
       "extra-files": [
         {
           "type": "yaml",
-          "path": "/k8s/helm/fintech-wallet/values.yaml",
+          "path": "/k8s/helm/fintech-wallet/values-go.yaml",
           "jsonpath": "$.userService.image.tag"
-        },
-        {
-          "type": "generic",
-          "path": "/k8s/02-microservices/user-service.yaml"
         }
       ]
     },
-    "backend-nestjs/transaction-service": {
-      "release-type": "node",
+    "backend-go/transaction-service": {
+      "release-type": "go",
       "component": "transaction-service",
       "extra-files": [
         {
           "type": "yaml",
-          "path": "/k8s/helm/fintech-wallet/values.yaml",
+          "path": "/k8s/helm/fintech-wallet/values-go.yaml",
           "jsonpath": "$.transactionService.image.tag"
-        },
-        {
-          "type": "generic",
-          "path": "/k8s/02-microservices/transaction-service.yaml"
         }
       ]
     },
-    "backend-nestjs/notification-service": {
-      "release-type": "node",
+    "backend-go/notification-service": {
+      "release-type": "go",
       "component": "notification-service",
       "extra-files": [
         {
           "type": "yaml",
-          "path": "/k8s/helm/fintech-wallet/values.yaml",
+          "path": "/k8s/helm/fintech-wallet/values-go.yaml",
           "jsonpath": "$.notificationService.image.tag"
-        },
-        {
-          "type": "generic",
-          "path": "/k8s/02-microservices/notification-service.yaml"
         }
       ]
     },
-    "backend-nestjs/worker-service": {
-      "release-type": "node",
+    "backend-go/worker-service": {
+      "release-type": "go",
       "component": "worker-service",
       "extra-files": [
         {
           "type": "yaml",
-          "path": "/k8s/helm/fintech-wallet/values.yaml",
+          "path": "/k8s/helm/fintech-wallet/values-go.yaml",
           "jsonpath": "$.workerService.image.tag"
-        },
-        {
-          "type": "generic",
-          "path": "/k8s/02-microservices/worker-service.yaml"
         }
       ]
     },
