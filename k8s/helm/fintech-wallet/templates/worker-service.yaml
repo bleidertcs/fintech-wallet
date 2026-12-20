@@ -24,10 +24,12 @@ spec:
           imagePullPolicy: {{ .Values.workerService.image.pullPolicy | default "IfNotPresent" }}
           securityContext:
             runAsNonRoot: true
-            runAsUser: 1000
-            runAsGroup: 1000
+            runAsUser: {{ ternary 65532 1000 (eq (.Values.global.runtime | default "node") "go") }}
+            runAsGroup: {{ ternary 65532 1000 (eq (.Values.global.runtime | default "node") "go") }}
             readOnlyRootFilesystem: true
             allowPrivilegeEscalation: false
+            seccompProfile:
+              type: RuntimeDefault
             capabilities:
               drop:
                 - ALL
@@ -72,6 +74,10 @@ spec:
               value: "http://user-service:8082"
             - name: TRANSACTION_SERVICE_URL
               value: "http://transaction-service:8083"
+            {{- if eq (.Values.global.runtime | default "node") "go" }}
+            - name: APP_ENV
+              value: {{ .Values.global.environment | quote }}
+            {{- end }}
             - name: JWT_SECRET
               valueFrom:
                 secretKeyRef:
