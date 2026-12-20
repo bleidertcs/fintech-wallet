@@ -1,0 +1,10 @@
+go 1.26.0
+
+use (
+	./auth-service
+	./notification-service
+	./pkg
+	./transaction-service
+	./user-service
+	./worker-service
+)

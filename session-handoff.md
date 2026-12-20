@@ -2,41 +2,39 @@
 
 ## Current Objective
 
-- Goal: Complete `feat-004` (Transactional Resilience, Dynamic QR & Individual PDF Receipts) and advance through `feat-005` and `feat-006`.
-- Current status: `feat-004` done; `feat-005` is next.
-- Branch / commit: `feat/feat-004-transactional-resilience-qr-pdf`.
+- Goal: Finalize `go-008` local Docker/CI setup and frontend runtime fixes (`register` redirect loop & `VerifyEmail` StrictMode double-call).
+- Current status: **Finalized** on branch `fix/register-redirect-loop`.
 
 ## Completed This Session
 
-- [x] Deleted obsolete `PLAN_POR_FASES.md` and `docs/superpowers/plans/2026-12-11-fintech-features-roadmap.md`
-- [x] Preserved `docs/superpowers/specs/2026-12-09-container-versioning-cicd-design.md` as historical spec
-- [x] Updated harness artifacts (`feature_list.json`, `progress.md`, `session-handoff.md`) and validated 100/100
+- [x] `go-001`..`go-007`: All 5 Go microservices migrated, verified, and committed (`backend-nestjs/` preserved intact)
+- [x] `feat-007`: Frontend hardening (`ErrorBoundary`, `RouteGuards`, `AuthContext`, `X-Correlation-Id`, Vite 8 Rolldown `manualChunks`, per-service proxy)
+- [x] `go-008` (local Docker & CI): `backend-go/Dockerfile`, `compose.go.yaml`, `scripts/build-go-local.ps1`, `.github/workflows/ci.yml` `go-quality` job, `README.md`, Kafka `3.9.1`, MailDev `3.0.0`
+- [x] Bug fixes: post-register blank screen redirect loop & `VerifyEmail` double-call under React `StrictMode`
+- [x] Ignored `backend-go/bin/` and `*.exe` in `.gitignore`
 
 ## Verification Evidence
 
 | Check | Command | Result | Notes |
 |---|---|---|---|
-| Obsolete docs removal | `Remove-Item` + `Test-Path` | Pass | Obsolete plans deleted; spec preserved |
+| Frontend Lint & Build | `npm --prefix frontend run lint && npm --prefix frontend run build` | Pass | 0 errors/warnings, built in 661ms |
+| Go Workspace | `go vet ./... && go build ./... && go test -shuffle=on -count=1 ./...` | Pass | 6/6 modules PASS |
+| Helm Lint | `helm lint k8s/helm/fintech-wallet` | Pass | 0 failed |
 | Harness Validation | `node .agents/skills/harness-creator/scripts/validate-harness.mjs --target .` | 100/100 | All 5 subsystems 5/5 |
 
 ## Files Changed
 
-- Deleted: `PLAN_POR_FASES.md`, `docs/superpowers/plans/2026-12-11-fintech-features-roadmap.md`
-- Updated: `feature_list.json`, `progress.md`, `session-handoff.md`
-
-## Decisions Made
-
-- Kept `docs/superpowers/specs/2026-12-09-container-versioning-cicd-design.md` as historical architecture spec.
+- Updated: `.gitignore`, `feature_list.json`, `progress.md`, `session-handoff.md`
 
 ## Blockers / Risks
 
-- None for `feat-001`.
+- MailDev v3.0.0 HTML preview iframe shows `localhost rechazó la conexión` (`Plain Text` / `Source` tabs work).
 
 ## Next Session Startup
 
 1. Read `AGENTS.md`, `feature_list.json`, `progress.md`, and this handoff.
-2. Sync `main` after merging `feat-002`, `feat-003`, and `feat-001` PRs, then run `./init.sh`.
+2. Run `./init.sh` to verify baseline health.
 
 ## Recommended Next Step
 
-- Start `feat-004`: Outbox `SELECT ... FOR UPDATE SKIP LOCKED`, PostgreSQL `IdempotencyRecord`, dynamic single-use QR (`POST /transactions/qr-intent` + `QRPage.jsx`), and individual PDF receipts (`GET /worker/receipts/:transactionId/pdf` + `History.jsx`).
+- Merge stacked feature branches into `main`, then pick `feat-005` (multi-currency & daily limit alerts) or `feat-006` (advanced observability & E2E coverage).

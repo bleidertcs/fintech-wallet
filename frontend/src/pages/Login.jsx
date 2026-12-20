@@ -11,7 +11,8 @@ export default function Login() {
   const [totpCode, setTotpCode] = useState('');
   const [loading, setLoading] = useState(false);
 
-  if (user) return <Navigate to="/" replace />;
+  const hasToken = typeof window !== 'undefined' && Boolean(localStorage.getItem('token'));
+  if (user && hasToken) return <Navigate to="/" replace />;
 
   const handleLogin = async (e) => {
     e.preventDefault();

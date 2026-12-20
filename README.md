@@ -2,7 +2,7 @@
 
 Plataforma empresarial de billetera digital distribuida, diseñada bajo **Arquitectura Hexagonal (Ports & Adapters)**, patrones de **Domain-Driven Design (DDD)** y desplegada sobre **Kubernetes (Kind / K3s / Podman Desktop)** con orquestación mediante manifiestos nativos y **Helm**, utilizando **Podman** como motor de contenedores OCI estándar y seguro.
 
-El backend está compuesto por **5 microservicios independientes en NestJS y TypeScript**, persistencia segregada en **PostgreSQL 16** con connection pooling vía **PgBouncer**, caché y bloqueos distribuidos en **Redis 7**, mensajería asíncrona de eventos con **Apache Kafka (KRaft)**, enrutamiento inteligente mediante **Traefik Ingress Controller** y observabilidad integral con **OpenTelemetry, ClickHouse y SigNoz APM**.
+El backend está compuesto por **5 microservicios independientes en Go 1.26 (`backend-go/`)** bajo Arquitectura Hexagonal (con `backend-nestjs/` preservado intacto como referencia junto al tag `nestjs-final-v1.4.0`), persistencia segregada en **PostgreSQL 16** con connection pooling vía **PgBouncer**, caché y bloqueos distribuidos en **Redis 7**, mensajería asíncrona de eventos con **Apache Kafka 3.9 (KRaft)**, comunicación S2S con **gRPC (`proto/user/v1/user.proto`)**, enrutamiento con **Traefik Ingress Controller** y observabilidad integral con **OpenTelemetry, ClickHouse y SigNoz APM**.
 
 ---
 
@@ -25,11 +25,12 @@ El backend está compuesto por **5 microservicios independientes en NestJS y Typ
 ## ✨ Características Principales
 
 * 🔐 **Autenticación y Seguridad**: Registro de usuarios, login con JSON Web Tokens (JWT HMAC SHA-256), verificación de cuentas por correo electrónico, segundo factor de autenticación (2FA / TOTP) con generación de códigos QR y revocación de sesiones mediante lista negra en Redis.
-* 👤 **Gestión de Perfiles y Cuentas**: Administración de cuentas multi-moneda (ARS, USD, EUR), control de límites diarios de operación y consultas de perfil de alta velocidad vía comunicación síncrona tipada con tRPC.
-* 💸 **Transferencias y Transacciones**: Ejecución de transferencias entre cuentas con garantía de idempotencia distribuida (encabezado `X-Idempotency-Key` y bloqueos en Redis), arquitectura CQRS (Command & Query Responsibility Segregation) y manejo de transacciones distribuidas con compensación atómica de saldos.
+* 👤 **Gestión de Perfiles y Cuentas**: Administración de cuentas multi-moneda (VES, ARS, USD, EUR), control de límites diarios de operación y consultas de perfil de alta velocidad vía comunicación síncrona tipada con **gRPC** (`user.v1.UserService`).
+* 💸 **Transferencias y Transacciones**: Ejecución de transferencias entre cuentas con garantía de idempotencia distribuida (Redis `SET NX` + PostgreSQL `idempotency_records`), Outbox transaccional (`FOR UPDATE SKIP LOCKED`), arquitectura CQRS unificada y compensación SAGA con 3 reintentos.
+* 📱 **QR Dinámicos Single-Use**: Creación y consumo atómico (`GETDEL`) de intenciones de pago QR con validación exacta de destinatario y monto.
 * 📨 **Solicitudes de Dinero (Money Requests)**: Creación de solicitudes de cobro entre usuarios con estados de aprobación y rechazo, ejecutando transferencias automáticas tras la aceptación.
-* 📬 **Notificaciones Asíncronas**: Consumo de eventos Kafka en segundo plano, persistencia del historial de alertas para los usuarios y despacho de correos transaccionales mediante SMTP (Maildev).
-* 📄 **Generación Asíncrona de Documentos**: Solicitud y procesamiento en background de extractos bancarios en PDF con PDFKit, almacenamiento local y descarga mediante streaming HTTP.
+* 📬 **Notificaciones Asíncronas**: Consumo de eventos Kafka (`franz-go`, *dual envelope*) en segundo plano, persistencia del historial de alertas y despacho de correos transaccionales mediante SMTP (Maildev).
+* 📄 **Generación Asíncrona de Documentos**: Extractos bancarios en PDF (A4) y comprobantes individuales por transacción (A5, `GET /worker/receipts/:transactionId/pdf`) en Go puro (`go-pdf/fpdf`).
 * 🛡️ **Tolerancia a Fallos y DLQ**: Manejo automático de errores con reintentos exponenciales en consumidores Kafka y enrutamiento a Dead Letter Queue (`transfer-events-dlq`) con registro en bitácora de auditoría.
 * 📊 **Observabilidad Integral (APM)**: Auto-instrumentación con OpenTelemetry SDK, exportación OTLP HTTP hacia OpenTelemetry Collector, almacenamiento columnar en ClickHouse y visualización unificada de trazas distribuidas, métricas de infraestructura y logs correlacionados en SigNoz.
 
@@ -39,23 +40,23 @@ El backend está compuesto por **5 microservicios independientes en NestJS y Typ
 
 | Componente / Tecnología | Versión | Propósito en el Ecosistema |
 | :--- | :--- | :--- |
-| **Node.js** | `20.x` / `22.x` | Runtime base de ejecución para microservicios y herramientas de build |
-| **NestJS** | `11.0.11` | Framework backend modular para los 5 microservicios |
-| **TypeScript** | `5.7.3` | Lenguaje tipado estricto para todo el código de backend |
-| **Prisma ORM** | `6.4.1` | Mapeo objeto-relacional, migraciones y cliente tipado de bases de datos |
+| **Go** | `1.26` (`go.work`) | Runtime y lenguaje principal de los 5 microservicios en `backend-go/` |
+| **chi + gRPC + GORM** | `chi/v5`, `grpc`, `gorm v2` | Router HTTP, S2S tipado (`user/v1`) y ORM compatible con PgBouncer (`PreferSimpleProtocol: true`) |
+| **franz-go + fpdf** | `franz-go`, `go-pdf/fpdf` | Cliente Kafka KRaft y generación PDF en Go puro (extractos A4 y comprobantes A5) |
+| **Node.js / NestJS** | `24.x` / `11.0.11` | Frontend toolchain y legado `backend-nestjs/` (preservado junto al tag `nestjs-final-v1.4.0`) |
 | **PostgreSQL** | `16-alpine` | Persistencia relacional ACID (`postgres-core` y `postgres-support`) |
-| **PgBouncer** | `1.22+` (`latest`) | Connection pooler en modo `transaction` para alta concurrencia |
-| **Redis** | `7-alpine` | Caché en memoria, tokens revocados y candados de idempotencia |
-| **Apache Kafka** | `3.7.0` | Broker de mensajería distribuida operando en modo KRaft (sin ZooKeeper) |
+| **PgBouncer** | `v1.26.1-p0` | Connection pooler en modo `transaction` para alta concurrencia |
+| **Redis** | `7-alpine` | Caché en memoria, tokens revocados, candados de idempotencia y QR intents |
+| **Apache Kafka** | `3.9.1` | Broker de mensajería distribuida operando en modo KRaft (sin ZooKeeper) |
 | **Traefik** | `2.x` / `3.x` | Ingress Controller, enrutamiento API Gateway y control de tasa (RateLimit) |
-| **React** | `19.0.0` | Biblioteca de interfaz de usuario para la Single Page Application (SPA) |
-| **Vite** | `6.1.0` | Herramienta de empaquetado y servidor de desarrollo frontend |
-| **OpenTelemetry SDK** | `0.57.x` / `1.30.x` | Instrumentación de trazas distribuidas, métricas y logs estructurados |
+| **React** | `19.3.1` | Biblioteca de interfaz de usuario para la SPA (con `ErrorBoundary` y `RouteGuards`) |
+| **Vite** | `8.4.2` | Empaquetador (Rolldown) con proxy local por servicio Go y `manualChunks` |
+| **OpenTelemetry SDK** | `otel-go` / `1.30.x` | Instrumentación de trazas distribuidas, métricas y logs correlacionados |
 | **SigNoz OTel Collector**| `v0.144.7` | Agente receptor, procesador y exportador de pipelines de telemetría |
 | **ClickHouse** | `25.12.5` | Motor de base de datos columnar analítico para almacenamiento APM |
 | **SigNoz APM UI** | `v0.136.1` | Panel de visualización de trazas, dashboards y métricas de rendimiento |
-| **Maildev** | `2.1.0` | Servidor SMTP y visor web de correos electrónicos transaccionales |
-| **Podman / Compose** | `4.x` / `5.x` | Motor de contenedores OCI daemonless y seguro (Rootless) |
+| **Maildev** | `3.0.0` | Servidor SMTP y visor web de correos electrónicos transaccionales |
+| **Docker / Podman Compose** | `compose.yaml` + `compose.go.yaml` | Infraestructura local y stack Go distroless sin requerir Kubernetes |
 | **Kubernetes (K3s/Kind)** | `v1.28+` | Orquestador de contenedores para despliegue local y en producción |
 | **Helm** | `3.x` | Gestor de paquetes para despliegue parametrizado en Kubernetes |
 

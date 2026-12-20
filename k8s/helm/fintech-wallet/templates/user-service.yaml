@@ -24,19 +24,31 @@ spec:
           imagePullPolicy: {{ .Values.userService.image.pullPolicy | default "IfNotPresent" }}
           securityContext:
             runAsNonRoot: true
-            runAsUser: 1000
-            runAsGroup: 1000
+            runAsUser: {{ ternary 65532 1000 (eq (.Values.global.runtime | default "node") "go") }}
+            runAsGroup: {{ ternary 65532 1000 (eq (.Values.global.runtime | default "node") "go") }}
             readOnlyRootFilesystem: true
             allowPrivilegeEscalation: false
+            seccompProfile:
+              type: RuntimeDefault
             capabilities:
               drop:
                 - ALL
           ports:
             - containerPort: 3002
               name: http
+            {{- if eq (.Values.global.runtime | default "node") "go" }}
+            - containerPort: 50051
+              name: grpc
+            {{- end }}
           env:
             - name: PORT
               value: "3002"
+            {{- if eq (.Values.global.runtime | default "node") "go" }}
+            - name: GRPC_PORT
+              value: "50051"
+            - name: APP_ENV
+              value: {{ .Values.global.environment | quote }}
+            {{- end }}
             - name: NODE_ENV
               value: {{ .Values.global.environment | quote }}
             - name: NODE_OPTIONS
@@ -119,5 +131,11 @@ spec:
     - port: 8082
       targetPort: 3002
       name: http
+    {{- if eq (.Values.global.runtime | default "node") "go" }}
+    - port: 50051
+      targetPort: 50051
+      name: grpc
+      appProtocol: grpc
+    {{- end }}
   selector:
     app: user-service

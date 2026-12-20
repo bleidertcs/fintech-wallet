@@ -3,6 +3,8 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
 import { AuthProvider } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
+import ErrorBoundary from './components/ErrorBoundary';
+import { AdminRoute, ProtectedRoute } from './components/auth/RouteGuards';
 import AppLayout from './components/layout/AppLayout';
 
 const Login = lazy(() => import('./pages/Login'));
@@ -25,32 +27,47 @@ export default function App() {
       <AuthProvider>
         <BrowserRouter>
           <Toaster position="top-right" />
-          <Suspense
-            fallback={
-              <div className="flex min-h-screen items-center justify-center text-sm text-slate-500">
-                Cargando...
-              </div>
-            }
-          >
-            <Routes>
-              <Route path="/login" element={<Login />} />
-              <Route path="/register" element={<Register />} />
-              <Route path="/verify" element={<VerifyEmail />} />
-              <Route element={<AppLayout />}>
-                <Route path="/" element={<Dashboard />} />
-                <Route path="/transfer" element={<Transfer />} />
-                <Route path="/wallet" element={<Wallet />} />
-                <Route path="/history" element={<History />} />
-                <Route path="/profile" element={<Profile />} />
-                <Route path="/notifications" element={<Notifications />} />
-                <Route path="/favorites" element={<Favorites />} />
-                <Route path="/qr" element={<QRPage />} />
-                <Route path="/request" element={<RequestMoney />} />
-                <Route path="/admin" element={<Admin />} />
-              </Route>
-              <Route path="*" element={<Navigate to="/" replace />} />
-            </Routes>
-          </Suspense>
+          <ErrorBoundary>
+            <Suspense
+              fallback={
+                <div className="flex min-h-screen items-center justify-center text-sm text-slate-500">
+                  Cargando...
+                </div>
+              }
+            >
+              <Routes>
+                <Route path="/login" element={<Login />} />
+                <Route path="/register" element={<Register />} />
+                <Route path="/verify" element={<VerifyEmail />} />
+                <Route
+                  element={
+                    <ProtectedRoute>
+                      <AppLayout />
+                    </ProtectedRoute>
+                  }
+                >
+                  <Route path="/" element={<Dashboard />} />
+                  <Route path="/transfer" element={<Transfer />} />
+                  <Route path="/wallet" element={<Wallet />} />
+                  <Route path="/history" element={<History />} />
+                  <Route path="/profile" element={<Profile />} />
+                  <Route path="/notifications" element={<Notifications />} />
+                  <Route path="/favorites" element={<Favorites />} />
+                  <Route path="/qr" element={<QRPage />} />
+                  <Route path="/request" element={<RequestMoney />} />
+                  <Route
+                    path="/admin"
+                    element={
+                      <AdminRoute>
+                        <Admin />
+                      </AdminRoute>
+                    }
+                  />
+                </Route>
+                <Route path="*" element={<Navigate to="/" replace />} />
+              </Routes>
+            </Suspense>
+          </ErrorBoundary>
         </BrowserRouter>
       </AuthProvider>
     </ThemeProvider>

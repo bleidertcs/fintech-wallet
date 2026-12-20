@@ -1,23 +1,31 @@
 import { useState } from 'react';
-import { Link, Navigate } from 'react-router-dom';
+import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import toast from 'react-hot-toast';
 
 export default function Register() {
   const { register, user } = useAuth();
+  const navigate = useNavigate();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
 
-  if (user) return <Navigate to="/" replace />;
+  const hasToken = typeof window !== 'undefined' && Boolean(localStorage.getItem('token'));
+  if (user && hasToken) return <Navigate to="/" replace />;
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
     try {
-      await register(name, email, password);
-      toast.success('Cuenta creada! Bienvenido!');
+      const result = await register(name, email, password);
+      if (result?.token) {
+        toast.success('Cuenta creada! Bienvenido!');
+        navigate('/', { replace: true });
+      } else {
+        toast.success('Cuenta creada! Inicia sesion para continuar.');
+        navigate('/login', { replace: true });
+      }
     } catch (err) {
       toast.error(err.response?.data?.error || err.response?.data?.message || 'Error al registrarse');
     } finally {
