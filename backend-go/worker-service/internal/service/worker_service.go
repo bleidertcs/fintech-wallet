@@ -15,16 +15,19 @@ import (
 	"github.com/shopspring/decimal"
 )
 
+const defaultMaxConcurrentPDFJobs = 4
+
 // WorkerService implements port.WorkerService.
 type WorkerService struct {
 	repo      port.WorkerRepository
 	pdfGen    port.PDFGenerator
 	txFetcher port.TransactionFetcher
 	logger    *slog.Logger
+	sem       chan struct{}
 	wg        sync.WaitGroup
 }
 
-// NewWorkerService creates a new WorkerService instance.
+// NewWorkerService creates a new WorkerService instance with a bounded PDF generation pool.
 func NewWorkerService(
 	repo port.WorkerRepository,
 	pdfGen port.PDFGenerator,
@@ -39,6 +42,7 @@ func NewWorkerService(
 		pdfGen:    pdfGen,
 		txFetcher: txFetcher,
 		logger:    logger,
+		sem:       make(chan struct{}, defaultMaxConcurrentPDFJobs),
 	}
 }
 
@@ -55,6 +59,17 @@ func (s *WorkerService) RequestStatement(ctx context.Context, userID int64) (dom
 	s.wg.Add(1)
 	go func() {
 		defer s.wg.Done()
+		defer func() {
+			if r := recover(); r != nil {
+				s.logger.ErrorContext(bgCtx, "recovered panic in pdf generation worker", "jobId", job.ID, "panic", r)
+				errMsg := fmt.Sprintf("internal error generating pdf: %v", r)
+				_, _ = s.repo.UpdateJobStatus(bgCtx, job.ID, domain.JobStatusFailed, nil, &errMsg)
+			}
+		}()
+
+		s.sem <- struct{}{}
+		defer func() { <-s.sem }()
+
 		s.processPDFGeneration(bgCtx, job.ID, userID)
 	}()
 

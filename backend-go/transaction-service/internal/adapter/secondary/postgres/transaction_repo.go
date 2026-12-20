@@ -292,7 +292,9 @@ func (r *TransactionRepository) UpdateMoneyRequestStatus(ctx context.Context, id
 	return r.FindMoneyRequestByID(ctx, id)
 }
 
-// ClaimPendingOutboxEvents locks and fetches up to limit PENDING/FAILED rows using FOR UPDATE SKIP LOCKED.
+// ClaimPendingOutboxEvents atomically locks up to limit PENDING/FAILED rows using
+// FOR UPDATE SKIP LOCKED and marks them PROCESSING within the same transaction
+// so competing replicas cannot claim the same event after commit.
 func (r *TransactionRepository) ClaimPendingOutboxEvents(ctx context.Context, limit int) ([]domain.OutboxEvent, error) {
 	var events []domain.OutboxEvent
 	err := r.db.WithContext(ctx).Transaction(func(dbTx *gorm.DB) error {
@@ -305,9 +307,25 @@ func (r *TransactionRepository) ClaimPendingOutboxEvents(ctx context.Context, li
 			Find(&models).Error; err != nil {
 			return err
 		}
+		if len(models) == 0 {
+			events = []domain.OutboxEvent{}
+			return nil
+		}
+
+		ids := make([]string, 0, len(models))
 		events = make([]domain.OutboxEvent, 0, len(models))
 		for _, m := range models {
-			events = append(events, m.toDomain())
+			ids = append(ids, m.ID)
+			ev := m.toDomain()
+			ev.Status = domain.OutboxStatusProcessing
+			events = append(events, ev)
+		}
+
+		if err := dbTx.
+			Model(&outboxEventModel{}).
+			Where("id IN ?", ids).
+			Update("status", domain.OutboxStatusProcessing).Error; err != nil {
+			return err
 		}
 		return nil
 	})

@@ -10,6 +10,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/bleidertcs/fintech-wallet/backend-go/pkg/httpx"
 	"github.com/bleidertcs/fintech-wallet/backend-go/worker-service/internal/domain"
 	"github.com/bleidertcs/fintech-wallet/backend-go/worker-service/internal/port"
 	"github.com/go-chi/chi/v5"
@@ -246,14 +247,9 @@ func parseFlexibleInt64(raw string) (int64, bool) {
 }
 
 func writeJSON(w http.ResponseWriter, status int, payload any) {
-	w.Header().Set("Content-Type", "application/json")
-	w.WriteHeader(status)
-	_ = json.NewEncoder(w).Encode(payload)
+	httpx.WriteJSON(w, status, payload)
 }
 
 func writeError(w http.ResponseWriter, status int, message string) {
-	writeJSON(w, status, map[string]any{
-		"statusCode": status,
-		"message":    message,
-	})
+	httpx.WriteError(w, status, message)
 }

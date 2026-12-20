@@ -237,12 +237,26 @@ func (s *TransactionService) TransferMoney(ctx context.Context, cmd domain.Trans
 	if err != nil {
 		if errors.Is(err, domain.ErrDuplicateIdem) {
 			s.compensateDebit(ctx, cmd.FromUserID, cmd.Amount)
-			_, _, _ = s.users.UpdateBalance(context.WithoutCancel(ctx), cmd.ToUserID, cmd.Amount.Neg())
+			if ok, _, revErr := s.users.UpdateBalance(context.WithoutCancel(ctx), cmd.ToUserID, cmd.Amount.Neg()); revErr != nil || !ok {
+				s.logger.ErrorContext(ctx, "critical: failed to reverse recipient credit after duplicate commit",
+					"alert", "SAGA_COMPENSATION_EXHAUSTED",
+					"toUserId", cmd.ToUserID,
+					"amount", cmd.Amount.StringFixed(2),
+					"error", revErr,
+				)
+			}
 			return domain.Transaction{}, domain.NewAppError(http.StatusBadRequest, "Solicitud duplicada procesada previamente")
 		}
 		// Compensate remote balances if local commit unexpectedly fails.
 		s.compensateDebit(ctx, cmd.FromUserID, cmd.Amount)
-		_, _, _ = s.users.UpdateBalance(context.WithoutCancel(ctx), cmd.ToUserID, cmd.Amount.Neg())
+		if ok, _, revErr := s.users.UpdateBalance(context.WithoutCancel(ctx), cmd.ToUserID, cmd.Amount.Neg()); revErr != nil || !ok {
+			s.logger.ErrorContext(ctx, "critical: failed to reverse recipient credit after commit failure",
+				"alert", "SAGA_COMPENSATION_EXHAUSTED",
+				"toUserId", cmd.ToUserID,
+				"amount", cmd.Amount.StringFixed(2),
+				"error", revErr,
+			)
+		}
 		return domain.Transaction{}, fmt.Errorf("commit transfer: %w", err)
 	}
 
@@ -275,6 +289,11 @@ func (s *TransactionService) compensateDebit(ctx context.Context, userID int64, 
 		time.Sleep(backoff)
 		backoff *= 2
 	}
+	s.logger.ErrorContext(compCtx, "critical: SAGA compensation exhausted all retries; manual reconciliation required",
+		"alert", "SAGA_COMPENSATION_EXHAUSTED",
+		"userId", userID,
+		"amount", amount.StringFixed(2),
+	)
 }
 
 func hashTransferCommand(cmd domain.TransferCommand) string {

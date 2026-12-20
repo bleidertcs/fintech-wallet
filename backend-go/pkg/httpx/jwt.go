@@ -2,6 +2,7 @@ package httpx
 
 import (
 	"context"
+	"encoding/base64"
 	"errors"
 	"fmt"
 	"net/http"
@@ -36,6 +37,19 @@ func NewJWTVerifier(secret string) (*JWTVerifier, error) {
 		return nil, errors.New("jwt secret must not be empty")
 	}
 	return &JWTVerifier{secret: []byte(secret)}, nil
+}
+
+// NewJWTVerifierFromBase64 decodes a base64-encoded HMAC secret (matching auth-service/NestJS parity),
+// falling back to raw bytes when the input is not valid base64.
+func NewJWTVerifierFromBase64(secret string) (*JWTVerifier, error) {
+	trimmed := strings.TrimSpace(secret)
+	if trimmed == "" {
+		return nil, errors.New("jwt secret must not be empty")
+	}
+	if decoded, err := base64.StdEncoding.DecodeString(trimmed); err == nil && len(decoded) > 0 {
+		return &JWTVerifier{secret: decoded}, nil
+	}
+	return &JWTVerifier{secret: []byte(trimmed)}, nil
 }
 
 // Verify parses and validates an HS256 JWT token string.

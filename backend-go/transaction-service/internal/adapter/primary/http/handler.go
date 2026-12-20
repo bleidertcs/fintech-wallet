@@ -3,12 +3,12 @@ package http
 import (
 	"encoding/json"
 	"errors"
-	"io"
 	"net/http"
 	"strconv"
 	"strings"
 	"time"
 
+	"github.com/bleidertcs/fintech-wallet/backend-go/pkg/httpx"
 	"github.com/bleidertcs/fintech-wallet/backend-go/transaction-service/internal/domain"
 	"github.com/bleidertcs/fintech-wallet/backend-go/transaction-service/internal/port"
 	"github.com/go-chi/chi/v5"
@@ -70,8 +70,8 @@ type transferRequestBody struct {
 // Transfer handles POST /transactions/transfer (HTTP 200 OK on success, SDD Section 3.2).
 func (h *Handler) Transfer(w http.ResponseWriter, r *http.Request) {
 	var body transferRequestBody
-	if err := decodeStrictJSON(r.Body, &body); err != nil {
-		writeError(w, http.StatusBadRequest, "Payload JSON inválido o contiene campos no permitidos")
+	if err := httpx.DecodeStrictJSON(r, &body); err != nil {
+		httpx.WriteError(w, http.StatusBadRequest, "Payload JSON inválido o contiene campos no permitidos")
 		return
 	}
 
@@ -184,8 +184,8 @@ type createQRIntentBody struct {
 // CreateQRIntent handles POST /transactions/qr-intent (HTTP 201 Created).
 func (h *Handler) CreateQRIntent(w http.ResponseWriter, r *http.Request) {
 	var body createQRIntentBody
-	if err := decodeStrictJSON(r.Body, &body); err != nil {
-		writeError(w, http.StatusBadRequest, "Payload JSON inválido o contiene campos no permitidos")
+	if err := httpx.DecodeStrictJSON(r, &body); err != nil {
+		httpx.WriteError(w, http.StatusBadRequest, "Payload JSON inválido o contiene campos no permitidos")
 		return
 	}
 
@@ -234,8 +234,8 @@ type createMoneyRequestBody struct {
 // CreateMoneyRequest handles POST /transactions/request (HTTP 201 Created).
 func (h *Handler) CreateMoneyRequest(w http.ResponseWriter, r *http.Request) {
 	var body createMoneyRequestBody
-	if err := decodeStrictJSON(r.Body, &body); err != nil {
-		writeError(w, http.StatusBadRequest, "Payload JSON inválido o contiene campos no permitidos")
+	if err := httpx.DecodeStrictJSON(r, &body); err != nil {
+		httpx.WriteError(w, http.StatusBadRequest, "Payload JSON inválido o contiene campos no permitidos")
 		return
 	}
 
@@ -310,21 +310,6 @@ func (h *Handler) RejectMoneyRequest(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, req.ToDTO())
 }
 
-func decodeStrictJSON(body io.Reader, dst any) error {
-	if body == nil {
-		return domain.ErrInvalidRequestBody
-	}
-	dec := json.NewDecoder(body)
-	dec.DisallowUnknownFields()
-	if err := dec.Decode(dst); err != nil {
-		return err
-	}
-	if dec.More() {
-		return domain.ErrInvalidRequestBody
-	}
-	return nil
-}
-
 func parseDecimalJSON(raw json.RawMessage) (decimal.Decimal, error) {
 	trimmed := strings.TrimSpace(string(raw))
 	if trimmed == "" || trimmed == "null" {
@@ -352,15 +337,9 @@ func handleServiceError(w http.ResponseWriter, err error) {
 }
 
 func writeJSON(w http.ResponseWriter, status int, payload any) {
-	w.Header().Set("Content-Type", "application/json")
-	w.WriteHeader(status)
-	_ = json.NewEncoder(w).Encode(payload)
+	httpx.WriteJSON(w, status, payload)
 }
 
 func writeError(w http.ResponseWriter, status int, message string) {
-	writeJSON(w, status, map[string]any{
-		"statusCode": status,
-		"message":    message,
-		"error":      domain.ErrorText(status),
-	})
+	httpx.WriteError(w, status, message)
 }
