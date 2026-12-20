@@ -1,5 +1,5 @@
 {
-  "backend-go/auth-service": "1.2.0",
+  "backend-go/auth-service": "1.3.0",
   "backend-go/user-service": "1.2.0",
   "backend-go/transaction-service": "1.2.0",
   "backend-go/notification-service": "1.2.0",

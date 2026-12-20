@@ -13,7 +13,7 @@ authService:
   replicaCount: 2
   image:
     repository: ghcr.io/bleidertcs/fintech-wallet/auth-service-go
-    tag: 1.2.0
+    tag: 1.3.0
     digest: ''
     pullPolicy: IfNotPresent
   resources:
