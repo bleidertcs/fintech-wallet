@@ -56,20 +56,20 @@ jobs:
             const isBaseline = process.env.EVENT_NAME === "workflow_dispatch" && process.env.PUBLISH_BASELINE === "true";
 
             const servicesDef = [
-              { component: "auth-service", context: "backend-nestjs/auth-service" },
-              { component: "user-service", context: "backend-nestjs/user-service" },
-              { component: "transaction-service", context: "backend-nestjs/transaction-service" },
-              { component: "notification-service", context: "backend-nestjs/notification-service" },
-              { component: "worker-service", context: "backend-nestjs/worker-service" },
-              { component: "frontend", context: "frontend" },
+              { component: "auth-service-go", manifestKey: "backend-go/auth-service", context: "backend-go", dockerfile: "backend-go/Dockerfile", serviceArg: "auth-service" },
+              { component: "user-service-go", manifestKey: "backend-go/user-service", context: "backend-go", dockerfile: "backend-go/Dockerfile", serviceArg: "user-service" },
+              { component: "transaction-service-go", manifestKey: "backend-go/transaction-service", context: "backend-go", dockerfile: "backend-go/Dockerfile", serviceArg: "transaction-service" },
+              { component: "notification-service-go", manifestKey: "backend-go/notification-service", context: "backend-go", dockerfile: "backend-go/Dockerfile", serviceArg: "notification-service" },
+              { component: "worker-service-go", manifestKey: "backend-go/worker-service", context: "backend-go", dockerfile: "backend-go/Dockerfile", serviceArg: "worker-service" },
+              { component: "frontend", manifestKey: "frontend", context: "frontend", dockerfile: "", serviceArg: "" },
             ];
 
             const services = [];
             for (const svc of servicesDef) {
               if (isBaseline) {
-                services.push({ ...svc, version: manifest[svc.context] || "1.0.0" });
-              } else if (outputs[`${svc.context}--release_created`] === "true") {
-                const version = outputs[`${svc.context}--version`] || manifest[svc.context];
+                services.push({ ...svc, version: manifest[svc.manifestKey] || "1.1.1" });
+              } else if (outputs[`${svc.manifestKey}--release_created`] === "true") {
+                const version = outputs[`${svc.manifestKey}--version`] || manifest[svc.manifestKey];
                 services.push({ ...svc, version });
               }
             }
@@ -105,6 +105,8 @@ jobs:
     with:
       component: ${{ matrix.service.component }}
       context: ${{ matrix.service.context }}
+      dockerfile: ${{ matrix.service.dockerfile }}
+      service_arg: ${{ matrix.service.serviceArg }}
       push: true
       channel: release
       version: ${{ matrix.service.version }}
