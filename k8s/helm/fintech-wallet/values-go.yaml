@@ -1,29 +1,20 @@
-# Helm values overlay for deploying the 5 Go distroless microservices.
-# Usage:
-#   helm upgrade --install fintech k8s/helm/fintech-wallet -f k8s/helm/fintech-wallet/values-go.yaml -n fintech --create-namespace
-# Rollback:
-#   helm rollback fintech <revision> -n fintech
-
 global:
   runtime: go
   environment: production
-
 hpa:
   enabled: true
   minReplicas: 2
   maxReplicas: 6
   targetCPUUtilizationPercentage: 70
-
 pdb:
   enabled: true
   minAvailable: 1
-
 authService:
   replicaCount: 2
   image:
     repository: ghcr.io/bleidertcs/fintech-wallet/auth-service-go
-    tag: 1.1.1
-    digest: ""
+    tag: 1.2.0
+    digest: ''
     pullPolicy: IfNotPresent
   resources:
     requests:
@@ -32,13 +23,12 @@ authService:
     limits:
       cpu: 500m
       memory: 256Mi
-
 userService:
   replicaCount: 2
   image:
     repository: ghcr.io/bleidertcs/fintech-wallet/user-service-go
-    tag: 1.1.1
-    digest: ""
+    tag: 1.2.0
+    digest: ''
     pullPolicy: IfNotPresent
   resources:
     requests:
@@ -47,13 +37,12 @@ userService:
     limits:
       cpu: 500m
       memory: 256Mi
-
 transactionService:
   replicaCount: 2
   image:
     repository: ghcr.io/bleidertcs/fintech-wallet/transaction-service-go
-    tag: 1.1.1
-    digest: ""
+    tag: 1.2.0
+    digest: ''
     pullPolicy: IfNotPresent
   resources:
     requests:
@@ -62,13 +51,12 @@ transactionService:
     limits:
       cpu: 500m
       memory: 256Mi
-
 notificationService:
   replicaCount: 1
   image:
     repository: ghcr.io/bleidertcs/fintech-wallet/notification-service-go
-    tag: 1.1.1
-    digest: ""
+    tag: 1.2.0
+    digest: ''
     pullPolicy: IfNotPresent
   resources:
     requests:
@@ -77,13 +65,12 @@ notificationService:
     limits:
       cpu: 500m
       memory: 256Mi
-
 workerService:
   replicaCount: 1
   image:
     repository: ghcr.io/bleidertcs/fintech-wallet/worker-service-go
-    tag: 1.1.1
-    digest: ""
+    tag: 1.2.0
+    digest: ''
     pullPolicy: IfNotPresent
   resources:
     requests:

@@ -2,12 +2,12 @@ global:
   storageClass: local-path
   environment: production
   dbUsername: postgres
-  dbPassword: "12345"
+  dbPassword: '12345'
   jwtSecret: dGhpc2lzYXNlY3JldGtleWZvcmp3dHRva2VudmFsaWRhdGlvbmZpbnRlYch3YWxsZXQ=
   otelEndpoint: http://otel-collector.{{ .Release.Namespace }}.svc.cluster.local:4318
   otelCollectorGrpcHost: otel-collector
   clusterName: fintech-k8s-cluster
-  existingSecret: ""
+  existingSecret: ''
   imagePullSecrets: []
 postgresCore:
   image: postgres:16-alpine
@@ -67,8 +67,8 @@ frontend:
   replicaCount: 1
   image:
     repository: ghcr.io/bleidertcs/fintech-wallet/frontend
-    tag: 1.1.0
-    digest: ""
+    tag: 1.2.0
+    digest: ''
     pullPolicy: IfNotPresent
   resources:
     requests:
@@ -81,7 +81,7 @@ authService:
   image:
     repository: ghcr.io/bleidertcs/fintech-wallet/auth-service
     tag: 1.2.0
-    digest: ""
+    digest: ''
     pullPolicy: IfNotPresent
   resources:
     requests:
@@ -94,7 +94,7 @@ userService:
   image:
     repository: ghcr.io/bleidertcs/fintech-wallet/user-service
     tag: 1.1.1
-    digest: ""
+    digest: ''
     pullPolicy: IfNotPresent
   resources:
     requests:
@@ -107,7 +107,7 @@ transactionService:
   image:
     repository: ghcr.io/bleidertcs/fintech-wallet/transaction-service
     tag: 1.1.1
-    digest: ""
+    digest: ''
     pullPolicy: IfNotPresent
   resources:
     requests:
@@ -120,7 +120,7 @@ notificationService:
   image:
     repository: ghcr.io/bleidertcs/fintech-wallet/notification-service
     tag: 1.1.1
-    digest: ""
+    digest: ''
     pullPolicy: IfNotPresent
   resources:
     requests:
@@ -133,7 +133,7 @@ workerService:
   image:
     repository: ghcr.io/bleidertcs/fintech-wallet/worker-service
     tag: 1.1.1
-    digest: ""
+    digest: ''
     pullPolicy: IfNotPresent
   resources:
     requests:
