@@ -1,0 +1,14 @@
+# Changelog
+
+## [1.2.0](https://github.com/bleidertcs/fintech-wallet/compare/user-service-vv1.1.1...user-service-vv1.2.0) (2026-12-20)
+
+
+### Features
+
+* complete Go 1.26 microservices migration, frontend hardening, local Docker and K8s/Helm Go cutover ([46ac3ed](https://github.com/bleidertcs/fintech-wallet/commit/46ac3edcd0745a10a7bc2d7b018369fba6ca54e9))
+* **go-002:** migrate user-service to Go with Hexagonal, GORM, REST and gRPC ([b02e11e](https://github.com/bleidertcs/fintech-wallet/commit/b02e11e93f72e6c60fe592f3ee3df70cb43d0ae3))
+
+
+### Bug Fixes
+
+* **security:** patch GO-2026-7052, GO-2026-6888, GO-2025-3603 and add grpcclient/redis/txclient/config tests ([dd93ed5](https://github.com/bleidertcs/fintech-wallet/commit/dd93ed54fa7ece50b22aa4d9542e176b5d20d382))
