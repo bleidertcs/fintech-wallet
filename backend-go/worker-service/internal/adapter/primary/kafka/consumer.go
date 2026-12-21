@@ -169,10 +169,12 @@ func (c *Consumer) Run(ctx context.Context) {
 	const maxBackoff = 30 * time.Second
 
 	for {
+		fetchStart := time.Now()
 		fetches := c.client.PollFetches(ctx)
 		if ctx.Err() != nil {
 			return
 		}
+		fetchLatencyMs := float64(time.Since(fetchStart).Microseconds()) / 1000.0
 		if errs := fetches.Errors(); len(errs) > 0 {
 			for _, fe := range errs {
 				c.logger.WarnContext(ctx, "kafka fetch error", "topic", fe.Topic, "partition", fe.Partition, "error", fe.Err)
@@ -186,6 +188,7 @@ func (c *Consumer) Run(ctx context.Context) {
 			continue
 		}
 		backoff = time.Second
+		telemetry.RecordKafkaConsumerFetchLatency(ctx, workerClientID, fetchLatencyMs)
 
 		fetches.EachRecord(func(rec *kgo.Record) {
 			carrier := propagation.MapCarrier{}

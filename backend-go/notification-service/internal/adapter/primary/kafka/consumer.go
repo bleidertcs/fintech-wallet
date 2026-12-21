@@ -75,15 +75,19 @@ func (c *Consumer) Run(ctx context.Context) {
 	c.logger.InfoContext(ctx, "notification kafka consumer started")
 
 	for {
+		fetchStart := time.Now()
 		fetches := c.client.PollFetches(ctx)
 		if ctx.Err() != nil {
 			c.logger.Info("notification kafka consumer stopping")
 			return
 		}
+		fetchLatencyMs := float64(time.Since(fetchStart).Microseconds()) / 1000.0
 		if errs := fetches.Errors(); len(errs) > 0 {
 			for _, fe := range errs {
 				c.logger.WarnContext(ctx, "kafka fetch error", "topic", fe.Topic, "error", fe.Err)
 			}
+		} else {
+			telemetry.RecordKafkaConsumerFetchLatency(ctx, notificationConsumerClientID, fetchLatencyMs)
 		}
 
 		fetches.EachRecord(func(rec *kgo.Record) {

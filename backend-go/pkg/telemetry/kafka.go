@@ -3,13 +3,60 @@ package telemetry
 import (
 	"context"
 	"strconv"
+	"sync"
 
 	"go.opentelemetry.io/otel"
 	"go.opentelemetry.io/otel/attribute"
 	"go.opentelemetry.io/otel/codes"
+	"go.opentelemetry.io/otel/metric"
 	"go.opentelemetry.io/otel/propagation"
 	"go.opentelemetry.io/otel/trace"
 )
+
+var (
+	kafkaFetchLatencyMu    sync.RWMutex
+	kafkaFetchLatencyMP    metric.MeterProvider
+	kafkaFetchLatencyGauge metric.Float64Gauge
+)
+
+// RecordKafkaConsumerFetchLatency records the measured PollFetches duration (in milliseconds)
+// to the OpenTelemetry gauge kafka.consumer.fetch_latency_avg expected by SigNoz Messaging Queues.
+func RecordKafkaConsumerFetchLatency(ctx context.Context, clientID string, latencyMs float64) {
+	if latencyMs < 0 {
+		return
+	}
+	mp := otel.GetMeterProvider()
+	if mp == nil {
+		return
+	}
+
+	kafkaFetchLatencyMu.RLock()
+	g := kafkaFetchLatencyGauge
+	same := kafkaFetchLatencyMP == mp
+	kafkaFetchLatencyMu.RUnlock()
+
+	if !same || g == nil {
+		created, err := mp.Meter(meterName).Float64Gauge(
+			"kafka.consumer.fetch_latency_avg",
+			metric.WithUnit("ms"),
+			metric.WithDescription("Average time taken for a Kafka consumer fetch request"),
+		)
+		if err != nil {
+			return
+		}
+		kafkaFetchLatencyMu.Lock()
+		kafkaFetchLatencyMP = mp
+		kafkaFetchLatencyGauge = created
+		g = created
+		kafkaFetchLatencyMu.Unlock()
+	}
+
+	g.Record(ctx, latencyMs, metric.WithAttributes(
+		attribute.String("messaging.client_id", clientID),
+		attribute.String("client.id", clientID),
+		attribute.String("messaging.system", "kafka"),
+	))
+}
 
 // StartKafkaProducerSpan starts an OpenTelemetry PRODUCER span following SigNoz Messaging Queues
 // semantic conventions and returns a MapCarrier containing W3C traceparent/tracestate headers to
