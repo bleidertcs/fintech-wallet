@@ -2,39 +2,28 @@
 
 ## Current Objective
 
-- Goal: Finalize `go-008` local Docker/CI setup and frontend runtime fixes (`register` redirect loop & `VerifyEmail` StrictMode double-call).
-- Current status: **Finalized** on branch `fix/register-redirect-loop`.
-
-## Completed This Session
-
-- [x] `go-001`..`go-007`: All 5 Go microservices migrated, verified, and committed (`backend-nestjs/` preserved intact)
-- [x] `feat-007`: Frontend hardening (`ErrorBoundary`, `RouteGuards`, `AuthContext`, `X-Correlation-Id`, Vite 8 Rolldown `manualChunks`, per-service proxy)
-- [x] `go-008` (local Docker & CI): `backend-go/Dockerfile`, `compose.go.yaml`, `scripts/build-go-local.ps1`, `.github/workflows/ci.yml` `go-quality` job, `README.md`, Kafka `3.9.1`, MailDev `3.0.0`
-- [x] Bug fixes: post-register blank screen redirect loop & `VerifyEmail` double-call under React `StrictMode`
-- [x] Ignored `backend-go/bin/` and `*.exe` in `.gitignore`
+- Goal: Implement `feat-006` (OTel business metrics, `k8s.*` attribute alignment, gRPC `x-correlation-id` propagation, SigNoz dashboard/alerts, and config unit tests) while keeping `feat-005` and optional items planned.
+- Current status: `feat-006` **done** on `feat/feat-006-advanced-observability`.
 
 ## Verification Evidence
 
 | Check | Command | Result | Notes |
 |---|---|---|---|
-| Frontend Lint & Build | `npm --prefix frontend run lint && npm --prefix frontend run build` | Pass | 0 errors/warnings, built in 661ms |
-| Go Workspace | `go vet ./... && go build ./... && go test -shuffle=on -count=1 ./...` | Pass | 6/6 modules PASS |
-| Helm Lint | `helm lint k8s/helm/fintech-wallet` | Pass | 0 failed |
+| Go Workspace Vet, Build & Tests | `go vet ./... && go build ./... && go test -shuffle=on -count=1 ./...` (6 modules) | Pass | 6/6 modules PASS |
+| Dashboard JSON | `node -e "JSON.parse(...)"` | Pass | Valid JSON |
 | Harness Validation | `node .agents/skills/harness-creator/scripts/validate-harness.mjs --target .` | 100/100 | All 5 subsystems 5/5 |
 
 ## Files Changed
 
-- Updated: `.gitignore`, `feature_list.json`, `progress.md`, `session-handoff.md`
-
-## Blockers / Risks
-
-- MailDev v3.0.0 HTML preview iframe shows `localhost rechazó la conexión` (`Plain Text` / `Source` tabs work).
-
-## Next Session Startup
-
-1. Read `AGENTS.md`, `feature_list.json`, `progress.md`, and this handoff.
-2. Run `./init.sh` to verify baseline health.
+- `backend-go/pkg/telemetry/{telemetry.go,metrics.go,metrics_test.go}`
+- `backend-go/pkg/grpcx/interceptors.go`
+- `backend-go/transaction-service/internal/service/{transaction_service.go,outbox_relay.go}`
+- `backend-go/worker-service/internal/service/worker_service.go`
+- `backend-go/worker-service/internal/adapter/primary/kafka/consumer.go`
+- `backend-go/{auth,user,notification,worker}-service/internal/config/config_test.go`
+- `k8s/dashboards/{07-signoz-go-business-metrics.json,08-signoz-go-alerts.yaml}`
+- `feature_list.json`, `progress.md`, `session-handoff.md`
 
 ## Recommended Next Step
 
-- Merge stacked feature branches into `main`, then pick `feat-005` (multi-currency & daily limit alerts) or `feat-006` (advanced observability & E2E coverage).
+- Merge `feat-006` PR into `main`, then execute live SigNoz verification (`scripts/test-services-integration.ps1` + `scripts/concurrency-test.ps1`) or start `feat-005`.

@@ -13,6 +13,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/bleidertcs/fintech-wallet/backend-go/pkg/telemetry"
 	"github.com/bleidertcs/fintech-wallet/backend-go/transaction-service/internal/domain"
 	"github.com/bleidertcs/fintech-wallet/backend-go/transaction-service/internal/port"
 	"github.com/google/uuid"
@@ -62,6 +63,8 @@ func NewTransactionService(
 
 // TransferMoney executes the unified CQRS TransferMoney pipeline (SDD Section 3.2).
 func (s *TransactionService) TransferMoney(ctx context.Context, cmd domain.TransferCommand) (domain.Transaction, error) {
+	startedAt := time.Now()
+	metrics := telemetry.Metrics()
 	// 1. Validate inputs
 	if cmd.FromUserID <= 0 || cmd.ToUserID <= 0 {
 		return domain.Transaction{}, domain.NewAppError(http.StatusBadRequest, "fromUserId y toUserId deben ser enteros positivos")
@@ -93,6 +96,7 @@ func (s *TransactionService) TransferMoney(ctx context.Context, cmd domain.Trans
 		if err != nil {
 			s.logger.WarnContext(ctx, "postgres idempotency lookup failed", "key", finalKey, "error", err)
 		} else if exists {
+			metrics.RecordIdempotencyConflict(ctx)
 			return domain.Transaction{}, domain.NewAppError(http.StatusBadRequest, "Solicitud duplicada procesada previamente")
 		}
 
@@ -102,6 +106,7 @@ func (s *TransactionService) TransferMoney(ctx context.Context, cmd domain.Trans
 				// Graceful fallback to PostgreSQL UNIQUE (user_id, key) when Redis is unavailable.
 				s.logger.WarnContext(ctx, "redis idempotency unavailable; relying on postgres unique constraint", "key", finalKey, "error", err)
 			} else if !acquired {
+				metrics.RecordIdempotencyConflict(ctx)
 				return domain.Transaction{}, domain.NewAppError(http.StatusBadRequest, "Solicitud duplicada procesada previamente")
 			} else {
 				redisLockHeld = true
@@ -272,6 +277,7 @@ func (s *TransactionService) TransferMoney(ctx context.Context, cmd domain.Trans
 	if s.notifier != nil {
 		s.notifier.Notify()
 	}
+	metrics.RecordTransfer(ctx, "success", currency, amtFloat, float64(time.Since(startedAt).Milliseconds()))
 
 	return committed, nil
 }
@@ -282,6 +288,7 @@ func (s *TransactionService) compensateDebit(ctx context.Context, userID int64, 
 	for attempt := 1; attempt <= 3; attempt++ {
 		ok, _, err := s.users.UpdateBalance(compCtx, userID, amount)
 		if err == nil && ok {
+			telemetry.Metrics().RecordSagaCompensation(compCtx, "recovered")
 			s.logger.InfoContext(compCtx, "SAGA compensation succeeded", "userId", userID, "amount", amount.StringFixed(2), "attempt", attempt)
 			return
 		}
@@ -289,6 +296,7 @@ func (s *TransactionService) compensateDebit(ctx context.Context, userID int64, 
 		time.Sleep(backoff)
 		backoff *= 2
 	}
+	telemetry.Metrics().RecordSagaCompensation(compCtx, "exhausted")
 	s.logger.ErrorContext(compCtx, "critical: SAGA compensation exhausted all retries; manual reconciliation required",
 		"alert", "SAGA_COMPENSATION_EXHAUSTED",
 		"userId", userID,

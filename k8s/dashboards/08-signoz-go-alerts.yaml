@@ -1,0 +1,32 @@
+# SigNoz alert rule definitions for FinTech Wallet Go microservices (feat-006).
+# Import via SigNoz UI (Alerts -> New Alert) or SigNoz Alert Rules API.
+alerts:
+  - name: SagaCompensationExhausted
+    severity: critical
+    expr: 'increase(fintech_saga_compensations_total{outcome="exhausted"}[5m]) > 0'
+    for: 0m
+    description: "One or more transfers exhausted all 3 SAGA compensation retries; manual reconciliation required."
+
+  - name: HighTransferErrorRate
+    severity: warning
+    expr: 'sum(rate(fintech_transfers_total{status!="success"}[5m])) / clamp_min(sum(rate(fintech_transfers_total[5m])), 0.001) > 0.05'
+    for: 5m
+    description: "Transfer non-success rate exceeded 5% over the last 5 minutes."
+
+  - name: OutboxPublishFailures
+    severity: warning
+    expr: 'increase(fintech_outbox_events_total{status="failed"}[5m]) >= 3'
+    for: 2m
+    description: "Outbox relay failed to publish >=3 events to Kafka in 5 minutes."
+
+  - name: WorkerDLQSpike
+    severity: warning
+    expr: 'increase(fintech_worker_dlq_total[5m]) > 0'
+    for: 1m
+    description: "Worker service routed one or more malformed/failed Kafka events to transfer-events-dlq."
+
+  - name: AuthLockoutSpike
+    severity: warning
+    expr: 'increase(fintech_auth_lockouts_total[10m]) >= 5'
+    for: 1m
+    description: "Five or more brute-force account lockouts triggered within 10 minutes."

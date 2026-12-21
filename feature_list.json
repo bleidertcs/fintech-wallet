@@ -109,8 +109,8 @@
       "name": "Advanced Observability, E2E Coverage >80% & Post-Migration Hardening",
       "description": "Planned post-migration feature: Add X-Correlation-Id propagation middleware, OpenTelemetry business metrics (fintech_transfers_total, etc.), SigNoz alert rules, and >80% E2E/contract test coverage across the Go backend.",
       "dependencies": ["feat-005"],
-      "status": "not-started",
-      "evidence": ""
+      "status": "done",
+      "evidence": "Implemented in feat/feat-006-advanced-observability: pkg/telemetry/metrics.go (12 fintech_* OTel instruments + ManualReader test), pkg/telemetry/telemetry.go (k8s.* env alignment for POD_NAME/POD_NAMESPACE/NODE_NAME/CLUSTER_NAME + trace_id/span_id slog enrichment), pkg/grpcx/interceptors.go (x-correlation-id client/server propagation), instrumented transaction-service (TransferMoney + OutboxRelay) and worker-service (PDFs + DLQ), added k8s/dashboards/07-signoz-go-business-metrics.json & 08-signoz-go-alerts.yaml, and added config_test.go to auth/user/notification/worker services. Verified: 6/6 Go modules vet/build/test PASS, dashboard JSON valid, harness 100/100."
     },
     {
       "id": "feat-007",

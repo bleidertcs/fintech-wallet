@@ -23,6 +23,7 @@ import (
 	"go.opentelemetry.io/otel/sdk/resource"
 	sdktrace "go.opentelemetry.io/otel/sdk/trace"
 	semconv "go.opentelemetry.io/otel/semconv/v1.26.0"
+	"go.opentelemetry.io/otel/trace"
 )
 
 // Config configures OpenTelemetry OTLP HTTP exporters and structured slog logging.
@@ -110,6 +111,9 @@ func Init(ctx context.Context, cfg Config) (*Provider, error) {
 		sdkmetric.WithResource(res),
 	)
 	otel.SetMeterProvider(mp)
+	if bm, bmErr := NewBusinessMetrics(mp); bmErr == nil {
+		ResetDefaultMetrics(bm)
+	}
 
 	logExp, err := otlploghttp.New(ctx, logOpts...)
 	if err != nil {
@@ -162,17 +166,23 @@ func buildResource(ctx context.Context, cfg Config) (*resource.Resource, error) 
 		attribute.String("deployment.environment", cfg.Environment),
 	}
 
-	envMapping := map[string]string{
-		"K8S_POD_NAME":        "k8s.pod.name",
-		"K8S_NAMESPACE_NAME":  "k8s.namespace.name",
-		"K8S_DEPLOYMENT_NAME": "k8s.deployment.name",
-		"K8S_CONTAINER_NAME":  "k8s.container.name",
-		"K8S_NODE_NAME":       "k8s.node.name",
-		"K8S_CLUSTER_NAME":    "k8s.cluster.name",
+	envMapping := []struct {
+		keys []string
+		attr string
+	}{
+		{[]string{"K8S_POD_NAME", "POD_NAME"}, "k8s.pod.name"},
+		{[]string{"K8S_NAMESPACE_NAME", "POD_NAMESPACE"}, "k8s.namespace.name"},
+		{[]string{"K8S_DEPLOYMENT_NAME"}, "k8s.deployment.name"},
+		{[]string{"K8S_CONTAINER_NAME"}, "k8s.container.name"},
+		{[]string{"K8S_NODE_NAME", "NODE_NAME"}, "k8s.node.name"},
+		{[]string{"K8S_CLUSTER_NAME", "CLUSTER_NAME"}, "k8s.cluster.name"},
 	}
-	for envKey, attrKey := range envMapping {
-		if val := strings.TrimSpace(os.Getenv(envKey)); val != "" {
-			attrs = append(attrs, attribute.String(attrKey, val))
+	for _, m := range envMapping {
+		for _, envKey := range m.keys {
+			if val := strings.TrimSpace(os.Getenv(envKey)); val != "" {
+				attrs = append(attrs, attribute.String(m.attr, val))
+				break
+			}
 		}
 	}
 
@@ -200,6 +210,12 @@ func (f *fanoutHandler) Enabled(ctx context.Context, level slog.Level) bool {
 }
 
 func (f *fanoutHandler) Handle(ctx context.Context, r slog.Record) error {
+	if sc := trace.SpanContextFromContext(ctx); sc.IsValid() {
+		r.AddAttrs(
+			slog.String("trace_id", sc.TraceID().String()),
+			slog.String("span_id", sc.SpanID().String()),
+		)
+	}
 	var errs []error
 	for _, h := range f.handlers {
 		if h.Enabled(ctx, r.Level) {
