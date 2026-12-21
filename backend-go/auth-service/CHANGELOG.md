@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.3.1](https://github.com/bleidertcs/fintech-wallet/compare/auth-service-vv1.3.0...auth-service-vv1.3.1) (2026-12-21)
+
+
+### Bug Fixes
+
+* **go:** fix jsonb simple-protocol insert, disable stale balance cache, and add Swagger UI to all 5 services ([56c0f7e](https://github.com/bleidertcs/fintech-wallet/commit/56c0f7ee7edcea5d0feb23f754b7f7cd9c5b8649))
+* smoke-test K8s fixes, transaction jsonb 22P02, user balance cache, and Swagger UI for all 5 Go services ([a281534](https://github.com/bleidertcs/fintech-wallet/commit/a2815345a23969ea80046039005bb3513d5e8f08))
+
 ## [1.3.0](https://github.com/bleidertcs/fintech-wallet/compare/auth-service-vv1.2.0...auth-service-vv1.3.0) (2026-12-20)
 
 
