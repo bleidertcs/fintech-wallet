@@ -18,9 +18,6 @@ spec:
       containers:
         - name: maildev
           image: {{ .Values.maildev.image | quote }}
-          args:
-            - "--base-pathname"
-            - "/maildev"
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:

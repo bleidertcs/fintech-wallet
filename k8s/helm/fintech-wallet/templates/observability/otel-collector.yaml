@@ -232,8 +232,8 @@ spec:
             - |
               echo "Esperando ClickHouse TCP 9000..."
               until nc -z clickhouse 9000; do sleep 3; done
-              echo "ClickHouse listo. Esperando 120s para que el migrator complete el schema..."
-              sleep 120
+              echo "ClickHouse listo. Esperando 10s para que el migrator complete el schema..."
+              sleep 10
               echo "Listo para iniciar otel-collector."
       containers:
         - name: otel-collector

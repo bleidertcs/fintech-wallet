@@ -55,7 +55,7 @@ $endpoints = @(
     @{ Name = "Notification Service Health"; URL = "http://${BaseHost}/notifications/health" },
     @{ Name = "Worker Service Health"; URL = "http://${BaseHost}/worker/health" },
     @{ Name = "Maildev UI (Traefik Ingress)"; URL = "http://${BaseHost}/maildev/" },
-    @{ Name = "SigNoz APM Dashboard"; URL = "http://${BaseHost}:3301/" }
+    @{ Name = "SigNoz APM Dashboard"; URL = "http://${BaseHost}:30301/" }
 )
 
 foreach ($ep in $endpoints) {
