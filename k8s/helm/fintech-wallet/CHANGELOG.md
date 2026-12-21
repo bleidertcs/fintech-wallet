@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.1.1](https://github.com/bleidertcs/fintech-wallet/compare/helm-chart-vv1.1.0...helm-chart-vv1.1.1) (2026-12-21)
+
+
+### Bug Fixes
+
+* **helm:** use tcpSocket probes for MailDev 3.0.0 compatibility ([c3396a1](https://github.com/bleidertcs/fintech-wallet/commit/c3396a1d3f53c4995891b7ec7246cec18f7dbaf7))
+* **helm:** use tcpSocket probes for MailDev 3.0.0 compatibility ([60ccbd6](https://github.com/bleidertcs/fintech-wallet/commit/60ccbd695c4e6607daaec2b1eb53af66e4f9923e))
+* **k8s:** speed up otel-collector init, fix MailDev UI (2.2.1 + strip prefix), and point smoke-test to SigNoz NodePort 30301 ([da84823](https://github.com/bleidertcs/fintech-wallet/commit/da848230f8c7893c65d2e8b989f3e100e6044607))
+* smoke-test K8s fixes, transaction jsonb 22P02, user balance cache, and Swagger UI for all 5 Go services ([a281534](https://github.com/bleidertcs/fintech-wallet/commit/a2815345a23969ea80046039005bb3513d5e8f08))
+
 ## [1.1.0](https://github.com/bleidertcs/fintech-wallet/compare/helm-chart-vv1.0.1...helm-chart-vv1.1.0) (2026-12-20)
 
 
