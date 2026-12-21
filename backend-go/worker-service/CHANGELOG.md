@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.3.1](https://github.com/bleidertcs/fintech-wallet/compare/worker-service-vv1.3.0...worker-service-vv1.3.1) (2026-12-21)
+
+
+### Bug Fixes
+
+* **otel:** add Kafka producer/consumer spans, service.instance.id, and allow otel-collector NetworkPolicy access ([1a91bce](https://github.com/bleidertcs/fintech-wallet/commit/1a91bce527a77a79b8c0410196b7673b59b9728e))
+* **otel:** Kafka producer/consumer spans, service.instance.id & NetworkPolicy ([aaa6ae0](https://github.com/bleidertcs/fintech-wallet/commit/aaa6ae0e8cfad40ca3faa984abfb913ba83f6e09))
+
 ## [1.3.0](https://github.com/bleidertcs/fintech-wallet/compare/worker-service-vv1.2.1...worker-service-vv1.3.0) (2026-12-21)
 
 

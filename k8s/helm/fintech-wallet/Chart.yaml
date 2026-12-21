@@ -4,6 +4,6 @@ description: Helm chart para el ecosistema FinTech Wallet (Frontend, NestJS
   microservices, PostgreSQL, PgBouncer, Redis, Kafka KRaft, Maildev y SigNoz
   APM)
 type: application
-version: 1.2.0
+version: 1.2.1
 appVersion: "1.0.0"
 icon: https://raw.githubusercontent.com/cncf/artwork/master/projects/kubernetes/icon/color/kubernetes-icon-color.png
