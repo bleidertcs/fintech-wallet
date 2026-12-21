@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.4.0](https://github.com/bleidertcs/fintech-wallet/compare/notification-service-vv1.3.1...notification-service-vv1.4.0) (2026-12-21)
+
+
+### Features
+
+* **otel:** emit kafka.consumer.fetch_latency_avg from franz-go consumers ([35dd99b](https://github.com/bleidertcs/fintech-wallet/commit/35dd99b810fdb69ea4e9c69608c0e2e3ca67f232))
+* **otel:** emit kafka.consumer.fetch_latency_avg from franz-go consumers ([9849fed](https://github.com/bleidertcs/fintech-wallet/commit/9849fed5f163b702b3a882beba2cb35f88ac8048))
+
 ## [1.3.1](https://github.com/bleidertcs/fintech-wallet/compare/notification-service-vv1.3.0...notification-service-vv1.3.1) (2026-12-21)
 
 
