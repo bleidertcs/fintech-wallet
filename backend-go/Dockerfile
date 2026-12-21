@@ -3,7 +3,10 @@
 ARG GO_VERSION=1.26
 FROM golang:${GO_VERSION}-alpine AS builder
 
-RUN apk add --no-cache ca-certificates tzdata
+RUN apk add --no-cache ca-certificates tzdata && \
+    addgroup -g 65532 -S nonroot && \
+    adduser -u 65532 -S -G nonroot -H -s /sbin/nologin nonroot && \
+    mkdir -p /out/tmp && chown 65532:65532 /out/tmp && chmod 1777 /out/tmp
 
 WORKDIR /src
 
@@ -33,12 +36,16 @@ RUN --mount=type=cache,target=/go/pkg/mod \
     go build -trimpath -ldflags="-s -w -X main.version=${APP_VERSION}" \
     -o /out/server ./cmd/server
 
-FROM gcr.io/distroless/static-debian12:nonroot AS runtime
+FROM scratch AS runtime
 
-COPY --from=builder /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/
+COPY --from=builder /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/ca-certificates.crt
+COPY --from=builder /usr/share/zoneinfo /usr/share/zoneinfo
+COPY --from=builder /etc/passwd /etc/passwd
+COPY --from=builder /etc/group /etc/group
+COPY --from=builder --chown=65532:65532 /out/tmp /tmp
 COPY --from=builder /out/server /server
 
-USER nonroot:nonroot
+USER 65532:65532
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
     CMD ["/server", "-healthcheck"]
