@@ -45,13 +45,13 @@
     "semantic_hash": ""
   },
   "frontend/package.json": {
-    "mtime": 1797512966.1765254,
-    "ast_hash": "12d507d3311eaa48ad08f9bae3fba85d",
+    "mtime": 1797733799.1496184,
+    "ast_hash": "fcd615483869853bc7aaad619e986d35",
     "semantic_hash": ""
   },
   "frontend/src/App.jsx": {
-    "mtime": 1797641318.4802155,
-    "ast_hash": "db33f2b4f52ea10035af0185e22dd46a",
+    "mtime": 1797730281.025066,
+    "ast_hash": "0283822e09d3242dd56ebe488643724b",
     "semantic_hash": ""
   },
   "frontend/src/components/layout/AppLayout.jsx": {
@@ -65,8 +65,8 @@
     "semantic_hash": ""
   },
   "frontend/src/context/AuthContext.jsx": {
-    "mtime": 1797641326.1359854,
-    "ast_hash": "ef9c66c8170d7af52440062aa631f8b8",
+    "mtime": 1797730281.0324776,
+    "ast_hash": "3781dcdc1f4704e4e99edbfd762e8517",
     "semantic_hash": ""
   },
   "frontend/src/context/ThemeContext.jsx": {
@@ -100,8 +100,8 @@
     "semantic_hash": ""
   },
   "frontend/src/pages/Login.jsx": {
-    "mtime": 1797512966.1838744,
-    "ast_hash": "c4a181d550eb76b51ebe409d935ca028",
+    "mtime": 1797730281.035115,
+    "ast_hash": "1e4912eba9268492ff1558badc535ee9",
     "semantic_hash": ""
   },
   "frontend/src/pages/Notifications.jsx": {
@@ -120,8 +120,8 @@
     "semantic_hash": ""
   },
   "frontend/src/pages/Register.jsx": {
-    "mtime": 1797512966.186684,
-    "ast_hash": "4ecf016840be6f3957c38b7e3cb7f7c7",
+    "mtime": 1797730281.0361266,
+    "ast_hash": "4719176a520a9e8b92d9484209d84c4b",
     "semantic_hash": ""
   },
   "frontend/src/pages/RequestMoney.jsx": {
@@ -135,8 +135,8 @@
     "semantic_hash": ""
   },
   "frontend/src/pages/VerifyEmail.jsx": {
-    "mtime": 1797512966.188282,
-    "ast_hash": "6f989890fe31f78026539f4e027ca76c",
+    "mtime": 1797730281.038418,
+    "ast_hash": "0b649ab98655ea791404d3bb2d5fc9a1",
     "semantic_hash": ""
   },
   "frontend/src/pages/Wallet.jsx": {
@@ -145,7 +145,7 @@
     "semantic_hash": ""
   },
   "frontend/src/services/api.js": {
-    "mtime": 1797641326.3354006,
+    "mtime": 1797730281.0394204,
     "ast_hash": "8e4b79438cb5262f44ce056756f90ba4",
     "semantic_hash": ""
   },
@@ -155,8 +155,8 @@
     "semantic_hash": ""
   },
   "frontend/vite.config.js": {
-    "mtime": 1797641326.5387301,
-    "ast_hash": "78f882c20772a710128c738853cd5db6",
+    "mtime": 1797730281.0417113,
+    "ast_hash": "69722d17750af2021292403973152923",
     "semantic_hash": ""
   },
   "infra/mysql/init-databases.sql": {
@@ -165,8 +165,8 @@
     "semantic_hash": ""
   },
   "skills-lock.json": {
-    "mtime": 1797524225.5823858,
-    "ast_hash": "f650729224086974d1e5dbc29beea829",
+    "mtime": 1797730281.7377715,
+    "ast_hash": "751323fded19aadbc60cff6b2b2d8084",
     "semantic_hash": ""
   },
   ".agents/rules/graphify.md": {
@@ -340,8 +340,8 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1797512965.9506783,
-    "ast_hash": "5eb3cc9d6c9110949fed0356f4d85ac6",
+    "mtime": 1797730280.8638408,
+    "ast_hash": "3e4e74d81aee839d7ae11b1a7088eba3",
     "semantic_hash": ""
   },
   "frontend/README.md": {
@@ -405,8 +405,8 @@
     "semantic_hash": ""
   },
   "scripts/test-services-integration.ps1": {
-    "mtime": 1797512966.9381287,
-    "ast_hash": "02708d2f1c662b5df864247a125cc5ac",
+    "mtime": 1797863536.5925362,
+    "ast_hash": "61f4e73e0b302fa1840539e669ac6533",
     "semantic_hash": ""
   },
   "scripts/test-signoz-telemetry.ps1": {
@@ -755,8 +755,8 @@
     "semantic_hash": ""
   },
   "scripts/smoke-test.ps1": {
-    "mtime": 1797512966.9332933,
-    "ast_hash": "b591dd8644d40089148f361b67ccca86",
+    "mtime": 1797863536.5899553,
+    "ast_hash": "8b3447e6e2720cd91d337c03066bccd2",
     "semantic_hash": ""
   },
   "Analisis.md": {
@@ -790,13 +790,13 @@
     "semantic_hash": ""
   },
   "k8s/01-infrastructure.yaml": {
-    "mtime": 1797512966.8689356,
-    "ast_hash": "1116297ec283354e78daa83fe8c5d344",
+    "mtime": 1797730281.7191255,
+    "ast_hash": "a98acf9a3732c3c6b95c378c10eb9c75",
     "semantic_hash": ""
   },
   "k8s/03-frontend.yaml": {
-    "mtime": 1797512966.8732328,
-    "ast_hash": "7896e0ae2d6d8feab3125bda60274762",
+    "mtime": 1797733799.151739,
+    "ast_hash": "422000ab800c678e31a25fb50726d141",
     "semantic_hash": ""
   },
   "k8s/04-observability.yaml": {
@@ -815,13 +815,13 @@
     "semantic_hash": ""
   },
   "k8s/helm/fintech-wallet/Chart.yaml": {
-    "mtime": 1797512966.8925905,
-    "ast_hash": "587a6dc38c3a1542bfdeb7ed9e649738",
+    "mtime": 1797866192.6751504,
+    "ast_hash": "5815dd14c8d9f80d7de33f45863d0448",
     "semantic_hash": ""
   },
   "k8s/helm/fintech-wallet/templates/auth-service.yaml": {
-    "mtime": 1797512966.8945973,
-    "ast_hash": "6ff7b02f30667b7e8c20d7164e5e487e",
+    "mtime": 1797730281.72127,
+    "ast_hash": "ae7d21d1e8c58c2acae1d88ddb9151f3",
     "semantic_hash": ""
   },
   "k8s/helm/fintech-wallet/templates/frontend.yaml": {
@@ -830,8 +830,8 @@
     "semantic_hash": ""
   },
   "k8s/helm/fintech-wallet/templates/ingress.yaml": {
-    "mtime": 1797512966.8955965,
-    "ast_hash": "36fa3e9611c279e71f11949f2a9638f1",
+    "mtime": 1797863536.5868328,
+    "ast_hash": "622539b1159b4d87615752e5501165f9",
     "semantic_hash": ""
   },
   "k8s/helm/fintech-wallet/templates/kafka.yaml": {
@@ -840,18 +840,18 @@
     "semantic_hash": ""
   },
   "k8s/helm/fintech-wallet/templates/maildev.yaml": {
-    "mtime": 1797512966.8975978,
-    "ast_hash": "e2f524f043abf112b861c16e523f1d80",
+    "mtime": 1797863536.5884187,
+    "ast_hash": "fef9d7fd076333c7ae4f0734fe87bcc1",
     "semantic_hash": ""
   },
   "k8s/helm/fintech-wallet/templates/networkpolicy.yaml": {
-    "mtime": 1797512966.8975978,
-    "ast_hash": "125b839c2516f69a67848906a9c37453",
+    "mtime": 1797866809.7363534,
+    "ast_hash": "9a8344e905e955f9258b8ef2e39aa84d",
     "semantic_hash": ""
   },
   "k8s/helm/fintech-wallet/templates/notification-service.yaml": {
-    "mtime": 1797512966.8985996,
-    "ast_hash": "5b445fd73a210294ea9c1cd7c0a5f16c",
+    "mtime": 1797730281.7248137,
+    "ast_hash": "c2ef88e7f1f9eade6360dae0a77cc596",
     "semantic_hash": ""
   },
   "k8s/helm/fintech-wallet/templates/observability/clickhouse.yaml": {
@@ -860,8 +860,8 @@
     "semantic_hash": ""
   },
   "k8s/helm/fintech-wallet/templates/observability/otel-collector.yaml": {
-    "mtime": 1797512966.900105,
-    "ast_hash": "73e125b0a6b4c68c6a3ad054cc485b2e",
+    "mtime": 1797866192.67615,
+    "ast_hash": "861aff307443e83cae55b03e28a700a6",
     "semantic_hash": ""
   },
   "k8s/helm/fintech-wallet/templates/observability/signoz-migrator.yaml": {
@@ -880,23 +880,23 @@
     "semantic_hash": ""
   },
   "k8s/helm/fintech-wallet/templates/transaction-service.yaml": {
-    "mtime": 1797512966.9041123,
-    "ast_hash": "114258391f715258ad21e8e5af567aa1",
+    "mtime": 1797730281.726371,
+    "ast_hash": "78b86b380f9d022319b2ed435f883852",
     "semantic_hash": ""
   },
   "k8s/helm/fintech-wallet/templates/user-service.yaml": {
-    "mtime": 1797512966.9041123,
-    "ast_hash": "4dc02fe203c7445d3c6926cdb9c11f79",
+    "mtime": 1797730281.7284656,
+    "ast_hash": "8ea041e617adf07c1264abd65d8fcd7c",
     "semantic_hash": ""
   },
   "k8s/helm/fintech-wallet/templates/worker-service.yaml": {
-    "mtime": 1797512966.9051104,
-    "ast_hash": "02ddb69475aa7331fb77c80d258b891b",
+    "mtime": 1797730281.729998,
+    "ast_hash": "6eb1998b15ecfe47cd101a50c6bbe0dc",
     "semantic_hash": ""
   },
   "k8s/helm/fintech-wallet/values.yaml": {
-    "mtime": 1797512966.906113,
-    "ast_hash": "f68581f6003fd4f6a5323cc22b215acc",
+    "mtime": 1797733799.1562517,
+    "ast_hash": "979462dc693a8e2a27ac66eca21c514d",
     "semantic_hash": ""
   },
   "infra/postgres/init-core.sql": {
@@ -1165,8 +1165,8 @@
     "semantic_hash": ""
   },
   "compose.yaml": {
-    "mtime": 1797512966.1548057,
-    "ast_hash": "a6ee2dba886844e3e909e8fcb5a8ffa4",
+    "mtime": 1797730281.018603,
+    "ast_hash": "8e78a5d205d652df75c71bf1babd1641",
     "semantic_hash": ""
   },
   "docs/podman-setup.md": {
@@ -1425,28 +1425,28 @@
     "semantic_hash": ""
   },
   ".release-please-manifest.json": {
-    "mtime": 1797512965.9469507,
-    "ast_hash": "001f5bde888265aff46dcd5207bf6cc1",
+    "mtime": 1797866192.644748,
+    "ast_hash": "03d33531f9956a54c51f4b84f2bc395a",
     "semantic_hash": ""
   },
   "release-please-config.json": {
-    "mtime": 1797512966.9161787,
-    "ast_hash": "aee85fdc3c626a6b007aeea1c1bb2f8f",
+    "mtime": 1797730742.7216873,
+    "ast_hash": "390911f27dc4f53e18c8a27e775f5630",
     "semantic_hash": ""
   },
   ".github/workflows/_container-build.yml": {
-    "mtime": 1797512965.9437883,
-    "ast_hash": "3b645e68a4df149840dee4768ff14af0",
+    "mtime": 1797730280.8590987,
+    "ast_hash": "bd9d650be6a40e291518a3b69e5836f0",
     "semantic_hash": ""
   },
   ".github/workflows/ci.yml": {
-    "mtime": 1797512965.9448442,
-    "ast_hash": "abc922d7c99ea987fdaca26e20d3d98f",
+    "mtime": 1797730280.8600984,
+    "ast_hash": "ade9a4469bb3bb5042296101132bde2a",
     "semantic_hash": ""
   },
   ".github/workflows/release-please.yml": {
-    "mtime": 1797512965.9459012,
-    "ast_hash": "d644f71f63042e9e4deb87ae2c6fed3f",
+    "mtime": 1797733799.1387448,
+    "ast_hash": "7969ac3d52204538e1794cd5e9994a29",
     "semantic_hash": ""
   },
   "docs/design-patterns.md": {
@@ -1475,7 +1475,7 @@
     "semantic_hash": ""
   },
   "k8s/02-microservices/transaction-service.yaml": {
-    "mtime": 1797512966.871644,
+    "mtime": 1797730278.9333124,
     "ast_hash": "7d2d23a143ae591550006db0c46edc7e",
     "semantic_hash": ""
   },
@@ -1485,7 +1485,7 @@
     "semantic_hash": ""
   },
   "k8s/02-microservices/worker-service.yaml": {
-    "mtime": 1797512966.8726995,
+    "mtime": 1797730278.9348211,
     "ast_hash": "f20df46a2a123e17b709d4897c36b32a",
     "semantic_hash": ""
   },
@@ -1550,13 +1550,13 @@
     "semantic_hash": ""
   },
   "feature_list.json": {
-    "mtime": 1797641339.103712,
-    "ast_hash": "906bbcd342f74570236b7bcfd4999da0",
+    "mtime": 1797866192.6705034,
+    "ast_hash": "17dcb7799167936a855471003c18383a",
     "semantic_hash": ""
   },
   "init.sh": {
-    "mtime": 1797640984.4350002,
-    "ast_hash": "587ec81e3191f32f54fee4cb5116171f",
+    "mtime": 1797730281.7152383,
+    "ast_hash": "dc3954f2aed1c83f43849a7301792175",
     "semantic_hash": ""
   },
   ".agents/skills/harness-creator/README-HI.md": {
@@ -1635,2068 +1635,2068 @@
     "semantic_hash": ""
   },
   "AGENTS.md": {
-    "mtime": 1797641040.2618892,
-    "ast_hash": "0646b00ffe52703a1098979d9a9381bb",
+    "mtime": 1797730280.8622496,
+    "ast_hash": "d4106e06d4b7510ad5e433e675d41eae",
     "semantic_hash": ""
   },
   "frontend/CHANGELOG.md": {
-    "mtime": 1797512966.1739123,
-    "ast_hash": "fca5a650681c3a2a6c6e151d61fcf911",
+    "mtime": 1797733799.1476176,
+    "ast_hash": "939df4f36d3285a525889e7fc7705e36",
     "semantic_hash": ""
   },
   "k8s/helm/fintech-wallet/CHANGELOG.md": {
-    "mtime": 1797512966.8925905,
-    "ast_hash": "47675ad6228846930dc08dc31e9f3cd0",
+    "mtime": 1797866192.674019,
+    "ast_hash": "98fb95d5af433ceb8a36fa70da37da34",
     "semantic_hash": ""
   },
   "progress.md": {
-    "mtime": 1797641339.2883825,
-    "ast_hash": "c4980eb8ab2544888da0a8cb9cf5fda5",
+    "mtime": 1797866192.6771493,
+    "ast_hash": "e23ceb1cc027dc7b4abd9913f42f28aa",
     "semantic_hash": ""
   },
   "session-handoff.md": {
-    "mtime": 1797641339.4556327,
-    "ast_hash": "38329ab6390f9f6d3d1837ca39343e6b",
+    "mtime": 1797866192.6781492,
+    "ast_hash": "eae28ecdf113829d450ea1b4a871cd83",
     "semantic_hash": ""
   },
   ".agents/skills/golang-benchmark/evals/evals.json": {
-    "mtime": 1797514029.2332945,
+    "mtime": 1797730280.2542377,
     "ast_hash": "4d8673389afba45b6e8873b0378ae004",
     "semantic_hash": ""
   },
   ".agents/skills/golang-cli/assets/examples/args.go": {
-    "mtime": 1797514029.2408137,
+    "mtime": 1797730280.2644064,
     "ast_hash": "b62f532ef74d6f514f447f48464ba7b4",
     "semantic_hash": ""
   },
   ".agents/skills/golang-cli/assets/examples/cli_test.go": {
-    "mtime": 1797514029.241814,
+    "mtime": 1797730280.2644064,
     "ast_hash": "0f67c417820a5ca2232ef8050d4247f6",
     "semantic_hash": ""
   },
   ".agents/skills/golang-cli/assets/examples/completion.go": {
-    "mtime": 1797514029.241814,
+    "mtime": 1797730280.2654035,
     "ast_hash": "a9142f195777081b8e10b1a72486db32",
     "semantic_hash": ""
   },
   ".agents/skills/golang-cli/assets/examples/config.go": {
-    "mtime": 1797514029.2428138,
+    "mtime": 1797730280.2669196,
     "ast_hash": "360903437a7b91ef906bab3fd6344457",
     "semantic_hash": ""
   },
   ".agents/skills/golang-cli/assets/examples/exit_codes.go": {
-    "mtime": 1797514029.2428138,
+    "mtime": 1797730280.267918,
     "ast_hash": "b588cd69e3d527949fd519ddf4446fff",
     "semantic_hash": ""
   },
   ".agents/skills/golang-cli/assets/examples/flags.go": {
-    "mtime": 1797514029.243813,
+    "mtime": 1797730280.267918,
     "ast_hash": "b6b9f35937542134a8fbc4185770d338",
     "semantic_hash": ""
   },
   ".agents/skills/golang-cli/assets/examples/go.mod": {
-    "mtime": 1797514029.243813,
+    "mtime": 1797730280.269314,
     "ast_hash": "d6a4fe62f4e2a3bbc925e373c11ebf94",
     "semantic_hash": ""
   },
   ".agents/skills/golang-cli/assets/examples/main.go": {
-    "mtime": 1797514029.243813,
+    "mtime": 1797730280.26982,
     "ast_hash": "8d205cd4633cf9d075a2b653312cd822",
     "semantic_hash": ""
   },
   ".agents/skills/golang-cli/assets/examples/output.go": {
-    "mtime": 1797514029.244814,
+    "mtime": 1797730280.26982,
     "ast_hash": "9a8120332ae5406b6d981eee8ce0d6dc",
     "semantic_hash": ""
   },
   ".agents/skills/golang-cli/assets/examples/root.go": {
-    "mtime": 1797514029.244814,
+    "mtime": 1797730280.2713387,
     "ast_hash": "e1a8f36d440739216cacfd879ca8dc06",
     "semantic_hash": ""
   },
   ".agents/skills/golang-cli/assets/examples/serve.go": {
-    "mtime": 1797514029.245813,
+    "mtime": 1797730280.2713387,
     "ast_hash": "1d7ba83eb4ce4443af4461ea09009f41",
     "semantic_hash": ""
   },
   ".agents/skills/golang-cli/assets/examples/signal.go": {
-    "mtime": 1797514029.245813,
+    "mtime": 1797730280.2723455,
     "ast_hash": "213dc4cf1457e364e6854358c2e76983",
     "semantic_hash": ""
   },
   ".agents/skills/golang-cli/assets/examples/version.go": {
-    "mtime": 1797514029.245813,
+    "mtime": 1797730280.2723455,
     "ast_hash": "2cf1855abb30849dd7dfe68cd88ea869",
     "semantic_hash": ""
   },
   ".agents/skills/golang-cli/evals/evals.json": {
-    "mtime": 1797514029.247319,
+    "mtime": 1797730280.274346,
     "ast_hash": "4e87ad2f91faed8e6d35ad836ce9f6cb",
     "semantic_hash": ""
   },
   ".agents/skills/golang-code-style/evals/evals.json": {
-    "mtime": 1797514029.2493267,
+    "mtime": 1797730280.2758603,
     "ast_hash": "5f342a9935c360607f71ae68265ab9b9",
     "semantic_hash": ""
   },
   ".agents/skills/golang-concurrency/evals/evals.json": {
-    "mtime": 1797514029.2523718,
+    "mtime": 1797730280.2798784,
     "ast_hash": "b7f2ca2825ff965cfb7b51ad26b2367c",
     "semantic_hash": ""
   },
   ".agents/skills/golang-context/evals/evals.json": {
-    "mtime": 1797514029.255377,
+    "mtime": 1797730280.2843955,
     "ast_hash": "b0b3febe6da1341ce60ceb5d741ed0ec",
     "semantic_hash": ""
   },
   ".agents/skills/golang-continuous-integration/assets/renovate.json": {
-    "mtime": 1797514029.2656014,
+    "mtime": 1797730280.2968585,
     "ast_hash": "2f4676d5930610bd68d29be014e0ac78",
     "semantic_hash": ""
   },
   ".agents/skills/golang-continuous-integration/evals/evals.json": {
-    "mtime": 1797514029.2671068,
+    "mtime": 1797730280.2988577,
     "ast_hash": "6f4facade11d967883cb7ff157483f82",
     "semantic_hash": ""
   },
   ".agents/skills/golang-data-structures/evals/evals.json": {
-    "mtime": 1797514029.2701564,
+    "mtime": 1797730280.3023703,
     "ast_hash": "6af16acb179079367ad560dc78a62f57",
     "semantic_hash": ""
   },
   ".agents/skills/golang-database/evals/evals.json": {
-    "mtime": 1797514029.2756705,
+    "mtime": 1797730280.3098907,
     "ast_hash": "e053346a819a42f645ecbc714ca2754d",
     "semantic_hash": ""
   },
   ".agents/skills/golang-dependency-injection/evals/evals.json": {
-    "mtime": 1797514029.2796714,
+    "mtime": 1797730280.315919,
     "ast_hash": "80cfc3e4242b65ed7749d16eaedffaf0",
     "semantic_hash": ""
   },
   ".agents/skills/golang-dependency-management/evals/evals.json": {
-    "mtime": 1797514029.2831826,
+    "mtime": 1797730280.3224423,
     "ast_hash": "10576ddfb3b89419299195de864e394c",
     "semantic_hash": ""
   },
   ".agents/skills/golang-design-patterns/evals/evals.json": {
-    "mtime": 1797514029.2894516,
+    "mtime": 1797730280.3305664,
     "ast_hash": "b146c964254f99a66817b85ccd1e8baf",
     "semantic_hash": ""
   },
   ".agents/skills/golang-documentation/evals/evals.json": {
-    "mtime": 1797514029.2979507,
+    "mtime": 1797730280.342849,
     "ast_hash": "84336292ea6ce88853f49f4e3ee23502",
     "semantic_hash": ""
   },
   ".agents/skills/golang-error-handling/evals/evals.json": {
-    "mtime": 1797514029.3029852,
+    "mtime": 1797730280.346383,
     "ast_hash": "33fcadf7818aa0a34064a61d441fe06d",
     "semantic_hash": ""
   },
   ".agents/skills/golang-google-wire/evals/evals.json": {
-    "mtime": 1797514029.307985,
+    "mtime": 1797730280.6467466,
     "ast_hash": "1e5b899eb503050306e23f517d850dfb",
     "semantic_hash": ""
   },
   ".agents/skills/golang-graphql/evals/evals.json": {
-    "mtime": 1797514029.3154962,
+    "mtime": 1797730280.6620257,
     "ast_hash": "8483423abb867e088d1ea869315d664b",
     "semantic_hash": ""
   },
   ".agents/skills/golang-grpc/evals/evals.json": {
-    "mtime": 1797514029.3190026,
+    "mtime": 1797730280.6671324,
     "ast_hash": "15d9ab7252c9d8e7c4dc2496544b891b",
     "semantic_hash": ""
   },
   ".agents/skills/golang-lint/evals/evals.json": {
-    "mtime": 1797514029.3271759,
+    "mtime": 1797730280.6839423,
     "ast_hash": "4cc92ee011772fd8faa99e7cf45061b7",
     "semantic_hash": ""
   },
   ".agents/skills/golang-modernize/evals/evals.json": {
-    "mtime": 1797514029.3306873,
+    "mtime": 1797730280.6891294,
     "ast_hash": "157d774a26c81a6339d8872c08974b77",
     "semantic_hash": ""
   },
   ".agents/skills/golang-naming/evals/evals.json": {
-    "mtime": 1797514029.3341992,
+    "mtime": 1797730280.6926656,
     "ast_hash": "fb72da3d10d61f1a2baeef5dfe95dbba",
     "semantic_hash": ""
   },
   ".agents/skills/golang-observability/evals/evals.json": {
-    "mtime": 1797514029.3391979,
+    "mtime": 1797730280.7001889,
     "ast_hash": "ac86b6657ce34a06a4e9c43b345b1187",
     "semantic_hash": ""
   },
   ".agents/skills/golang-performance/evals/evals.json": {
-    "mtime": 1797514029.3454196,
+    "mtime": 1797730280.7115383,
     "ast_hash": "e1f1f85c8ca6f0dd642041269e3fd3a9",
     "semantic_hash": ""
   },
   ".agents/skills/golang-popular-libraries/evals/evals.json": {
-    "mtime": 1797514029.3534732,
+    "mtime": 1797730280.7216828,
     "ast_hash": "05557acd9c1bddce987de67945ee79e9",
     "semantic_hash": ""
   },
   ".agents/skills/golang-project-layout/evals/evals.json": {
-    "mtime": 1797514029.3589916,
+    "mtime": 1797730280.7272036,
     "ast_hash": "ac4adc0a16d98b43d1efbabc3c604fca",
     "semantic_hash": ""
   },
   ".agents/skills/golang-safety/evals/evals.json": {
-    "mtime": 1797514029.3712468,
+    "mtime": 1797730280.7421987,
     "ast_hash": "d52fb35c6b5eb058d0d1316f157a80a9",
     "semantic_hash": ""
   },
   ".agents/skills/golang-samber-do/evals/evals.json": {
-    "mtime": 1797514029.3742523,
+    "mtime": 1797730280.7473688,
     "ast_hash": "c0ee4b83f8158441037768662d5126f0",
     "semantic_hash": ""
   },
   ".agents/skills/golang-samber-hot/evals/evals.json": {
-    "mtime": 1797514029.3762517,
+    "mtime": 1797730280.7524762,
     "ast_hash": "a18922a9b980d511095b7018d885d717",
     "semantic_hash": ""
   },
   ".agents/skills/golang-samber-lo/evals/evals.json": {
-    "mtime": 1797514029.3797617,
+    "mtime": 1797730280.759033,
     "ast_hash": "2f50bf32a7639891163276878bec20a0",
     "semantic_hash": ""
   },
   ".agents/skills/golang-samber-mo/evals/evals.json": {
-    "mtime": 1797514029.3838153,
+    "mtime": 1797730280.7636037,
     "ast_hash": "61c2f32d2557440af0ab8a6040dc61a0",
     "semantic_hash": ""
   },
   ".agents/skills/golang-samber-oops/evals/evals.json": {
-    "mtime": 1797514029.3893566,
+    "mtime": 1797730280.772686,
     "ast_hash": "79091946ba58368d10947fb7343facd9",
     "semantic_hash": ""
   },
   ".agents/skills/golang-samber-ro/evals/evals.json": {
-    "mtime": 1797514029.3918679,
+    "mtime": 1797730280.775759,
     "ast_hash": "cdc73df2f81a4c9f87fbb86582de7316",
     "semantic_hash": ""
   },
   ".agents/skills/golang-samber-slog/evals/evals.json": {
-    "mtime": 1797514029.3958673,
+    "mtime": 1797730280.7802708,
     "ast_hash": "d61ea304589d5436d0d59add0e120bdb",
     "semantic_hash": ""
   },
   ".agents/skills/golang-security/evals/evals.json": {
-    "mtime": 1797514029.4006338,
+    "mtime": 1797730280.785962,
     "ast_hash": "c823224d63282147bd397bfcea46f8ca",
     "semantic_hash": ""
   },
   ".agents/skills/golang-spf13-cobra/evals/evals.json": {
-    "mtime": 1797514029.4097893,
+    "mtime": 1797730280.7991288,
     "ast_hash": "6e737c254acaf0b419a938099c3aac57",
     "semantic_hash": ""
   },
   ".agents/skills/golang-spf13-viper/evals/evals.json": {
-    "mtime": 1797514029.4142988,
+    "mtime": 1797730280.805692,
     "ast_hash": "10017ab05fd0203b14c0f18e0b6b2c2f",
     "semantic_hash": ""
   },
   ".agents/skills/golang-stay-updated/evals/evals.json": {
-    "mtime": 1797514029.4195569,
+    "mtime": 1797730280.8111968,
     "ast_hash": "6cb2f8b749a8effcb17a9600e45961dc",
     "semantic_hash": ""
   },
   ".agents/skills/golang-stretchr-testify/evals/evals.json": {
-    "mtime": 1797514029.4210627,
+    "mtime": 1797730280.813719,
     "ast_hash": "63ea29814eeddce73103de5ab19f9b81",
     "semantic_hash": ""
   },
   ".agents/skills/golang-structs-interfaces/evals/evals.json": {
-    "mtime": 1797514029.423069,
+    "mtime": 1797730280.816723,
     "ast_hash": "e007189ad50da548354ff35710560c7f",
     "semantic_hash": ""
   },
   ".agents/skills/golang-swagger/evals/evals.json": {
-    "mtime": 1797514029.425578,
+    "mtime": 1797730280.820776,
     "ast_hash": "3166c1f61ce626fbb37a6f46da1a68bd",
     "semantic_hash": ""
   },
   ".agents/skills/golang-testing/evals/evals.json": {
-    "mtime": 1797514029.4275775,
+    "mtime": 1797730280.823295,
     "ast_hash": "ca8c2e3f342e3a965e62ec6e5577e411",
     "semantic_hash": ""
   },
   ".agents/skills/golang-troubleshooting/evals/evals.json": {
-    "mtime": 1797514029.4341063,
+    "mtime": 1797730280.8320804,
     "ast_hash": "6489acc2145b7f15951bfba4e1f0c16b",
     "semantic_hash": ""
   },
   ".agents/skills/golang-uber-dig/evals/evals.json": {
-    "mtime": 1797514029.4411063,
+    "mtime": 1797730280.8398025,
     "ast_hash": "4c253d83f44f75f7e5e196317217d0bf",
     "semantic_hash": ""
   },
   ".agents/skills/golang-uber-fx/evals/evals.json": {
-    "mtime": 1797514029.4446118,
+    "mtime": 1797730280.8438268,
     "ast_hash": "310e10406a319b67dd4c431824b381fc",
     "semantic_hash": ""
   },
   "backend-go/pkg/go.mod": {
-    "mtime": 1797601289.8984368,
-    "ast_hash": "adcf6b34881f32b0e0883be39f89faed",
+    "mtime": 1797863536.5608702,
+    "ast_hash": "9c93891944957db0ef4863400cc79180",
     "semantic_hash": ""
   },
   "backend-go/pkg/grpcx/interceptors.go": {
-    "mtime": 1797601232.70763,
-    "ast_hash": "8d22699e74ae3c6444db207048d0f4cf",
+    "mtime": 1797866192.6527932,
+    "ast_hash": "4c2600454bfe2a15e3c9ee37c3c39854",
     "semantic_hash": ""
   },
   "backend-go/pkg/grpcx/interceptors_test.go": {
-    "mtime": 1797601232.8327682,
-    "ast_hash": "fec54bf19370f01231886059511ae5ae",
+    "mtime": 1797730280.9192612,
+    "ast_hash": "0cd1555ce06ca1cfb23768b9e34b59da",
     "semantic_hash": ""
   },
   "backend-go/pkg/health/health.go": {
-    "mtime": 1797601232.974129,
-    "ast_hash": "474c875d6c1b1f6d9d15c8ecbeb86637",
+    "mtime": 1797730280.9203124,
+    "ast_hash": "403bc9a3ccbdaf53557b4f7e4fecf4f3",
     "semantic_hash": ""
   },
   "backend-go/pkg/health/health_test.go": {
-    "mtime": 1797601233.0978663,
-    "ast_hash": "c0cdbe2170e8721379abe53e3480c7c6",
+    "mtime": 1797730280.920833,
+    "ast_hash": "b274928e5f4ffc90e0c6dfc53e82606b",
     "semantic_hash": ""
   },
   "backend-go/pkg/httpx/httpx.go": {
-    "mtime": 1797601232.3174975,
-    "ast_hash": "d62b4b5444760599abb525c86382f404",
+    "mtime": 1797730280.921353,
+    "ast_hash": "d58df0c148ef4aa275390949ba45fe90",
     "semantic_hash": ""
   },
   "backend-go/pkg/httpx/httpx_test.go": {
-    "mtime": 1797601232.577467,
-    "ast_hash": "84b192ccc6900493e55cbe6cd9d5d853",
+    "mtime": 1797730280.9218795,
+    "ast_hash": "90fb061999045fcd3d030e36f6e3dc2a",
     "semantic_hash": ""
   },
   "backend-go/pkg/httpx/jwt.go": {
-    "mtime": 1797601232.4507215,
-    "ast_hash": "b8bf9007cad132a2e394faedb54b1b23",
+    "mtime": 1797730280.9233918,
+    "ast_hash": "ae185739d5c452ec103a6b68a1a07389",
     "semantic_hash": ""
   },
   "backend-go/pkg/pb/user/v1/user.pb.go": {
-    "mtime": 1797601242.6488087,
-    "ast_hash": "607227857b64d7f04396b82424e2726d",
+    "mtime": 1797730280.9265687,
+    "ast_hash": "1f2447a08b26de632bda5aee84d13c79",
     "semantic_hash": ""
   },
   "backend-go/pkg/pb/user/v1/user_grpc.pb.go": {
-    "mtime": 1797601242.6488087,
-    "ast_hash": "87f4a9cd23feed97f086711141d3b704",
+    "mtime": 1797730280.9275827,
+    "ast_hash": "a0ce6de400608705c25e728cb55dfa75",
     "semantic_hash": ""
   },
   "backend-go/pkg/postgres/gorm.go": {
-    "mtime": 1797601187.872515,
-    "ast_hash": "c24cdb4027b9253fcad0e4f7adb5bbaa",
+    "mtime": 1797730280.9286392,
+    "ast_hash": "00db3f4abc8100d84bde68a12361f1ef",
     "semantic_hash": ""
   },
   "backend-go/pkg/postgres/gorm_test.go": {
-    "mtime": 1797601188.006676,
-    "ast_hash": "ed4f1ee57e255b70325f3b562185bd81",
+    "mtime": 1797730280.9296393,
+    "ast_hash": "195cc30ebc12ff2b38d66b1ab5af8bee",
     "semantic_hash": ""
   },
   "backend-go/pkg/redisx/client.go": {
-    "mtime": 1797601188.14618,
-    "ast_hash": "582a00135f4346418aa0dde8a557b062",
+    "mtime": 1797730280.9296393,
+    "ast_hash": "dc625d7c7f8568980193cedbbc317d1b",
     "semantic_hash": ""
   },
   "backend-go/pkg/telemetry/telemetry.go": {
-    "mtime": 1797601188.316805,
-    "ast_hash": "7f8b9012289cc20de869a9adabf6f04a",
+    "mtime": 1797866819.932472,
+    "ast_hash": "b6b3db7b34a03e83ef69f0f57d96f3ed",
     "semantic_hash": ""
   },
   "backend-go/pkg/telemetry/telemetry_test.go": {
-    "mtime": 1797601188.4517498,
-    "ast_hash": "3bdc6e29babee1bfe05aa3d914c2e15c",
+    "mtime": 1797866845.7587004,
+    "ast_hash": "ec91f7ceab3d897a91cdd851904aaf93",
     "semantic_hash": ""
   },
   ".agents/skills/golang-benchmark/SKILL.md": {
-    "mtime": 1797514029.2327895,
+    "mtime": 1797730280.25273,
     "ast_hash": "fd89195ff2815430d6ecaa9fcb8bfdd0",
     "semantic_hash": ""
   },
   ".agents/skills/golang-benchmark/references/benchstat.md": {
-    "mtime": 1797514029.2343004,
+    "mtime": 1797730280.2552466,
     "ast_hash": "2935231ed3267c5fa2f7ad036c644e50",
     "semantic_hash": ""
   },
   ".agents/skills/golang-benchmark/references/ci-regression.md": {
-    "mtime": 1797514029.2353013,
+    "mtime": 1797730280.2567546,
     "ast_hash": "9bef59cdf5d5e54b6e643d763dac38b3",
     "semantic_hash": ""
   },
   ".agents/skills/golang-benchmark/references/compiler-analysis.md": {
-    "mtime": 1797514029.2353013,
+    "mtime": 1797730280.2567546,
     "ast_hash": "560ec44506a721671be3b7d12d2a59ed",
     "semantic_hash": ""
   },
   ".agents/skills/golang-benchmark/references/investigation-session.md": {
-    "mtime": 1797514029.236301,
+    "mtime": 1797730280.2577617,
     "ast_hash": "2eb8435fbefbd623510a66838569579f",
     "semantic_hash": ""
   },
   ".agents/skills/golang-benchmark/references/pprof.md": {
-    "mtime": 1797514029.236301,
+    "mtime": 1797730280.2588923,
     "ast_hash": "75f5e4f743a02a31a76583f8b322317a",
     "semantic_hash": ""
   },
   ".agents/skills/golang-benchmark/references/prometheus-go-metrics.md": {
-    "mtime": 1797514029.2373004,
+    "mtime": 1797730280.2588923,
     "ast_hash": "60ecbf658746ab1a1dbba3cb93cc9984",
     "semantic_hash": ""
   },
   ".agents/skills/golang-benchmark/references/tools.md": {
-    "mtime": 1797514029.2373004,
+    "mtime": 1797730280.2613971,
     "ast_hash": "68c4b93aa7171e4d43a58be056aa0f54",
     "semantic_hash": ""
   },
   ".agents/skills/golang-benchmark/references/trace.md": {
-    "mtime": 1797514029.238807,
+    "mtime": 1797730280.2613971,
     "ast_hash": "36666bf73682b142ef5f5bf657a4e4f3",
     "semantic_hash": ""
   },
   ".agents/skills/golang-cli/SKILL.md": {
-    "mtime": 1797514029.2398136,
+    "mtime": 1797730280.2624042,
     "ast_hash": "ffd6b6c6795a2c7221477b41da730e1e",
     "semantic_hash": ""
   },
   ".agents/skills/golang-code-style/SKILL.md": {
-    "mtime": 1797514029.248326,
+    "mtime": 1797730280.2748528,
     "ast_hash": "9be5e632d8f1b04df6408ce1911f926f",
     "semantic_hash": ""
   },
   ".agents/skills/golang-code-style/references/details.md": {
-    "mtime": 1797514029.250337,
+    "mtime": 1797730280.2768583,
     "ast_hash": "3a63c4ad1a705ce563c1b01139200a98",
     "semantic_hash": ""
   },
   ".agents/skills/golang-concurrency/SKILL.md": {
-    "mtime": 1797514029.250337,
+    "mtime": 1797730280.2783654,
     "ast_hash": "f6beb99f6c8fb5ff1828a19563441a32",
     "semantic_hash": ""
   },
   ".agents/skills/golang-concurrency/references/channels-and-select.md": {
-    "mtime": 1797514029.2523718,
+    "mtime": 1797730280.2798784,
     "ast_hash": "88fbf8684769c054e04cbc1a0ac9ffe4",
     "semantic_hash": ""
   },
   ".agents/skills/golang-concurrency/references/pipelines.md": {
-    "mtime": 1797514029.2533784,
+    "mtime": 1797730280.2813873,
     "ast_hash": "bf8ca0ef5a66e933ac306e3fea12bde0",
     "semantic_hash": ""
   },
   ".agents/skills/golang-concurrency/references/sync-primitives.md": {
-    "mtime": 1797514029.2533784,
+    "mtime": 1797730280.2823968,
     "ast_hash": "3017e3ce2ed93248c1f369d2f4033a97",
     "semantic_hash": ""
   },
   ".agents/skills/golang-context/SKILL.md": {
-    "mtime": 1797514029.2543812,
+    "mtime": 1797730280.2833977,
     "ast_hash": "4284b6aff294bcd8a119f9016d36a490",
     "semantic_hash": ""
   },
   ".agents/skills/golang-context/references/cancellation.md": {
-    "mtime": 1797514029.2563777,
+    "mtime": 1797730280.2856092,
     "ast_hash": "98e59d3aa061629af0eaa82bc0d72e6b",
     "semantic_hash": ""
   },
   ".agents/skills/golang-context/references/http-services.md": {
-    "mtime": 1797514029.2563777,
+    "mtime": 1797730280.2871232,
     "ast_hash": "d953f79731ad8419a3aef8247f3211e9",
     "semantic_hash": ""
   },
   ".agents/skills/golang-context/references/values-tracing.md": {
-    "mtime": 1797514029.2580822,
+    "mtime": 1797730280.2876384,
     "ast_hash": "b67f2d0fefd1c9362bd7e870063f498c",
     "semantic_hash": ""
   },
   ".agents/skills/golang-continuous-integration/SKILL.md": {
-    "mtime": 1797514029.259088,
+    "mtime": 1797730280.2882268,
     "ast_hash": "14c50712c8a2c65713d21b7f4269ec07",
     "semantic_hash": ""
   },
   ".agents/skills/golang-continuous-integration/assets/claude-code-review.yml": {
-    "mtime": 1797514029.259088,
+    "mtime": 1797730280.2897432,
     "ast_hash": "842ac4384d39945fc4c18e69d4c7519e",
     "semantic_hash": ""
   },
   ".agents/skills/golang-continuous-integration/assets/codecov.yml": {
-    "mtime": 1797514029.2600863,
+    "mtime": 1797730280.2902596,
     "ast_hash": "493321257ce813a0ec7a54908b555fad",
     "semantic_hash": ""
   },
   ".agents/skills/golang-continuous-integration/assets/codeql-config.yml": {
-    "mtime": 1797514029.2600863,
+    "mtime": 1797730280.2902596,
     "ast_hash": "86c5948ae178f306edca838f065779af",
     "semantic_hash": ""
   },
   ".agents/skills/golang-continuous-integration/assets/copilot-review-instructions.md": {
-    "mtime": 1797514029.261089,
+    "mtime": 1797730280.291267,
     "ast_hash": "d09a4ac3a9fed36900ea27fc401e22f0",
     "semantic_hash": ""
   },
   ".agents/skills/golang-continuous-integration/assets/dependabot-auto-merge.yml": {
-    "mtime": 1797514029.261089,
+    "mtime": 1797730280.292348,
     "ast_hash": "93e6bac953584a6da2f7b69c5e1e7bff",
     "semantic_hash": ""
   },
   ".agents/skills/golang-continuous-integration/assets/dependabot.yml": {
-    "mtime": 1797514029.262596,
+    "mtime": 1797730280.292348,
     "ast_hash": "e1da49d37c9968e3f1c8aa2c7b4e19d3",
     "semantic_hash": ""
   },
   ".agents/skills/golang-continuous-integration/assets/docker.yml": {
-    "mtime": 1797514029.262596,
+    "mtime": 1797730280.2933464,
     "ast_hash": "13315fae29f7e0053935af87ccd63c32",
     "semantic_hash": ""
   },
   ".agents/skills/golang-continuous-integration/assets/goreleaser-cli.yml": {
-    "mtime": 1797514029.2636023,
+    "mtime": 1797730280.2933464,
     "ast_hash": "9491b2ecab9138361f397df46e2acb0e",
     "semantic_hash": ""
   },
   ".agents/skills/golang-continuous-integration/assets/goreleaser-lib.yml": {
-    "mtime": 1797514029.2636023,
+    "mtime": 1797730280.2943456,
     "ast_hash": "7edd1ffb79c6ebbe3f54132e4b3bee90",
     "semantic_hash": ""
   },
   ".agents/skills/golang-continuous-integration/assets/goreleaser-monorepo.yml": {
-    "mtime": 1797514029.264602,
+    "mtime": 1797730280.2943456,
     "ast_hash": "32a291cf248453e9e9fd6fa16c5e7075",
     "semantic_hash": ""
   },
   ".agents/skills/golang-continuous-integration/assets/integration.yml": {
-    "mtime": 1797514029.264602,
+    "mtime": 1797730280.2943456,
     "ast_hash": "8e2f20cab0b2e5479b2dcfacd6b7105d",
     "semantic_hash": ""
   },
   ".agents/skills/golang-continuous-integration/assets/lint.yml": {
-    "mtime": 1797514029.2656014,
+    "mtime": 1797730280.2958512,
     "ast_hash": "7c5a55ffbf43b43fce01ffa813fe9370",
     "semantic_hash": ""
   },
   ".agents/skills/golang-continuous-integration/assets/release.yml": {
-    "mtime": 1797514029.2656014,
+    "mtime": 1797730280.2968585,
     "ast_hash": "86f45b887e409501b57d0cfd02818bb2",
     "semantic_hash": ""
   },
   ".agents/skills/golang-continuous-integration/assets/security.yml": {
-    "mtime": 1797514029.2666018,
+    "mtime": 1797730280.2978575,
     "ast_hash": "6384e50baea5608bb62583d39d25913e",
     "semantic_hash": ""
   },
   ".agents/skills/golang-continuous-integration/assets/test.yml": {
-    "mtime": 1797514029.2671068,
+    "mtime": 1797730280.2978575,
     "ast_hash": "f40879be9dd66ceec70c5fba050f8eaa",
     "semantic_hash": ""
   },
   ".agents/skills/golang-continuous-integration/references/repo-security.md": {
-    "mtime": 1797514029.2681081,
+    "mtime": 1797730280.2998579,
     "ast_hash": "e472067901a3c3cd41c2286b9decf271",
     "semantic_hash": ""
   },
   ".agents/skills/golang-data-structures/SKILL.md": {
-    "mtime": 1797514029.2691114,
+    "mtime": 1797730280.3013635,
     "ast_hash": "069d3c3a17798d6861c04efb90479c07",
     "semantic_hash": ""
   },
   ".agents/skills/golang-data-structures/references/containers.md": {
-    "mtime": 1797514029.2701564,
+    "mtime": 1797730280.3023703,
     "ast_hash": "36d18b5601f5d37b603c3ac90d85653d",
     "semantic_hash": ""
   },
   ".agents/skills/golang-data-structures/references/generics.md": {
-    "mtime": 1797514029.2701564,
+    "mtime": 1797730280.3053637,
     "ast_hash": "4d13a97c0d1c9e619cb107168a045f84",
     "semantic_hash": ""
   },
   ".agents/skills/golang-data-structures/references/map-internals.md": {
-    "mtime": 1797514029.2716627,
+    "mtime": 1797730280.3058822,
     "ast_hash": "8ce5051b31b6447fa5e73257638b3aa1",
     "semantic_hash": ""
   },
   ".agents/skills/golang-data-structures/references/pointers.md": {
-    "mtime": 1797514029.2736697,
+    "mtime": 1797730280.3068926,
     "ast_hash": "eb8e4b1b344ef39c8cc5620e3c1538a8",
     "semantic_hash": ""
   },
   ".agents/skills/golang-data-structures/references/slice-internals.md": {
-    "mtime": 1797514029.2736697,
+    "mtime": 1797730280.3068926,
     "ast_hash": "371f9c4c32bcd3ec1849f5bc5b1e50f8",
     "semantic_hash": ""
   },
   ".agents/skills/golang-database/SKILL.md": {
-    "mtime": 1797514029.2746685,
+    "mtime": 1797730280.307892,
     "ast_hash": "aa356cb96b63eb72fe33088af46c738e",
     "semantic_hash": ""
   },
   ".agents/skills/golang-database/references/performance.md": {
-    "mtime": 1797514029.2766683,
+    "mtime": 1797730280.3098907,
     "ast_hash": "1f238fda4f633ceac83f249eea98813f",
     "semantic_hash": ""
   },
   ".agents/skills/golang-database/references/scanning.md": {
-    "mtime": 1797514029.2766683,
+    "mtime": 1797730280.3113976,
     "ast_hash": "f40d16a2f4d41478045c179f35979f23",
     "semantic_hash": ""
   },
   ".agents/skills/golang-database/references/testing.md": {
-    "mtime": 1797514029.2776685,
+    "mtime": 1797730280.3124058,
     "ast_hash": "72e7c8033a1b2c2829ba417a04c3dd0d",
     "semantic_hash": ""
   },
   ".agents/skills/golang-database/references/transactions.md": {
-    "mtime": 1797514029.2776685,
+    "mtime": 1797730280.3129115,
     "ast_hash": "30326c8c5f1e99d5be2a0f2e08f7a6ba",
     "semantic_hash": ""
   },
   ".agents/skills/golang-dependency-injection/SKILL.md": {
-    "mtime": 1797514029.2786682,
+    "mtime": 1797730280.3149192,
     "ast_hash": "ed8d3c950c41bdf1cfd357de7afb7695",
     "semantic_hash": ""
   },
   ".agents/skills/golang-dependency-injection/references/google-wire.md": {
-    "mtime": 1797514029.2806706,
+    "mtime": 1797730280.315919,
     "ast_hash": "70df511bb127d8352cac3d66439c83cd",
     "semantic_hash": ""
   },
   ".agents/skills/golang-dependency-injection/references/manual-di.md": {
-    "mtime": 1797514029.2806706,
+    "mtime": 1797730280.3174274,
     "ast_hash": "fcf64e258321e051ca4d59343fac697f",
     "semantic_hash": ""
   },
   ".agents/skills/golang-dependency-injection/references/samber-do.md": {
-    "mtime": 1797514029.2811763,
+    "mtime": 1797730280.3184378,
     "ast_hash": "ec23b95d1544654eb36fa21e94424369",
     "semantic_hash": ""
   },
   ".agents/skills/golang-dependency-injection/references/uber-dig-fx.md": {
-    "mtime": 1797514029.2811763,
+    "mtime": 1797730280.3184378,
     "ast_hash": "1757bd0fccfa5b0d3d00781caa098ad8",
     "semantic_hash": ""
   },
   ".agents/skills/golang-dependency-management/SKILL.md": {
-    "mtime": 1797514029.2821777,
+    "mtime": 1797730280.321435,
     "ast_hash": "45c5d13b67a8813ad689917a5d8c537c",
     "semantic_hash": ""
   },
   ".agents/skills/golang-dependency-management/references/auditing.md": {
-    "mtime": 1797514029.284178,
+    "mtime": 1797730280.3234475,
     "ast_hash": "710607013b6cd413286b668c3039cb81",
     "semantic_hash": ""
   },
   ".agents/skills/golang-dependency-management/references/automated-updates.md": {
-    "mtime": 1797514029.284178,
+    "mtime": 1797730280.3244407,
     "ast_hash": "782414e7795b86098894e3b7b5507d82",
     "semantic_hash": ""
   },
   ".agents/skills/golang-dependency-management/references/conflicts.md": {
-    "mtime": 1797514029.2851803,
+    "mtime": 1797730280.325446,
     "ast_hash": "68c14a71cc99fe7234b167ca2a9ebd12",
     "semantic_hash": ""
   },
   ".agents/skills/golang-dependency-management/references/versioning.md": {
-    "mtime": 1797514029.2851803,
+    "mtime": 1797730280.3264427,
     "ast_hash": "774dc03daf485a8b4a1316588e274677",
     "semantic_hash": ""
   },
   ".agents/skills/golang-dependency-management/references/visualization.md": {
-    "mtime": 1797514029.2864535,
+    "mtime": 1797730280.326949,
     "ast_hash": "a3ae76065592256788ea0f9260bbaad0",
     "semantic_hash": ""
   },
   ".agents/skills/golang-dependency-management/references/workspaces.md": {
-    "mtime": 1797514029.2864535,
+    "mtime": 1797730280.326949,
     "ast_hash": "6324289849d7d9e7b2dae559e628d1df",
     "semantic_hash": ""
   },
   ".agents/skills/golang-design-patterns/SKILL.md": {
-    "mtime": 1797514029.2884524,
+    "mtime": 1797730280.329572,
     "ast_hash": "646b02cd50493d2e0df19d290d5f8efc",
     "semantic_hash": ""
   },
   ".agents/skills/golang-design-patterns/references/architecture.md": {
-    "mtime": 1797514029.2894516,
+    "mtime": 1797730280.331567,
     "ast_hash": "20b1ff5d5989298f599fdcd9f10d4dc8",
     "semantic_hash": ""
   },
   ".agents/skills/golang-design-patterns/references/clean-architecture.md": {
-    "mtime": 1797514029.2909577,
+    "mtime": 1797730280.331567,
     "ast_hash": "b6a375849510f708b702cd22b00f26c5",
     "semantic_hash": ""
   },
   ".agents/skills/golang-design-patterns/references/data-handling.md": {
-    "mtime": 1797514029.2919662,
+    "mtime": 1797730280.333604,
     "ast_hash": "014f1ded7ab228ba76a87f2ad2c0a71d",
     "semantic_hash": ""
   },
   ".agents/skills/golang-design-patterns/references/ddd.md": {
-    "mtime": 1797514029.2929654,
+    "mtime": 1797730280.3342643,
     "ast_hash": "8e6ddcc142fac2bfd336bf063128ebbf",
     "semantic_hash": ""
   },
   ".agents/skills/golang-design-patterns/references/hexagonal-architecture.md": {
-    "mtime": 1797514029.2929654,
+    "mtime": 1797730280.3342643,
     "ast_hash": "c7b0063599f7c22ad869112dc39061f0",
     "semantic_hash": ""
   },
   ".agents/skills/golang-design-patterns/references/resource-management.md": {
-    "mtime": 1797514029.2929654,
+    "mtime": 1797730280.3357832,
     "ast_hash": "0d235e3042f81f06b2e60235aa3da0b5",
     "semantic_hash": ""
   },
   ".agents/skills/golang-documentation/SKILL.md": {
-    "mtime": 1797514029.294052,
+    "mtime": 1797730280.3367922,
     "ast_hash": "1e61cf35be309becee53e66c14d4d140",
     "semantic_hash": ""
   },
   ".agents/skills/golang-documentation/assets/templates/CHANGELOG.md": {
-    "mtime": 1797514029.2950516,
+    "mtime": 1797730280.3388214,
     "ast_hash": "bada28d2aefe216f0a03b8d6128487d0",
     "semantic_hash": ""
   },
   ".agents/skills/golang-documentation/assets/templates/CONTRIBUTING.md": {
-    "mtime": 1797514029.2960534,
+    "mtime": 1797730280.3388214,
     "ast_hash": "a2e32c4149bf5926c73b079f0ec6327d",
     "semantic_hash": ""
   },
   ".agents/skills/golang-documentation/assets/templates/README.md": {
-    "mtime": 1797514029.2960534,
+    "mtime": 1797730280.340328,
     "ast_hash": "f1fc62a6617106e1f08e841fb79219cf",
     "semantic_hash": ""
   },
   ".agents/skills/golang-documentation/assets/templates/llms.txt": {
-    "mtime": 1797514029.2979507,
+    "mtime": 1797730280.340328,
     "ast_hash": "8070cf8bd6351c7ef31b338b9aabee69",
     "semantic_hash": ""
   },
   ".agents/skills/golang-documentation/references/application.md": {
-    "mtime": 1797514029.299979,
+    "mtime": 1797730280.342849,
     "ast_hash": "8b50f80e5312beb8fa92057fc67034f0",
     "semantic_hash": ""
   },
   ".agents/skills/golang-documentation/references/code-comments.md": {
-    "mtime": 1797514029.299979,
+    "mtime": 1797730280.3438494,
     "ast_hash": "75914d0e8d05e81606f9999b8be69591",
     "semantic_hash": ""
   },
   ".agents/skills/golang-documentation/references/library.md": {
-    "mtime": 1797514029.3009849,
+    "mtime": 1797730280.344849,
     "ast_hash": "ac4b58b0ef486db4403d2afb7e5a1805",
     "semantic_hash": ""
   },
   ".agents/skills/golang-documentation/references/project-docs.md": {
-    "mtime": 1797514029.3019843,
+    "mtime": 1797730280.3453567,
     "ast_hash": "23eefed935ee80701f739a919b22d5ba",
     "semantic_hash": ""
   },
   ".agents/skills/golang-error-handling/SKILL.md": {
-    "mtime": 1797514029.3019843,
+    "mtime": 1797730280.346383,
     "ast_hash": "5b26e9fb2b4eb1214fc5deb395b23b8c",
     "semantic_hash": ""
   },
   ".agents/skills/golang-error-handling/references/error-creation.md": {
-    "mtime": 1797514029.304986,
+    "mtime": 1797730280.347898,
     "ast_hash": "17d08df167321a635a5b95c7cb4418b7",
     "semantic_hash": ""
   },
   ".agents/skills/golang-error-handling/references/error-handling.md": {
-    "mtime": 1797514029.304986,
+    "mtime": 1797730280.348908,
     "ast_hash": "7f19acfdca09545094fb5d5f37e1910f",
     "semantic_hash": ""
   },
   ".agents/skills/golang-error-handling/references/error-wrapping.md": {
-    "mtime": 1797514029.3059857,
+    "mtime": 1797730280.3502848,
     "ast_hash": "f16e16064fdf5ffa08be74270a320b1f",
     "semantic_hash": ""
   },
   ".agents/skills/golang-google-wire/SKILL.md": {
-    "mtime": 1797514029.307985,
+    "mtime": 1797730280.3517935,
     "ast_hash": "26b8ff1ab0ca836c3975987eaa39d0b3",
     "semantic_hash": ""
   },
   ".agents/skills/golang-google-wire/references/advanced.md": {
-    "mtime": 1797514029.3089855,
+    "mtime": 1797730280.6482506,
     "ast_hash": "d3a15f99b28c07e9effe87b075187ec6",
     "semantic_hash": ""
   },
   ".agents/skills/golang-google-wire/references/recipes.md": {
-    "mtime": 1797514029.3099854,
+    "mtime": 1797730280.649264,
     "ast_hash": "91d639ed51dc349972583ad7974ccaae",
     "semantic_hash": ""
   },
   ".agents/skills/golang-google-wire/references/testing.md": {
-    "mtime": 1797514029.3099854,
+    "mtime": 1797730280.6502752,
     "ast_hash": "84932f4e41d9338069605785122f7725",
     "semantic_hash": ""
   },
   ".agents/skills/golang-gopls/SKILL.md": {
-    "mtime": 1797514029.311491,
+    "mtime": 1797730280.65128,
     "ast_hash": "5a7f655a939fa91ccd8926d3c4d5d74b",
     "semantic_hash": ""
   },
   ".agents/skills/golang-gopls/references/cli.md": {
-    "mtime": 1797514029.311491,
+    "mtime": 1797730280.6534147,
     "ast_hash": "4aaa52c55cdbebe6430537a646917071",
     "semantic_hash": ""
   },
   ".agents/skills/golang-gopls/references/features.md": {
-    "mtime": 1797514029.3124964,
+    "mtime": 1797730280.654929,
     "ast_hash": "7b271c544f1d08ee7046f4af134bfbb6",
     "semantic_hash": ""
   },
   ".agents/skills/golang-gopls/references/matrix.md": {
-    "mtime": 1797514029.3124964,
+    "mtime": 1797730280.6559384,
     "ast_hash": "71c44b91172acbc3f843f31d2bb0586c",
     "semantic_hash": ""
   },
   ".agents/skills/golang-gopls/references/mcp.md": {
-    "mtime": 1797514029.3134956,
+    "mtime": 1797730280.6569374,
     "ast_hash": "da303f2bcba091550a618deded6575fb",
     "semantic_hash": ""
   },
   ".agents/skills/golang-gopls/references/settings.md": {
-    "mtime": 1797514029.314497,
+    "mtime": 1797730280.6579392,
     "ast_hash": "66a250aad1a888c4a74f52eb2874bb20",
     "semantic_hash": ""
   },
   ".agents/skills/golang-graphql/SKILL.md": {
-    "mtime": 1797514029.314497,
+    "mtime": 1797730280.6604555,
     "ast_hash": "de7880ca3499aedc2cc347d77474757b",
     "semantic_hash": ""
   },
   ".agents/skills/golang-graphql/references/gqlgen.md": {
-    "mtime": 1797514029.316497,
+    "mtime": 1797730280.663033,
     "ast_hash": "6c0d56a3aeed9c7b104b88e06c205e71",
     "semantic_hash": ""
   },
   ".agents/skills/golang-graphql/references/graphql-go.md": {
-    "mtime": 1797514029.316497,
+    "mtime": 1797730280.664032,
     "ast_hash": "78d929cb622d981cefdbdb02569da1c2",
     "semantic_hash": ""
   },
   ".agents/skills/golang-graphql/references/testing.md": {
-    "mtime": 1797514029.3174968,
+    "mtime": 1797730280.664032,
     "ast_hash": "278dd8d638d1cd82baede6bbcb016c36",
     "semantic_hash": ""
   },
   ".agents/skills/golang-grpc/SKILL.md": {
-    "mtime": 1797514029.3184972,
+    "mtime": 1797730280.666123,
     "ast_hash": "83a5662df74f5cd8d9733501c9222ec4",
     "semantic_hash": ""
   },
   ".agents/skills/golang-grpc/references/protoc-reference.md": {
-    "mtime": 1797514029.3200095,
+    "mtime": 1797730280.6701667,
     "ast_hash": "6404f4408f2783ad25f81007737b8295",
     "semantic_hash": ""
   },
   ".agents/skills/golang-grpc/references/testing.md": {
-    "mtime": 1797514029.3210099,
+    "mtime": 1797730280.6711962,
     "ast_hash": "f8c281daa26750a6bf3c9a8347154334",
     "semantic_hash": ""
   },
   ".agents/skills/golang-how-to/SKILL.md": {
-    "mtime": 1797514029.3220096,
+    "mtime": 1797730280.6722035,
     "ast_hash": "08455d44d7b5945894d03f6dbc9f5138",
     "semantic_hash": ""
   },
   ".agents/skills/golang-how-to/references/by-category.md": {
-    "mtime": 1797514029.3241699,
+    "mtime": 1797730280.674726,
     "ast_hash": "a60f4605286190b153d765e1c020cb46",
     "semantic_hash": ""
   },
   ".agents/skills/golang-how-to/references/disambiguation.md": {
-    "mtime": 1797514029.3241699,
+    "mtime": 1797730280.6757336,
     "ast_hash": "e9483526b4c91befce7e7270763d0409",
     "semantic_hash": ""
   },
   ".agents/skills/golang-how-to/references/project-config.md": {
-    "mtime": 1797514029.3251777,
+    "mtime": 1797730280.6813045,
     "ast_hash": "183c2c2d892675e8c20ce678167f4a5d",
     "semantic_hash": ""
   },
   ".agents/skills/golang-lint/SKILL.md": {
-    "mtime": 1797514029.3261762,
+    "mtime": 1797730280.6818128,
     "ast_hash": "20d91d30ff777f60f7bc3d2c3bcdf6dc",
     "semantic_hash": ""
   },
   ".agents/skills/golang-lint/assets/.golangci.yml": {
-    "mtime": 1797514029.3271759,
+    "mtime": 1797730280.6839423,
     "ast_hash": "efde0ae9e20044dbf380d5d9457299bf",
     "semantic_hash": ""
   },
   ".agents/skills/golang-lint/references/linter-reference.md": {
-    "mtime": 1797514029.3281765,
+    "mtime": 1797730280.6859493,
     "ast_hash": "7d964ac8fd172859c8176fa92bc83264",
     "semantic_hash": ""
   },
   ".agents/skills/golang-lint/references/nolint-directives.md": {
-    "mtime": 1797514029.329176,
+    "mtime": 1797730280.6864545,
     "ast_hash": "5913cca90dd58d85a5a7d31b79991f37",
     "semantic_hash": ""
   },
   ".agents/skills/golang-modernize/SKILL.md": {
-    "mtime": 1797514029.3296812,
+    "mtime": 1797730280.6874595,
     "ast_hash": "6cf33091a144a9a62eaea08db8a3692e",
     "semantic_hash": ""
   },
   ".agents/skills/golang-modernize/references/tooling.md": {
-    "mtime": 1797514029.3316875,
+    "mtime": 1797730280.6891294,
     "ast_hash": "3a151d29c5ae6151aa7b9987e54691a7",
     "semantic_hash": ""
   },
   ".agents/skills/golang-modernize/references/versions.md": {
-    "mtime": 1797514029.3316875,
+    "mtime": 1797730280.690646,
     "ast_hash": "7cb1b827fdceb52a6f64f36b4169b125",
     "semantic_hash": ""
   },
   ".agents/skills/golang-naming/SKILL.md": {
-    "mtime": 1797514029.3331926,
+    "mtime": 1797730280.6921597,
     "ast_hash": "eaff7ee66c2931eaa28b8d8223dd9060",
     "semantic_hash": ""
   },
   ".agents/skills/golang-naming/references/functions-methods.md": {
-    "mtime": 1797514029.3351986,
+    "mtime": 1797730280.6936734,
     "ast_hash": "ae2d5f1a265849272b7cd20be4849edf",
     "semantic_hash": ""
   },
   ".agents/skills/golang-naming/references/identifiers.md": {
-    "mtime": 1797514029.3351986,
+    "mtime": 1797730280.6946745,
     "ast_hash": "a7e12ef1ccb7c450b5c0f8d217d6a31c",
     "semantic_hash": ""
   },
   ".agents/skills/golang-naming/references/packages-files.md": {
-    "mtime": 1797514029.3362007,
+    "mtime": 1797730280.695675,
     "ast_hash": "c7adbfef5c5343c576868f1d8b951998",
     "semantic_hash": ""
   },
   ".agents/skills/golang-naming/references/testing.md": {
-    "mtime": 1797514029.3362007,
+    "mtime": 1797730280.696675,
     "ast_hash": "3e9f22f72c4d2c0b4e92fd11ae04beff",
     "semantic_hash": ""
   },
   ".agents/skills/golang-naming/references/types-errors.md": {
-    "mtime": 1797514029.3371994,
+    "mtime": 1797730280.6976748,
     "ast_hash": "2384d5b1cb2b3aeab030e0f162623216",
     "semantic_hash": ""
   },
   ".agents/skills/golang-observability/SKILL.md": {
-    "mtime": 1797514029.3382027,
+    "mtime": 1797730280.6986747,
     "ast_hash": "e6e3e6b085b72f9ea965f7fc6cbbafcc",
     "semantic_hash": ""
   },
   ".agents/skills/golang-observability/references/alerting.md": {
-    "mtime": 1797514029.3402002,
+    "mtime": 1797730280.7011971,
     "ast_hash": "82f7096455de085aae7b43eeb8e5d13e",
     "semantic_hash": ""
   },
   ".agents/skills/golang-observability/references/dashboards.md": {
-    "mtime": 1797514029.3402002,
+    "mtime": 1797730280.7022076,
     "ast_hash": "74c3ee45d3cedf8d3c8ad48c5a4501fe",
     "semantic_hash": ""
   },
   ".agents/skills/golang-observability/references/logging.md": {
-    "mtime": 1797514029.3411999,
+    "mtime": 1797730280.7032053,
     "ast_hash": "64296b046790798c4842875071e507a7",
     "semantic_hash": ""
   },
   ".agents/skills/golang-observability/references/metrics.md": {
-    "mtime": 1797514029.3411999,
+    "mtime": 1797730280.7042062,
     "ast_hash": "58140788a99fe7746c19093094f9fd28",
     "semantic_hash": ""
   },
   ".agents/skills/golang-observability/references/profiling.md": {
-    "mtime": 1797514029.342419,
+    "mtime": 1797730280.7049608,
     "ast_hash": "01d01e49c3847e8ad0fc2280142aec77",
     "semantic_hash": ""
   },
   ".agents/skills/golang-observability/references/rum.md": {
-    "mtime": 1797514029.342419,
+    "mtime": 1797730280.7064786,
     "ast_hash": "b1d1330738a443dd294104b03fa9de3c",
     "semantic_hash": ""
   },
   ".agents/skills/golang-observability/references/tracing.md": {
-    "mtime": 1797514029.3434193,
+    "mtime": 1797730280.7074883,
     "ast_hash": "c76bb3cbd5e6716c24461fb3fe09b532",
     "semantic_hash": ""
   },
   ".agents/skills/golang-performance/SKILL.md": {
-    "mtime": 1797514029.3434193,
+    "mtime": 1797730280.7084892,
     "ast_hash": "018ff6dbc36c074920096599091a4c13",
     "semantic_hash": ""
   },
   ".agents/skills/golang-performance/assets/prometheus-alerts.yml": {
-    "mtime": 1797514029.3444195,
+    "mtime": 1797730280.7099972,
     "ast_hash": "faff9305d12da25905c5f7f7a73442c6",
     "semantic_hash": ""
   },
   ".agents/skills/golang-performance/references/caching.md": {
-    "mtime": 1797514029.346419,
+    "mtime": 1797730280.7136219,
     "ast_hash": "1a1cff834d63e9e97268deea08cb3415",
     "semantic_hash": ""
   },
   ".agents/skills/golang-performance/references/cpu.md": {
-    "mtime": 1797514029.3479283,
+    "mtime": 1797730280.7136219,
     "ast_hash": "7fb2fda613c4a585c720a4747ec1e942",
     "semantic_hash": ""
   },
   ".agents/skills/golang-performance/references/io-networking.md": {
-    "mtime": 1797514029.3479283,
+    "mtime": 1797730280.7146282,
     "ast_hash": "1d488ae1905de62cc0b678eef2aeee8a",
     "semantic_hash": ""
   },
   ".agents/skills/golang-performance/references/memory.md": {
-    "mtime": 1797514029.3494349,
+    "mtime": 1797730280.7146282,
     "ast_hash": "f694e5410692f9d7168514ce415b6844",
     "semantic_hash": ""
   },
   ".agents/skills/golang-performance/references/observability.md": {
-    "mtime": 1797514029.3494349,
+    "mtime": 1797730280.7161138,
     "ast_hash": "24494838cee573577ac19755186e0a9b",
     "semantic_hash": ""
   },
   ".agents/skills/golang-performance/references/runtime.md": {
-    "mtime": 1797514029.3504403,
+    "mtime": 1797730280.7171147,
     "ast_hash": "54038c8b369014e3758c9a16d6e9ba6b",
     "semantic_hash": ""
   },
   ".agents/skills/golang-pkg-go-dev/SKILL.md": {
-    "mtime": 1797514029.3504403,
+    "mtime": 1797730280.7181146,
     "ast_hash": "8aa2e2830cff2f009cc3aa4765e3b023",
     "semantic_hash": ""
   },
   ".agents/skills/golang-pkg-go-dev/references/sample-output.md": {
-    "mtime": 1797514029.3519478,
+    "mtime": 1797730280.7181146,
     "ast_hash": "29be9b141642b890280904c505a08b76",
     "semantic_hash": ""
   },
   ".agents/skills/golang-popular-libraries/SKILL.md": {
-    "mtime": 1797514029.3519478,
+    "mtime": 1797730280.72063,
     "ast_hash": "a94909ae6961f8d99b006b27df1bd58c",
     "semantic_hash": ""
   },
   ".agents/skills/golang-popular-libraries/references/libraries.md": {
-    "mtime": 1797514029.354481,
+    "mtime": 1797730280.722689,
     "ast_hash": "059b7971c246d338b6f6a7c607fc3abd",
     "semantic_hash": ""
   },
   ".agents/skills/golang-popular-libraries/references/stdlib.md": {
-    "mtime": 1797514029.355482,
+    "mtime": 1797730280.7231953,
     "ast_hash": "5c493cabc7999f943ca064251048b165",
     "semantic_hash": ""
   },
   ".agents/skills/golang-popular-libraries/references/tools.md": {
-    "mtime": 1797514029.355482,
+    "mtime": 1797730280.724203,
     "ast_hash": "d9e062b1bd164107c47c71e69ad2e7a6",
     "semantic_hash": ""
   },
   ".agents/skills/golang-project-layout/SKILL.md": {
-    "mtime": 1797514029.3564794,
+    "mtime": 1797730280.725202,
     "ast_hash": "6fa6ef7f3f1f282dc7ff3fec1c554b7f",
     "semantic_hash": ""
   },
   ".agents/skills/golang-project-layout/references/config.md": {
-    "mtime": 1797514029.3589916,
+    "mtime": 1797730280.7284749,
     "ast_hash": "e488a99931b932471950d01fecce9b29",
     "semantic_hash": ""
   },
   ".agents/skills/golang-project-layout/references/directory-layouts.md": {
-    "mtime": 1797514029.3599935,
+    "mtime": 1797730280.729987,
     "ast_hash": "b2ee7b2c641f55f299a52c2db402d2b8",
     "semantic_hash": ""
   },
   ".agents/skills/golang-project-layout/references/testing-layout.md": {
-    "mtime": 1797514029.3599935,
+    "mtime": 1797730280.729987,
     "ast_hash": "d47cc0a6be73833750d7fe6cd746dd72",
     "semantic_hash": ""
   },
   ".agents/skills/golang-project-layout/references/workspaces.md": {
-    "mtime": 1797514029.3632205,
+    "mtime": 1797730280.7315037,
     "ast_hash": "0635c0d9e399ab6ba2b862fb3f4aebfa",
     "semantic_hash": ""
   },
   ".agents/skills/golang-refactoring/SKILL.md": {
-    "mtime": 1797514029.3642294,
+    "mtime": 1797730280.733518,
     "ast_hash": "a287357aed927ccd3432f8807553740d",
     "semantic_hash": ""
   },
   ".agents/skills/golang-refactoring/references/catalog.md": {
-    "mtime": 1797514029.3652296,
+    "mtime": 1797730280.7361412,
     "ast_hash": "1db8a9854ac5f1a4acfad9ba5d447c0d",
     "semantic_hash": ""
   },
   ".agents/skills/golang-refactoring/references/go-tooling.md": {
-    "mtime": 1797514029.3652296,
+    "mtime": 1797730280.7371483,
     "ast_hash": "2372011348c5ce8df1ef6f996130b63e",
     "semantic_hash": ""
   },
   ".agents/skills/golang-refactoring/references/safety-net.md": {
-    "mtime": 1797514029.366229,
+    "mtime": 1797730280.7381494,
     "ast_hash": "79b69ecb8aeb9f2de388abb7517286df",
     "semantic_hash": ""
   },
   ".agents/skills/golang-refactoring/references/structural.md": {
-    "mtime": 1797514029.3687418,
+    "mtime": 1797730280.7381494,
     "ast_hash": "97e04aea34868f751758cca456765206",
     "semantic_hash": ""
   },
   ".agents/skills/golang-refactoring/references/workflow.md": {
-    "mtime": 1797514029.3687418,
+    "mtime": 1797730280.739149,
     "ast_hash": "08df1499927e04b81e4b6230fa9a025f",
     "semantic_hash": ""
   },
   ".agents/skills/golang-safety/SKILL.md": {
-    "mtime": 1797514029.3697424,
+    "mtime": 1797730280.7401488,
     "ast_hash": "27904d94cecbad524c2e749d02f305fb",
     "semantic_hash": ""
   },
   ".agents/skills/golang-safety/references/nil-safety.md": {
-    "mtime": 1797514029.3722544,
+    "mtime": 1797730280.743715,
     "ast_hash": "0dc3e4e6df0c500c859b06786cb79d1f",
     "semantic_hash": ""
   },
   ".agents/skills/golang-safety/references/slice-map-safety.md": {
-    "mtime": 1797514029.3722544,
+    "mtime": 1797730280.743715,
     "ast_hash": "89937c61aa8f595c26e1038fc4cf7ce8",
     "semantic_hash": ""
   },
   ".agents/skills/golang-samber-do/SKILL.md": {
-    "mtime": 1797514029.3732555,
+    "mtime": 1797730280.7457402,
     "ast_hash": "e67b55b2b87bb017293ff13a1910b338",
     "semantic_hash": ""
   },
   ".agents/skills/golang-samber-do/references/advanced.md": {
-    "mtime": 1797514029.3742523,
+    "mtime": 1797730280.7483745,
     "ast_hash": "5f86c5d51c9851ba7d6a8157c5919dff",
     "semantic_hash": ""
   },
   ".agents/skills/golang-samber-do/references/testing.md": {
-    "mtime": 1797514029.3752525,
+    "mtime": 1797730280.7493827,
     "ast_hash": "b857a40fcb1b1648dbd8f682dc957f42",
     "semantic_hash": ""
   },
   ".agents/skills/golang-samber-hot/SKILL.md": {
-    "mtime": 1797514029.3752525,
+    "mtime": 1797730280.75089,
     "ast_hash": "69040f6730c3ab85b2f0479464e74918",
     "semantic_hash": ""
   },
   ".agents/skills/golang-samber-hot/references/algorithm-guide.md": {
-    "mtime": 1797514029.3762517,
+    "mtime": 1797730280.7539842,
     "ast_hash": "8a1d5f06001f70c2a15d08e4d8e3d8d1",
     "semantic_hash": ""
   },
   ".agents/skills/golang-samber-hot/references/api-reference.md": {
-    "mtime": 1797514029.377756,
+    "mtime": 1797730280.7545052,
     "ast_hash": "bedc8790aacffbf5be550d8556c97bf4",
     "semantic_hash": ""
   },
   ".agents/skills/golang-samber-hot/references/production-patterns.md": {
-    "mtime": 1797514029.377756,
+    "mtime": 1797730280.755515,
     "ast_hash": "9bb70891422c448e91ac7c3dab837a80",
     "semantic_hash": ""
   },
   ".agents/skills/golang-samber-lo/SKILL.md": {
-    "mtime": 1797514029.3787653,
+    "mtime": 1797730280.757022,
     "ast_hash": "83310d712e0792c15f483234ab5b0843",
     "semantic_hash": ""
   },
   ".agents/skills/golang-samber-lo/references/advanced-patterns.md": {
-    "mtime": 1797514029.3807635,
+    "mtime": 1797730280.7600293,
     "ast_hash": "8512745db225d99fcbc1b8cb8262e690",
     "semantic_hash": ""
   },
   ".agents/skills/golang-samber-lo/references/api-reference.md": {
-    "mtime": 1797514029.381809,
+    "mtime": 1797730280.7605352,
     "ast_hash": "ff1dafd257ea50491dd731b96bde5898",
     "semantic_hash": ""
   },
   ".agents/skills/golang-samber-lo/references/package-guide.md": {
-    "mtime": 1797514029.3828137,
+    "mtime": 1797730280.761582,
     "ast_hash": "1b719cfbcd6e3995fa4011cb4cebab01",
     "semantic_hash": ""
   },
   ".agents/skills/golang-samber-mo/SKILL.md": {
-    "mtime": 1797514029.3828137,
+    "mtime": 1797730280.7625902,
     "ast_hash": "b16e30876f0b7c37a2de24eeffc6d1e8",
     "semantic_hash": ""
   },
   ".agents/skills/golang-samber-mo/references/advanced-types.md": {
-    "mtime": 1797514029.38535,
+    "mtime": 1797730280.764612,
     "ast_hash": "6c704ed4801e7b344a5da274063a56ed",
     "semantic_hash": ""
   },
   ".agents/skills/golang-samber-mo/references/either.md": {
-    "mtime": 1797514029.38535,
+    "mtime": 1797730280.765612,
     "ast_hash": "a88986f578f5f0159778b36239fd156a",
     "semantic_hash": ""
   },
   ".agents/skills/golang-samber-mo/references/monads-guide.md": {
-    "mtime": 1797514029.3863564,
+    "mtime": 1797730280.7666156,
     "ast_hash": "dd045ee6388cf1f814c68a67a53993cf",
     "semantic_hash": ""
   },
   ".agents/skills/golang-samber-mo/references/option.md": {
-    "mtime": 1797514029.3863564,
+    "mtime": 1797730280.7681231,
     "ast_hash": "97172ac469b5477e5645fe536d3ab893",
     "semantic_hash": ""
   },
   ".agents/skills/golang-samber-mo/references/pipelines.md": {
-    "mtime": 1797514029.3873572,
+    "mtime": 1797730280.7691307,
     "ast_hash": "189d85273628dca67a6cede1c5893ec9",
     "semantic_hash": ""
   },
   ".agents/skills/golang-samber-mo/references/result.md": {
-    "mtime": 1797514029.3873572,
+    "mtime": 1797730280.7696364,
     "ast_hash": "5463ddc551cdc52f1894bda4d3ae0b9b",
     "semantic_hash": ""
   },
   ".agents/skills/golang-samber-oops/SKILL.md": {
-    "mtime": 1797514029.3883562,
+    "mtime": 1797730280.7696364,
     "ast_hash": "9aa5842025389ea7907a301d866a6aad",
     "semantic_hash": ""
   },
   ".agents/skills/golang-samber-oops/references/advanced.md": {
-    "mtime": 1797514029.3903563,
+    "mtime": 1797730280.7737525,
     "ast_hash": "f7d0be9619442a6625787f2ac4d1f2ae",
     "semantic_hash": ""
   },
   ".agents/skills/golang-samber-ro/SKILL.md": {
-    "mtime": 1797514029.3908617,
+    "mtime": 1797730280.7747583,
     "ast_hash": "f8bce9b69dc13dfdecde269e0deaa927",
     "semantic_hash": ""
   },
   ".agents/skills/golang-samber-ro/references/operators-guide.md": {
-    "mtime": 1797514029.3928673,
+    "mtime": 1797730280.776759,
     "ast_hash": "cfea50771b6b24e473963955631bf6c1",
     "semantic_hash": ""
   },
   ".agents/skills/golang-samber-ro/references/patterns.md": {
-    "mtime": 1797514029.3928673,
+    "mtime": 1797730280.776759,
     "ast_hash": "c215e398c087a62fefe7a88e123b2a7d",
     "semantic_hash": ""
   },
   ".agents/skills/golang-samber-ro/references/plugin-ecosystem.md": {
-    "mtime": 1797514029.3928673,
+    "mtime": 1797730280.7777588,
     "ast_hash": "b3de75c8d84bb99bf0aa0dac2eed89d6",
     "semantic_hash": ""
   },
   ".agents/skills/golang-samber-ro/references/subjects-guide.md": {
-    "mtime": 1797514029.3938675,
+    "mtime": 1797730280.7777588,
     "ast_hash": "f6a1570d0f824c033eb8059248f342c4",
     "semantic_hash": ""
   },
   ".agents/skills/golang-samber-slog/SKILL.md": {
-    "mtime": 1797514029.3948689,
+    "mtime": 1797730280.779265,
     "ast_hash": "8ee9e03fdfb37b28463ea18616e1c811",
     "semantic_hash": ""
   },
   ".agents/skills/golang-samber-slog/references/backend-handlers.md": {
-    "mtime": 1797514029.3971243,
+    "mtime": 1797730280.7812724,
     "ast_hash": "c77a2f536ba55c91dcfdaf3dffbc17bd",
     "semantic_hash": ""
   },
   ".agents/skills/golang-samber-slog/references/http-middlewares.md": {
-    "mtime": 1797514029.3971243,
+    "mtime": 1797730280.7812724,
     "ast_hash": "2920fd90eb0b8aceca5f9e7c1fc81d8e",
     "semantic_hash": ""
   },
   ".agents/skills/golang-samber-slog/references/pipeline-patterns.md": {
-    "mtime": 1797514029.398125,
+    "mtime": 1797730280.7824504,
     "ast_hash": "08e5541bba8cf5b2d49b18ceea8ffb9c",
     "semantic_hash": ""
   },
   ".agents/skills/golang-samber-slog/references/sampling-strategies.md": {
-    "mtime": 1797514029.398125,
+    "mtime": 1797730280.7834516,
     "ast_hash": "f956d5f751aa596856e91a51de89cb5e",
     "semantic_hash": ""
   },
   ".agents/skills/golang-security/SKILL.md": {
-    "mtime": 1797514029.3996294,
+    "mtime": 1797730280.7844543,
     "ast_hash": "ba34a25b0f0c883c62190ea4e76277e4",
     "semantic_hash": ""
   },
   ".agents/skills/golang-security/references/architecture.md": {
-    "mtime": 1797514029.4016342,
+    "mtime": 1797730280.787482,
     "ast_hash": "4e6765c0f492c5b3d2163f8a0bc3fb18",
     "semantic_hash": ""
   },
   ".agents/skills/golang-security/references/checklist.md": {
-    "mtime": 1797514029.4016342,
+    "mtime": 1797730280.788492,
     "ast_hash": "eb053eac3f568dcbfa1204458270e13a",
     "semantic_hash": ""
   },
   ".agents/skills/golang-security/references/cookies.md": {
-    "mtime": 1797514029.402789,
+    "mtime": 1797730280.788492,
     "ast_hash": "4d64bd9f82d13768b7b1ca5045c766c1",
     "semantic_hash": ""
   },
   ".agents/skills/golang-security/references/cryptography.md": {
-    "mtime": 1797514029.4037914,
+    "mtime": 1797730280.7920618,
     "ast_hash": "b9247d774b091dc896e2f3fe60426f6a",
     "semantic_hash": ""
   },
   ".agents/skills/golang-security/references/filesystem.md": {
-    "mtime": 1797514029.4037914,
+    "mtime": 1797730280.7930684,
     "ast_hash": "446b7395d9146bd91e3e506057fc1373",
     "semantic_hash": ""
   },
   ".agents/skills/golang-security/references/injection.md": {
-    "mtime": 1797514029.4049776,
+    "mtime": 1797730280.7930684,
     "ast_hash": "bea3dc585c7ade282bb9499a0bf4d836",
     "semantic_hash": ""
   },
   ".agents/skills/golang-security/references/logging.md": {
-    "mtime": 1797514029.4057896,
+    "mtime": 1797730280.794067,
     "ast_hash": "b5202222d6847b30eabdb51225b86735",
     "semantic_hash": ""
   },
   ".agents/skills/golang-security/references/memory-safety.md": {
-    "mtime": 1797514029.4057896,
+    "mtime": 1797730280.794067,
     "ast_hash": "e2c1a857db4369cc7a769da0792e4287",
     "semantic_hash": ""
   },
   ".agents/skills/golang-security/references/network.md": {
-    "mtime": 1797514029.4067898,
+    "mtime": 1797730280.7950683,
     "ast_hash": "c442809280fe278dbef8aa49f7cea705",
     "semantic_hash": ""
   },
   ".agents/skills/golang-security/references/third-party.md": {
-    "mtime": 1797514029.407789,
+    "mtime": 1797730280.7960672,
     "ast_hash": "1209eb2623db7e2ebefe3d4ac200adad",
     "semantic_hash": ""
   },
   ".agents/skills/golang-security/references/threat-modeling.md": {
-    "mtime": 1797514029.407789,
+    "mtime": 1797730280.7960672,
     "ast_hash": "a1deba08983db523ad1450386bb5ccfd",
     "semantic_hash": ""
   },
   ".agents/skills/golang-spf13-cobra/SKILL.md": {
-    "mtime": 1797514029.4087896,
+    "mtime": 1797730280.798126,
     "ast_hash": "f285a464a842d0c3557f809f8443e26f",
     "semantic_hash": ""
   },
   ".agents/skills/golang-spf13-cobra/references/commands-and-args.md": {
-    "mtime": 1797514029.4097893,
+    "mtime": 1797730280.8001273,
     "ast_hash": "3c2cf890061516dba89b750ccc854109",
     "semantic_hash": ""
   },
   ".agents/skills/golang-spf13-cobra/references/completions.md": {
-    "mtime": 1797514029.4107897,
+    "mtime": 1797730280.8016346,
     "ast_hash": "1d58621a7521c258497c4f620283e17b",
     "semantic_hash": ""
   },
   ".agents/skills/golang-spf13-cobra/references/flags.md": {
-    "mtime": 1797514029.4107897,
+    "mtime": 1797730280.8016346,
     "ast_hash": "507c3be6e39873357f0e0d49cae7ad2b",
     "semantic_hash": ""
   },
   ".agents/skills/golang-spf13-cobra/references/generators.md": {
-    "mtime": 1797514029.4117894,
+    "mtime": 1797730280.8016346,
     "ast_hash": "05c08492cf1406878bc5f55f3722e4ff",
     "semantic_hash": ""
   },
   ".agents/skills/golang-spf13-cobra/references/testing.md": {
-    "mtime": 1797514029.4117894,
+    "mtime": 1797730280.803159,
     "ast_hash": "e9ed0da435cc3dc0316b1b56c39c530c",
     "semantic_hash": ""
   },
   ".agents/skills/golang-spf13-viper/SKILL.md": {
-    "mtime": 1797514029.4127934,
+    "mtime": 1797730280.8046803,
     "ast_hash": "30972a62268a6f9c6ba9a016f356f9b0",
     "semantic_hash": ""
   },
   ".agents/skills/golang-spf13-viper/references/binding-and-env.md": {
-    "mtime": 1797514029.4153035,
+    "mtime": 1797730280.805692,
     "ast_hash": "bfbca873edf40a671c4a6d65e490b296",
     "semantic_hash": ""
   },
   ".agents/skills/golang-spf13-viper/references/sources-and-formats.md": {
-    "mtime": 1797514029.4153035,
+    "mtime": 1797730280.8066921,
     "ast_hash": "3f0c1ff980615c1735e730ec191daa2a",
     "semantic_hash": ""
   },
   ".agents/skills/golang-spf13-viper/references/testing-and-isolation.md": {
-    "mtime": 1797514029.41704,
+    "mtime": 1797730280.8076918,
     "ast_hash": "c9b2d21de02845d84d1a78115c91fb68",
     "semantic_hash": ""
   },
   ".agents/skills/golang-spf13-viper/references/unmarshal.md": {
-    "mtime": 1797514029.41704,
+    "mtime": 1797730280.8086874,
     "ast_hash": "3683ccb738ac73baf2cb804786b9940f",
     "semantic_hash": ""
   },
   ".agents/skills/golang-spf13-viper/references/watch-and-reload.md": {
-    "mtime": 1797514029.4180455,
+    "mtime": 1797730280.8096874,
     "ast_hash": "fcc738cdc5cc2a56300737a7be6b1f66",
     "semantic_hash": ""
   },
   ".agents/skills/golang-stay-updated/SKILL.md": {
-    "mtime": 1797514029.418551,
+    "mtime": 1797730280.8106883,
     "ast_hash": "02216323d7a57dc255d63787cd213596",
     "semantic_hash": ""
   },
   ".agents/skills/golang-stretchr-testify/SKILL.md": {
-    "mtime": 1797514029.4195569,
+    "mtime": 1797730280.8127122,
     "ast_hash": "47e35bc1a261c1e867fd532a16af62f4",
     "semantic_hash": ""
   },
   ".agents/skills/golang-stretchr-testify/references/mock.md": {
-    "mtime": 1797514029.4210627,
+    "mtime": 1797730280.8147206,
     "ast_hash": "5ae5223e291ed0a4eb3eed211f4adf98",
     "semantic_hash": ""
   },
   ".agents/skills/golang-structs-interfaces/SKILL.md": {
-    "mtime": 1797514029.4220679,
+    "mtime": 1797730280.8147206,
     "ast_hash": "d93edb61edc5a31bf968332d9b28ee97",
     "semantic_hash": ""
   },
   ".agents/skills/golang-structs-interfaces/references/struct-fields.md": {
-    "mtime": 1797514029.4240677,
+    "mtime": 1797730280.8177772,
     "ast_hash": "225f8a4608db69cc1e45eb9b1760e924",
     "semantic_hash": ""
   },
   ".agents/skills/golang-structs-interfaces/references/type-assertions.md": {
-    "mtime": 1797514029.424572,
+    "mtime": 1797730280.8177772,
     "ast_hash": "3e03e522a915e45192206a296e51f50b",
     "semantic_hash": ""
   },
   ".agents/skills/golang-swagger/SKILL.md": {
-    "mtime": 1797514029.425578,
+    "mtime": 1797730280.8187764,
     "ast_hash": "3ce4d9a384b19fd8616c5c1559934ed0",
     "semantic_hash": ""
   },
   ".agents/skills/golang-swagger/references/swag-cli.md": {
-    "mtime": 1797514029.4265776,
+    "mtime": 1797730280.8212821,
     "ast_hash": "bc3c4bf0aaf26c199352f75a90022d7f",
     "semantic_hash": ""
   },
   ".agents/skills/golang-testing/SKILL.md": {
-    "mtime": 1797514029.4275775,
+    "mtime": 1797730280.8222897,
     "ast_hash": "49a76e09789fefd5629cd3cc7a273afd",
     "semantic_hash": ""
   },
   ".agents/skills/golang-testing/references/benchmarks.md": {
-    "mtime": 1797514029.4290829,
+    "mtime": 1797730280.8243003,
     "ast_hash": "8a5bd883a894e2b2ef61631539063d9f",
     "semantic_hash": ""
   },
   ".agents/skills/golang-testing/references/coverage.md": {
-    "mtime": 1797514029.4290829,
+    "mtime": 1797730280.825301,
     "ast_hash": "609fef07190cc32f6bb9ce4c2314dbb3",
     "semantic_hash": ""
   },
   ".agents/skills/golang-testing/references/examples.md": {
-    "mtime": 1797514029.430088,
+    "mtime": 1797730280.826304,
     "ast_hash": "d194384bf02e05389c877013741cf24a",
     "semantic_hash": ""
   },
   ".agents/skills/golang-testing/references/helpers.md": {
-    "mtime": 1797514029.430088,
+    "mtime": 1797730280.826304,
     "ast_hash": "98018ddda834c5d3a45c91e3192364e4",
     "semantic_hash": ""
   },
   ".agents/skills/golang-testing/references/http-testing.md": {
-    "mtime": 1797514029.4310892,
+    "mtime": 1797730280.8279953,
     "ast_hash": "91f45a420d37d0c6276937734bb8bfa9",
     "semantic_hash": ""
   },
   ".agents/skills/golang-testing/references/integration-testing.md": {
-    "mtime": 1797514029.4320893,
+    "mtime": 1797730280.8290029,
     "ast_hash": "70041679b70309a69089a4110f9fab82",
     "semantic_hash": ""
   },
   ".agents/skills/golang-testing/references/mocking.md": {
-    "mtime": 1797514029.432595,
+    "mtime": 1797730280.8295677,
     "ast_hash": "5e2cc3f114d59a4a062a2dac6410e825",
     "semantic_hash": ""
   },
   ".agents/skills/golang-troubleshooting/SKILL.md": {
-    "mtime": 1797514029.4330997,
+    "mtime": 1797730280.8305745,
     "ast_hash": "12dcf93dc79a0b10042d6061c2b73719",
     "semantic_hash": ""
   },
   ".agents/skills/golang-troubleshooting/references/code-review-flags.md": {
-    "mtime": 1797514029.4351063,
+    "mtime": 1797730280.8320804,
     "ast_hash": "007ee1db5160bf739fc01689e25680f1",
     "semantic_hash": ""
   },
   ".agents/skills/golang-troubleshooting/references/common-go-bugs.md": {
-    "mtime": 1797514029.4351063,
+    "mtime": 1797730280.8335986,
     "ast_hash": "9d1a0bd905b93ed5fea4626c3eb98d91",
     "semantic_hash": ""
   },
   ".agents/skills/golang-troubleshooting/references/compilation.md": {
-    "mtime": 1797514029.4361062,
+    "mtime": 1797730280.8346076,
     "ast_hash": "122f3f5c83f45894578e53d230276ae6",
     "semantic_hash": ""
   },
   ".agents/skills/golang-troubleshooting/references/concurrency-debug.md": {
-    "mtime": 1797514029.4361062,
+    "mtime": 1797730280.8346076,
     "ast_hash": "27c582e19c7f590c0b30e5a0324cae6b",
     "semantic_hash": ""
   },
   ".agents/skills/golang-troubleshooting/references/diagnostic-tools.md": {
-    "mtime": 1797514029.4371068,
+    "mtime": 1797730280.8357756,
     "ast_hash": "db56e7f6ed6b0a6debbd56d0a4b98f6a",
     "semantic_hash": ""
   },
   ".agents/skills/golang-troubleshooting/references/methodology.md": {
-    "mtime": 1797514029.4371068,
+    "mtime": 1797730280.8357756,
     "ast_hash": "abae9dabb368ce7b2c1e200f46b8861e",
     "semantic_hash": ""
   },
   ".agents/skills/golang-troubleshooting/references/performance-debug.md": {
-    "mtime": 1797514029.4381058,
+    "mtime": 1797730280.8367743,
     "ast_hash": "fa7a387e80a362474ebb2b769920cca6",
     "semantic_hash": ""
   },
   ".agents/skills/golang-troubleshooting/references/pprof.md": {
-    "mtime": 1797514029.4381058,
+    "mtime": 1797730280.8367743,
     "ast_hash": "b37b7ef4ae2c0d825070ed7478980952",
     "semantic_hash": ""
   },
   ".agents/skills/golang-troubleshooting/references/production-debug.md": {
-    "mtime": 1797514029.4391065,
+    "mtime": 1797730280.8377755,
     "ast_hash": "d69d34e956c1926d6877a9389a5e5109",
     "semantic_hash": ""
   },
   ".agents/skills/golang-troubleshooting/references/testing-debug.md": {
-    "mtime": 1797514029.4391065,
+    "mtime": 1797730280.8377755,
     "ast_hash": "ea53f91b4f5a629e122f010261bcd3eb",
     "semantic_hash": ""
   },
   ".agents/skills/golang-uber-dig/SKILL.md": {
-    "mtime": 1797514029.4401064,
+    "mtime": 1797730280.8388033,
     "ast_hash": "8fc6313214c496218cbbe0b52da218ff",
     "semantic_hash": ""
   },
   ".agents/skills/golang-uber-dig/references/advanced.md": {
-    "mtime": 1797514029.4421062,
+    "mtime": 1797730280.8398025,
     "ast_hash": "58c4a6703ab502ab5b3eca389297eb76",
     "semantic_hash": ""
   },
   ".agents/skills/golang-uber-dig/references/recipes.md": {
-    "mtime": 1797514029.4421062,
+    "mtime": 1797730280.8413072,
     "ast_hash": "185b4892c27ac085a489cf0c28a0765a",
     "semantic_hash": ""
   },
   ".agents/skills/golang-uber-dig/references/testing.md": {
-    "mtime": 1797514029.4431062,
+    "mtime": 1797730280.8418202,
     "ast_hash": "6573a49d86b13e019571b13ce81929a0",
     "semantic_hash": ""
   },
   ".agents/skills/golang-uber-fx/SKILL.md": {
-    "mtime": 1797514029.4431062,
+    "mtime": 1797730280.8428266,
     "ast_hash": "42907dfc1300a8071114faea0d448a9a",
     "semantic_hash": ""
   },
   ".agents/skills/golang-uber-fx/references/advanced.md": {
-    "mtime": 1797514029.4446118,
+    "mtime": 1797730280.8438268,
     "ast_hash": "17c19a1394741dbe62e58dd87f887081",
     "semantic_hash": ""
   },
   ".agents/skills/golang-uber-fx/references/recipes.md": {
-    "mtime": 1797514029.4456184,
+    "mtime": 1797730280.8438268,
     "ast_hash": "ce3ef7a6b15a562f5899d329eadf2ca0",
     "semantic_hash": ""
   },
   ".agents/skills/golang-uber-fx/references/testing.md": {
-    "mtime": 1797514029.4456184,
+    "mtime": 1797730280.8454704,
     "ast_hash": "7fb7a2c89bd1f70cebcee958bdbe548c",
     "semantic_hash": ""
   },
   ".agents/skills/gorm-development/SKILL.md": {
-    "mtime": 1797524225.035165,
+    "mtime": 1797730280.8470569,
     "ast_hash": "103145674b7685c3d2a7b922bc2b3f74",
     "semantic_hash": ""
   },
   ".agents/skills/gorm-development/agents/openai.yaml": {
-    "mtime": 1797524225.0356698,
+    "mtime": 1797730280.8480568,
     "ast_hash": "abeb73a7997959d86579faa99edbfd90",
     "semantic_hash": ""
   },
   ".agents/skills/gorm-development/references/associations.md": {
-    "mtime": 1797524225.0366757,
+    "mtime": 1797730280.8480568,
     "ast_hash": "b125256f612c350e937dcb0bc6aa7cbb",
     "semantic_hash": ""
   },
   ".agents/skills/gorm-development/references/crud.md": {
-    "mtime": 1797524225.0372865,
+    "mtime": 1797730280.8490572,
     "ast_hash": "d64687a13cb4720ea317aba5ced7c495",
     "semantic_hash": ""
   },
   ".agents/skills/gorm-development/references/data-contracts.md": {
-    "mtime": 1797524225.0372865,
+    "mtime": 1797730280.8500564,
     "ast_hash": "00346cfc5479d418e3dda56e7056ecc8",
     "semantic_hash": ""
   },
   ".agents/skills/gorm-development/references/decisions.md": {
-    "mtime": 1797524225.0388021,
+    "mtime": 1797730280.8510573,
     "ast_hash": "cde966b1c3730f05a84e01a240d80e5c",
     "semantic_hash": ""
   },
   ".agents/skills/gorm-development/references/errors-recovery.md": {
-    "mtime": 1797524225.0398092,
+    "mtime": 1797730280.8515668,
     "ast_hash": "b0033b6098ac76e3ebc701bee4d6421d",
     "semantic_hash": ""
   },
   ".agents/skills/gorm-development/references/extensions.md": {
-    "mtime": 1797524225.0398092,
+    "mtime": 1797730280.8515668,
     "ast_hash": "d54075c1d1fbd84dd99479895be82cff",
     "semantic_hash": ""
   },
   ".agents/skills/gorm-development/references/migration-rollout.md": {
-    "mtime": 1797524225.0408096,
+    "mtime": 1797730280.8525782,
     "ast_hash": "c8cefd41670ef9f63dc1b6732225434b",
     "semantic_hash": ""
   },
   ".agents/skills/gorm-development/references/models-migrations.md": {
-    "mtime": 1797524225.0408096,
+    "mtime": 1797730280.8525782,
     "ast_hash": "f2363fdca9d122b85c31af2c4aa2e001",
     "semantic_hash": ""
   },
   ".agents/skills/gorm-development/references/performance.md": {
-    "mtime": 1797524225.0418117,
+    "mtime": 1797730280.8525782,
     "ast_hash": "8db8f9ba0827d1b182c83a418304d4f5",
     "semantic_hash": ""
   },
   ".agents/skills/gorm-development/references/project-discovery.md": {
-    "mtime": 1797524225.0418117,
+    "mtime": 1797730280.854087,
     "ast_hash": "ea31973dba16896efd3a82b9279327c3",
     "semantic_hash": ""
   },
   ".agents/skills/gorm-development/references/queries.md": {
-    "mtime": 1797524225.0418117,
+    "mtime": 1797730280.8550982,
     "ast_hash": "c5f1be58d42a8c3770d8de10d320c57d",
     "semantic_hash": ""
   },
   ".agents/skills/gorm-development/references/query-patterns.md": {
-    "mtime": 1797524225.0430315,
+    "mtime": 1797730280.8550982,
     "ast_hash": "b988339261731d10bc53316f27b0b01b",
     "semantic_hash": ""
   },
   ".agents/skills/gorm-development/references/setup.md": {
-    "mtime": 1797524225.0430315,
+    "mtime": 1797730280.8560982,
     "ast_hash": "8852fd83c6205a7cecb322e830769d78",
     "semantic_hash": ""
   },
   ".agents/skills/gorm-development/references/testing.md": {
-    "mtime": 1797524225.0440314,
+    "mtime": 1797730280.8560982,
     "ast_hash": "c39a72d64d9e3bbd3634c34240de51ac",
     "semantic_hash": ""
   },
   ".agents/skills/gorm-development/references/transactions.md": {
-    "mtime": 1797524225.0440314,
+    "mtime": 1797730280.8570988,
     "ast_hash": "bb085ecb1e3404629657cc3899e84a3e",
     "semantic_hash": ""
   },
   ".agents/skills/gorm-development/references/troubleshooting.md": {
-    "mtime": 1797524225.045031,
+    "mtime": 1797730280.8570988,
     "ast_hash": "9e17f2f68eb1adb6b824b6b0ef6a53f4",
     "semantic_hash": ""
   },
   ".agents/skills/gorm-development/references/typed-apis.md": {
-    "mtime": 1797524225.045031,
+    "mtime": 1797730280.8580983,
     "ast_hash": "d8181f42e004f1e176ada123e17b0c39",
     "semantic_hash": ""
   },
   "backend-go/.golangci.yml": {
-    "mtime": 1797601142.0986996,
-    "ast_hash": "67b3c264f1569a8c4ddf278dad3fe7e7",
+    "mtime": 1797730280.8654313,
+    "ast_hash": "144eb850a3a857873fd371ce6ac57e8b",
     "semantic_hash": ""
   },
   "backend-go/buf.gen.yaml": {
-    "mtime": 1797601142.550962,
-    "ast_hash": "25befcfb3b10286475dfe9c09acd1924",
+    "mtime": 1797730280.88967,
+    "ast_hash": "4a0882e5b94a13f96ad068a1f2d7e417",
     "semantic_hash": ""
   },
   "backend-go/buf.yaml": {
-    "mtime": 1797601142.4169562,
-    "ast_hash": "2382dd52869c27bcc2347ddaf37d0331",
+    "mtime": 1797730280.8911753,
+    "ast_hash": "983f1cfe8f5f6497ab34dbc9e0f3b623",
     "semantic_hash": ""
   },
   "docs/superpowers/specs/2026-12-17-transactions-sdd-parity-spec.md": {
-    "mtime": 1797525363.116096,
-    "ast_hash": "cde3957f45acc750123d6cc8944c3635",
+    "mtime": 1797730281.0213568,
+    "ast_hash": "6c87467770ef0818fd05e1cf9fc5c01c",
     "semantic_hash": ""
   },
   "backend-go/user-service/cmd/server/main.go": {
-    "mtime": 1797601671.7509973,
-    "ast_hash": "9c192f98cffb7d9a4b1e09d3143b2a32",
+    "mtime": 1797863536.5743,
+    "ast_hash": "9df206aed9167554d762d84cf522bd4e",
     "semantic_hash": ""
   },
   "backend-go/user-service/go.mod": {
-    "mtime": 1797601903.9018147,
-    "ast_hash": "89664bd6f32a4ca26cec1b15c74fbb1e",
+    "mtime": 1797863536.5743,
+    "ast_hash": "8c46bb0259532746c1e6659191b7ddc6",
     "semantic_hash": ""
   },
   "backend-go/user-service/internal/adapter/primary/grpc/server.go": {
-    "mtime": 1797601671.5853858,
-    "ast_hash": "53041825b16f42c8d0aebef2f457d162",
+    "mtime": 1797730280.9667315,
+    "ast_hash": "5a207fe419772d33de741ccefa92a344",
     "semantic_hash": ""
   },
   "backend-go/user-service/internal/adapter/primary/grpc/server_test.go": {
-    "mtime": 1797601891.4136252,
-    "ast_hash": "e56750443b8a606ea7a3d6f11f793653",
+    "mtime": 1797730280.9684618,
+    "ast_hash": "bb5272d172ee61290b73e6e783e18661",
     "semantic_hash": ""
   },
   "backend-go/user-service/internal/adapter/primary/http/handler.go": {
-    "mtime": 1797601671.453957,
-    "ast_hash": "8d66bc5549c6e344c7ce47210b03ebe9",
+    "mtime": 1797730280.970572,
+    "ast_hash": "6b0657f1f82721794173a624349e9e2a",
     "semantic_hash": ""
   },
   "backend-go/user-service/internal/adapter/primary/http/handler_test.go": {
-    "mtime": 1797601891.2723324,
-    "ast_hash": "28b52720b104f10fc3b1d9399f6106b4",
+    "mtime": 1797730280.9715803,
+    "ast_hash": "89c574e7413196d35a8fc33c82214c6f",
     "semantic_hash": ""
   },
   "backend-go/user-service/internal/adapter/secondary/postgres/user_repo.go": {
-    "mtime": 1797601671.3240075,
-    "ast_hash": "ae261c3fb8e8a76d3dac31adc51b91e8",
+    "mtime": 1797863536.5773003,
+    "ast_hash": "350f6085fb65e177f5f94f09a4c04173",
     "semantic_hash": ""
   },
   "backend-go/user-service/internal/config/config.go": {
-    "mtime": 1797601619.4858294,
-    "ast_hash": "63d24873dd3f02ae765f4dea3587e980",
+    "mtime": 1797730280.9751005,
+    "ast_hash": "f5e8cf45a12c751bf34d7d7c260f923b",
     "semantic_hash": ""
   },
   "backend-go/user-service/internal/domain/user_profile.go": {
-    "mtime": 1797601619.617749,
-    "ast_hash": "2ed135841385db54eb7f328555ee704f",
+    "mtime": 1797730280.9761047,
+    "ast_hash": "e24dec3981cfdd841eb159adc719034e",
     "semantic_hash": ""
   },
   "backend-go/user-service/internal/port/ports.go": {
-    "mtime": 1797601619.7361326,
-    "ast_hash": "3c73ffd3827007b27d6752dfa70f4d8e",
+    "mtime": 1797730280.9771042,
+    "ast_hash": "35b6ebe4b4ab5f33277f4d9c74164696",
     "semantic_hash": ""
   },
   "backend-go/user-service/internal/service/user_service.go": {
-    "mtime": 1797601619.8597608,
-    "ast_hash": "6b0072c6314bf8ac0d083ef91c970159",
+    "mtime": 1797730280.979624,
+    "ast_hash": "d55c823de16af388472bca62faad8366",
     "semantic_hash": ""
   },
   "backend-go/user-service/internal/service/user_service_test.go": {
-    "mtime": 1797601891.1443129,
-    "ast_hash": "c081d9cb6b54006213b62e989f15ea98",
+    "mtime": 1797730280.9806223,
+    "ast_hash": "56e74800a4c61d575d30f88d24f9e1f1",
     "semantic_hash": ""
   },
   "backend-go/user-service/README.md": {
-    "mtime": 1797601671.8818655,
-    "ast_hash": "1901550e1741ae61e30b29be17402893",
+    "mtime": 1797730280.9608936,
+    "ast_hash": "c661de7d3b4ede83b14401540c1a1506",
     "semantic_hash": ""
   },
   "backend-go/auth-service/cmd/server/main.go": {
-    "mtime": 1797639758.441542,
-    "ast_hash": "58f85c1e3a8ee59231a84a9e8485926c",
+    "mtime": 1797863536.5528712,
+    "ast_hash": "a48b6f9bdd4a38e1b42a0ee7fe42fc19",
     "semantic_hash": ""
   },
   "backend-go/auth-service/go.mod": {
-    "mtime": 1797639789.8803988,
-    "ast_hash": "6ceadcd369402aeda539583016266a43",
+    "mtime": 1797863536.553395,
+    "ast_hash": "da88b7230604927da6977813c83215c1",
     "semantic_hash": ""
   },
   "backend-go/auth-service/internal/adapter/primary/http/handler.go": {
-    "mtime": 1797639758.2984998,
-    "ast_hash": "6f37c58aa6ae13284774dfbe0958f279",
+    "mtime": 1797730280.8732524,
+    "ast_hash": "558857885f834b1bf0fe0dbefee96567",
     "semantic_hash": ""
   },
   "backend-go/auth-service/internal/adapter/primary/http/handler_test.go": {
-    "mtime": 1797639775.1295755,
-    "ast_hash": "edcb5a68f13d3a69610116b044432428",
+    "mtime": 1797730280.8743124,
+    "ast_hash": "42e37083d312d7ec838474d176183bd1",
     "semantic_hash": ""
   },
   "backend-go/auth-service/internal/adapter/secondary/grpcclient/user_profile_client.go": {
-    "mtime": 1797639734.279906,
-    "ast_hash": "5bb504165769148edd5870bbfc29ddf7",
+    "mtime": 1797730280.875322,
+    "ast_hash": "57146eb5facf20d4a61e6030798b8006",
     "semantic_hash": ""
   },
   "backend-go/auth-service/internal/adapter/secondary/kafka/security_alert.go": {
-    "mtime": 1797639734.0132527,
-    "ast_hash": "4980f6ea6c3075c0abc6ce0f950255aa",
+    "mtime": 1797866837.1451612,
+    "ast_hash": "b3c9da733739bc5f65b5c4ef6c5b960c",
     "semantic_hash": ""
   },
   "backend-go/auth-service/internal/adapter/secondary/postgres/user_repo.go": {
-    "mtime": 1797639733.7387798,
-    "ast_hash": "b1704727f0e3a6759f5dccf041a82342",
+    "mtime": 1797730280.878025,
+    "ast_hash": "e903d5897aa8fc9e90bab67fe5fe3916",
     "semantic_hash": ""
   },
   "backend-go/auth-service/internal/adapter/secondary/redis/cache_adapter.go": {
-    "mtime": 1797639733.8782923,
-    "ast_hash": "a01f65a4751ce23ffacd6b46c7094fa5",
+    "mtime": 1797730280.8790803,
+    "ast_hash": "1cccdac52774ce3a9ddc13b5fc35bd01",
     "semantic_hash": ""
   },
   "backend-go/auth-service/internal/adapter/secondary/security/jwt_service.go": {
-    "mtime": 1797639734.4138644,
-    "ast_hash": "448f94417f0d093b3951e084fce89b3a",
+    "mtime": 1797730280.880087,
+    "ast_hash": "ddb12f7fdd4b43ee8faeb071eeb32959",
     "semantic_hash": ""
   },
   "backend-go/auth-service/internal/adapter/secondary/security/totp_service.go": {
-    "mtime": 1797639734.5453336,
-    "ast_hash": "d47dd8b104a0b974e37925d10c552f2c",
+    "mtime": 1797730280.881599,
+    "ast_hash": "b0c13ee0384bd8d5395b38fdf8222e95",
     "semantic_hash": ""
   },
   "backend-go/auth-service/internal/adapter/secondary/smtp/mailer.go": {
-    "mtime": 1797639734.1495152,
-    "ast_hash": "24dde703a9a06c76bb535717f9cb1f60",
+    "mtime": 1797730280.883607,
+    "ast_hash": "16febdf5fe05f21598356a4bfc2dd77f",
     "semantic_hash": ""
   },
   "backend-go/auth-service/internal/config/config.go": {
-    "mtime": 1797639707.396319,
-    "ast_hash": "ec448d05103803492fa023825f681da3",
+    "mtime": 1797730280.884645,
+    "ast_hash": "97b039c9f72f5de781d6f87f310daa74",
     "semantic_hash": ""
   },
   "backend-go/auth-service/internal/domain/user.go": {
-    "mtime": 1797639707.6311224,
-    "ast_hash": "96ffdaeb75d74e092dfa407df6ee1eb4",
+    "mtime": 1797730280.886151,
+    "ast_hash": "c6401f008a1f9cecb706abb89b0fb2c9",
     "semantic_hash": ""
   },
   "backend-go/auth-service/internal/port/ports.go": {
-    "mtime": 1797639707.822649,
-    "ast_hash": "bd51879313cedba3fe2150cb015e9338",
+    "mtime": 1797730280.887663,
+    "ast_hash": "13ea2b159e9458b855e51b961ab9c4d6",
     "semantic_hash": ""
   },
   "backend-go/auth-service/internal/service/auth_service.go": {
-    "mtime": 1797639708.011688,
-    "ast_hash": "75056f0dc6090f6ceaf365fd49c7c289",
+    "mtime": 1797730280.8886697,
+    "ast_hash": "13c03fe62662b89082d2c806d3ddfdd9",
     "semantic_hash": ""
   },
   "backend-go/auth-service/internal/service/auth_service_test.go": {
-    "mtime": 1797639774.9906552,
-    "ast_hash": "538d2a5067d4ef73ecb9aedb0807f9c4",
+    "mtime": 1797730280.88967,
+    "ast_hash": "dad7bb4a824f25e15220630eeda8bc36",
     "semantic_hash": ""
   },
   "backend-go/auth-service/README.md": {
-    "mtime": 1797639758.5917127,
-    "ast_hash": "d37b3da9d8c186263e3d00a961fda717",
+    "mtime": 1797730280.868095,
+    "ast_hash": "4e5e059881eeb0a951c5180379ce81c4",
     "semantic_hash": ""
   },
   "backend-go/notification-service/cmd/server/main.go": {
-    "mtime": 1797640084.220351,
-    "ast_hash": "90d384991f9859989e16f8c4065a8fbc",
+    "mtime": 1797863536.5582302,
+    "ast_hash": "ceb055a11f66fb1aa807eb6502de2ed1",
     "semantic_hash": ""
   },
   "backend-go/notification-service/go.mod": {
-    "mtime": 1797640101.775359,
-    "ast_hash": "94ce31b9a38a66dd105697e8c4b84523",
+    "mtime": 1797863536.5592885,
+    "ast_hash": "38a055b7091dfa192f30589f0239f3a7",
     "semantic_hash": ""
   },
   "backend-go/notification-service/internal/adapter/primary/http/handler.go": {
-    "mtime": 1797640084.0471947,
-    "ast_hash": "678739278f9525ce45f02c4d37c2b216",
+    "mtime": 1797730280.8999128,
+    "ast_hash": "57e85ded982911275828ae7c1c5b4ab0",
     "semantic_hash": ""
   },
   "backend-go/notification-service/internal/adapter/primary/http/handler_test.go": {
-    "mtime": 1797640095.2069588,
-    "ast_hash": "4260789ddf5bea44092943a7ddefd15e",
+    "mtime": 1797730280.9009888,
+    "ast_hash": "27b1375bd4be3478d21427381e4d3389",
     "semantic_hash": ""
   },
   "backend-go/notification-service/internal/adapter/primary/kafka/consumer.go": {
-    "mtime": 1797640083.8791664,
-    "ast_hash": "5fef587cb87d771dfe020d5083d8bcf7",
+    "mtime": 1797866837.3000166,
+    "ast_hash": "d7aa0a429d9b04dd2c8070ab64b349b9",
     "semantic_hash": ""
   },
   "backend-go/notification-service/internal/adapter/primary/kafka/consumer_test.go": {
-    "mtime": 1797640095.0066593,
-    "ast_hash": "7ee513e5c7041f1a936688d53471283f",
+    "mtime": 1797730280.9031353,
+    "ast_hash": "6bd77d70e64a58850afe1ca6f111b882",
     "semantic_hash": ""
   },
   "backend-go/notification-service/internal/adapter/secondary/grpcclient/user_client.go": {
-    "mtime": 1797640083.706655,
-    "ast_hash": "b246fdd7d5dd327ecfe80316792f6fa0",
+    "mtime": 1797730280.9047432,
+    "ast_hash": "ca84dc722ea7a1c62476a7b817ca9add",
     "semantic_hash": ""
   },
   "backend-go/notification-service/internal/adapter/secondary/postgres/notification_repo.go": {
-    "mtime": 1797640083.3564332,
-    "ast_hash": "34e49047831ee7be2cff076f21fb761d",
+    "mtime": 1797730280.906749,
+    "ast_hash": "076f04742e31283d0235c8e7895dc373",
     "semantic_hash": ""
   },
   "backend-go/notification-service/internal/adapter/secondary/smtp/mailer.go": {
-    "mtime": 1797640083.5020308,
-    "ast_hash": "f36783e9c5cf3da0a111bd1c6d7ab49a",
+    "mtime": 1797730280.9077482,
+    "ast_hash": "7af134bc31bd887e00125d186d988422",
     "semantic_hash": ""
   },
   "backend-go/notification-service/internal/config/config.go": {
-    "mtime": 1797640056.810965,
-    "ast_hash": "1a198ca19e160574851130b40a5d2e1d",
+    "mtime": 1797730280.9097526,
+    "ast_hash": "34267c16e0e78551668f36100c627150",
     "semantic_hash": ""
   },
   "backend-go/notification-service/internal/domain/notification.go": {
-    "mtime": 1797640056.9695995,
-    "ast_hash": "68a1e12e9d23e8e67d8fc1a2f34db7a7",
+    "mtime": 1797730280.9112606,
+    "ast_hash": "10ea90b4e23417ecbaca630757ecff3f",
     "semantic_hash": ""
   },
   "backend-go/notification-service/internal/port/ports.go": {
-    "mtime": 1797640057.1256514,
-    "ast_hash": "16e37a447426c2fe8500cd07ab9ae998",
+    "mtime": 1797730280.912269,
+    "ast_hash": "df8fbb5ee566d66a8ee97b3cde8ca20f",
     "semantic_hash": ""
   },
   "backend-go/notification-service/internal/service/notification_service.go": {
-    "mtime": 1797640057.275346,
-    "ast_hash": "95a97dd9c2892254e1a04c5b18c9b302",
+    "mtime": 1797730280.9133623,
+    "ast_hash": "8a3e33a2075406048bc746a6d5faa830",
     "semantic_hash": ""
   },
   "backend-go/notification-service/internal/service/notification_service_test.go": {
-    "mtime": 1797640094.8576753,
-    "ast_hash": "82dd1a52206d08c7d3f1862c1e4f9021",
+    "mtime": 1797730280.9143715,
+    "ast_hash": "cfd93a7b669bb7027352a61d943dd102",
     "semantic_hash": ""
   },
   "backend-go/notification-service/README.md": {
-    "mtime": 1797640084.3788047,
-    "ast_hash": "1db0711e1e545ce9cababe0449de50a4",
+    "mtime": 1797730280.894045,
+    "ast_hash": "ec30169146672625600ad7b05b673e2e",
     "semantic_hash": ""
   },
   "backend-go/worker-service/cmd/server/main.go": {
-    "mtime": 1797640386.3884847,
-    "ast_hash": "91f92f9a75dd208a13c298af550412bb",
+    "mtime": 1797863536.5798137,
+    "ast_hash": "74844f3cb0868a0c8d844e60463ed61b",
     "semantic_hash": ""
   },
   "backend-go/worker-service/go.mod": {
-    "mtime": 1797640415.276443,
-    "ast_hash": "9a0c89dc2a76a5d5b9bec9de882946ce",
+    "mtime": 1797863536.5813198,
+    "ast_hash": "05e215df2034019c86401a8249bc1bb7",
     "semantic_hash": ""
   },
   "backend-go/worker-service/internal/adapter/primary/http/handler.go": {
-    "mtime": 1797640386.2082307,
-    "ast_hash": "2b05b68cef24844ad4d3f5b90449a518",
+    "mtime": 1797730280.9921284,
+    "ast_hash": "985aa24daf6de9eab6a89201f6b99c79",
     "semantic_hash": ""
   },
   "backend-go/worker-service/internal/adapter/primary/http/handler_test.go": {
-    "mtime": 1797640409.3414469,
-    "ast_hash": "ceec8dd11440810d2ffc817ab8b95442",
+    "mtime": 1797730280.993345,
+    "ast_hash": "4f0eb8c7a034b2c9ff04a42cb1a2864b",
     "semantic_hash": ""
   },
   "backend-go/worker-service/internal/adapter/primary/kafka/consumer.go": {
-    "mtime": 1797640385.993054,
-    "ast_hash": "af305e890be1db8e60dbb52e062a66f7",
+    "mtime": 1797866837.5180397,
+    "ast_hash": "83c056026657f81815b96cde9af64903",
     "semantic_hash": ""
   },
   "backend-go/worker-service/internal/adapter/primary/kafka/consumer_test.go": {
-    "mtime": 1797640409.1260138,
-    "ast_hash": "bf58c932164c9f9e95ff34ee41fcf8d2",
+    "mtime": 1797730280.9953787,
+    "ast_hash": "bdad70517a85920f259bbd765f5b85b8",
     "semantic_hash": ""
   },
   "backend-go/worker-service/internal/adapter/secondary/pdf/fpdf_generator.go": {
-    "mtime": 1797640363.9104059,
-    "ast_hash": "3958899e5ca8257da6021cbe77d98688",
+    "mtime": 1797730280.997925,
+    "ast_hash": "988a4c6aad0e7f9e6815661637064aa5",
     "semantic_hash": ""
   },
   "backend-go/worker-service/internal/adapter/secondary/pdf/fpdf_generator_test.go": {
-    "mtime": 1797640408.9619012,
-    "ast_hash": "2ee17f98a69574d76d2c1057c76f469f",
+    "mtime": 1797730281.001446,
+    "ast_hash": "d988c33166baaaa7b6aac55f6e689e03",
     "semantic_hash": ""
   },
   "backend-go/worker-service/internal/adapter/secondary/postgres/worker_repo.go": {
-    "mtime": 1797640363.767264,
-    "ast_hash": "b239a8da5e366b52a98fec6d3e5965be",
+    "mtime": 1797730281.002466,
+    "ast_hash": "5071609e0e3bb0cf5599db2768e117ae",
     "semantic_hash": ""
   },
   "backend-go/worker-service/internal/adapter/secondary/txclient/http_client.go": {
-    "mtime": 1797640364.0529623,
-    "ast_hash": "373b7af6e35c1a18725c1fcc6fd1113c",
+    "mtime": 1797730281.0045059,
+    "ast_hash": "4a792d090ca608dde5bb5db62312d8d3",
     "semantic_hash": ""
   },
   "backend-go/worker-service/internal/config/config.go": {
-    "mtime": 1797640340.3938973,
-    "ast_hash": "e1c70b4c6d392ea6823feb2681932035",
+    "mtime": 1797730281.0065172,
+    "ast_hash": "464d07fbbd19280b1289d915bb0f86cc",
     "semantic_hash": ""
   },
   "backend-go/worker-service/internal/domain/worker.go": {
-    "mtime": 1797640340.5500946,
-    "ast_hash": "3b9080f93f41ceaaf002e02d2977ac5c",
+    "mtime": 1797730281.0095446,
+    "ast_hash": "3ee00eef56545c08874efbea96944216",
     "semantic_hash": ""
   },
   "backend-go/worker-service/internal/port/ports.go": {
-    "mtime": 1797640340.7334032,
-    "ast_hash": "59c5df48381b0fb391591e521864109c",
+    "mtime": 1797730281.0115826,
+    "ast_hash": "6b985b5f89cc61c704277d13e011d52a",
     "semantic_hash": ""
   },
   "backend-go/worker-service/internal/service/worker_service.go": {
-    "mtime": 1797640363.630602,
-    "ast_hash": "71eec197fff946bca38954e589c61887",
+    "mtime": 1797866192.667978,
+    "ast_hash": "6bcdf5f6f969d2a84a46ebf724801668",
     "semantic_hash": ""
   },
   "backend-go/worker-service/internal/service/worker_service_test.go": {
-    "mtime": 1797640408.7952228,
-    "ast_hash": "7056e8b950a6bd0e03a7a8e67be476e5",
+    "mtime": 1797730281.0151837,
+    "ast_hash": "99991ff578d67e64e743365c3719bd71",
     "semantic_hash": ""
   },
   "backend-go/worker-service/README.md": {
-    "mtime": 1797640386.569146,
-    "ast_hash": "c23d396f47b432aaaeaca1fcdae64608",
+    "mtime": 1797730280.9831982,
+    "ast_hash": "93f01010938f5c8766840aa0b350ed38",
     "semantic_hash": ""
   },
   "backend-go/transaction-service/cmd/server/main.go": {
-    "mtime": 1797640665.8178403,
-    "ast_hash": "6d9200766a85a03b2a513ff20a76e8b5",
+    "mtime": 1797863536.566878,
+    "ast_hash": "7bd13d6c9863edc1429c7504e36b3bfb",
     "semantic_hash": ""
   },
   "backend-go/transaction-service/go.mod": {
-    "mtime": 1797640698.748638,
-    "ast_hash": "ae907bb87d602573624548c54387eb8c",
+    "mtime": 1797863536.5683842,
+    "ast_hash": "75c198113853bad2452d47145fec672a",
     "semantic_hash": ""
   },
   "backend-go/transaction-service/internal/adapter/primary/http/handler.go": {
-    "mtime": 1797640665.652892,
-    "ast_hash": "6b422962aaa9d63e07b3aa19b7809510",
+    "mtime": 1797730280.9401412,
+    "ast_hash": "1e4fdad4ed2c6edbaaece663a7e5d998",
     "semantic_hash": ""
   },
   "backend-go/transaction-service/internal/adapter/primary/http/sdd_parity_test.go": {
-    "mtime": 1797640689.9086788,
-    "ast_hash": "282c0e0df9973614b55e6851247fc273",
+    "mtime": 1797730280.9412408,
+    "ast_hash": "949d6494a2a2eba00018ae15a55bc9ef",
     "semantic_hash": ""
   },
   "backend-go/transaction-service/internal/adapter/secondary/grpcclient/user_client.go": {
-    "mtime": 1797640647.173448,
-    "ast_hash": "895fb83a1fd08b1de4dfb272d08ee25e",
+    "mtime": 1797730280.9437952,
+    "ast_hash": "3dd8ad3c688e457dc00fa2e5ce35eaf0",
     "semantic_hash": ""
   },
   "backend-go/transaction-service/internal/adapter/secondary/kafka/producer.go": {
-    "mtime": 1797640647.328052,
-    "ast_hash": "bff79eb17237bb34d93669c16cae49e0",
+    "mtime": 1797866820.1563897,
+    "ast_hash": "65e776fba9998790fa0de3b206cb7865",
     "semantic_hash": ""
   },
   "backend-go/transaction-service/internal/adapter/secondary/postgres/transaction_repo.go": {
-    "mtime": 1797640646.8501892,
-    "ast_hash": "10aa11c35e5484385abfa2d6904c5648",
+    "mtime": 1797863536.5703905,
+    "ast_hash": "6d999c74c4abbd1b9c24999c3dce923e",
     "semantic_hash": ""
   },
   "backend-go/transaction-service/internal/adapter/secondary/redis/store.go": {
-    "mtime": 1797640647.0153587,
-    "ast_hash": "2a4c1263cda8824a52883d01852118f9",
+    "mtime": 1797730280.9483745,
+    "ast_hash": "4fe492b2be5fff9d921632fc4c929d85",
     "semantic_hash": ""
   },
   "backend-go/transaction-service/internal/config/config.go": {
-    "mtime": 1797640596.2773857,
-    "ast_hash": "bb4d576629b84eb5a7f8fe57dd9eea89",
+    "mtime": 1797730280.9513743,
+    "ast_hash": "bf156a9d79e5e7efaae7780dbc54dd7f",
     "semantic_hash": ""
   },
   "backend-go/transaction-service/internal/domain/transaction.go": {
-    "mtime": 1797640596.4440055,
-    "ast_hash": "061b7e4fe687bcd1da042907bf042ca0",
+    "mtime": 1797730280.9539928,
+    "ast_hash": "aca8bcc3528f1eade2fec0ddcf003e31",
     "semantic_hash": ""
   },
   "backend-go/transaction-service/internal/port/ports.go": {
-    "mtime": 1797640596.6195407,
-    "ast_hash": "34da1f3fb76fff98be1a16ec8322dc60",
+    "mtime": 1797730280.9550009,
+    "ast_hash": "070a31ca481090e70a4d027f5835147e",
     "semantic_hash": ""
   },
   "backend-go/transaction-service/internal/service/outbox_relay.go": {
-    "mtime": 1797640619.9281836,
-    "ast_hash": "726ffffd0f00d19cf23194197fe71a80",
+    "mtime": 1797866192.6599007,
+    "ast_hash": "04231d3241f716734b3aa09c66c3e6fc",
     "semantic_hash": ""
   },
   "backend-go/transaction-service/internal/service/transaction_service.go": {
-    "mtime": 1797640619.7644217,
-    "ast_hash": "badbcf30daf1ffedbcccb5d2815d8f27",
+    "mtime": 1797866192.6624274,
+    "ast_hash": "d20a3f4f78beac24baf50a925930fe6a",
     "semantic_hash": ""
   },
   "backend-go/transaction-service/README.md": {
-    "mtime": 1797640665.9974597,
-    "ast_hash": "3882cf96b78f7a3fb7dc5740868abaa6",
+    "mtime": 1797730280.9347403,
+    "ast_hash": "3d5a28328354cb4525e8b3835291cce7",
     "semantic_hash": ""
   },
   "backend-nestjs/auth-service/eslint.config.mjs": {
@@ -4275,7 +4275,7 @@
     "semantic_hash": ""
   },
   "backend-nestjs/transaction-service/package.json": {
-    "mtime": 1797641039.8518434,
+    "mtime": 1797730277.98993,
     "ast_hash": "c87a7c6f23c99ece3f5d94bc3812f3f2",
     "semantic_hash": ""
   },
@@ -4730,7 +4730,7 @@
     "semantic_hash": ""
   },
   "backend-nestjs/worker-service/package.json": {
-    "mtime": 1797641039.950074,
+    "mtime": 1797730277.9935005,
     "ast_hash": "451e0157dcc13d52f4577837e7d31240",
     "semantic_hash": ""
   },
@@ -4925,7 +4925,7 @@
     "semantic_hash": ""
   },
   "backend-nestjs/transaction-service/CHANGELOG.md": {
-    "mtime": 1797641039.848835,
+    "mtime": 1797730277.989421,
     "ast_hash": "dbf1e24d9f5098935c4d229b66aeb32d",
     "semantic_hash": ""
   },
@@ -4955,7 +4955,7 @@
     "semantic_hash": ""
   },
   "backend-nestjs/worker-service/CHANGELOG.md": {
-    "mtime": 1797641039.9470766,
+    "mtime": 1797730277.9919584,
     "ast_hash": "0a7b349e8b552ca8ea45574da167d9c3",
     "semantic_hash": ""
   },
@@ -4970,13 +4970,153 @@
     "semantic_hash": ""
   },
   "frontend/src/components/ErrorBoundary.jsx": {
-    "mtime": 1797641318.0763545,
-    "ast_hash": "d41edb63f38e0094881e3020475d3e6f",
+    "mtime": 1797730281.0277116,
+    "ast_hash": "ad2e5bacbc9540e9d21d00c7c37ea42b",
     "semantic_hash": ""
   },
   "frontend/src/components/auth/RouteGuards.jsx": {
-    "mtime": 1797641318.258652,
-    "ast_hash": "c4b9f77170df1a0cebeca6f0386c2b9d",
+    "mtime": 1797730281.0309472,
+    "ast_hash": "c4b468c7555ecbbb950755300b742950",
+    "semantic_hash": ""
+  },
+  "backend-go/auth-service/internal/config/config_test.go": {
+    "mtime": 1797866192.6478257,
+    "ast_hash": "095293aff399e69aff46d74c1d945678",
+    "semantic_hash": ""
+  },
+  "backend-go/notification-service/internal/config/config_test.go": {
+    "mtime": 1797866192.6508508,
+    "ast_hash": "7786ba7a639af44b2955303e08cec0ea",
+    "semantic_hash": ""
+  },
+  "backend-go/pkg/httpx/jwt_test.go": {
+    "mtime": 1797730280.924978,
+    "ast_hash": "6252aeff3604e96d788510a690bb69f6",
+    "semantic_hash": ""
+  },
+  "backend-go/pkg/httpx/swagger.go": {
+    "mtime": 1797863536.562876,
+    "ast_hash": "f2f209523ee1b637cf97e1715e6f8297",
+    "semantic_hash": ""
+  },
+  "backend-go/pkg/httpx/swagger_test.go": {
+    "mtime": 1797863536.5638762,
+    "ast_hash": "d34df3ee5487de441d333a305dd8ab17",
+    "semantic_hash": ""
+  },
+  "backend-go/pkg/telemetry/kafka.go": {
+    "mtime": 1797866809.0757556,
+    "ast_hash": "286264bcfbf5de6c2312676f31c700be",
+    "semantic_hash": ""
+  },
+  "backend-go/pkg/telemetry/kafka_test.go": {
+    "mtime": 1797866845.4986272,
+    "ast_hash": "db7f1eb4b6b1559028f12dfc38869f5e",
+    "semantic_hash": ""
+  },
+  "backend-go/pkg/telemetry/metrics.go": {
+    "mtime": 1797866192.6543002,
+    "ast_hash": "4266a7fed5089fc2d3cf64cc6e432702",
+    "semantic_hash": ""
+  },
+  "backend-go/pkg/telemetry/metrics_test.go": {
+    "mtime": 1797866192.6553087,
+    "ast_hash": "d4d5cf3ee559e3301c96357d791fb446",
+    "semantic_hash": ""
+  },
+  "backend-go/transaction-service/internal/adapter/secondary/grpcclient/user_client_test.go": {
+    "mtime": 1797730280.9448533,
+    "ast_hash": "ce2fc4c9faa69ef51d4fbcdaa80e478b",
+    "semantic_hash": ""
+  },
+  "backend-go/transaction-service/internal/adapter/secondary/redis/store_test.go": {
+    "mtime": 1797730280.9493747,
+    "ast_hash": "e5f69603e9d41a7506230b1a639bff46",
+    "semantic_hash": ""
+  },
+  "backend-go/transaction-service/internal/config/config_test.go": {
+    "mtime": 1797730280.9524813,
+    "ast_hash": "87f179fbaa60ff023f8f332e5cfb05d2",
+    "semantic_hash": ""
+  },
+  "backend-go/transaction-service/internal/service/outbox_relay_test.go": {
+    "mtime": 1797730280.9579966,
+    "ast_hash": "fc3b2f74bf63da10227d6983c81cca05",
+    "semantic_hash": ""
+  },
+  "backend-go/user-service/internal/config/config_test.go": {
+    "mtime": 1797866192.6644247,
+    "ast_hash": "b7369460312d5d52529f6261d0330366",
+    "semantic_hash": ""
+  },
+  "backend-go/worker-service/internal/adapter/secondary/txclient/http_client_test.go": {
+    "mtime": 1797730281.005515,
+    "ast_hash": "129752ed8d7ef7c020d64be82086699e",
+    "semantic_hash": ""
+  },
+  "backend-go/worker-service/internal/config/config_test.go": {
+    "mtime": 1797866192.667978,
+    "ast_hash": "2642575a6db9647a2280280049313d37",
+    "semantic_hash": ""
+  },
+  "k8s/dashboards/07-signoz-go-business-metrics.json": {
+    "mtime": 1797866192.6710112,
+    "ast_hash": "57af867b8c55bc6561fafc3732a16501",
+    "semantic_hash": ""
+  },
+  "k8s/dashboards/07-signoz-go-business-metrics.v6.json": {
+    "mtime": 1797866612.8309152,
+    "ast_hash": "749e60aa3a0a43ff1444f3c275de99f8",
+    "semantic_hash": ""
+  },
+  "scripts/build-go-local.ps1": {
+    "mtime": 1797730281.7354836,
+    "ast_hash": "600d0d37f99ded32c1a6587bbd423dfb",
+    "semantic_hash": ""
+  },
+  "backend-go/auth-service/CHANGELOG.md": {
+    "mtime": 1797866192.6462662,
+    "ast_hash": "9496a40bedd2fc5c3987b740630df775",
+    "semantic_hash": ""
+  },
+  "backend-go/notification-service/CHANGELOG.md": {
+    "mtime": 1797866192.6493392,
+    "ast_hash": "6fa7e5f5206af24bc8fb57657126d253",
+    "semantic_hash": ""
+  },
+  "backend-go/transaction-service/CHANGELOG.md": {
+    "mtime": 1797866192.6583753,
+    "ast_hash": "937c380ea7ae989d56bd0946a7f13964",
+    "semantic_hash": ""
+  },
+  "backend-go/user-service/CHANGELOG.md": {
+    "mtime": 1797866192.6634266,
+    "ast_hash": "060e1edcd03e89c2d3818d8b4b2e6cda",
+    "semantic_hash": ""
+  },
+  "backend-go/worker-service/CHANGELOG.md": {
+    "mtime": 1797866192.66547,
+    "ast_hash": "49c634e4339ef2b107bc1ffabac3adba",
+    "semantic_hash": ""
+  },
+  "compose.go.yaml": {
+    "mtime": 1797730281.016697,
+    "ast_hash": "2c6aca65332e0900c91f9ac9ae6fae7e",
+    "semantic_hash": ""
+  },
+  "k8s/dashboards/08-signoz-go-alerts.yaml": {
+    "mtime": 1797866192.6730182,
+    "ast_hash": "67c14eabf28e2d14a071bee9bc42f8de",
+    "semantic_hash": ""
+  },
+  "k8s/helm/fintech-wallet/templates/hpa-pdb.yaml": {
+    "mtime": 1797730281.722298,
+    "ast_hash": "16001e659f3c8abdaa6f7c14f1f78b62",
+    "semantic_hash": ""
+  },
+  "k8s/helm/fintech-wallet/values-go.yaml": {
+    "mtime": 1797866192.67615,
+    "ast_hash": "87146d528ee778b83b0d1b40c76285d1",
     "semantic_hash": ""
   }
 }
