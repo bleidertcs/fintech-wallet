@@ -14,7 +14,10 @@ import (
 	"github.com/bleidertcs/fintech-wallet/backend-go/worker-service/internal/port"
 	"github.com/shopspring/decimal"
 	"github.com/twmb/franz-go/pkg/kgo"
+	"go.opentelemetry.io/otel/propagation"
 )
+
+const workerClientID = "worker-service"
 
 // DLQPayload represents the envelope published to transfer-events-dlq.
 type DLQPayload struct {
@@ -112,6 +115,7 @@ func extractDecimal(m map[string]any, key string) decimal.Decimal {
 // Consumer consumes transfer_completed events via franz-go and routes failures to DLQ.
 type Consumer struct {
 	client   *kgo.Client
+	groupID  string
 	topic    string
 	dlqTopic string
 	svc      port.WorkerService
@@ -139,7 +143,7 @@ func NewConsumer(
 		kgo.SeedBrokers(brokers...),
 		kgo.ConsumerGroup(groupID),
 		kgo.ConsumeTopics(topic),
-		kgo.ClientID("worker-service"),
+		kgo.ClientID(workerClientID),
 		kgo.AllowAutoTopicCreation(),
 	)
 	if err != nil {
@@ -148,6 +152,7 @@ func NewConsumer(
 
 	return &Consumer{
 		client:   client,
+		groupID:  groupID,
 		topic:    topic,
 		dlqTopic: dlqTopic,
 		svc:      svc,
@@ -183,25 +188,42 @@ func (c *Consumer) Run(ctx context.Context) {
 		backoff = time.Second
 
 		fetches.EachRecord(func(rec *kgo.Record) {
-			c.handleRecord(ctx, rec.Topic, rec.Value)
+			carrier := propagation.MapCarrier{}
+			for _, h := range rec.Headers {
+				carrier[h.Key] = string(h.Value)
+			}
+			spanCtx, span := telemetry.StartKafkaConsumerSpan(
+				ctx,
+				workerClientID,
+				rec.Topic,
+				c.groupID,
+				workerClientID,
+				rec.Partition,
+				len(rec.Value),
+				carrier,
+			)
+			err := c.handleRecord(spanCtx, rec.Topic, rec.Value)
+			telemetry.EndKafkaSpan(span, err)
 		})
 	}
 }
 
-func (c *Consumer) handleRecord(ctx context.Context, topic string, value []byte) {
+func (c *Consumer) handleRecord(ctx context.Context, topic string, value []byte) error {
 	raw := string(value)
 	event, err := ParseTransferEvent(value)
 	if err != nil {
 		c.logger.ErrorContext(ctx, "failed to parse transfer event", "topic", topic, "error", err)
 		c.sendToDLQ(ctx, topic, raw, err.Error())
-		return
+		return err
 	}
 
 	details := fmt.Sprintf("Procesado asíncronamente por Worker Service desde tópico %s", topic)
 	if _, err := c.svc.RecordTransactionAudit(ctx, event.FromUserID, event.ToUserID, event.Amount, domain.EventTransferCompleted, details); err != nil {
 		c.logger.ErrorContext(ctx, "failed to record audit log", "topic", topic, "error", err)
 		c.sendToDLQ(ctx, topic, raw, err.Error())
+		return err
 	}
+	return nil
 }
 
 func (c *Consumer) sendToDLQ(ctx context.Context, originalTopic, rawMessage, errMsg string) {
@@ -217,16 +239,29 @@ func (c *Consumer) sendToDLQ(ctx context.Context, originalTopic, rawMessage, err
 		return
 	}
 
-	rec := &kgo.Record{
-		Topic: c.dlqTopic,
-		Key:   []byte("error"),
-		Value: encoded,
-	}
 	pubCtx, cancel := context.WithTimeout(context.WithoutCancel(ctx), 5*time.Second)
 	defer cancel()
 
-	if err := c.client.ProduceSync(pubCtx, rec).FirstErr(); err != nil {
-		c.logger.ErrorContext(pubCtx, "failed to publish message to DLQ", "dlqTopic", c.dlqTopic, "error", err)
+	spanCtx, span, carrier := telemetry.StartKafkaProducerSpan(pubCtx, workerClientID, c.dlqTopic, workerClientID, len(encoded))
+	headers := make([]kgo.RecordHeader, 0, len(carrier))
+	for k, v := range carrier {
+		headers = append(headers, kgo.RecordHeader{Key: k, Value: []byte(v)})
+	}
+	rec := &kgo.Record{
+		Topic:   c.dlqTopic,
+		Key:     []byte("error"),
+		Value:   encoded,
+		Headers: headers,
+	}
+
+	res := c.client.ProduceSync(spanCtx, rec)
+	prodErr := res.FirstErr()
+	if prodErr == nil && len(res) > 0 && res[0].Record != nil {
+		telemetry.RecordKafkaPartition(span, res[0].Record.Partition)
+	}
+	telemetry.EndKafkaSpan(span, prodErr)
+	if prodErr != nil {
+		c.logger.ErrorContext(pubCtx, "failed to publish message to DLQ", "dlqTopic", c.dlqTopic, "error", prodErr)
 		return
 	}
 	telemetry.Metrics().RecordWorkerDLQ(pubCtx)

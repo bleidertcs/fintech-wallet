@@ -5,8 +5,11 @@ import (
 	"fmt"
 	"time"
 
+	"github.com/bleidertcs/fintech-wallet/backend-go/pkg/telemetry"
 	"github.com/twmb/franz-go/pkg/kgo"
 )
+
+const producerClientID = "transaction-service"
 
 // Producer implements port.EventPublisher using franz-go.
 type Producer struct {
@@ -20,7 +23,7 @@ func NewProducer(brokers []string) (*Producer, error) {
 	}
 	client, err := kgo.NewClient(
 		kgo.SeedBrokers(brokers...),
-		kgo.ClientID("transaction-service"),
+		kgo.ClientID(producerClientID),
 		kgo.AllowAutoTopicCreation(),
 	)
 	if err != nil {
@@ -34,12 +37,25 @@ func (p *Producer) Publish(ctx context.Context, topic, key string, payload []byt
 	pubCtx, cancel := context.WithTimeout(ctx, 5*time.Second)
 	defer cancel()
 
-	rec := &kgo.Record{
-		Topic: topic,
-		Key:   []byte(key),
-		Value: payload,
+	spanCtx, span, carrier := telemetry.StartKafkaProducerSpan(pubCtx, producerClientID, topic, producerClientID, len(payload))
+	headers := make([]kgo.RecordHeader, 0, len(carrier))
+	for k, v := range carrier {
+		headers = append(headers, kgo.RecordHeader{Key: k, Value: []byte(v)})
 	}
-	if err := p.client.ProduceSync(pubCtx, rec).FirstErr(); err != nil {
+
+	rec := &kgo.Record{
+		Topic:   topic,
+		Key:     []byte(key),
+		Value:   payload,
+		Headers: headers,
+	}
+	res := p.client.ProduceSync(spanCtx, rec)
+	err := res.FirstErr()
+	if err == nil && len(res) > 0 && res[0].Record != nil {
+		telemetry.RecordKafkaPartition(span, res[0].Record.Partition)
+	}
+	telemetry.EndKafkaSpan(span, err)
+	if err != nil {
 		return fmt.Errorf("produce kafka record to %s: %w", topic, err)
 	}
 	return nil

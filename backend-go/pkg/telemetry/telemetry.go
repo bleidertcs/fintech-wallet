@@ -166,6 +166,16 @@ func buildResource(ctx context.Context, cfg Config) (*resource.Resource, error) 
 		attribute.String("deployment.environment", cfg.Environment),
 	}
 
+	instanceID := firstNonEmptyEnv("K8S_POD_NAME", "POD_NAME")
+	if instanceID == "" {
+		if h, err := os.Hostname(); err == nil && strings.TrimSpace(h) != "" {
+			instanceID = strings.TrimSpace(h)
+		}
+	}
+	if instanceID != "" {
+		attrs = append(attrs, semconv.ServiceInstanceID(instanceID))
+	}
+
 	envMapping := []struct {
 		keys []string
 		attr string
@@ -190,6 +200,15 @@ func buildResource(ctx context.Context, cfg Config) (*resource.Resource, error) 
 		resource.WithHost(),
 		resource.WithAttributes(attrs...),
 	)
+}
+
+func firstNonEmptyEnv(keys ...string) string {
+	for _, k := range keys {
+		if val := strings.TrimSpace(os.Getenv(k)); val != "" {
+			return val
+		}
+	}
+	return ""
 }
 
 type fanoutHandler struct {
