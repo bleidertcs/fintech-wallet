@@ -66,7 +66,7 @@ type outboxEventModel struct {
 	AggregateType string     `gorm:"column:aggregate_type;type:varchar(100);not null"`
 	AggregateID   string     `gorm:"column:aggregate_id;type:varchar(100);not null"`
 	EventType     string     `gorm:"column:event_type;type:varchar(100);not null"`
-	Payload       []byte     `gorm:"column:payload;type:jsonb;not null"`
+	Payload       string     `gorm:"column:payload;type:jsonb;not null"`
 	Status        string     `gorm:"column:status;type:varchar(50);not null;default:'PENDING'"`
 	CreatedAt     time.Time  `gorm:"column:created_at;autoCreateTime"`
 	ProcessedAt   *time.Time `gorm:"column:processed_at"`
@@ -80,7 +80,7 @@ func (m outboxEventModel) toDomain() domain.OutboxEvent {
 		AggregateType: m.AggregateType,
 		AggregateID:   m.AggregateID,
 		EventType:     m.EventType,
-		Payload:       m.Payload,
+		Payload:       []byte(m.Payload),
 		Status:        m.Status,
 		CreatedAt:     m.CreatedAt,
 		ProcessedAt:   m.ProcessedAt,
@@ -92,7 +92,7 @@ type idempotencyRecordModel struct {
 	UserID      int64     `gorm:"column:user_id;not null;uniqueIndex:user_key_unique"`
 	Key         string    `gorm:"column:key;type:varchar(255);not null;uniqueIndex:user_key_unique"`
 	RequestHash string    `gorm:"column:request_hash;type:varchar(255)"`
-	Response    []byte    `gorm:"column:response;type:jsonb"`
+	Response    *string   `gorm:"column:response;type:jsonb"`
 	Status      string    `gorm:"column:status;type:varchar(50);not null;default:'COMPLETED'"`
 	CreatedAt   time.Time `gorm:"column:created_at;autoCreateTime"`
 }
@@ -148,7 +148,7 @@ func (r *TransactionRepository) CommitTransfer(
 			AggregateType: outbox.AggregateType,
 			AggregateID:   txIDStr,
 			EventType:     outbox.EventType,
-			Payload:       payload,
+			Payload:       string(payload),
 			Status:        outbox.Status,
 			CreatedAt:     outbox.CreatedAt,
 		}
@@ -158,12 +158,13 @@ func (r *TransactionRepository) CommitTransfer(
 
 		if idem != nil {
 			respJSON, _ := json.Marshal(created.ToDTO())
+			respStr := string(respJSON)
 			idemModel := idempotencyRecordModel{
 				ID:          idem.ID,
 				UserID:      idem.UserID,
 				Key:         idem.Key,
 				RequestHash: idem.RequestHash,
-				Response:    respJSON,
+				Response:    &respStr,
 				Status:      idem.Status,
 				CreatedAt:   idem.CreatedAt,
 			}

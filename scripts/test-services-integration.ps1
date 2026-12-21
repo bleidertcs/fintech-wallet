@@ -1,4 +1,4 @@
-# ==============================================================================
+﻿# ==============================================================================
 # SCRIPT DE PRUEBA DE INTEGRACIÓN Y COMUNICACIÓN INTER-SERVICIO (auth-service / user-service)
 # ==============================================================================
 
@@ -116,9 +116,9 @@ Write-Host ""
 Write-Host "============================================================" -ForegroundColor Cyan
 Write-Host " RESULTADO: PRUEBA DE INTEGRACION COMPLETADA EXITOSAMENTE! " -ForegroundColor Green
 Write-Host "============================================================" -ForegroundColor Cyan
-Write-Host "1. auth-service recibio el registro y llamo a user-service REST"
-Write-Host "2. user-service creo la entidad de usuario en MySQL (userdb)"
+Write-Host "1. auth-service recibio el registro y llamo a user-service gRPC"
+Write-Host "2. user-service creo la entidad de usuario en PostgreSQL (userdb)"
 Write-Host "3. Ambas aplicaciones registraron logs con trace_id distribuido"
 Write-Host "4. Puedes ver la traza de ambos servicios unificada en SigNoz UI:"
-Write-Host "   -> http://localhost:3301 (Filtra por service.name = auth-service)"
+Write-Host "   -> http://localhost:30301 (Filtra por service.name = auth-service)"
 Write-Host "============================================================" -ForegroundColor Cyan

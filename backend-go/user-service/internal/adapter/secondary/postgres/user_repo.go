@@ -46,11 +46,12 @@ type UserRepository struct {
 	emailToID map[string]int64
 }
 
-// NewUserRepository constructs a GORM-backed UserRepository.
+// NewUserRepository constructs a GORM-backed UserRepository with cacheTTL=0
+// so mutable financial balances are always read fresh across multiple replicas.
 func NewUserRepository(db *gorm.DB) *UserRepository {
 	return &UserRepository{
 		db:        db,
-		cacheTTL:  15 * time.Second,
+		cacheTTL:  0,
 		byID:      make(map[int64]cachedProfile),
 		emailToID: make(map[string]int64),
 	}

@@ -1,6 +1,9 @@
 global:
   runtime: go
   environment: production
+maildev:
+  image: maildev/maildev:2.2.1
+
 hpa:
   enabled: true
   minReplicas: 2
