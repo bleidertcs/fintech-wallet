@@ -103,7 +103,7 @@
                     "signal": "metrics",
                     "name": "A",
                     "aggregations": [
-                      { "metricName": "fintech_transfer_duration_ms", "timeAggregation": "p95", "spaceAggregation": "p95" }
+                      { "metricName": "fintech_transfer_duration_ms.bucket", "timeAggregation": "p95", "spaceAggregation": "p95" }
                     ],
                     "groupBy": [{ "name": "status" }],
                     "legend": "p95 {{status}}"

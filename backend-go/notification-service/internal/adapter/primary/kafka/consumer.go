@@ -11,9 +11,13 @@ import (
 
 	"github.com/bleidertcs/fintech-wallet/backend-go/notification-service/internal/domain"
 	"github.com/bleidertcs/fintech-wallet/backend-go/notification-service/internal/port"
+	"github.com/bleidertcs/fintech-wallet/backend-go/pkg/telemetry"
 	"github.com/shopspring/decimal"
 	"github.com/twmb/franz-go/pkg/kgo"
+	"go.opentelemetry.io/otel/propagation"
 )
+
+const notificationConsumerClientID = "notification-service-consumer"
 
 type dualTransferEnvelope struct {
 	EventID  string          `json:"eventId"`
@@ -29,9 +33,10 @@ type dualTransferEnvelope struct {
 
 // Consumer consumes transfer_completed events via franz-go with bounded dedup and exponential backoff.
 type Consumer struct {
-	client *kgo.Client
-	svc    port.NotificationService
-	logger *slog.Logger
+	client  *kgo.Client
+	groupID string
+	svc     port.NotificationService
+	logger  *slog.Logger
 
 	mu        sync.Mutex
 	seen      map[string]struct{}
@@ -46,7 +51,7 @@ func NewConsumer(brokers []string, groupID, topic string, svc port.NotificationS
 	}
 	client, err := kgo.NewClient(
 		kgo.SeedBrokers(brokers...),
-		kgo.ClientID("notification-service-consumer"),
+		kgo.ClientID(notificationConsumerClientID),
 		kgo.ConsumerGroup(groupID),
 		kgo.ConsumeTopics(topic),
 		kgo.ConsumeResetOffset(kgo.NewOffset().AtStart()),
@@ -56,6 +61,7 @@ func NewConsumer(brokers []string, groupID, topic string, svc port.NotificationS
 	}
 	return &Consumer{
 		client:  client,
+		groupID: groupID,
 		svc:     svc,
 		logger:  logger,
 		seen:    make(map[string]struct{}, 2000),
@@ -84,18 +90,39 @@ func (c *Consumer) Run(ctx context.Context) {
 			if len(rec.Value) == 0 {
 				return
 			}
+			carrier := propagation.MapCarrier{}
+			for _, h := range rec.Headers {
+				carrier[h.Key] = string(h.Value)
+			}
+			spanCtx, span := telemetry.StartKafkaConsumerSpan(
+				ctx,
+				notificationConsumerClientID,
+				rec.Topic,
+				c.groupID,
+				notificationConsumerClientID,
+				rec.Partition,
+				len(rec.Value),
+				carrier,
+			)
+			var handleErr error
+			defer func() {
+				telemetry.EndKafkaSpan(span, handleErr)
+			}()
+
 			eventID, event, err := ParseTransferEvent(rec.Value, fmt.Sprintf("%s-%d-%d", rec.Topic, rec.Partition, rec.Offset))
 			if err != nil {
-				c.logger.ErrorContext(ctx, "invalid transfer_completed payload", "error", err)
+				handleErr = err
+				c.logger.ErrorContext(spanCtx, "invalid transfer_completed payload", "error", err)
 				return
 			}
 			if c.isDuplicate(eventID) {
-				c.logger.WarnContext(ctx, "duplicate transfer event ignored", "event_id", eventID)
+				c.logger.WarnContext(spanCtx, "duplicate transfer event ignored", "event_id", eventID)
 				return
 			}
 
-			if err := c.processWithRetry(ctx, event, 3); err != nil {
-				c.logger.ErrorContext(ctx, "failed to process transfer notification after retries", "event_id", eventID, "error", err)
+			if err := c.processWithRetry(spanCtx, event, 3); err != nil {
+				handleErr = err
+				c.logger.ErrorContext(spanCtx, "failed to process transfer notification after retries", "event_id", eventID, "error", err)
 				return
 			}
 			c.markSeen(eventID)

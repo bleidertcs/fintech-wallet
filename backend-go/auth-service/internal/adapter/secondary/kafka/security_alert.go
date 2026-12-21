@@ -8,9 +8,12 @@ import (
 
 	"github.com/bleidertcs/fintech-wallet/backend-go/auth-service/internal/domain"
 	"github.com/bleidertcs/fintech-wallet/backend-go/auth-service/internal/port"
+	"github.com/bleidertcs/fintech-wallet/backend-go/pkg/telemetry"
 	"github.com/google/uuid"
 	"github.com/twmb/franz-go/pkg/kgo"
 )
+
+const securityProducerClientID = "auth-service-security-producer"
 
 var _ port.SecurityAlertPublisher = (*SecurityAlertProducer)(nil)
 
@@ -71,12 +74,24 @@ func (p *SecurityAlertProducer) PublishSecurityAlert(ctx context.Context, event 
 	produceCtx, cancel := context.WithTimeout(ctx, 3*time.Second)
 	defer cancel()
 
-	res := p.client.ProduceSync(produceCtx, &kgo.Record{
-		Topic: p.topic,
-		Key:   []byte(event.Email),
-		Value: raw,
+	spanCtx, span, carrier := telemetry.StartKafkaProducerSpan(produceCtx, securityProducerClientID, p.topic, securityProducerClientID, len(raw))
+	headers := make([]kgo.RecordHeader, 0, len(carrier))
+	for k, v := range carrier {
+		headers = append(headers, kgo.RecordHeader{Key: k, Value: []byte(v)})
+	}
+
+	res := p.client.ProduceSync(spanCtx, &kgo.Record{
+		Topic:   p.topic,
+		Key:     []byte(event.Email),
+		Value:   raw,
+		Headers: headers,
 	})
-	if err := res.FirstErr(); err != nil {
+	err = res.FirstErr()
+	if err == nil && len(res) > 0 && res[0].Record != nil {
+		telemetry.RecordKafkaPartition(span, res[0].Record.Partition)
+	}
+	telemetry.EndKafkaSpan(span, err)
+	if err != nil {
 		p.logger.WarnContext(ctx, "failed to publish auth security alert to kafka", "type", event.Type, "error", err)
 		return nil
 	}

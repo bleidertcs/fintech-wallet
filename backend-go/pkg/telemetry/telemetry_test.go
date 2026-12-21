@@ -33,3 +33,17 @@ func TestParseOTLPEndpoint(t *testing.T) {
 	assert.Equal(t, "otel.example.com:4318", host)
 	assert.False(t, insecure)
 }
+
+func TestBuildResourceIncludesServiceInstanceID(t *testing.T) {
+	t.Setenv("POD_NAME", "notification-service-abc123")
+	res, err := buildResource(context.Background(), Config{
+		ServiceName:    "notification-service",
+		ServiceVersion: "1.3.0",
+		Environment:    "production",
+	})
+	require.NoError(t, err)
+
+	got := attrsToMap(res.Attributes())
+	assert.Equal(t, "notification-service-abc123", got["service.instance.id"])
+	assert.Equal(t, "notification-service-abc123", got["k8s.pod.name"])
+}

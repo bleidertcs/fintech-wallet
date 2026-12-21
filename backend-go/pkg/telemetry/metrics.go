@@ -89,6 +89,16 @@ func NewBusinessMetrics(mp metric.MeterProvider) (*BusinessMetrics, error) {
 		return nil, err
 	}
 
+	// Seed rare event counters with 0 so SigNoz dashboards do not report
+	// "metric has never been received" before the first event occurs.
+	seedCtx := context.Background()
+	sagaCompensations.Add(seedCtx, 0, metric.WithAttributes(attribute.String("outcome", "recovered")))
+	sagaCompensations.Add(seedCtx, 0, metric.WithAttributes(attribute.String("outcome", "exhausted")))
+	authLockoutsTotal.Add(seedCtx, 0)
+	workerPDFsTotal.Add(seedCtx, 0, metric.WithAttributes(attribute.String("type", "statement"), attribute.String("status", "completed")))
+	workerPDFsTotal.Add(seedCtx, 0, metric.WithAttributes(attribute.String("type", "receipt"), attribute.String("status", "completed")))
+	workerDLQTotal.Add(seedCtx, 0)
+
 	return &BusinessMetrics{
 		transfersTotal:      transfersTotal,
 		transferAmountTotal: transferAmountTotal,
