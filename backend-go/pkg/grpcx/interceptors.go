@@ -5,12 +5,26 @@ import (
 	"log/slog"
 	"time"
 
+	"github.com/bleidertcs/fintech-wallet/backend-go/pkg/httpx"
 	"go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/credentials/insecure"
+	"google.golang.org/grpc/metadata"
 	"google.golang.org/grpc/status"
 )
+
+const correlationMetadataKey = "x-correlation-id"
+
+// UnaryCorrelationClientInterceptor propagates X-Correlation-Id from context into outgoing gRPC metadata.
+func UnaryCorrelationClientInterceptor() grpc.UnaryClientInterceptor {
+	return func(ctx context.Context, method string, req, reply any, cc *grpc.ClientConn, invoker grpc.UnaryInvoker, opts ...grpc.CallOption) error {
+		if cid := httpx.CorrelationIDFromContext(ctx); cid != "" {
+			ctx = metadata.AppendToOutgoingContext(ctx, correlationMetadataKey, cid)
+		}
+		return invoker(ctx, method, req, reply, cc, opts...)
+	}
+}
 
 // UnaryLoggingInterceptor logs gRPC unary RPC method, duration, and status code.
 func UnaryLoggingInterceptor(logger *slog.Logger) grpc.UnaryServerInterceptor {
@@ -26,6 +40,11 @@ func UnaryLoggingInterceptor(logger *slog.Logger) grpc.UnaryServerInterceptor {
 			"grpc.method", info.FullMethod,
 			"grpc.code", code.String(),
 			"duration_ms", time.Since(start).Milliseconds(),
+		}
+		if md, ok := metadata.FromIncomingContext(ctx); ok {
+			if vals := md.Get(correlationMetadataKey); len(vals) > 0 && vals[0] != "" {
+				attrs = append(attrs, "correlation_id", vals[0])
+			}
 		}
 		if err != nil {
 			logger.WarnContext(ctx, "grpc unary request failed", append(attrs, "error", err.Error())...)
@@ -88,6 +107,7 @@ func NewClientConn(target string, extraOpts ...grpc.DialOption) (*grpc.ClientCon
 	opts := []grpc.DialOption{
 		grpc.WithTransportCredentials(insecure.NewCredentials()),
 		grpc.WithStatsHandler(otelgrpc.NewClientHandler()),
+		grpc.WithChainUnaryInterceptor(UnaryCorrelationClientInterceptor()),
 		grpc.WithDefaultServiceConfig(defaultServiceConfig),
 	}
 	opts = append(opts, extraOpts...)

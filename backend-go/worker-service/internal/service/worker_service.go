@@ -10,6 +10,7 @@ import (
 	"sync"
 	"time"
 
+	"github.com/bleidertcs/fintech-wallet/backend-go/pkg/telemetry"
 	"github.com/bleidertcs/fintech-wallet/backend-go/worker-service/internal/domain"
 	"github.com/bleidertcs/fintech-wallet/backend-go/worker-service/internal/port"
 	"github.com/shopspring/decimal"
@@ -87,6 +88,7 @@ func (s *WorkerService) processPDFGeneration(ctx context.Context, jobID, userID 
 
 	pdfPath, err := s.pdfGen.GenerateStatementPDF(genCtx, jobID, userID)
 	if err != nil {
+		telemetry.Metrics().RecordWorkerPDF(genCtx, "statement", "failed")
 		errMsg := err.Error()
 		s.logger.ErrorContext(genCtx, "statement pdf generation failed", "jobId", jobID, "error", err)
 		if _, updateErr := s.repo.UpdateJobStatus(genCtx, jobID, domain.JobStatusFailed, nil, &errMsg); updateErr != nil {
@@ -94,6 +96,7 @@ func (s *WorkerService) processPDFGeneration(ctx context.Context, jobID, userID 
 		}
 		return
 	}
+	telemetry.Metrics().RecordWorkerPDF(genCtx, "statement", "completed")
 
 	if _, err := s.repo.UpdateJobStatus(genCtx, jobID, domain.JobStatusCompleted, &pdfPath, nil); err != nil {
 		s.logger.ErrorContext(genCtx, "failed to mark statement job COMPLETED", "jobId", jobID, "error", err)

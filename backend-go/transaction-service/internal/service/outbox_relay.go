@@ -7,6 +7,7 @@ import (
 	"strconv"
 	"time"
 
+	"github.com/bleidertcs/fintech-wallet/backend-go/pkg/telemetry"
 	"github.com/bleidertcs/fintech-wallet/backend-go/transaction-service/internal/domain"
 	"github.com/bleidertcs/fintech-wallet/backend-go/transaction-service/internal/port"
 )
@@ -84,10 +85,12 @@ func (r *OutboxRelay) FlushOnce(ctx context.Context) {
 	for _, ev := range events {
 		key := extractFromUserKey(ev.Payload, ev.AggregateID)
 		if err := r.publisher.Publish(ctx, r.topic, key, ev.Payload); err != nil {
+			telemetry.Metrics().RecordOutboxEvent(ctx, "failed")
 			r.logger.ErrorContext(ctx, "outbox publish failed", "eventId", ev.ID, "error", err)
 			_ = r.repo.MarkOutboxFailed(ctx, ev.ID)
 			continue
 		}
+		telemetry.Metrics().RecordOutboxEvent(ctx, "published")
 		if err := r.repo.MarkOutboxPublished(ctx, ev.ID); err != nil {
 			r.logger.WarnContext(ctx, "outbox mark published failed", "eventId", ev.ID, "error", err)
 		}

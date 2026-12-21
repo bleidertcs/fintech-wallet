@@ -1,0 +1,51 @@
+{
+  "title": "FinTech Wallet — Go Business Metrics & SLOs",
+  "description": "OpenTelemetry business metrics emitted by backend-go microservices (fintech_*).",
+  "tags": ["fintech", "go", "business", "slo"],
+  "layout": [
+    { "i": "p1", "x": 0, "y": 0, "w": 6, "h": 4 },
+    { "i": "p2", "x": 6, "y": 0, "w": 6, "h": 4 },
+    { "i": "p3", "x": 0, "y": 4, "w": 6, "h": 4 },
+    { "i": "p4", "x": 6, "y": 4, "w": 6, "h": 4 },
+    { "i": "p5", "x": 0, "y": 8, "w": 6, "h": 4 },
+    { "i": "p6", "x": 6, "y": 8, "w": 6, "h": 4 }
+  ],
+  "widgets": [
+    {
+      "id": "p1",
+      "title": "Transfers per Second (by status & currency)",
+      "panelTypes": "graph",
+      "query": "sum by (status, currency) (rate(fintech_transfers_total[1m]))"
+    },
+    {
+      "id": "p2",
+      "title": "Transfer Volume (by currency)",
+      "panelTypes": "graph",
+      "query": "sum by (currency) (increase(fintech_transfer_amount_total[5m]))"
+    },
+    {
+      "id": "p3",
+      "title": "Transfer Latency p50 / p95 / p99 (ms)",
+      "panelTypes": "graph",
+      "query": "histogram_quantile(0.95, sum by (le) (rate(fintech_transfer_duration_ms_bucket[5m])))"
+    },
+    {
+      "id": "p4",
+      "title": "Idempotency Conflicts & SAGA Compensations",
+      "panelTypes": "graph",
+      "query": "sum(increase(fintech_idempotency_conflicts_total[5m])) or sum by (outcome) (increase(fintech_saga_compensations_total[5m]))"
+    },
+    {
+      "id": "p5",
+      "title": "Outbox Publish Outcomes",
+      "panelTypes": "graph",
+      "query": "sum by (status) (increase(fintech_outbox_events_total[5m]))"
+    },
+    {
+      "id": "p6",
+      "title": "Auth Lockouts & Worker DLQ",
+      "panelTypes": "graph",
+      "query": "sum(increase(fintech_auth_lockouts_total[10m])) or sum(increase(fintech_worker_dlq_total[5m]))"
+    }
+  ]
+}

@@ -9,6 +9,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/bleidertcs/fintech-wallet/backend-go/pkg/telemetry"
 	"github.com/bleidertcs/fintech-wallet/backend-go/worker-service/internal/domain"
 	"github.com/bleidertcs/fintech-wallet/backend-go/worker-service/internal/port"
 	"github.com/shopspring/decimal"
@@ -228,6 +229,7 @@ func (c *Consumer) sendToDLQ(ctx context.Context, originalTopic, rawMessage, err
 		c.logger.ErrorContext(pubCtx, "failed to publish message to DLQ", "dlqTopic", c.dlqTopic, "error", err)
 		return
 	}
+	telemetry.Metrics().RecordWorkerDLQ(pubCtx)
 
 	details := fmt.Sprintf("Mensaje no procesable enviado a DLQ %s: %s", c.dlqTopic, errMsg)
 	if _, auditErr := c.svc.RecordTransactionAudit(pubCtx, nil, nil, decimal.Zero, domain.EventDLQTransferFailed, details); auditErr != nil {
