@@ -1,0 +1,320 @@
+{
+  "schemaVersion": "v6",
+  "name": "fintech-07-go-business-metrics",
+  "tags": [
+    { "key": "tag", "value": "go" },
+    { "key": "tag", "value": "business" },
+    { "key": "tag", "value": "slo" },
+    { "key": "tag", "value": "fintech" },
+    { "key": "env", "value": "fintech" }
+  ],
+  "spec": {
+    "display": {
+      "name": "FinTech Wallet - 07. Go Business Metrics & SLOs",
+      "description": "Métricas OpenTelemetry de negocio emitidas por los 5 microservicios Go (transferencias, volumen, latencia, idempotencia, SAGA, Outbox, Auth y Worker DLQ)."
+    },
+    "variables": [],
+    "panels": {
+      "p_go_transfers_rate": {
+        "kind": "Panel",
+        "spec": {
+          "display": {
+            "name": "Transferencias por Segundo (status / currency)",
+            "description": "Tasa de transferencias procesadas por transaction-service"
+          },
+          "plugin": {
+            "kind": "signoz/TimeSeriesPanel",
+            "spec": { "formatting": { "unit": "ops", "decimalPrecision": "2" } }
+          },
+          "queries": [
+            {
+              "kind": "time_series",
+              "spec": {
+                "name": "A",
+                "plugin": {
+                  "kind": "signoz/BuilderQuery",
+                  "spec": {
+                    "signal": "metrics",
+                    "name": "A",
+                    "aggregations": [
+                      { "metricName": "fintech_transfers_total", "timeAggregation": "rate", "spaceAggregation": "sum" }
+                    ],
+                    "groupBy": [{ "name": "status" }, { "name": "currency" }],
+                    "legend": "{{status}} ({{currency}})"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "p_go_transfer_amount": {
+        "kind": "Panel",
+        "spec": {
+          "display": {
+            "name": "Volumen Transferido por Moneda",
+            "description": "Monto acumulado transferido exitosamente por moneda"
+          },
+          "plugin": {
+            "kind": "signoz/TimeSeriesPanel",
+            "spec": { "formatting": { "unit": "none", "decimalPrecision": "2" } }
+          },
+          "queries": [
+            {
+              "kind": "time_series",
+              "spec": {
+                "name": "A",
+                "plugin": {
+                  "kind": "signoz/BuilderQuery",
+                  "spec": {
+                    "signal": "metrics",
+                    "name": "A",
+                    "aggregations": [
+                      { "metricName": "fintech_transfer_amount_total", "timeAggregation": "increase", "spaceAggregation": "sum" }
+                    ],
+                    "groupBy": [{ "name": "currency" }],
+                    "legend": "{{currency}}"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "p_go_transfer_latency": {
+        "kind": "Panel",
+        "spec": {
+          "display": {
+            "name": "Latencia de Transferencias p95 (ms)",
+            "description": "Percentil 95 de duración de TransferMoney"
+          },
+          "plugin": {
+            "kind": "signoz/TimeSeriesPanel",
+            "spec": { "formatting": { "unit": "ms", "decimalPrecision": "2" } }
+          },
+          "queries": [
+            {
+              "kind": "time_series",
+              "spec": {
+                "name": "A",
+                "plugin": {
+                  "kind": "signoz/BuilderQuery",
+                  "spec": {
+                    "signal": "metrics",
+                    "name": "A",
+                    "aggregations": [
+                      { "metricName": "fintech_transfer_duration_ms", "timeAggregation": "p95", "spaceAggregation": "p95" }
+                    ],
+                    "groupBy": [{ "name": "status" }],
+                    "legend": "p95 {{status}}"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "p_go_idempotency": {
+        "kind": "Panel",
+        "spec": {
+          "display": {
+            "name": "Conflictos de Idempotencia",
+            "description": "Solicitudes duplicadas bloqueadas por Redis / PostgreSQL"
+          },
+          "plugin": {
+            "kind": "signoz/TimeSeriesPanel",
+            "spec": { "formatting": { "unit": "none", "decimalPrecision": "0" } }
+          },
+          "queries": [
+            {
+              "kind": "time_series",
+              "spec": {
+                "name": "A",
+                "plugin": {
+                  "kind": "signoz/BuilderQuery",
+                  "spec": {
+                    "signal": "metrics",
+                    "name": "A",
+                    "aggregations": [
+                      { "metricName": "fintech_idempotency_conflicts_total", "timeAggregation": "increase", "spaceAggregation": "sum" }
+                    ],
+                    "groupBy": [],
+                    "legend": "Conflictos"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "p_go_saga": {
+        "kind": "Panel",
+        "spec": {
+          "display": {
+            "name": "Compensaciones SAGA (recovered / exhausted)",
+            "description": "Reversiones automáticas tras fallos de crédito o commit"
+          },
+          "plugin": {
+            "kind": "signoz/TimeSeriesPanel",
+            "spec": { "formatting": { "unit": "none", "decimalPrecision": "0" } }
+          },
+          "queries": [
+            {
+              "kind": "time_series",
+              "spec": {
+                "name": "A",
+                "plugin": {
+                  "kind": "signoz/BuilderQuery",
+                  "spec": {
+                    "signal": "metrics",
+                    "name": "A",
+                    "aggregations": [
+                      { "metricName": "fintech_saga_compensations_total", "timeAggregation": "increase", "spaceAggregation": "sum" }
+                    ],
+                    "groupBy": [{ "name": "outcome" }],
+                    "legend": "{{outcome}}"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "p_go_outbox": {
+        "kind": "Panel",
+        "spec": {
+          "display": {
+            "name": "Eventos Outbox (published / failed)",
+            "description": "Resultado de publicación del Outbox Relay hacia Kafka"
+          },
+          "plugin": {
+            "kind": "signoz/TimeSeriesPanel",
+            "spec": { "formatting": { "unit": "none", "decimalPrecision": "0" } }
+          },
+          "queries": [
+            {
+              "kind": "time_series",
+              "spec": {
+                "name": "A",
+                "plugin": {
+                  "kind": "signoz/BuilderQuery",
+                  "spec": {
+                    "signal": "metrics",
+                    "name": "A",
+                    "aggregations": [
+                      { "metricName": "fintech_outbox_events_total", "timeAggregation": "increase", "spaceAggregation": "sum" }
+                    ],
+                    "groupBy": [{ "name": "status" }],
+                    "legend": "{{status}}"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "p_go_auth_lockouts": {
+        "kind": "Panel",
+        "spec": {
+          "display": {
+            "name": "Bloqueos Anti-Fuerza Bruta (Auth)",
+            "description": "Lockouts disparados por exceso de intentos fallidos"
+          },
+          "plugin": {
+            "kind": "signoz/TimeSeriesPanel",
+            "spec": { "formatting": { "unit": "none", "decimalPrecision": "0" } }
+          },
+          "queries": [
+            {
+              "kind": "time_series",
+              "spec": {
+                "name": "A",
+                "plugin": {
+                  "kind": "signoz/BuilderQuery",
+                  "spec": {
+                    "signal": "metrics",
+                    "name": "A",
+                    "aggregations": [
+                      { "metricName": "fintech_auth_lockouts_total", "timeAggregation": "increase", "spaceAggregation": "sum" }
+                    ],
+                    "groupBy": [],
+                    "legend": "Lockouts"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "p_go_worker_dlq": {
+        "kind": "Panel",
+        "spec": {
+          "display": {
+            "name": "Worker PDFs y Mensajes DLQ",
+            "description": "PDFs generados y eventos enviados a transfer-events-dlq"
+          },
+          "plugin": {
+            "kind": "signoz/TimeSeriesPanel",
+            "spec": { "formatting": { "unit": "none", "decimalPrecision": "0" } }
+          },
+          "queries": [
+            {
+              "kind": "time_series",
+              "spec": {
+                "name": "A",
+                "plugin": {
+                  "kind": "signoz/BuilderQuery",
+                  "spec": {
+                    "signal": "metrics",
+                    "name": "A",
+                    "aggregations": [
+                      { "metricName": "fintech_worker_dlq_total", "timeAggregation": "increase", "spaceAggregation": "sum" }
+                    ],
+                    "groupBy": [],
+                    "legend": "DLQ"
+                  }
+                }
+              }
+            },
+            {
+              "kind": "time_series",
+              "spec": {
+                "name": "B",
+                "plugin": {
+                  "kind": "signoz/BuilderQuery",
+                  "spec": {
+                    "signal": "metrics",
+                    "name": "B",
+                    "aggregations": [
+                      { "metricName": "fintech_worker_pdfs_total", "timeAggregation": "increase", "spaceAggregation": "sum" }
+                    ],
+                    "groupBy": [{ "name": "status" }],
+                    "legend": "PDF {{status}}"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "layouts": [
+      {
+        "kind": "Grid",
+        "spec": {
+          "display": { "title": "Go Business Metrics & SLOs", "collapse": { "open": true } },
+          "items": [
+            { "x": 0, "y": 0, "width": 6, "height": 4, "content": { "$ref": "#/spec/panels/p_go_transfers_rate" } },
+            { "x": 6, "y": 0, "width": 6, "height": 4, "content": { "$ref": "#/spec/panels/p_go_transfer_amount" } },
+            { "x": 0, "y": 4, "width": 6, "height": 4, "content": { "$ref": "#/spec/panels/p_go_transfer_latency" } },
+            { "x": 6, "y": 4, "width": 6, "height": 4, "content": { "$ref": "#/spec/panels/p_go_idempotency" } },
+            { "x": 0, "y": 8, "width": 6, "height": 4, "content": { "$ref": "#/spec/panels/p_go_saga" } },
+            { "x": 6, "y": 8, "width": 6, "height": 4, "content": { "$ref": "#/spec/panels/p_go_outbox" } },
+            { "x": 0, "y": 12, "width": 6, "height": 4, "content": { "$ref": "#/spec/panels/p_go_auth_lockouts" } },
+            { "x": 6, "y": 12, "width": 6, "height": 4, "content": { "$ref": "#/spec/panels/p_go_worker_dlq" } }
+          ]
+        }
+      }
+    ]
+  }
+}
