@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.3.0](https://github.com/bleidertcs/fintech-wallet/compare/user-service-vv1.2.1...user-service-vv1.3.0) (2026-12-21)
+
+
+### Features
+
+* **feat-006:** add OTel business metrics, k8s.* env alignment, gRPC correlation propagation, SigNoz dashboard/alerts, and config tests ([57b04a5](https://github.com/bleidertcs/fintech-wallet/commit/57b04a56091be8f350806c6e1c2aa0377c4b791e))
+* **feat-006:** OTel business metrics, gRPC correlation propagation, SigNoz dashboard/alerts, and config tests ([3e3b2d2](https://github.com/bleidertcs/fintech-wallet/commit/3e3b2d213a788f6fcb3e241df2f3515f4210f6ec))
+
 ## [1.2.1](https://github.com/bleidertcs/fintech-wallet/compare/user-service-vv1.2.0...user-service-vv1.2.1) (2026-12-21)
 
 

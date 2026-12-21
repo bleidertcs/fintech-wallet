@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.2.0](https://github.com/bleidertcs/fintech-wallet/compare/helm-chart-vv1.1.1...helm-chart-vv1.2.0) (2026-12-21)
+
+
+### Features
+
+* **feat-006:** OTel business metrics, gRPC correlation propagation, SigNoz dashboard/alerts, and config tests ([3e3b2d2](https://github.com/bleidertcs/fintech-wallet/commit/3e3b2d213a788f6fcb3e241df2f3515f4210f6ec))
+* **otel:** upsert k8s.cluster.name resource attribute across all SigNoz pipelines ([2045ba4](https://github.com/bleidertcs/fintech-wallet/commit/2045ba4d705d15497717622df01273000741efb1))
+
+
+### Bug Fixes
+
+* **otel:** add resourcedetection processor and host.name/os.type attributes for SigNoz Hosts view ([0f53d5e](https://github.com/bleidertcs/fintech-wallet/commit/0f53d5e3ece21cf875965ccfe0226f484fd9965d))
+* **otel:** enable signozspanmetrics processor in traces pipeline to populate service Rate/Latency metrics ([035d66f](https://github.com/bleidertcs/fintech-wallet/commit/035d66f1b7ef031fe5148ae2857feca96a06c8d2))
+
 ## [1.1.1](https://github.com/bleidertcs/fintech-wallet/compare/helm-chart-vv1.1.0...helm-chart-vv1.1.1) (2026-12-21)
 
 
