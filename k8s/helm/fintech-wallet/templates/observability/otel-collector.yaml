@@ -127,11 +127,22 @@ data:
         check_interval: 1s
         limit_percentage: 75
         spike_limit_percentage: 15
+      resourcedetection:
+        detectors: [env, system]
+        timeout: 2s
+        system:
+          hostname_sources: ["os"]
       resource/cluster:
         attributes:
           - key: k8s.cluster.name
             value: {{ .Values.global.clusterName | quote }}
             action: upsert
+          - key: host.name
+            value: ${env:K8S_NODE_NAME}
+            action: upsert
+          - key: os.type
+            value: "linux"
+            action: insert
       k8sattributes:
         auth_type: "serviceAccount"
         passthrough: false
@@ -170,7 +181,7 @@ data:
           exporters: [clickhousetraces]
         metrics:
           receivers: [otlp, kubeletstats, hostmetrics, kafkametrics, redis, k8s_cluster]
-          processors: [k8sattributes, resource/cluster, memory_limiter, batch]
+          processors: [resourcedetection, k8sattributes, resource/cluster, memory_limiter, batch]
           exporters: [signozclickhousemetrics]
         logs:
           receivers: [otlp, filelog, k8s_events]
