@@ -127,6 +127,11 @@ data:
         check_interval: 1s
         limit_percentage: 75
         spike_limit_percentage: 15
+      resource/cluster:
+        attributes:
+          - key: k8s.cluster.name
+            value: {{ .Values.global.clusterName | quote }}
+            action: upsert
       k8sattributes:
         auth_type: "serviceAccount"
         passthrough: false
@@ -161,15 +166,15 @@ data:
       pipelines:
         traces:
           receivers: [otlp]
-          processors: [k8sattributes, memory_limiter, batch]
+          processors: [k8sattributes, resource/cluster, memory_limiter, batch]
           exporters: [clickhousetraces]
         metrics:
           receivers: [otlp, kubeletstats, hostmetrics, kafkametrics, redis, k8s_cluster]
-          processors: [k8sattributes, memory_limiter, batch]
+          processors: [k8sattributes, resource/cluster, memory_limiter, batch]
           exporters: [signozclickhousemetrics]
         logs:
           receivers: [otlp, filelog, k8s_events]
-          processors: [k8sattributes, memory_limiter, batch]
+          processors: [k8sattributes, resource/cluster, memory_limiter, batch]
           exporters: [clickhouselogsexporter]
   otel-migration-config.yaml: |
     receivers:
