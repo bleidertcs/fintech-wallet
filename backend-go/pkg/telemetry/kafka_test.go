@@ -9,6 +9,8 @@ import (
 	"go.opentelemetry.io/otel"
 	"go.opentelemetry.io/otel/attribute"
 	"go.opentelemetry.io/otel/propagation"
+	sdkmetric "go.opentelemetry.io/otel/sdk/metric"
+	"go.opentelemetry.io/otel/sdk/metric/metricdata"
 	sdktrace "go.opentelemetry.io/otel/sdk/trace"
 	"go.opentelemetry.io/otel/sdk/trace/tracetest"
 	"go.opentelemetry.io/otel/trace"
@@ -66,4 +68,30 @@ func attrsToMap(attrs []attribute.KeyValue) map[string]any {
 		m[string(a.Key)] = a.Value.AsInterface()
 	}
 	return m
+}
+
+func TestRecordKafkaConsumerFetchLatency(t *testing.T) {
+	reader := sdkmetric.NewManualReader()
+	mp := sdkmetric.NewMeterProvider(sdkmetric.WithReader(reader))
+	prevMP := otel.GetMeterProvider()
+	otel.SetMeterProvider(mp)
+	t.Cleanup(func() {
+		otel.SetMeterProvider(prevMP)
+		_ = mp.Shutdown(context.Background())
+	})
+
+	RecordKafkaConsumerFetchLatency(context.Background(), "worker-service", 12.5)
+
+	var rm metricdata.ResourceMetrics
+	require.NoError(t, reader.Collect(context.Background(), &rm))
+	found := false
+	for _, sm := range rm.ScopeMetrics {
+		for _, m := range sm.Metrics {
+			if m.Name == "kafka.consumer.fetch_latency_avg" {
+				found = true
+				assert.Equal(t, "ms", m.Unit)
+			}
+		}
+	}
+	assert.True(t, found, "expected kafka.consumer.fetch_latency_avg metric to be recorded")
 }
