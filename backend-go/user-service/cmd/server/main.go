@@ -104,6 +104,14 @@ func run(cfg config.Config) error {
 	router.Use(httpx.RequestLogger(tel.Logger))
 	healthHandler.RegisterRoutes(router)
 	httpHandler.RegisterRoutes(router)
+	httpx.RegisterSwaggerRoutes(router, "/users", "User Service API (Go)", cfg.ServiceVersion, map[string]any{
+		"/users/health":                   map[string]any{"get": map[string]any{"summary": "Healthcheck"}},
+		"/users":                          map[string]any{"get": map[string]any{"summary": "List profiles"}, "post": map[string]any{"summary": "Create profile"}},
+		"/users/profile/{id}":             map[string]any{"get": map[string]any{"summary": "Get profile by ID"}},
+		"/users/profile/by-email/{email}": map[string]any{"get": map[string]any{"summary": "Get profile by email"}},
+		"/users/profile/{id}/balance":     map[string]any{"put": map[string]any{"summary": "Update balance atomically"}},
+		"/users/profile/{id}/settings":    map[string]any{"put": map[string]any{"summary": "Update daily limit & currency"}},
+	})
 
 	httpServer := &http.Server{
 		Addr:              ":" + cfg.HTTPPort,

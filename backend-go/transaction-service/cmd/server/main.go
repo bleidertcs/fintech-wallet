@@ -130,6 +130,19 @@ func run(cfg config.Config) error {
 	router.Use(httpx.RequestLogger(tel.Logger))
 	healthHandler.RegisterRoutes(router)
 	httpHandler.RegisterRoutes(router)
+	httpx.RegisterSwaggerRoutes(router, "/transactions", "Transaction Service API (Go)", cfg.ServiceVersion, map[string]any{
+		"/transactions/health":             map[string]any{"get": map[string]any{"summary": "Healthcheck"}},
+		"/transactions/transfer":           map[string]any{"post": map[string]any{"summary": "Execute idempotent transfer (CQRS + SAGA)"}},
+		"/transactions/all":                map[string]any{"get": map[string]any{"summary": "List all transactions"}},
+		"/transactions/user/{userId}":      map[string]any{"get": map[string]any{"summary": "List transactions for user"}},
+		"/transactions/{id}":               map[string]any{"get": map[string]any{"summary": "Get transaction by ID"}},
+		"/transactions/qr-intent":          map[string]any{"post": map[string]any{"summary": "Create single-use dynamic QR intent"}},
+		"/transactions/qr-intent/{id}":     map[string]any{"get": map[string]any{"summary": "Get dynamic QR intent"}},
+		"/transactions/request":            map[string]any{"post": map[string]any{"summary": "Create money request"}},
+		"/transactions/requests/{userId}":  map[string]any{"get": map[string]any{"summary": "List money requests for user"}},
+		"/transactions/requests/{id}/accept": map[string]any{"put": map[string]any{"summary": "Accept money request"}},
+		"/transactions/requests/{id}/reject": map[string]any{"put": map[string]any{"summary": "Reject money request"}},
+	})
 
 	srv := &http.Server{
 		Addr:              ":" + cfg.HTTPPort,

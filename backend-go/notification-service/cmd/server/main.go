@@ -112,6 +112,12 @@ func run(cfg config.Config) error {
 	router.Use(httpx.RequestLogger(tel.Logger))
 	healthHandler.RegisterRoutes(router)
 	httpHandler.RegisterRoutes(router)
+	httpx.RegisterSwaggerRoutes(router, "/notifications", "Notification Service API (Go)", cfg.ServiceVersion, map[string]any{
+		"/notifications/health":              map[string]any{"get": map[string]any{"summary": "Healthcheck"}},
+		"/notifications/user/{userId}":       map[string]any{"get": map[string]any{"summary": "List notifications for user"}},
+		"/notifications/{id}/read":           map[string]any{"patch": map[string]any{"summary": "Mark notification as read"}, "put": map[string]any{"summary": "Mark notification as read (alias)"}},
+		"/notifications/unread-count/{id}":   map[string]any{"get": map[string]any{"summary": "Unread notifications count"}},
+	})
 
 	srv := &http.Server{
 		Addr:              ":" + cfg.HTTPPort,

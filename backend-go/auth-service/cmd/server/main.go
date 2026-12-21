@@ -135,6 +135,23 @@ func run(cfg config.Config) error {
 	router.Use(httpx.RequestLogger(tel.Logger))
 	healthHandler.RegisterRoutes(router)
 	httpHandler.RegisterRoutes(router)
+	httpx.RegisterSwaggerRoutes(router, "/auth", "Auth Service API (Go)", cfg.ServiceVersion, map[string]any{
+		"/auth/health":              map[string]any{"get": map[string]any{"summary": "Healthcheck"}},
+		"/auth/register":            map[string]any{"post": map[string]any{"summary": "Register user"}},
+		"/auth/login":               map[string]any{"post": map[string]any{"summary": "Login with email & password"}},
+		"/auth/verify-totp":         map[string]any{"post": map[string]any{"summary": "Complete 2FA TOTP login"}},
+		"/auth/refresh":             map[string]any{"post": map[string]any{"summary": "Rotate refresh token"}},
+		"/auth/logout":              map[string]any{"post": map[string]any{"summary": "Logout & revoke token"}},
+		"/auth/sessions":            map[string]any{"get": map[string]any{"summary": "List active sessions"}},
+		"/auth/sessions/{id}":       map[string]any{"delete": map[string]any{"summary": "Revoke session"}},
+		"/auth/verify-email":        map[string]any{"get": map[string]any{"summary": "Verify email token"}},
+		"/auth/resend-verification": map[string]any{"post": map[string]any{"summary": "Resend verification email"}},
+		"/auth/setup-totp":          map[string]any{"post": map[string]any{"summary": "Setup 2FA TOTP secret & QR"}},
+		"/auth/enable-totp":         map[string]any{"post": map[string]any{"summary": "Enable 2FA TOTP"}},
+		"/auth/disable-totp":        map[string]any{"post": map[string]any{"summary": "Disable 2FA TOTP"}},
+		"/auth/change-password":     map[string]any{"put": map[string]any{"summary": "Change password"}},
+		"/auth/promote-admin":       map[string]any{"put": map[string]any{"summary": "Promote user to ADMIN"}},
+	})
 
 	srv := &http.Server{
 		Addr:              ":" + cfg.HTTPPort,

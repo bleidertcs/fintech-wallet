@@ -111,6 +111,15 @@ func run(cfg config.Config) error {
 	router.Use(httpx.RequestLogger(tel.Logger))
 	healthHandler.RegisterRoutes(router)
 	httpHandler.RegisterRoutes(router)
+	httpx.RegisterSwaggerRoutes(router, "/worker", "Worker Service API (Go)", cfg.ServiceVersion, map[string]any{
+		"/worker/health":                         map[string]any{"get": map[string]any{"summary": "Healthcheck"}},
+		"/worker/statements/request":             map[string]any{"post": map[string]any{"summary": "Request async PDF bank statement"}},
+		"/worker/statements/{jobId}":             map[string]any{"get": map[string]any{"summary": "Get statement job status"}},
+		"/worker/statements/user/{userId}":       map[string]any{"get": map[string]any{"summary": "List statement jobs for user"}},
+		"/worker/statements/{jobId}/download":    map[string]any{"get": map[string]any{"summary": "Download statement PDF"}},
+		"/worker/receipts/{transactionId}/pdf":   map[string]any{"get": map[string]any{"summary": "Download transaction receipt PDF"}},
+		"/worker/audit/user/{userId}":            map[string]any{"get": map[string]any{"summary": "List audit logs for user"}},
+	})
 
 	srv := &http.Server{
 		Addr:              ":" + cfg.HTTPPort,
